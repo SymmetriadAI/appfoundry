@@ -1,0 +1,11 @@
+# Implement an approved prototype
+
+## Preserve the Product Context
+
+Match the reference to the route, locale, viewport and state you are building. Use the approved copy, design tokens, components and real data contract. Keep the primary task easy to find. Reproduce the hierarchy, proportions, alignment, typography and image framing with responsive components. Reserve space for slow assets and longer labels. Never embed a prototype screenshot as the finished interface.
+
+For a workbench, keep status, next actions and recovery paths visible. For a public page, connect each product claim to visible evidence and a working destination. Use accessible names, keyboard navigation, visible focus and reduced motion. Handle loading, empty, error and completed states where the workflow needs them.
+
+## Final Visual Review
+
+Open the built page at the reference sizes and at intermediate widths. Compare the reading order, wrapping, spacing, crop and control placement. Use realistic content and test the primary action with keyboard and touch. Check for clipping, horizontal overflow, obscured controls and broken links. Fix discrepancies in the implementation and repeat the relevant checks.

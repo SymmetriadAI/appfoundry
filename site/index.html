@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>AppFoundry｜用 Codex 交付可验收的应用</title>
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="masthead">
+    <div class="brand page-width">
+      <img src="./assets/appfoundry-mark.png" alt="" width="32" height="32">
+      <span>AppFoundry</span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-width">
+      <section class="layout hero">
+        <div class="hero-copy">
+          <h1><span>把确认的规格</span><span>变成<span class="keep-together">可验收</span>的应用</span></h1>
+          <p>AppFoundry 用 Codex 将规格<span class="keep-together">推进到</span> Web 或<span class="keep-together">原生移动应用</span>交付，<span class="keep-together">提供可检出的</span> <span class="keep-together">Git 提交</span>和<span class="keep-together">验收证据</span>。</p>
+          <a class="primary-link" href="#get-started">
+            <span>查看接入步骤</span>
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="process">
+          <figcaption>流程示意</figcaption>
+          <!-- [html-validate-disable-next no-redundant-role: 在 Safari 中为自定义序号保留列表语义] -->
+          <ol class="process-list" role="list">
+            <li><span class="step-index" aria-hidden="true">01</span><span>已确认规格</span></li>
+            <li><span class="step-index" aria-hidden="true">02</span><span>分阶段实现与验收</span></li>
+            <li><span class="step-index" aria-hidden="true">03</span><span>Git 提交与验收证据</span></li>
+          </ol>
+        </figure>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>适合哪些项目</h2>
+        <p class="section-content">支持 Web 和原生移动项目。你可以从空白起步，也可以在已有 Git 仓库中增量运行。</p>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>规格如何变成交付</h2>
+        <!-- [html-validate-disable-next no-redundant-role: 在 Safari 中为自定义序号保留列表语义] -->
+        <ol class="section-content workflow" role="list">
+          <li>
+            <span class="step-index" aria-hidden="true">01</span>
+            <div>
+              <strong>产出原型与接口契约</strong>
+              <p>从已确认的规格出发，形成视觉原型与接口契约，明确页面和前后端交互。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">02</span>
+            <div>
+              <strong>实现前后端并联调</strong>
+              <p>按规格和接口契约分别实现前后端，再联调验证应用流程。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">03</span>
+            <div>
+              <strong>执行验收与独立审查</strong>
+              <p>工作器运行实际验收命令，独立审查检查实现和断言。出现阻塞时，修复后重新验收。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>交付时能核对什么</h2>
+        <dl class="section-content evidence">
+          <div>
+            <dt>阶段产物</dt>
+            <dd>用视觉原型核对页面和流程，用接口契约核对前后端交互。</dd>
+          </div>
+          <div>
+            <dt>验收证据</dt>
+            <dd>根据实际命令执行记录和独立审查结论核对验收结果。</dd>
+          </div>
+          <div>
+            <dt>最终交付</dt>
+            <dd>可检出的 Git 提交和验收证据。检出提交即可查看与验收对应的实现。</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="access">
+      <div class="page-width">
+        <div class="layout section-layout">
+          <h2 id="get-started" tabindex="-1">如何接入 AppFoundry</h2>
+          <div class="access-content">
+            <div>
+              <p>你需要 Node.js 22.13+、Git，以及兼容且已登录的 Codex CLI。</p>
+              <a class="resource-link" href="https://github.com/SymmetriadAI/appfoundry">AppFoundry 公开源码仓库</a>
+              <p>克隆公开源码并进入仓库根目录。两种接入方式共用以下安装步骤。</p>
+              <pre class="command"><code>git clone https://github.com/SymmetriadAI/appfoundry.git
+cd appfoundry
+npm ci --ignore-scripts
+npm run browser:install</code></pre>
+            </div>
+
+            <div class="access-path">
+              <h3>本机工作台</h3>
+              <p>在仓库根目录运行启动命令，成功后打开本机工作台。</p>
+              <pre class="command"><code>APPFOUNDRY_CODEX_NETWORK=1 npm start</code></pre>
+              <a class="resource-link" href="http://127.0.0.1:3847/"><span>本机 AppFoundry 工作台 <code>127.0.0.1:3847</code></span></a>
+            </div>
+
+            <div class="access-path">
+              <h3>Codex MCP</h3>
+              <p>在仓库根目录运行注册命令。然后新开 Codex 聊天，确认规格后调用 <code>appfoundry_start_from_spec</code>，使用 <code>appfoundry_status</code> 跟踪进度。</p>
+              <pre class="command"><code>codex mcp add appfoundry --env APPFOUNDRY_CODEX_NETWORK=1 -- "$(command -v node)" "$PWD/bin/mcp.mjs"</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
