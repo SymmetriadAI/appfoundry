@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { catalog, loadReferenceImages, searchLandingReferences, selectedReferences } from '../lib/landing-library.mjs';
-import { designFiles, landingCase, landingRoot, landingTargets, qaPath, selectionPath, validateLandingPlan } from '../lib/landing-pipeline.mjs';
+import { designFiles, landingCase, landingRoot, landingTargets, portableLandingMarkdown, qaPath, selectionPath, validateLandingPlan } from '../lib/landing-pipeline.mjs';
 import { createCaptureDirectory, reviewLandingCaptures, writeLandingReport } from '../lib/landing-qa.mjs';
 
 const run = { id: 'current', mode: 'incremental', protocolVersion: 8, platforms: ['web'] };
@@ -70,4 +70,10 @@ test('fresh captures are required on a retry and missing or wrong-sized screensh
   const report = await readFile(join(cwd, qaPath), 'utf8');
   assert.match(report, /blocked/);
   assert.match(report, /390px/);
+});
+
+test('desktop citations remain usable after the generated repository moves', () => {
+  const cwd = '/tmp/product';
+  const report = '[Brief](/tmp/product/.appfoundry/landing/PRODUCT_BRIEF.md) · [UI](/tmp/product/app.ts:42) · [Source](https://example.com)';
+  assert.equal(portableLandingMarkdown(report, cwd), '[Brief](PRODUCT_BRIEF.md) · [UI](../../app.ts#L42) · [Source](https://example.com)\n');
 });
