@@ -68,7 +68,7 @@
           <ol class="workflow" role="list">
             <li><h3>确认规格</h3><p>从想法起步，也可以接着改已有的 Git 仓库。开工前确认页面、范围和验收标准。</p></li>
             <li><h3>构建并验证</h3><p>Codex 按已确认的范围实现并运行项目检查。独立的 Codex 审查会对照规格，核对实现和测试结果。</p></li>
-            <li><h3>检出交付版本</h3><p>在工作台里查看验收结果，检出交付对应的 Git 提交，接着开发。</p></li>
+            <li><h3>打开交付工作区</h3><p>工作台的「运行信息」会显示工作区路径和交付提交。打开这个工作区，就能查看已经检出到该提交的源码。</p></li>
           </ol>
           <p class="mobile-qa">原生移动应用的验收需要目标平台的 SDK、模拟器或真机，以及项目所需的测试工具。</p>
           <div class="links"><a href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">查看完整流程协议</a></div>
@@ -101,7 +101,8 @@
           <h3>使用本机工作台</h3>
           <p>想在浏览器里描述需求、查看构建进度，就从这里开始。</p>
           <pre class="command"><code><span class="command-line">APPFOUNDRY_CODEX_NETWORK=1 npm start</span></code></pre>
-          <p>服务启动后，<a class="workbench-link" href="http://127.0.0.1:3847/">打开本机工作台</a>并选择「新建运行」。</p>
+          <p>服务启动后，在工作台选择「新建运行」。</p>
+          <div class="links"><a class="workbench-link" href="http://127.0.0.1:3847/">打开本机工作台 <span aria-hidden="true">↗</span></a></div>
         </div>
         <div>
           <h3>也可以从 Codex 对话开始</h3>
