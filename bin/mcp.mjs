@@ -61,6 +61,13 @@ function tool(name, description, inputSchema, invoke, readOnlyHint = false) {
   });
 }
 
+tool('search_references', '从本地设计库离线检索已预处理的 Landing Page 参考。返回实际视图、来源及设计卡。', {
+  query:z.string().max(600),limit:z.number().int().min(1).max(12).default(5),paired:z.boolean().optional(),
+}, async ({query,limit,paired})=>{
+  const {findReferences}=await import('../lib/reference-retrieval.mjs');
+  return {references:findReferences(query,{limit,paired})};
+}, true);
+
 tool('start', '由后台澄清需求的入口。适合用户只想提交初步想法、由工作器生成问题的情况。若用户希望在当前聊天中澄清，先和用户对话并确认规格，再使用 appfoundry_start_from_spec。', {
   ...startInput, idea,
 }, controller.start);

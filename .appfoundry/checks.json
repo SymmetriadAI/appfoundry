@@ -22,6 +22,7 @@
         "test/design-references.test.mjs",
         "test/mcp.test.mjs",
         "test/project-quality.test.mjs",
+        "test/reference-collection.test.mjs",
         "test/stage-contracts.test.mjs",
         "test/stage-plan.test.mjs",
         "test/stage-ui.test.mjs",

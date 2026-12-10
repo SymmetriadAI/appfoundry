@@ -309,9 +309,20 @@
   color: var(--ink);
 }
 .reference-list { list-style: none; padding: 0; }
-.reference-list li { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.reference-list > li { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .reference-list h2 { font-size: 1.25rem; }
 .reference-list h2 + p { color: var(--muted); }
 .reference-views { margin-block: .5rem; }
 .reference-views a { padding-block: .25rem; text-decoration: underline; text-underline-offset: .18em; }
-@media (max-width: 40rem) { .reference-list li { grid-template-columns: 1fr; gap: .5rem; } }
+@media (max-width: 40rem) { .reference-list > li { grid-template-columns: 1fr; gap: .5rem; } }
+
+.reference-card { max-width: 68ch; }
+.reference-card summary { cursor: pointer; width: fit-content; color: var(--ink); padding-block: .25rem; font-weight: 600; }
+.reference-card > div { margin-block: .75rem; }
+.reference-card ul { list-style: disc; padding-inline-start: 1.25rem; }
+.reference-card li + li { margin-top: .25rem; }
+
+.reference-preview { border: 1px solid currentColor; max-width: min(94vw, 1100px); max-height: 90vh; padding: 1rem; }
+.reference-preview form { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; background: white; padding: .5rem; }
+.reference-preview img { display: block; max-width: 100%; height: auto; }
+.reference-preview::backdrop { background: rgb(0 0 0 / 55%); }

@@ -249,6 +249,12 @@
           },
           "artifact": {
             "$ref": "#/components/schemas/ArtifactContent"
+          },
+          "search_references": {
+            "$ref": "#/components/schemas/ReferenceSearchResults"
+          },
+          "reference_image": {
+            "$ref": "#/components/schemas/ReferenceImage"
           }
         }
       }
@@ -291,6 +297,12 @@
           },
           {
             "$ref": "#/components/schemas/ArtifactRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ReferenceSearchRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ReferenceImageRequest"
           }
         ],
         "discriminator": {
@@ -304,7 +316,9 @@
             "models": "#/components/schemas/ModelsRequest",
             "retry": "#/components/schemas/RetryRequest",
             "cancel": "#/components/schemas/CancelRequest",
-            "artifact": "#/components/schemas/ArtifactRequest"
+            "artifact": "#/components/schemas/ArtifactRequest",
+            "search_references": "#/components/schemas/ReferenceSearchRequest",
+            "reference_image": "#/components/schemas/ReferenceImageRequest"
           }
         }
       },
@@ -614,8 +628,36 @@
           "runId"
         ],
         "oneOf": [
-          { "required": ["models"], "not": { "anyOf": [{ "required": ["changes"] }, { "required": ["expectedModels"] }] } },
-          { "required": ["changes", "expectedModels"], "not": { "required": ["models"] } }
+          {
+            "required": [
+              "models"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "changes"
+                  ]
+                },
+                {
+                  "required": [
+                    "expectedModels"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "changes",
+              "expectedModels"
+            ],
+            "not": {
+              "required": [
+                "models"
+              ]
+            }
+          }
         ],
         "properties": {
           "action": {
@@ -665,10 +707,20 @@
           }
         },
         "if": {
-          "required": ["continueRepair"],
-          "properties": { "continueRepair": { "const": true } }
+          "required": [
+            "continueRepair"
+          ],
+          "properties": {
+            "continueRepair": {
+              "const": true
+            }
+          }
         },
-        "then": { "required": ["expectedVerifyAttempt"] }
+        "then": {
+          "required": [
+            "expectedVerifyAttempt"
+          ]
+        }
       },
       "CancelRequest": {
         "type": "object",
@@ -1686,6 +1738,12 @@
               },
               {
                 "$ref": "#/components/schemas/ArtifactContent"
+              },
+              {
+                "$ref": "#/components/schemas/ReferenceSearchResults"
+              },
+              {
+                "$ref": "#/components/schemas/ReferenceImage"
               }
             ]
           }
@@ -1707,6 +1765,105 @@
           }
         },
         "additionalProperties": false
+      },
+      "ReferenceSearchRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "query",
+          "provider"
+        ],
+        "properties": {
+          "action": {
+            "const": "search_references"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "provider": {
+            "enum": [
+              "",
+              "awesome",
+              "designtaste",
+              "sqrap"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReferenceSearchResults": {
+        "type": "object",
+        "required": [
+          "indexed",
+          "total",
+          "rows"
+        ],
+        "properties": {
+          "indexed": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "url",
+                "images",
+                "source"
+              ]
+            }
+          }
+        }
+      },
+      "ReferenceImageRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "id",
+          "view",
+          "revision"
+        ],
+        "properties": {
+          "action": {
+            "const": "reference_image"
+          },
+          "id": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReferenceImage": {
+        "type": "object",
+        "required": [
+          "content",
+          "mime"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "mime": {
+            "enum": [
+              "image/jpeg",
+              "image/webp"
+            ]
+          }
+        }
       }
     }
   }

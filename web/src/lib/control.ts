@@ -54,9 +54,14 @@ export type Mutation = Start | { action: 'answer'; runId: string; expectedRound:
   { action: 'models'; runId: string; changes: Models; expectedModels: Models } | { action: 'cancel'; runId: string; expectedStatus?: 'failed' } |
   { action: 'retry'; runId: string } & ({ continueRepair?: never; expectedVerifyAttempt?: number } |
     { continueRepair: true; expectedVerifyAttempt: number });
-type ControlRequest = Mutation | { action: 'list' } | { action: 'get'; runId: string } |
+export type ReferenceEntry = {id:string; name:string; url:string; source:string; date:string; style:string; tags:string[]; question:string;
+  images:Partial<Record<string,string>>; motion?:string; revision?:string; design?:Record<string,string|string[]>};
+type ReferenceRequest = {action:'search_references';query:string;provider:string} | {action:'reference_image';id:string;view:string;revision:string};
+type ControlRequest = ReferenceRequest | Mutation | { action: 'list' } | { action: 'get'; runId: string } |
   { action: 'artifact'; runId: string; artifactId: string };
 type ControlResult<T extends ControlRequest> =
+  T extends { action: 'search_references' } ? {indexed:boolean; rows:ReferenceEntry[]; total:number} :
+  T extends { action: 'reference_image' } ? {content:string; mime:string} :
   T extends { action: 'list' } ? Snapshot : T extends { action: 'artifact' } ? ArtifactContent : Run;
 export type ControlClient = <T extends ControlRequest>(input: T, signal: AbortSignal) => Promise<ControlResult<T>>;
 
@@ -113,7 +118,9 @@ export async function liveControl<T extends ControlRequest>(
     );
   }
   const data = result.data as Record<string, unknown>;
-  const valid = input.action === 'list' ? Array.isArray(data.runs) && Array.isArray(data.stages) &&
+  const valid = input.action === 'search_references' ? Array.isArray(data.rows) && typeof data.indexed === 'boolean' :
+    input.action === 'reference_image' ? typeof data.content === 'string' && ['image/jpeg','image/webp'].includes(String(data.mime)) :
+    input.action === 'list' ? Array.isArray(data.runs) && Array.isArray(data.stages) &&
       typeof (data.defaultModel as Partial<Model> | undefined)?.model === 'string'
     : input.action === 'artifact' ? typeof data.content === 'string' && typeof data.mime === 'string' &&
       typeof data.filename === 'string' && (data.encoding === 'utf8' || data.encoding === 'base64')
