@@ -8,11 +8,11 @@ AppFoundry uses Codex to build web and native mobile apps from specs you approve
 
 ## Gallery
 
-### AppFoundry Landing Page
+### AppFoundry’s first landing page
 
 [![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
 
-AppFoundry built its own product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Live demo](https://symmetriadai.github.io/appfoundry/en/) · [Source](site/)
+AppFoundry built its first product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Current site](https://symmetriadai.github.io/appfoundry/en/) · [Original source](https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site) · [Verification record](site/assets/first-build-verification.json)
 
 ## What you get
 

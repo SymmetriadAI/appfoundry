@@ -1,0 +1,10 @@
+{
+  "asset": "workbench-verification.webp",
+  "sha256": "326fc412fdacfa7d69a58057da400d0d336a457aabcf1e898233f47a2be57991",
+  "runTitle": "AppFoundry 全新 Landing Page",
+  "testedCommit": "c903d8dc3fd9f4a909b51aabaeb31d47c6aa5c4f",
+  "originalDeliveryCommit": "c7dbc65335480b207dc5131525abade720140d58",
+  "publicSource": "https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site",
+  "workstationRevision": "cbf50c8abd3d927ba33cbca1da5db06219fa359e",
+  "method": "Render the original completed run from a copied SQLite state using the local AppFoundry server on a separate loopback port. Open end-to-end verification and its artifacts tab. Verify the visible screen contains no local paths. Capture Chromium at 1290 × 930 and encode as WebP."
+}

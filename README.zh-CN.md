@@ -10,11 +10,11 @@ AppFoundry 按你确认的规格生成 Web 和原生移动应用。你可以从�
 
 ## Gallery
 
-### AppFoundry Landing Page
+### AppFoundry 的第一个官网
 
 [![AppFoundry 首屏展示接入入口与三步生成流程](site/assets/landing-preview.webp)](https://symmetriadai.github.io/appfoundry/)
 
-这是 AppFoundry 从空仓库生成的产品介绍页，已通过 Chromium、Firefox 和 WebKit 验收。[在线体验](https://symmetriadai.github.io/appfoundry/) · [页面源码](site/)
+AppFoundry 从空仓库生成了首个官网，已通过 Chromium、Firefox 和 WebKit 验收。[当前官网](https://symmetriadai.github.io/appfoundry/) · [首版源码](https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site) · [验收记录](site/assets/first-build-verification.json)
 
 ## 你会得到什么
 

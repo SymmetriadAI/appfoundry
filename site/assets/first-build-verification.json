@@ -1,0 +1,38 @@
+{
+  "run": "Original AppFoundry landing page",
+  "source": "https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site",
+  "originalReportSha256": "419d995b274aa94196cc4f6323f5329ea4733b3d4fbbd5876c03279e94a8c81e",
+  "recordedAt": "2026-12-10T10:05:28.540Z",
+  "testedCommit": "c903d8dc3fd9f4a909b51aabaeb31d47c6aa5c4f",
+  "independentReviewPassed": true,
+  "checks": [
+    {
+      "id": "install-1",
+      "exitCode": 0
+    },
+    {
+      "id": "web-lint",
+      "exitCode": 0
+    },
+    {
+      "id": "web-typecheck",
+      "exitCode": 0
+    },
+    {
+      "id": "web-build",
+      "exitCode": 0
+    },
+    {
+      "id": "web-browser",
+      "exitCode": 0
+    },
+    {
+      "id": "web-static-load-budget",
+      "exitCode": 0
+    },
+    {
+      "id": "web-review-regressions",
+      "exitCode": 0
+    }
+  ]
+}
