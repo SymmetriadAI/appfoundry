@@ -101,7 +101,7 @@ section:not(.hero) { padding-block: clamp(2.6rem, 6vw, 6rem); }
 .workflow h3 { font-size: 1.12rem; letter-spacing: -.026em; }
 .workflow p { margin-top: .25rem; color: var(--muted); }
 .audit figure { max-inline-size: 43rem; }
-.audit figcaption a { color: var(--rust); }
+.workbench-capture-link { display: inline-flex; align-items: center; gap: .4rem; min-inline-size: 44px; min-block-size: 44px; color: var(--rust); font-weight: 650; }
 .audit figcaption { margin-top: .5rem; color: var(--muted); font-size: .87rem; }
 .audit img { width: 100%; border: 1px solid #bbb1a4; border-radius: .25rem; }
 .setup-head p { color: var(--muted); margin-top: .8rem; }
@@ -136,6 +136,7 @@ pre.command {
 :lang(zh-CN) h1, :lang(zh-CN) h2, :lang(zh-CN) h3 { letter-spacing: -.043em; }
 @media (max-width: 1119px) {
   .audit-inner, .setup-steps { grid-template-columns: minmax(0, 1fr); }
+  .audit figure { max-inline-size: none; }
   .gallery-project {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
