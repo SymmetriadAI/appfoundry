@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "frontend": ["web", "public/index.html", "public/app.js", "public/app.css"],
+  "backend": ["bin/server.mjs"]
+}

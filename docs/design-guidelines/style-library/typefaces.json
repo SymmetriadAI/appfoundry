@@ -1,0 +1,619 @@
+{
+  "Archivo": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Archivo",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Atkinson Hyperlegible Next": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://www.brailleinstitute.org/freefont/",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "Bodoni Moda": {
+    "fallbacks": [
+      "Didot",
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Bodoni+Moda",
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Bricolage Grotesque": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "ChillRoundF": {
+    "fallbacks": [
+      "ChillRoundM",
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/Warren2060/ChillRound",
+    "weights": [
+      400
+    ],
+    "zhName": "寒蝉全圆体",
+    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE"
+  },
+  "ChillRoundM": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/Warren2060/ChillRound",
+    "weights": [
+      400
+    ],
+    "zhName": "寒蝉半圆体",
+    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE"
+  },
+  "DM Sans": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/DM+Sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000
+    ]
+  },
+  "Fraunces": {
+    "fallbacks": [
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Fraunces",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Fusion Pixel 12px Proportional SC": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/TakWolf/fusion-pixel-font",
+    "weights": [
+      400
+    ],
+    "zhName": "缝合像素字体"
+  },
+  "Geist": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://vercel.com/font",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Geist Mono": {
+    "fallbacks": [
+      "ui-monospace",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ],
+    "script": "en",
+    "url": "https://vercel.com/font",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Glow Sans SC Normal": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/welai/glow-sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "zhName": "未来荧黑",
+    "licenseUrl": "https://github.com/welai/glow-sans/blob/master/OFL.txt"
+  },
+  "IBM Plex Mono": {
+    "fallbacks": [
+      "ui-monospace",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "IBM Plex Sans": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "IBM Plex Sans SC": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/IBM/plex/tree/master/packages/plex-sans-sc",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "Inter": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Inter",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "LXGW WenKai": {
+    "fallbacks": [
+      "Kaiti SC",
+      "KaiTi",
+      "Songti SC",
+      "SimSun",
+      "serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/lxgw/LxgwWenKai",
+    "weights": [
+      400
+    ],
+    "zhName": "霞鹜文楷"
+  },
+  "LXGW WenKai GB": {
+    "fallbacks": [
+      "LXGW WenKai",
+      "KaiTi",
+      "Noto Serif SC",
+      "serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/lxgw/LxgwWenKaiGB",
+    "weights": [
+      400
+    ],
+    "zhName": "霞鹜文楷 GB",
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiGB/blob/main/OFL.txt"
+  },
+  "Manrope": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Manrope",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "MiSans": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://hyperos.mi.com/font/details/sc/",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "licenseUrl": "https://hyperos.mi.com/font/zh/faq",
+    "licenseNote": "嵌入时注明使用 MiSans。"
+  },
+  "Newsreader": {
+    "fallbacks": [
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Newsreader",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "Noto Sans Mono CJK SC": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "monospace"
+    ],
+    "script": "zh",
+    "url": "https://github.com/notofonts/noto-cjk/tree/main/Sans/Mono",
+    "weights": [
+      400,
+      700
+    ]
+  },
+  "Noto Sans SC": {
+    "fallbacks": [
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://fonts.google.com/specimen/Noto+Sans+SC",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "zhName": "思源黑体"
+  },
+  "Noto Serif SC": {
+    "fallbacks": [
+      "Songti SC",
+      "SimSun",
+      "serif"
+    ],
+    "script": "zh",
+    "url": "https://fonts.google.com/specimen/Noto+Serif+SC",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "zhName": "思源宋体"
+  },
+  "Playfair Display": {
+    "fallbacks": [
+      "Didot",
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Playfair+Display",
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Press Start 2P": {
+    "fallbacks": [
+      "ui-monospace",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Press+Start+2P",
+    "weights": [
+      400
+    ]
+  },
+  "Rajdhani": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Rajdhani",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "Sarasa Mono SC": {
+    "fallbacks": [
+      "Noto Sans Mono CJK SC",
+      "monospace"
+    ],
+    "script": "zh",
+    "url": "https://github.com/be5invis/Sarasa-Gothic",
+    "weights": [
+      400
+    ],
+    "zhName": "等距更纱黑体 SC",
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/main/LICENSE"
+  },
+  "Smiley Sans": {
+    "fallbacks": [
+      "ZCOOL KuaiLe",
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/atelier-anchor/smiley-sans",
+    "weights": [
+      400
+    ],
+    "zhName": "得意黑",
+    "licenseUrl": "https://github.com/atelier-anchor/smiley-sans/blob/main/LICENSE"
+  },
+  "Source Serif 4": {
+    "fallbacks": [
+      "Georgia",
+      "Times New Roman",
+      "serif"
+    ],
+    "script": "en",
+    "url": "https://adobe-fonts.github.io/source-serif/",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "Space Grotesk": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Space+Grotesk",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "Space Mono": {
+    "fallbacks": [
+      "ui-monospace",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Space+Mono",
+    "weights": [
+      400,
+      700
+    ]
+  },
+  "Unbounded": {
+    "fallbacks": [
+      "system-ui",
+      "Arial",
+      "sans-serif"
+    ],
+    "script": "en",
+    "url": "https://fonts.google.com/specimen/Unbounded",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ]
+  },
+  "ZCOOL KuaiLe": {
+    "fallbacks": [
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      "sans-serif"
+    ],
+    "script": "zh",
+    "url": "https://fonts.google.com/specimen/ZCOOL+KuaiLe",
+    "weights": [
+      400
+    ],
+    "zhName": "站酷快乐体"
+  },
+  "Zhuque Fangsong": {
+    "fallbacks": [
+      "Noto Serif SC",
+      "Songti SC",
+      "SimSun",
+      "serif"
+    ],
+    "script": "zh",
+    "url": "https://github.com/TrionesType/zhuque",
+    "weights": [
+      400
+    ],
+    "zhName": "朱雀仿宋",
+    "licenseUrl": "https://github.com/TrionesType/zhuque/blob/main/LICENSE.txt"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "triage-priority-navigation",
+      "platform": "web",
+      "flowIds": ["triage-runs"],
+      "kind": "functional",
+      "steps": ["在浏览器打开返回待回答、失败、排队、执行中、交付和取消的工作台。让同优先级两条运行的更新与创建顺序相反。", "组合名称和状态筛选，触发无匹配，再清除筛选。", "打开一条运行，使用浏览器后退回到工作台。"],
+      "expected": "待回答优先于失败，其后是进行中和历史，每条运行仅出现一次。同优先级按更新时间降序，同一时刻以运行 ID 稳定排序。搜索和状态共同匹配，空筛选结果有清除入口。首页只请求 list，点击后 get 使用该运行 ID，返回后恢复查询、滚动和链接焦点。"
+    },
+    {
+      "id": "triage-empty-and-reconnect",
+      "platform": "web",
+      "flowIds": ["triage-runs"],
+      "kind": "functional",
+      "steps": ["分别返回成功空历史和非空但无待办的真实形状快照。", "返回旧 lastSeen 的离线快照，再中断首次和后续读取。", "恢复 API 与工作器，通过重试和轮询观察状态。"],
+      "expected": "仅成功空历史显示还没有运行及创建入口。无待办仍显示进行中和历史。工作器离线提示含最近心跳并保留记录。首次失败有可用重试，刷新失败标记最后一次成功时间并保留授权数据，恢复后显示新快照。"
+    },
+    {
+      "id": "create-new-and-incremental",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run"],
+      "kind": "functional",
+      "steps": ["从工作台打开新建，验证可重载的查询路由。创建新项目，保留默认目标和默认修复次数。", "再创建增量运行，填写工作器绝对路径，更改平台、阶段模型和最大修复次数。提交时让响应延迟并尝试重复点击。"],
+      "expected": "浏览器只发送一次 start，发送实际表单值和当前模式适用字段。默认两平台，留空修复次数采用服务默认。增量请求保留所选目标、覆盖模型和显式的 0–8 整数。每次进入由服务返回 ID 对应的详情，显示排队和创建成功反馈。"
+    },
+    {
+      "id": "create-validation-and-uncertain-response",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run"],
+      "kind": "functional",
+      "steps": ["提交空名称、无平台或增量相对路径，核对字段反馈。", "填好表单后让 API 返回 400，并模拟一次服务已接到请求但连接断开的情况。", "核对工作台后由用户决定是否再次提交。"],
+      "expected": "本地错误定位到可修正的控件。400 或传输失败没有虚构成功，保留全部字段、模式与高级设置状态。结果不明时提示核对工作台，没有自动重放 start。"
+    },
+    {
+      "id": "answer-round-during-refresh",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run"],
+      "kind": "functional",
+      "steps": ["打开两题待回答运行，填写一题后刷新相同轮次，并尝试提交不完整答案。", "填写全部回答，校验发出的 ID 和正文，先返回一条 409 及最新运行，再在仍可回答的轮次成功提交。", "查看状态和已提交问答。"],
+      "expected": "同轮刷新保留答案、焦点和选择，不完整答案未发送。409 重新读取详情，过期草稿不串到新轮次。成功请求包含本轮每题各一次，成功后问题清空，状态更新为排队，历史可查看已保存的回答。"
+    },
+    {
+      "id": "save-stage-models",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run"],
+      "kind": "functional",
+      "steps": ["在待回答或失败运行展开模型配置，保存覆盖设置，再清除覆盖。", "让另一个更改在返回前已进入终态并使 models 返回 409。"],
+      "expected": "覆盖请求发送完整映射，清除发送空对象。界面由服务返回结果更新，显示已保存模型。状态冲突后重读，终态关闭修改入口。"
+    },
+    {
+      "id": "retry-and-confirm-cancel",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run"],
+      "kind": "functional",
+      "steps": ["重试一条失败运行，验证服务返回从同一检查点排队，旧证据仍在。", "打开取消确认后先按 Escape，再次打开并确认取消。", "对另一个已终止运行模拟取消 409。"],
+      "expected": "retry 和 cancel 使用正确 runId。确认框初始焦点在继续运行，Escape 不产生请求并还原焦点。确认后才发送 cancel，显示已取消并保留证据。409 时只展示服务确认的最新状态。"
+    },
+    {
+      "id": "recovery-after-repair-budget",
+      "platform": "web",
+      "flowIds": ["start-and-unblock-run", "inspect-run-evidence"],
+      "kind": "functional",
+      "steps": ["打开真实隔离工作器的额度耗尽验收失败页，在桌面和窄屏首屏找到失败项、最新报告和恢复动作。", "重新验收，核对修复次数不变和报告更新。打开最新报告，再追加一轮并继续修复。", "用工作器执行修复、复验和交付，核对验收命令的退出码与实际 Git 提交。"],
+      "expected": "最新报告入口读取本次产物。追加操作附当前验收尝试编号，从同一检查点增加一轮额度并直接排队修复。修复过后真实验收命令成功退出，浏览器显示已交付，交付 Git 提交包含修复。"
+    },
+    {
+      "id": "open-deep-links-and-missing-run",
+      "platform": "web",
+      "flowIds": ["inspect-run-evidence"],
+      "kind": "functional",
+      "steps": ["分别直接加载 ?run=、旧 #run= 和二者冲突的 URL，复制当前运行链接。", "导航到不存在的运行。切换运行期间让旧 get 延迟返回。"],
+      "expected": "新旧形式打开正确 ID，冲突时旧片段优先，复制只含规范 run 查询。缺失运行按 get 的 404 显示返回入口。迟到响应不会把另一条运行的内容带入当前详情。"
+    },
+    {
+      "id": "inspect-parallel-repair-delivery",
+      "platform": "web",
+      "flowIds": ["inspect-run-evidence"],
+      "kind": "functional",
+      "steps": ["用快照推进前后端同时执行、一条分支先完成、联调、verify 失败、debug、verify 重跑和 completed。", "选择与当前执行不同的阶段与日志标签，轮询后检查选择，再打开验证报告和复制 Git SHA 与工作区路径。"],
+      "expected": "并行分支各有独立状态，联调在两条之后。阶段日志仅含对应 stage 的事件，全部动态另可访问。复验前的报告标作上次验收，当前阶段和正在查看各自明确，选择和焦点跨刷新保留。已交付和通过结论来自真实形状响应。复制反馈对应完整路径和 SHA，剪贴板失败时可手动复制。"
+    },
+    {
+      "id": "inspect-download-and-artifact-errors",
+      "platform": "web",
+      "flowIds": ["inspect-run-evidence"],
+      "kind": "functional",
+      "steps": ["选择没有产物或日志的阶段，再进入有 Markdown、PNG 和报告的阶段。", "验证预览与下载只在操作时发送 artifact，断言文件名、PNG 解码和下载字节。", "依次返回 404、413 和网络错误，切走后让旧产物读取返回。"],
+      "expected": "空态属于当前阶段与标签。请求用正确的 runId 和 artifactId，无提前下载。不同错误在产物所在行显示，可恢复的错误可重试，过期结果不会重新打开预览或切换证据。"
+    },
+    {
+      "id": "local-server-real-contract",
+      "platform": "web",
+      "flowIds": ["triage-runs", "inspect-run-evidence"],
+      "kind": "functional",
+      "steps": ["使用 production build、随机端口与隔离 SQLite 通过实际 bin/server.mjs 启动，放入终态合成运行及其存储产物。", "用 Chromium 打开首页、重载详情深链接并预览该文件，记录真实同源响应。"],
+      "expected": "服务从 dist/web 返回 HTML、JS 与 CSS，浏览器无需路由拦截即可看到正确运行和真实文件内容。控制响应结构、同源路径和 no-store 保持成立。"
+    },
+    {
+      "id": "auth-denial-and-recovery",
+      "platform": "web",
+      "flowIds": ["triage-runs", "start-and-unblock-run", "inspect-run-evidence"],
+      "kind": "security",
+      "steps": ["打开令牌保护的本机测试服务，检查无令牌和错误令牌的 401，再输入测试令牌。", "在待回答详情打开预览及填写草稿，模拟刷新收到 401，重连后读取原目标。", "模拟全页 403 与单产物 403，检查请求与可复制运行链接。"],
+      "expected": "令牌仅在本标签会话及同源授权头，URL、请求正文、下载和日志均无令牌。401 清除旧值、隐藏数据、关闭预览并允许重连到原路由，核对当前问题后保留适用草稿。403 隐藏对应数据。先前请求的迟到响应不能恢复被撤下的内容。"
+    },
+    {
+      "id": "artifact-inert-preview",
+      "platform": "web",
+      "flowIds": ["inspect-run-evidence"],
+      "kind": "security",
+      "steps": ["让测试接口返回含脚本和内联事件的 HTML 文本、伪装成图片的 SVG，以及另一条运行的产物 ID。", "预览文本和尝试查看其它产物，监听页面脚本标记、DOM、网络与下载行为。"],
+      "expected": "HTML 只显示原文字，不插入可执行节点且脚本标记与请求均未触发。SVG 不作内联图片预览。错误归属返回 404 且无产物正文。"
+    },
+    {
+      "id": "responsive-keyboard-workspace",
+      "platform": "web",
+      "flowIds": ["triage-runs", "start-and-unblock-run", "inspect-run-evidence"],
+      "kind": "ui",
+      "steps": ["用 1440 px 与 390 px Chromium 视口访问三个视图，加入长标题、路径和日志。", "仅用键盘筛选、进出详情、填写表单、切换阶段与标签、打开和退出取消确认。", "用窄屏触控模式操作查看阶段和证据，截取两种宽度的三个页面。"],
+      "expected": "无页面级横向滚动。窄屏导航可逐层返回且操作无需悬停，触控目标至少 44 × 44 CSS px。输入控件及标签页有可访问名称，焦点清晰，弹层限制焦点并在退出后还原，状态反馈可由辅助技术读出。"
+    }
+  ]
+}

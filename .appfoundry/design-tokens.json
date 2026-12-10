@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "color": {
+    "background": "#F3F6FA",
+    "surface": "#FFFFFF",
+    "surfaceSubtle": "#ECF2F8",
+    "surfaceInput": "#F8FAFC",
+    "surfaceSelected": "#E9F1FF",
+    "text": "#172739",
+    "textMuted": "#4E6379",
+    "border": "#D7E0EA",
+    "borderControl": "#71859D",
+    "accent": "#164DB0",
+    "accentHover": "#093C96",
+    "accentPressed": "#0B347A",
+    "onAccent": "#FFFFFF",
+    "focus": "#306DEA",
+    "chrome": "#15273A",
+    "onChrome": "#F5F9FF",
+    "onChromeMuted": "#C6D4E5",
+    "focusOnChrome": "#AECAFF",
+    "brandMarkFill": "#C7DDFF",
+    "brandMarkInk": "#183D75",
+    "neutralText": "#4E6379",
+    "neutralBackground": "#F8FAFC",
+    "activeText": "#154AA9",
+    "activeBackground": "#E4EDFF",
+    "warningText": "#885409",
+    "warningBackground": "#FFF6DF",
+    "successText": "#1C6951",
+    "successBackground": "#EDF8F2",
+    "dangerText": "#A02C34",
+    "dangerBackground": "#FFF0F0",
+    "onDanger": "#FFFFFF"
+  },
+  "typography": {
+    "family": "system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "monoFamily": "ui-monospace, \"SFMono-Regular\", Consolas, monospace",
+    "sizes": {
+      "pageTitle": 28,
+      "pageTitleCompact": 24,
+      "sectionTitle": 18,
+      "body": 15,
+      "control": 14,
+      "inputCompact": 16,
+      "metadata": 13,
+      "code": 13
+    },
+    "lineHeights": {
+      "title": 1.25,
+      "control": 1.4,
+      "body": 1.5,
+      "evidence": 1.6
+    },
+    "weights": {
+      "body": 400,
+      "label": 650,
+      "heading": 700
+    },
+    "numericVariant": "tabular-nums"
+  },
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48
+  },
+  "radius": {
+    "control": 8,
+    "panel": 14,
+    "badge": 100
+  },
+  "layout": {
+    "breakpoints": {
+      "mediumMin": 640,
+      "wideMin": 1024
+    },
+    "maxContentWidth": 1440,
+    "maxFormWidth": 720,
+    "stageRailWidth": 280,
+    "maxProseMeasure": "66ch",
+    "pageGutterCompact": 16,
+    "pageGutterMedium": 24,
+    "pageGutterWide": 32
+  },
+  "density": {
+    "controlMin": 40,
+    "touchTargetMin": 44,
+    "runRowMin": 48,
+    "stageRowMin": 44,
+    "focusWidth": 2,
+    "focusOffset": 3
+  },
+  "motion": {
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "enter": "cubic-bezier(0, 0.4, 0, 1)"
+    },
+    "transitions": {
+      "control": { "durationMs": 100, "easing": "standard", "properties": ["background-color", "border-color"] },
+      "dialogEnter": { "durationMs": 160, "easing": "enter", "properties": ["opacity"] }
+    },
+    "reducedDurationMs": 0
+  }
+}

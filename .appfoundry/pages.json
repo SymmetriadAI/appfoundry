@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "workbench",
+      "title": "运行工作台",
+      "route": "/",
+      "platform": "web",
+      "surface": "product",
+      "flowIds": ["triage-runs", "start-and-unblock-run", "inspect-run-evidence"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "no-action-needed",
+        "no-results",
+        "worker-offline",
+        "load-error",
+        "refresh-error",
+        "auth-required",
+        "forbidden"
+      ]
+    },
+    {
+      "id": "new-run",
+      "title": "新建运行",
+      "route": "/?view=new",
+      "platform": "web",
+      "surface": "product",
+      "flowIds": ["start-and-unblock-run"],
+      "states": [
+        "default",
+        "loading",
+        "incremental",
+        "submitting",
+        "validation-error",
+        "load-error",
+        "submit-error",
+        "auth-required",
+        "forbidden"
+      ]
+    },
+    {
+      "id": "run-detail",
+      "title": "运行详情",
+      "route": "/?run=:runId",
+      "platform": "web",
+      "surface": "product",
+      "flowIds": ["triage-runs", "start-and-unblock-run", "inspect-run-evidence"],
+      "states": [
+        "default",
+        "loading",
+        "waiting-answers",
+        "failed",
+        "confirm-cancel",
+        "submitting-action",
+        "action-success",
+        "action-error",
+        "parallel-in-progress",
+        "repair-and-reverify",
+        "delivered",
+        "cancelled",
+        "empty-evidence",
+        "artifact-loading",
+        "artifact-preview",
+        "artifact-error",
+        "copy-feedback",
+        "worker-offline",
+        "load-error",
+        "refresh-error",
+        "not-found",
+        "auth-required",
+        "forbidden"
+      ]
+    }
+  ],
+  "changedPageIds": ["workbench", "new-run", "run-detail"]
+}

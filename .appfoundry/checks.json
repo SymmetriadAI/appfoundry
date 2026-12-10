@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "install": [{ "cwd": ".", "manager": "npm" }],
+  "checks": [
+    {
+      "id": "lint",
+      "kind": "lint",
+      "cwd": ".",
+      "script": "lint",
+      "ruleFiles": ["web/eslint.config.mjs"]
+    },
+    { "id": "web-typecheck", "kind": "typecheck", "cwd": ".", "script": "typecheck" },
+    { "id": "web-build", "kind": "build", "cwd": ".", "script": "build" },
+    {
+      "id": "backend-regression",
+      "kind": "backend",
+      "cwd": ".",
+      "script": "test",
+      "testFiles": [
+        "test/check-runner.test.mjs",
+        "test/confirmed-spec.test.mjs",
+        "test/design-references.test.mjs",
+        "test/mcp.test.mjs",
+        "test/project-quality.test.mjs",
+        "test/stage-contracts.test.mjs",
+        "test/stage-plan.test.mjs",
+        "test/stage-ui.test.mjs",
+        "test/stage-verifier.test.mjs",
+        "test/store.test.mjs",
+        "test/workflow.test.mjs"
+      ]
+    },
+    {
+      "id": "web-e2e",
+      "kind": "web-e2e",
+      "cwd": ".",
+      "script": "test:e2e",
+      "flowIds": ["triage-runs", "start-and-unblock-run", "inspect-run-evidence"],
+      "testFiles": [
+        "web/tests/workbench.browser.mjs",
+        "web/tests/real-control.browser.mjs",
+        "web/tests/artifact-entitlement.browser.mjs"
+      ],
+      "caseIds": [
+        "triage-priority-navigation",
+        "triage-empty-and-reconnect",
+        "create-new-and-incremental",
+        "create-validation-and-uncertain-response",
+        "answer-round-during-refresh",
+        "save-stage-models",
+        "retry-and-confirm-cancel",
+        "recovery-after-repair-budget",
+        "open-deep-links-and-missing-run",
+        "inspect-parallel-repair-delivery",
+        "inspect-download-and-artifact-errors",
+        "local-server-real-contract",
+        "auth-denial-and-recovery",
+        "artifact-inert-preview",
+        "responsive-keyboard-workspace"
+      ]
+    },
+    {
+      "id": "web-performance",
+      "kind": "performance",
+      "cwd": ".",
+      "script": "test:performance",
+      "testFiles": ["web/tests/performance.browser.mjs", "web/tests/performance-budgets.json"]
+    }
+  ]
+}

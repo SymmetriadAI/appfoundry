@@ -1,0 +1,1713 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AppFoundry 控制 API",
+    "version": "1.0.0",
+    "description": "现有工作台与聊天规格入口共享的控制面契约。"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "本机或 Vercel 当前来源。"
+    }
+  ],
+  "paths": {
+    "/api/control": {
+      "post": {
+        "operationId": "control",
+        "summary": "执行控制台操作",
+        "description": "根据 JSON 正文的 action 分发。托管及配置了 APPFOUNDRY_TOKEN 的本机服务要求 Bearer。未配置令牌的回环本机服务可匿名访问。仅接受 POST，本机其它方法返回 405。",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作成功。data 的结构由请求 action 决定。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON 格式、操作名或字段校验失败。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少有效的控制台访问令牌。托管响应附带 WWW-Authenticate。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "WWW-Authenticate": {
+                "description": "由托管入口返回。",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Bearer realm=\"AppFoundry\""
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "本机控制台拒绝了 Host 或 Origin。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "运行、所属产物记录或产物文件不存在。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "运行状态、回答轮次或规格请求编号发生冲突。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求正文超过 96 KiB，或托管成功响应超过 4,300,000 字节。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求的媒体类型不受支持。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "控制服务暂时不可用。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "托管控制服务缺少环境配置。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlError"
+                }
+              }
+            }
+          }
+        },
+        "x-action-responses": {
+          "list": {
+            "$ref": "#/components/schemas/ListSnapshot"
+          },
+          "get": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "start": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "start_from_spec": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "models": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "retry": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "cancel": {
+            "$ref": "#/components/schemas/RunDetail"
+          },
+          "artifact": {
+            "$ref": "#/components/schemas/ArtifactContent"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "AppFoundry 控制台访问令牌。"
+      }
+    },
+    "schemas": {
+      "ControlRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ListRequest"
+          },
+          {
+            "$ref": "#/components/schemas/GetRequest"
+          },
+          {
+            "$ref": "#/components/schemas/StartRequest"
+          },
+          {
+            "$ref": "#/components/schemas/StartFromSpecRequest"
+          },
+          {
+            "$ref": "#/components/schemas/AnswerRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ModelsRequest"
+          },
+          {
+            "$ref": "#/components/schemas/RetryRequest"
+          },
+          {
+            "$ref": "#/components/schemas/CancelRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ArtifactRequest"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "action",
+          "mapping": {
+            "list": "#/components/schemas/ListRequest",
+            "get": "#/components/schemas/GetRequest",
+            "start": "#/components/schemas/StartRequest",
+            "start_from_spec": "#/components/schemas/StartFromSpecRequest",
+            "answer": "#/components/schemas/AnswerRequest",
+            "models": "#/components/schemas/ModelsRequest",
+            "retry": "#/components/schemas/RetryRequest",
+            "cancel": "#/components/schemas/CancelRequest",
+            "artifact": "#/components/schemas/ArtifactRequest"
+          }
+        }
+      },
+      "ListRequest": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "list"
+          }
+        }
+      },
+      "GetRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "get"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          }
+        }
+      },
+      "StartRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "title",
+          "idea",
+          "platforms"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "start"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "裁剪首尾空白后为 1–100 字符，禁止 NUL。"
+          },
+          "idea": {
+            "type": "string",
+            "minLength": 1,
+            "description": "裁剪首尾空白后为 1–12000 字符，禁止 NUL。"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "new",
+              "incremental"
+            ],
+            "default": "new"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "web",
+                "mobile"
+              ]
+            },
+            "minItems": 1,
+            "description": "至少选择一项。服务保留输入顺序并去重。"
+          },
+          "repoPath": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "增量模式必须在工作器上解析为绝对路径。新项目允许省略、null 或空串。"
+          },
+          "models": {
+            "$ref": "#/components/schemas/ModelOverrides"
+          },
+          "maxRepairs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "default": 3
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "同一份普通启动重试时沿用，返回同一个运行。编号用于其他内容或入口时返回 409。"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "incremental"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "repoPath"
+              ],
+              "properties": {
+                "repoPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "裁剪首尾空白后为 1–2048 字符，禁止 NUL。"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "repoPath": {
+                  "enum": [
+                    null,
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StartFromSpecRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "title",
+          "platforms",
+          "spec"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "start_from_spec"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "裁剪首尾空白后为 1–100 字符，禁止 NUL。"
+          },
+          "idea": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "裁剪首尾空白后为 1–12000 字符，禁止 NUL。"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "缺省或 null 时服务使用 title。"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "new",
+              "incremental"
+            ],
+            "default": "new"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "web",
+                "mobile"
+              ]
+            },
+            "minItems": 1,
+            "description": "至少选择一项。服务保留输入顺序并去重。"
+          },
+          "repoPath": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "增量模式必须在工作器上解析为绝对路径。新项目允许省略、null 或空串。"
+          },
+          "models": {
+            "$ref": "#/components/schemas/ModelOverrides"
+          },
+          "maxRepairs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "default": 3
+          },
+          "spec": {
+            "$ref": "#/components/schemas/ConfirmedSpec"
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$"
+          },
+          "expectedBaseCommit": {
+            "type": "string",
+            "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$",
+            "description": "仅支持增量模式。完整 Git 提交 SHA。"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "incremental"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "repoPath"
+              ],
+              "properties": {
+                "repoPath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "裁剪首尾空白后为 1–2048 字符，禁止 NUL。"
+                },
+                "spec": {
+                  "properties": {
+                    "brief": {
+                      "required": [
+                        "changedFlowIds"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "expectedBaseCommit"
+                ]
+              },
+              "properties": {
+                "repoPath": {
+                  "enum": [
+                    null,
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AnswerRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId",
+          "answers"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "answer"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            }
+          },
+          "expectedRound": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "读取本轮问题时的 conversation.length。轮次已变时返回 409。"
+          }
+        }
+      },
+      "ModelsRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId"
+        ],
+        "oneOf": [
+          { "required": ["models"], "not": { "anyOf": [{ "required": ["changes"] }, { "required": ["expectedModels"] }] } },
+          { "required": ["changes", "expectedModels"], "not": { "required": ["models"] } }
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "models"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          },
+          "models": {
+            "$ref": "#/components/schemas/ModelOverrides"
+          },
+          "changes": {
+            "$ref": "#/components/schemas/ModelOverrides"
+          },
+          "expectedModels": {
+            "$ref": "#/components/schemas/ModelOverrides",
+            "description": "涉及阶段的原配置。提供时按阶段比较并合并，冲突返回 409；省略时整体替换。"
+          }
+        }
+      },
+      "RetryRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "retry"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          },
+          "continueRepair": {
+            "type": "boolean",
+            "default": false,
+            "description": "仍有当前验收阻塞且修复额度用尽时，显式追加一轮修复并安排复验。"
+          },
+          "expectedVerifyAttempt": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "使用 stages.verify.attempt。追加修复时必填，可用于限定普通重新验收。"
+          }
+        },
+        "if": {
+          "required": ["continueRepair"],
+          "properties": { "continueRepair": { "const": true } }
+        },
+        "then": { "required": ["expectedVerifyAttempt"] }
+      },
+      "CancelRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "cancel"
+          },
+          "expectedStatus": {
+            "const": "failed",
+            "description": "结束失败运行时校验提交前的状态。"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          }
+        }
+      },
+      "ArtifactRequest": {
+        "type": "object",
+        "required": [
+          "action",
+          "runId",
+          "artifactId"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "artifact"
+          },
+          "runId": {
+            "type": "string",
+            "description": "服务返回的运行 ID，当作不透明字符串使用。"
+          },
+          "artifactId": {
+            "type": "string",
+            "description": "服务返回的已发布产物 ID，须属于 runId。"
+          }
+        }
+      },
+      "Model": {
+        "type": "object",
+        "required": [
+          "model",
+          "effort"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,99}$"
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        }
+      },
+      "ModelOverrides": {
+        "type": "object",
+        "description": "按阶段填写覆盖模型，空对象表示使用默认值。",
+        "propertyNames": {
+          "enum": [
+            "discovery",
+            "design",
+            "screens",
+            "prototype",
+            "contracts",
+            "frontend",
+            "backend",
+            "integration",
+            "verify",
+            "debug",
+            "delivery"
+          ]
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Model"
+        }
+      },
+      "ConfirmedSpec": {
+        "type": "object",
+        "required": [
+          "productMarkdown",
+          "brief"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "productMarkdown": {
+            "type": "string",
+            "minLength": 1,
+            "description": "已确认的 Markdown，最多 40 KiB，禁止 NUL。"
+          },
+          "brief": {
+            "$ref": "#/components/schemas/Brief"
+          }
+        }
+      },
+      "Brief": {
+        "type": "object",
+        "required": [
+          "version",
+          "audiences",
+          "flows"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "audiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Audience"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Flow"
+            }
+          },
+          "changedFlowIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true,
+            "description": "增量规格必填，只可引用当前请求中已选平台受影响的流程。"
+          }
+        }
+      },
+      "Audience": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "needs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "Flow": {
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "audienceId",
+          "trigger",
+          "steps",
+          "success",
+          "edgeCases"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "web",
+              "mobile"
+            ]
+          },
+          "audienceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "success": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edgeCases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "Question": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Answer": {
+        "type": "object",
+        "required": [
+          "id",
+          "answer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "description": "裁剪首尾空白后为 1–6000 字符，禁止 NUL。"
+          }
+        }
+      },
+      "ConversationRound": {
+        "type": "object",
+        "required": [
+          "questions",
+          "answers"
+        ],
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            }
+          }
+        }
+      },
+      "Stage": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "来自运行阶段目录的阶段 ID。",
+            "examples": [
+              "discovery",
+              "frontend",
+              "verify"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "StageGraph": {
+        "type": "object",
+        "required": [
+          "version",
+          "stages",
+          "onVerificationFailure"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "requires"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "来自运行阶段目录的阶段 ID。",
+                  "examples": [
+                    "discovery",
+                    "frontend",
+                    "verify"
+                  ]
+                },
+                "requires": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "来自运行阶段目录的阶段 ID。",
+                    "examples": [
+                      "discovery",
+                      "frontend",
+                      "verify"
+                    ]
+                  }
+                },
+                "gate": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "onVerificationFailure": {
+            "type": "object",
+            "required": [
+              "stage",
+              "next"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string",
+                "description": "来自运行阶段目录的阶段 ID。",
+                "examples": [
+                  "discovery",
+                  "frontend",
+                  "verify"
+                ]
+              },
+              "next": {
+                "type": "string",
+                "description": "来自运行阶段目录的阶段 ID。",
+                "examples": [
+                  "discovery",
+                  "frontend",
+                  "verify"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "StageState": {
+        "type": "object",
+        "required": [
+          "status",
+          "attempt"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "waiting",
+              "succeeded",
+              "failed",
+              "skipped"
+            ]
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "type",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2400
+          },
+          "stage": {
+            "type": "string",
+            "description": "来自运行阶段目录的阶段 ID。",
+            "examples": [
+              "discovery",
+              "frontend",
+              "verify"
+            ]
+          }
+        }
+      },
+      "ArtifactMetadata": {
+        "type": "object",
+        "required": [
+          "id",
+          "stage",
+          "path",
+          "label",
+          "kind",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "服务返回的已发布产物 ID，须属于 runId。"
+          },
+          "stage": {
+            "type": "string",
+            "description": "来自运行阶段目录的阶段 ID。",
+            "examples": [
+              "discovery",
+              "frontend",
+              "verify"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "工作区内发布时的相对路径。"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ArtifactContent": {
+        "type": "object",
+        "required": [
+          "mime",
+          "filename",
+          "encoding",
+          "content"
+        ],
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string",
+            "description": "服务从产物路径提取的文件名。"
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "utf8",
+              "base64"
+            ],
+            "description": "text/* 和 application/json 为 utf8，其余为 base64。"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+      "Verification": {
+        "type": "object",
+        "required": [
+          "passed",
+          "summary",
+          "at"
+        ],
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "infrastructure": {
+            "type": "boolean"
+          },
+          "runner": {
+            "type": "string"
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stageAttempt": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "产生该验收报告的 verify 阶段尝试编号。"
+          },
+          "testedCommit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "RunSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "mode",
+          "platforms",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "new",
+              "incremental"
+            ],
+            "default": "new"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "web",
+                "mobile"
+              ]
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "waiting",
+              "failed",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currentStage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "来自运行阶段目录的阶段 ID。",
+                "examples": [
+                  "discovery",
+                  "frontend",
+                  "verify"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repoPath": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assignedWorker": {
+            "$ref": "#/components/schemas/WorkerHeartbeat",
+            "description": "已分配且尚未结束的运行所属执行器的心跳。"
+          }
+        }
+      },
+      "RunDetail": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "mode",
+          "platforms",
+          "status",
+          "createdAt",
+          "updatedAt",
+          "idea",
+          "stages"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "new",
+              "incremental"
+            ],
+            "default": "new"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "web",
+                "mobile"
+              ]
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "waiting",
+              "failed",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currentStage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "来自运行阶段目录的阶段 ID。",
+                "examples": [
+                  "discovery",
+                  "frontend",
+                  "verify"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repoPath": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idea": {
+            "type": "string"
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "baseCommit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checkpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finalizingDelivery": {
+            "type": "boolean",
+            "description": "为 true 时交付提交已确定，工作器正在写入或恢复交付分支。此时取消返回 409。"
+          },
+          "deliveryCommit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "protocolVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stages": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StageState"
+            }
+          },
+          "models": {
+            "$ref": "#/components/schemas/ModelOverrides"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            }
+          },
+          "conversation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationRound"
+            }
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtifactMetadata"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "repairCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxRepairs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当前累计修复额度，包含用户显式追加的轮数。"
+          },
+          "verification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Verification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "specification": {
+            "type": "object",
+            "required": [
+              "source",
+              "revision",
+              "acceptedAt",
+              "digest"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "acceptedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "digest": {
+                "type": "string"
+              }
+            }
+          },
+          "assignedWorker": {
+            "$ref": "#/components/schemas/WorkerHeartbeat",
+            "description": "已分配且尚未结束的运行所属执行器的心跳。"
+          }
+        }
+      },
+      "WorkerHeartbeat": {
+        "type": "object",
+        "required": [
+          "online",
+          "lastSeen"
+        ],
+        "properties": {
+          "online": {
+            "type": "boolean"
+          },
+          "lastSeen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ListSnapshot": {
+        "type": "object",
+        "required": [
+          "runs",
+          "stages",
+          "stageGraph",
+          "defaultModel",
+          "requiresAuth",
+          "worker"
+        ],
+        "properties": {
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunSummary"
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stage"
+            }
+          },
+          "stageGraph": {
+            "$ref": "#/components/schemas/StageGraph"
+          },
+          "defaultModel": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "requiresAuth": {
+            "type": "boolean"
+          },
+          "worker": {
+            "$ref": "#/components/schemas/WorkerHeartbeat"
+          }
+        }
+      },
+      "ControlSuccess": {
+        "type": "object",
+        "required": [
+          "ok",
+          "data"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ListSnapshot"
+              },
+              {
+                "$ref": "#/components/schemas/RunDetail"
+              },
+              {
+                "$ref": "#/components/schemas/ArtifactContent"
+              }
+            ]
+          }
+        }
+      },
+      "ControlError": {
+        "type": "object",
+        "required": [
+          "ok",
+          "error"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

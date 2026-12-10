@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "audiences": [
+    {
+      "id": "operator",
+      "name": "发起与跟进流水线的开发者和产品操作者",
+      "needs": [
+        "快速辨认自己要处理的运行",
+        "发起并恢复运行",
+        "阅读工程证据与交付结果"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "triage-runs",
+      "platform": "web",
+      "audienceId": "operator",
+      "trigger": "打开工作台首页",
+      "steps": [
+        "查看待处理与当前运行",
+        "按状态或名称定位运行",
+        "打开所需运行"
+      ],
+      "success": "能从真实状态迅速决定查看或处理哪一条运行",
+      "edgeCases": [
+        "没有运行时提供新建入口",
+        "工作器离线或请求失败时显示不同的恢复提示",
+        "手机宽度保持可点选性"
+      ]
+    },
+    {
+      "id": "start-and-unblock-run",
+      "platform": "web",
+      "audienceId": "operator",
+      "trigger": "新建或接手需要处理的运行",
+      "steps": [
+        "填写新项目或增量参数",
+        "发起运行或打开需要处理的运行",
+        "回答问题、重试失败或在确认后取消"
+      ],
+      "success": "动作通过现有 API 完成并立即反映到运行状态",
+      "edgeCases": [
+        "确认取消前可返回",
+        "API 校验失败时保留输入",
+        "在后台刷新期间保留已填写答案",
+        "401 时允许重新输入访问令牌"
+      ]
+    },
+    {
+      "id": "inspect-run-evidence",
+      "platform": "web",
+      "audienceId": "operator",
+      "trigger": "从工作台或现有深链接打开运行",
+      "steps": [
+        "查看执行阶段和两个并行分支",
+        "选择阶段查看产物、日志和验收结果",
+        "预览或下载产物并复制 Git 检查点"
+      ],
+      "success": "能区分进行中、问题与已通过验证的交付，并访问原始证据",
+      "edgeCases": [
+        "没有阶段产物时显示真实空态",
+        "恶意 HTML 文本以惰性方式展示",
+        "旧 #run= 深链接仍可打开",
+        "无权限时不展示运行或产物数据"
+      ]
+    }
+  ],
+  "changedFlowIds": [
+    "triage-runs",
+    "start-and-unblock-run",
+    "inspect-run-evidence"
+  ]
+}

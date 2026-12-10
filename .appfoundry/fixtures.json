@@ -1,0 +1,3439 @@
+{
+  "version": 1,
+  "operations": {
+    "control": {
+      "success": {
+        "list-empty": {
+          "request": {
+            "action": "list"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "runs": [],
+              "stages": [
+                {
+                  "id": "discovery",
+                  "label": "需求澄清",
+                  "description": "确认受众、用户流程、故事与验收条件。"
+                },
+                {
+                  "id": "design",
+                  "label": "设计系统",
+                  "description": "根据受众确定视觉方向、组件规范与设计令牌。"
+                },
+                {
+                  "id": "screens",
+                  "label": "页面规划",
+                  "description": "将用户流程拆成页面、状态和平台差异。"
+                },
+                {
+                  "id": "prototype",
+                  "label": "视觉原型",
+                  "description": "渲染逐页原型并保存实际截图。"
+                },
+                {
+                  "id": "contracts",
+                  "label": "接口契约",
+                  "description": "确定数据模型、OpenAPI 与开发用数据。"
+                },
+                {
+                  "id": "frontend",
+                  "label": "前端实现",
+                  "description": "在独立工作树实现 Web 或原生移动端。"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端实现",
+                  "description": "在独立工作树实现服务、数据库与权限。"
+                },
+                {
+                  "id": "integration",
+                  "label": "联调",
+                  "description": "合并实现并验证前端与真实服务的连接。"
+                },
+                {
+                  "id": "verify",
+                  "label": "端到端验证",
+                  "description": "执行 lint、构建、类型检查及已登记的验收命令。"
+                },
+                {
+                  "id": "debug",
+                  "label": "修复回归",
+                  "description": "根据失败证据修复并重新执行验收。"
+                },
+                {
+                  "id": "delivery",
+                  "label": "交付",
+                  "description": "记录可交付提交、验证证据和部署步骤。"
+                }
+              ],
+              "stageGraph": {
+                "version": 1,
+                "stages": [
+                  {
+                    "id": "discovery",
+                    "requires": []
+                  },
+                  {
+                    "id": "design",
+                    "requires": [
+                      "discovery"
+                    ]
+                  },
+                  {
+                    "id": "screens",
+                    "requires": [
+                      "design"
+                    ]
+                  },
+                  {
+                    "id": "prototype",
+                    "requires": [
+                      "screens"
+                    ]
+                  },
+                  {
+                    "id": "contracts",
+                    "requires": [
+                      "prototype"
+                    ]
+                  },
+                  {
+                    "id": "frontend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "backend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "integration",
+                    "requires": [
+                      "frontend",
+                      "backend"
+                    ]
+                  },
+                  {
+                    "id": "verify",
+                    "requires": [
+                      "integration"
+                    ]
+                  },
+                  {
+                    "id": "delivery",
+                    "requires": [
+                      "verify"
+                    ],
+                    "gate": "verification-passed"
+                  }
+                ],
+                "onVerificationFailure": {
+                  "stage": "debug",
+                  "next": "verify"
+                }
+              },
+              "defaultModel": {
+                "model": "gpt-6.2-sol",
+                "effort": "xhigh"
+              },
+              "requiresAuth": true,
+              "worker": {
+                "online": false,
+                "lastSeen": null
+              }
+            }
+          }
+        },
+        "start-new": {
+          "request": {
+            "action": "start",
+            "title": "社区活动报名",
+            "idea": "由社区志愿者管理活动报名和签到。",
+            "mode": "new",
+            "platforms": [
+              "web",
+              "mobile"
+            ],
+            "models": {}
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000001",
+              "title": "社区活动报名",
+              "idea": "由社区志愿者管理活动报名和签到。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": null,
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": null,
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "discovery",
+              "stages": {
+                "discovery": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:01:00.000Z",
+              "updatedAt": "2026-12-09T09:01:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005026",
+                  "at": "2026-12-09T09:01:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "start-incremental": {
+          "request": {
+            "action": "start",
+            "title": "器材借用台",
+            "idea": "在既有借用台增加逾期筛选和下载报告。",
+            "mode": "incremental",
+            "platforms": [
+              "web"
+            ],
+            "repoPath": "/srv/fixtures/repos/equipment-desk",
+            "models": {
+              "frontend": {
+                "model": "gpt-6.2-sol",
+                "effort": "high"
+              }
+            },
+            "maxRepairs": 0
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000002",
+              "title": "器材借用台",
+              "idea": "在既有借用台增加逾期筛选和下载报告。",
+              "mode": "incremental",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": "/srv/fixtures/repos/equipment-desk",
+              "workspace": null,
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": null,
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "discovery",
+              "stages": {
+                "discovery": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {
+                "frontend": {
+                  "model": "gpt-6.2-sol",
+                  "effort": "high"
+                }
+              },
+              "createdAt": "2026-12-09T09:02:00.000Z",
+              "updatedAt": "2026-12-09T09:02:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005051",
+                  "at": "2026-12-09T09:02:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 0,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "start-confirmed-spec": {
+          "request": {
+            "action": "start_from_spec",
+            "title": "值日排班",
+            "platforms": [
+              "web"
+            ],
+            "requestId": "77da571c-abd4-40bf-87c2-000000000081",
+            "spec": {
+              "revision": 1,
+              "productMarkdown": "# 值日排班\n教师可以查看本周的教室值日表。",
+              "brief": {
+                "version": 1,
+                "audiences": [
+                  {
+                    "id": "teacher",
+                    "name": "值班教师",
+                    "needs": [
+                      "查看本周值日安排"
+                    ]
+                  }
+                ],
+                "flows": [
+                  {
+                    "id": "open-week",
+                    "platform": "web",
+                    "audienceId": "teacher",
+                    "trigger": "打开排班页",
+                    "steps": [
+                      "查看本周表格"
+                    ],
+                    "success": "显示每天的负责人",
+                    "edgeCases": [
+                      "假期显示无排班"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000003",
+              "title": "值日排班",
+              "idea": "值日排班",
+              "mode": "new",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": null,
+              "workspace": null,
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": null,
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "design",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 0,
+                  "finishedAt": "2026-12-09T09:03:00.000Z",
+                  "summary": "已在聊天中确认规格第 1 版。"
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:03:00.000Z",
+              "updatedAt": "2026-12-09T09:03:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005076",
+                  "at": "2026-12-09T09:03:00.000Z",
+                  "type": "spec-accepted",
+                  "message": "已在聊天中确认规格第 1 版。",
+                  "stage": "discovery"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null,
+              "specification": {
+                "source": "chat",
+                "revision": 1,
+                "acceptedAt": "2026-12-09T09:03:00.000Z",
+                "digest": "2784b1cd2aa99a164d5e8d3d1e1cee11a50da483c037b979816ee125ce05d649"
+              }
+            }
+          }
+        },
+        "list-mixed-online": {
+          "request": {
+            "action": "list"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "runs": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000007",
+                  "title": "午餐选单",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "cancelled",
+                  "createdAt": "2026-12-09T09:07:00.000Z",
+                  "updatedAt": "2026-12-09T09:09:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000006",
+                  "title": "实验记录板",
+                  "mode": "new",
+                  "platforms": [
+                    "web",
+                    "mobile"
+                  ],
+                  "status": "running",
+                  "createdAt": "2026-12-09T09:06:00.000Z",
+                  "updatedAt": "2026-12-09T09:18:00.000Z",
+                  "currentStage": "backend",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000005",
+                  "title": "志愿者换班工具",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "completed",
+                  "createdAt": "2026-12-09T09:05:00.000Z",
+                  "updatedAt": "2026-12-09T09:20:00.000Z",
+                  "currentStage": "delivery",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000004",
+                  "title": "课程资料索引",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "failed",
+                  "createdAt": "2026-12-09T09:04:00.000Z",
+                  "updatedAt": "2026-12-09T09:22:00.000Z",
+                  "currentStage": "verify",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000003",
+                  "title": "值日排班",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "queued",
+                  "createdAt": "2026-12-09T09:03:00.000Z",
+                  "updatedAt": "2026-12-09T09:03:00.000Z",
+                  "currentStage": "design",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000002",
+                  "title": "器材借用台",
+                  "mode": "incremental",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "queued",
+                  "createdAt": "2026-12-09T09:02:00.000Z",
+                  "updatedAt": "2026-12-09T09:02:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": "/srv/fixtures/repos/equipment-desk"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000001",
+                  "title": "社区活动报名",
+                  "mode": "new",
+                  "platforms": [
+                    "web",
+                    "mobile"
+                  ],
+                  "status": "waiting",
+                  "createdAt": "2026-12-09T09:01:00.000Z",
+                  "updatedAt": "2026-12-09T09:08:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": null
+                }
+              ],
+              "stages": [
+                {
+                  "id": "discovery",
+                  "label": "需求澄清",
+                  "description": "确认受众、用户流程、故事与验收条件。"
+                },
+                {
+                  "id": "design",
+                  "label": "设计系统",
+                  "description": "根据受众确定视觉方向、组件规范与设计令牌。"
+                },
+                {
+                  "id": "screens",
+                  "label": "页面规划",
+                  "description": "将用户流程拆成页面、状态和平台差异。"
+                },
+                {
+                  "id": "prototype",
+                  "label": "视觉原型",
+                  "description": "渲染逐页原型并保存实际截图。"
+                },
+                {
+                  "id": "contracts",
+                  "label": "接口契约",
+                  "description": "确定数据模型、OpenAPI 与开发用数据。"
+                },
+                {
+                  "id": "frontend",
+                  "label": "前端实现",
+                  "description": "在独立工作树实现 Web 或原生移动端。"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端实现",
+                  "description": "在独立工作树实现服务、数据库与权限。"
+                },
+                {
+                  "id": "integration",
+                  "label": "联调",
+                  "description": "合并实现并验证前端与真实服务的连接。"
+                },
+                {
+                  "id": "verify",
+                  "label": "端到端验证",
+                  "description": "执行 lint、构建、类型检查及已登记的验收命令。"
+                },
+                {
+                  "id": "debug",
+                  "label": "修复回归",
+                  "description": "根据失败证据修复并重新执行验收。"
+                },
+                {
+                  "id": "delivery",
+                  "label": "交付",
+                  "description": "记录可交付提交、验证证据和部署步骤。"
+                }
+              ],
+              "stageGraph": {
+                "version": 1,
+                "stages": [
+                  {
+                    "id": "discovery",
+                    "requires": []
+                  },
+                  {
+                    "id": "design",
+                    "requires": [
+                      "discovery"
+                    ]
+                  },
+                  {
+                    "id": "screens",
+                    "requires": [
+                      "design"
+                    ]
+                  },
+                  {
+                    "id": "prototype",
+                    "requires": [
+                      "screens"
+                    ]
+                  },
+                  {
+                    "id": "contracts",
+                    "requires": [
+                      "prototype"
+                    ]
+                  },
+                  {
+                    "id": "frontend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "backend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "integration",
+                    "requires": [
+                      "frontend",
+                      "backend"
+                    ]
+                  },
+                  {
+                    "id": "verify",
+                    "requires": [
+                      "integration"
+                    ]
+                  },
+                  {
+                    "id": "delivery",
+                    "requires": [
+                      "verify"
+                    ],
+                    "gate": "verification-passed"
+                  }
+                ],
+                "onVerificationFailure": {
+                  "stage": "debug",
+                  "next": "verify"
+                }
+              },
+              "defaultModel": {
+                "model": "gpt-6.2-sol",
+                "effort": "xhigh"
+              },
+              "requiresAuth": true,
+              "worker": {
+                "online": true,
+                "lastSeen": "2026-12-09T09:23:00.000Z"
+              }
+            }
+          }
+        },
+        "list-mixed-offline": {
+          "request": {
+            "action": "list"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "runs": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000007",
+                  "title": "午餐选单",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "cancelled",
+                  "createdAt": "2026-12-09T09:07:00.000Z",
+                  "updatedAt": "2026-12-09T09:09:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000006",
+                  "title": "实验记录板",
+                  "mode": "new",
+                  "platforms": [
+                    "web",
+                    "mobile"
+                  ],
+                  "status": "running",
+                  "createdAt": "2026-12-09T09:06:00.000Z",
+                  "updatedAt": "2026-12-09T09:18:00.000Z",
+                  "currentStage": "backend",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000005",
+                  "title": "志愿者换班工具",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "completed",
+                  "createdAt": "2026-12-09T09:05:00.000Z",
+                  "updatedAt": "2026-12-09T09:20:00.000Z",
+                  "currentStage": "delivery",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000004",
+                  "title": "课程资料索引",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "failed",
+                  "createdAt": "2026-12-09T09:04:00.000Z",
+                  "updatedAt": "2026-12-09T09:22:00.000Z",
+                  "currentStage": "verify",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000003",
+                  "title": "值日排班",
+                  "mode": "new",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "queued",
+                  "createdAt": "2026-12-09T09:03:00.000Z",
+                  "updatedAt": "2026-12-09T09:03:00.000Z",
+                  "currentStage": "design",
+                  "repoPath": null
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000002",
+                  "title": "器材借用台",
+                  "mode": "incremental",
+                  "platforms": [
+                    "web"
+                  ],
+                  "status": "queued",
+                  "createdAt": "2026-12-09T09:02:00.000Z",
+                  "updatedAt": "2026-12-09T09:02:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": "/srv/fixtures/repos/equipment-desk"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000001",
+                  "title": "社区活动报名",
+                  "mode": "new",
+                  "platforms": [
+                    "web",
+                    "mobile"
+                  ],
+                  "status": "waiting",
+                  "createdAt": "2026-12-09T09:01:00.000Z",
+                  "updatedAt": "2026-12-09T09:08:00.000Z",
+                  "currentStage": "discovery",
+                  "repoPath": null
+                }
+              ],
+              "stages": [
+                {
+                  "id": "discovery",
+                  "label": "需求澄清",
+                  "description": "确认受众、用户流程、故事与验收条件。"
+                },
+                {
+                  "id": "design",
+                  "label": "设计系统",
+                  "description": "根据受众确定视觉方向、组件规范与设计令牌。"
+                },
+                {
+                  "id": "screens",
+                  "label": "页面规划",
+                  "description": "将用户流程拆成页面、状态和平台差异。"
+                },
+                {
+                  "id": "prototype",
+                  "label": "视觉原型",
+                  "description": "渲染逐页原型并保存实际截图。"
+                },
+                {
+                  "id": "contracts",
+                  "label": "接口契约",
+                  "description": "确定数据模型、OpenAPI 与开发用数据。"
+                },
+                {
+                  "id": "frontend",
+                  "label": "前端实现",
+                  "description": "在独立工作树实现 Web 或原生移动端。"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端实现",
+                  "description": "在独立工作树实现服务、数据库与权限。"
+                },
+                {
+                  "id": "integration",
+                  "label": "联调",
+                  "description": "合并实现并验证前端与真实服务的连接。"
+                },
+                {
+                  "id": "verify",
+                  "label": "端到端验证",
+                  "description": "执行 lint、构建、类型检查及已登记的验收命令。"
+                },
+                {
+                  "id": "debug",
+                  "label": "修复回归",
+                  "description": "根据失败证据修复并重新执行验收。"
+                },
+                {
+                  "id": "delivery",
+                  "label": "交付",
+                  "description": "记录可交付提交、验证证据和部署步骤。"
+                }
+              ],
+              "stageGraph": {
+                "version": 1,
+                "stages": [
+                  {
+                    "id": "discovery",
+                    "requires": []
+                  },
+                  {
+                    "id": "design",
+                    "requires": [
+                      "discovery"
+                    ]
+                  },
+                  {
+                    "id": "screens",
+                    "requires": [
+                      "design"
+                    ]
+                  },
+                  {
+                    "id": "prototype",
+                    "requires": [
+                      "screens"
+                    ]
+                  },
+                  {
+                    "id": "contracts",
+                    "requires": [
+                      "prototype"
+                    ]
+                  },
+                  {
+                    "id": "frontend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "backend",
+                    "requires": [
+                      "contracts"
+                    ]
+                  },
+                  {
+                    "id": "integration",
+                    "requires": [
+                      "frontend",
+                      "backend"
+                    ]
+                  },
+                  {
+                    "id": "verify",
+                    "requires": [
+                      "integration"
+                    ]
+                  },
+                  {
+                    "id": "delivery",
+                    "requires": [
+                      "verify"
+                    ],
+                    "gate": "verification-passed"
+                  }
+                ],
+                "onVerificationFailure": {
+                  "stage": "debug",
+                  "next": "verify"
+                }
+              },
+              "defaultModel": {
+                "model": "gpt-6.2-sol",
+                "effort": "xhigh"
+              },
+              "requiresAuth": true,
+              "worker": {
+                "online": false,
+                "lastSeen": "2026-12-09T09:23:00.000Z"
+              }
+            }
+          }
+        },
+        "get-waiting": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000001"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000001",
+              "title": "社区活动报名",
+              "idea": "由社区志愿者管理活动报名和签到。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000001",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "waiting",
+              "currentStage": "discovery",
+              "stages": {
+                "discovery": {
+                  "status": "waiting",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:06:00.000Z",
+                  "finishedAt": "2026-12-09T09:07:00.000Z",
+                  "summary": "对报名角色和时间规则有两个问题。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:01:00.000Z",
+              "updatedAt": "2026-12-09T09:08:00.000Z",
+              "questions": [
+                {
+                  "id": "audience",
+                  "text": "谁负责确认报名名单？"
+                },
+                {
+                  "id": "deadline",
+                  "text": "报名截止时间如何设置？"
+                }
+              ],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005026",
+                  "at": "2026-12-09T09:01:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005027",
+                  "at": "2026-12-09T09:08:00.000Z",
+                  "type": "questions",
+                  "message": "需要确认报名角色和截止规则。",
+                  "stage": "discovery"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "get-parallel": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000006"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000006",
+              "title": "实验记录板",
+              "idea": "整理实验记录和报告给实验室同事。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000006",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "running",
+              "currentStage": "backend",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:15:00.000Z",
+                  "finishedAt": "2026-12-09T09:16:00.000Z",
+                  "summary": "表单和页面已实现。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "running",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:15:00.000Z",
+                  "finishedAt": null,
+                  "summary": null,
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:06:00.000Z",
+              "updatedAt": "2026-12-09T09:18:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005151",
+                  "at": "2026-12-09T09:06:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005152",
+                  "at": "2026-12-09T09:15:00.000Z",
+                  "type": "stage-start",
+                  "message": "前端实现与后端实现已并行启动。",
+                  "stage": "backend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005153",
+                  "at": "2026-12-09T09:17:00.000Z",
+                  "type": "stage-complete",
+                  "message": "表单和页面已实现。",
+                  "stage": "frontend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005154",
+                  "at": "2026-12-09T09:18:00.000Z",
+                  "type": "stage-log",
+                  "message": "正在校验写入权限。",
+                  "stage": "backend"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "get-failed": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000004"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000004",
+              "title": "课程资料索引",
+              "idea": "在手机浏览器检索课程资料。",
+              "mode": "new",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000004",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "failed",
+              "currentStage": "verify",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:07:00.000Z",
+                  "finishedAt": "2026-12-09T09:08:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:08:00.000Z",
+                  "finishedAt": "2026-12-09T09:09:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "frontend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "backend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:14:00.000Z",
+                  "finishedAt": "2026-12-09T09:15:00.000Z",
+                  "summary": "integration 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "verify": {
+                  "status": "failed",
+                  "attempt": 4,
+                  "startedAt": "2026-12-09T09:21:00.000Z",
+                  "finishedAt": "2026-12-09T09:22:00.000Z",
+                  "summary": "浏览器验证未通过，修复额度已用完。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "debug": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:18:00.000Z",
+                  "finishedAt": "2026-12-09T09:19:00.000Z",
+                  "summary": "已经尝试修正列表布局。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:04:00.000Z",
+              "updatedAt": "2026-12-09T09:22:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000091",
+                  "stage": "verify",
+                  "path": ".appfoundry/verification.json",
+                  "label": "验收记录",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:22:00.000Z"
+                }
+              ],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005101",
+                  "at": "2026-12-09T09:04:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005102",
+                  "at": "2026-12-09T09:22:00.000Z",
+                  "type": "stage-error",
+                  "message": "浏览器验证未通过，修复额度已用完。",
+                  "stage": "verify"
+                }
+              ],
+              "repairCount": 3,
+              "maxRepairs": 3,
+              "verification": {
+                "version": 1,
+                "passed": false,
+                "infrastructure": false,
+                "runner": "host",
+                "testedCommit": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+                "attempt": 4,
+                "recordedAt": "2026-12-09T09:22:00.000Z",
+                "evidence": [
+                  {
+                    "id": "install-1",
+                    "kind": "install",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 2410,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "锁定安装完成。"
+                  },
+                  {
+                    "id": "lint",
+                    "kind": "lint",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "lint"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 648,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "typecheck",
+                    "kind": "typecheck",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "typecheck"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 923,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "web-build",
+                    "kind": "build",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "build"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 1774,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "静态构建完成。"
+                  },
+                  {
+                    "id": "web-e2e",
+                    "kind": "web-e2e",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "test:e2e"
+                    ],
+                    "exitCode": 1,
+                    "signal": null,
+                    "durationMs": 3474,
+                    "passed": false,
+                    "infrastructure": false,
+                    "output": "课程检索页的筛选器在窄屏越过视口。"
+                  }
+                ],
+                "skipped": [],
+                "summary": "浏览器验证未通过，修复额度已用完。",
+                "at": "2026-12-09T09:22:00.000Z"
+              },
+              "error": "浏览器验证未通过，修复额度已用完。"
+            }
+          }
+        },
+        "get-delivered": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000005",
+              "title": "志愿者换班工具",
+              "idea": "展示可换班班次和审批结果。",
+              "mode": "new",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000005",
+              "baseCommit": null,
+              "deliveryCommit": "09a8b7c609a8b7c609a8b7c609a8b7c609a8b7c6",
+              "checkpoint": "09a8b7c609a8b7c609a8b7c609a8b7c609a8b7c6",
+              "protocolVersion": 4,
+              "status": "completed",
+              "currentStage": "delivery",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:07:00.000Z",
+                  "finishedAt": "2026-12-09T09:08:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:08:00.000Z",
+                  "finishedAt": "2026-12-09T09:09:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "frontend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "backend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:14:00.000Z",
+                  "finishedAt": "2026-12-09T09:15:00.000Z",
+                  "summary": "integration 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "verify": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:15:00.000Z",
+                  "finishedAt": "2026-12-09T09:16:00.000Z",
+                  "summary": "verify 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "debug": {
+                  "status": "skipped",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:17:00.000Z",
+                  "finishedAt": "2026-12-09T09:18:00.000Z",
+                  "summary": "delivery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:05:00.000Z",
+              "updatedAt": "2026-12-09T09:20:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000101",
+                  "stage": "design",
+                  "path": ".appfoundry/DESIGN.md",
+                  "label": "设计说明",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:10:00.000Z"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000102",
+                  "stage": "prototype",
+                  "path": ".appfoundry/prototype/workbench-desktop.png",
+                  "label": "工作台桌面预览",
+                  "kind": "image",
+                  "createdAt": "2026-12-09T09:12:00.000Z"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000103",
+                  "stage": "verify",
+                  "path": ".appfoundry/verification.json",
+                  "label": "验收记录",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:18:00.000Z"
+                }
+              ],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005126",
+                  "at": "2026-12-09T09:05:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005127",
+                  "at": "2026-12-09T09:12:00.000Z",
+                  "type": "stage-complete",
+                  "message": "已发布工作台图稿。",
+                  "stage": "prototype"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005128",
+                  "at": "2026-12-09T09:18:00.000Z",
+                  "type": "stage-complete",
+                  "message": "浏览器验收通过。",
+                  "stage": "verify"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005129",
+                  "at": "2026-12-09T09:20:00.000Z",
+                  "type": "completed",
+                  "message": "交付提交已就绪。",
+                  "stage": "delivery"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": {
+                "version": 1,
+                "passed": true,
+                "infrastructure": false,
+                "runner": "host",
+                "testedCommit": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+                "attempt": 1,
+                "recordedAt": "2026-12-09T09:18:00.000Z",
+                "evidence": [
+                  {
+                    "id": "install-1",
+                    "kind": "install",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 2410,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "锁定安装完成。"
+                  },
+                  {
+                    "id": "lint",
+                    "kind": "lint",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "lint"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 648,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "typecheck",
+                    "kind": "typecheck",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "typecheck"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 923,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "web-build",
+                    "kind": "build",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "build"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 1774,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "静态构建完成。"
+                  },
+                  {
+                    "id": "web-e2e",
+                    "kind": "web-e2e",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "test:e2e"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 3474,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "班次列表和审批反馈的浏览器用例通过。"
+                  }
+                ],
+                "skipped": [],
+                "summary": "浏览器验收通过。",
+                "at": "2026-12-09T09:18:00.000Z"
+              },
+              "error": null
+            }
+          }
+        },
+        "get-confirmed-spec": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000003"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000003",
+              "title": "值日排班",
+              "idea": "值日排班",
+              "mode": "new",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": null,
+              "workspace": null,
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": null,
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "design",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 0,
+                  "finishedAt": "2026-12-09T09:03:00.000Z",
+                  "summary": "已在聊天中确认规格第 1 版。"
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:03:00.000Z",
+              "updatedAt": "2026-12-09T09:03:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005076",
+                  "at": "2026-12-09T09:03:00.000Z",
+                  "type": "spec-accepted",
+                  "message": "已在聊天中确认规格第 1 版。",
+                  "stage": "discovery"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null,
+              "specification": {
+                "source": "chat",
+                "revision": 1,
+                "acceptedAt": "2026-12-09T09:03:00.000Z",
+                "digest": "2784b1cd2aa99a164d5e8d3d1e1cee11a50da483c037b979816ee125ce05d649"
+              }
+            }
+          }
+        },
+        "get-reverifying": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000006"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000006",
+              "title": "实验记录板",
+              "idea": "整理实验记录和报告给实验室同事。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000006",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "running",
+              "currentStage": "verify",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:14:00.000Z",
+                  "finishedAt": "2026-12-09T09:15:00.000Z",
+                  "summary": "frontend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:15:00.000Z",
+                  "finishedAt": "2026-12-09T09:16:00.000Z",
+                  "summary": "backend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:16:00.000Z",
+                  "finishedAt": "2026-12-09T09:17:00.000Z",
+                  "summary": "integration 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "verify": {
+                  "status": "running",
+                  "attempt": 2,
+                  "startedAt": "2026-12-09T09:26:00.000Z",
+                  "finishedAt": null,
+                  "summary": null,
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "debug": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:24:00.000Z",
+                  "finishedAt": "2026-12-09T09:25:00.000Z",
+                  "summary": "已修复窄屏证据区的溢出。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:06:00.000Z",
+              "updatedAt": "2026-12-09T09:26:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000104",
+                  "stage": "verify",
+                  "path": ".appfoundry/verification.json",
+                  "label": "上次验收记录",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:22:00.000Z"
+                }
+              ],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005151",
+                  "at": "2026-12-09T09:06:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005152",
+                  "at": "2026-12-09T09:15:00.000Z",
+                  "type": "stage-start",
+                  "message": "前端实现与后端实现已并行启动。",
+                  "stage": "backend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005153",
+                  "at": "2026-12-09T09:17:00.000Z",
+                  "type": "stage-complete",
+                  "message": "表单和页面已实现。",
+                  "stage": "frontend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005154",
+                  "at": "2026-12-09T09:18:00.000Z",
+                  "type": "stage-log",
+                  "message": "正在校验写入权限。",
+                  "stage": "backend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005155",
+                  "at": "2026-12-09T09:22:00.000Z",
+                  "type": "repair",
+                  "message": "验证失败，安排第 1 次修复。",
+                  "stage": "debug"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005156",
+                  "at": "2026-12-09T09:25:00.000Z",
+                  "type": "stage-complete",
+                  "message": "已修复窄屏证据区的溢出。",
+                  "stage": "debug"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005157",
+                  "at": "2026-12-09T09:26:00.000Z",
+                  "type": "stage-start",
+                  "message": "端到端复验已开始。",
+                  "stage": "verify"
+                }
+              ],
+              "repairCount": 1,
+              "maxRepairs": 3,
+              "verification": {
+                "version": 1,
+                "passed": false,
+                "infrastructure": false,
+                "runner": "host",
+                "testedCommit": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+                "attempt": 1,
+                "recordedAt": "2026-12-09T09:22:00.000Z",
+                "evidence": [
+                  {
+                    "id": "install-1",
+                    "kind": "install",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 2410,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "锁定安装完成。"
+                  },
+                  {
+                    "id": "lint",
+                    "kind": "lint",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "lint"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 648,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "typecheck",
+                    "kind": "typecheck",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "typecheck"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 923,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "web-build",
+                    "kind": "build",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "build"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 1774,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "静态构建完成。"
+                  },
+                  {
+                    "id": "web-e2e",
+                    "kind": "web-e2e",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "test:e2e"
+                    ],
+                    "exitCode": 1,
+                    "signal": null,
+                    "durationMs": 3474,
+                    "passed": false,
+                    "infrastructure": false,
+                    "output": "窄屏证据区有横向溢出。"
+                  }
+                ],
+                "skipped": [],
+                "summary": "窄屏证据区有横向溢出。",
+                "at": "2026-12-09T09:22:00.000Z"
+              },
+              "error": null
+            }
+          }
+        },
+        "answer-current-round": {
+          "request": {
+            "action": "answer",
+            "runId": "77da571c-abd4-40bf-87c2-000000000001",
+            "answers": [
+              {
+                "id": "audience",
+                "answer": "活动组织者负责确认报名名单。"
+              },
+              {
+                "id": "deadline",
+                "answer": "活动开始前两天截止。"
+              }
+            ]
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000001",
+              "title": "社区活动报名",
+              "idea": "由社区志愿者管理活动报名和签到。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000001",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "discovery",
+              "stages": {
+                "discovery": {
+                  "status": "pending",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:06:00.000Z",
+                  "finishedAt": "2026-12-09T09:07:00.000Z",
+                  "summary": "对报名角色和时间规则有两个问题。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:01:00.000Z",
+              "updatedAt": "2026-12-09T09:27:00.000Z",
+              "questions": [],
+              "conversation": [
+                {
+                  "questions": [
+                    {
+                      "id": "audience",
+                      "text": "谁负责确认报名名单？"
+                    },
+                    {
+                      "id": "deadline",
+                      "text": "报名截止时间如何设置？"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "id": "audience",
+                      "answer": "活动组织者负责确认报名名单。"
+                    },
+                    {
+                      "id": "deadline",
+                      "answer": "活动开始前两天截止。"
+                    }
+                  ]
+                }
+              ],
+              "answers": [
+                {
+                  "id": "audience",
+                  "answer": "活动组织者负责确认报名名单。"
+                },
+                {
+                  "id": "deadline",
+                  "answer": "活动开始前两天截止。"
+                }
+              ],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005026",
+                  "at": "2026-12-09T09:01:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005027",
+                  "at": "2026-12-09T09:08:00.000Z",
+                  "type": "questions",
+                  "message": "需要确认报名角色和截止规则。",
+                  "stage": "discovery"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000009027",
+                  "at": "2026-12-09T09:27:00.000Z",
+                  "type": "answered",
+                  "message": "已提交本轮回答，继续澄清。",
+                  "stage": "discovery"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 3,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "save-models": {
+          "request": {
+            "action": "models",
+            "runId": "77da571c-abd4-40bf-87c2-000000000002",
+            "models": {
+              "frontend": {
+                "model": "gpt-6.2-sol",
+                "effort": "medium"
+              },
+              "verify": {
+                "model": "gpt-6.2-sol",
+                "effort": "high"
+              }
+            }
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000002",
+              "title": "器材借用台",
+              "idea": "在既有借用台增加逾期筛选和下载报告。",
+              "mode": "incremental",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": "/srv/fixtures/repos/equipment-desk",
+              "workspace": null,
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": null,
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "discovery",
+              "stages": {
+                "discovery": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "design": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "screens": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "prototype": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "contracts": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "frontend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "backend": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "integration": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "debug": {
+                  "status": "pending",
+                  "attempt": 0
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {
+                "frontend": {
+                  "model": "gpt-6.2-sol",
+                  "effort": "medium"
+                },
+                "verify": {
+                  "model": "gpt-6.2-sol",
+                  "effort": "high"
+                }
+              },
+              "createdAt": "2026-12-09T09:02:00.000Z",
+              "updatedAt": "2026-12-09T09:28:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005051",
+                  "at": "2026-12-09T09:02:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000009028",
+                  "at": "2026-12-09T09:28:00.000Z",
+                  "type": "models",
+                  "message": "已保存模型设置，应用于尚未开始的执行。"
+                }
+              ],
+              "repairCount": 0,
+              "maxRepairs": 0,
+              "verification": null,
+              "error": null
+            }
+          }
+        },
+        "retry-failed": {
+          "request": {
+            "action": "retry",
+            "runId": "77da571c-abd4-40bf-87c2-000000000004",
+            "expectedVerifyAttempt": 4
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000004",
+              "title": "课程资料索引",
+              "idea": "在手机浏览器检索课程资料。",
+              "mode": "new",
+              "platforms": [
+                "web"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000004",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "queued",
+              "currentStage": "verify",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:07:00.000Z",
+                  "finishedAt": "2026-12-09T09:08:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:08:00.000Z",
+                  "finishedAt": "2026-12-09T09:09:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "frontend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "backend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:14:00.000Z",
+                  "finishedAt": "2026-12-09T09:15:00.000Z",
+                  "summary": "integration 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "verify": {
+                  "status": "pending",
+                  "attempt": 4,
+                  "startedAt": "2026-12-09T09:21:00.000Z",
+                  "finishedAt": "2026-12-09T09:22:00.000Z",
+                  "summary": "浏览器验证未通过，修复额度已用完。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "debug": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:18:00.000Z",
+                  "finishedAt": "2026-12-09T09:19:00.000Z",
+                  "summary": "已经尝试修正列表布局。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:04:00.000Z",
+              "updatedAt": "2026-12-09T09:29:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000091",
+                  "stage": "verify",
+                  "path": ".appfoundry/verification.json",
+                  "label": "验收记录",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:22:00.000Z"
+                }
+              ],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005101",
+                  "at": "2026-12-09T09:04:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005102",
+                  "at": "2026-12-09T09:22:00.000Z",
+                  "type": "stage-error",
+                  "message": "浏览器验证未通过，修复额度已用完。",
+                  "stage": "verify"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000009029",
+                  "at": "2026-12-09T09:29:00.000Z",
+                  "type": "retry",
+                  "message": "将从最近的提交重新执行失败阶段。",
+                  "stage": "verify"
+                }
+              ],
+              "repairCount": 3,
+              "maxRepairs": 3,
+              "verification": {
+                "version": 1,
+                "passed": false,
+                "infrastructure": false,
+                "runner": "host",
+                "testedCommit": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+                "attempt": 4,
+                "recordedAt": "2026-12-09T09:22:00.000Z",
+                "evidence": [
+                  {
+                    "id": "install-1",
+                    "kind": "install",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 2410,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "锁定安装完成。"
+                  },
+                  {
+                    "id": "lint",
+                    "kind": "lint",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "lint"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 648,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "typecheck",
+                    "kind": "typecheck",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "typecheck"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 923,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "web-build",
+                    "kind": "build",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "build"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 1774,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "静态构建完成。"
+                  },
+                  {
+                    "id": "web-e2e",
+                    "kind": "web-e2e",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "test:e2e"
+                    ],
+                    "exitCode": 1,
+                    "signal": null,
+                    "durationMs": 3474,
+                    "passed": false,
+                    "infrastructure": false,
+                    "output": "课程检索页的筛选器在窄屏越过视口。"
+                  }
+                ],
+                "skipped": [],
+                "summary": "浏览器验证未通过，修复额度已用完。",
+                "at": "2026-12-09T09:22:00.000Z"
+              },
+              "error": null
+            }
+          }
+        },
+        "cancel-with-evidence": {
+          "request": {
+            "action": "cancel",
+            "runId": "77da571c-abd4-40bf-87c2-000000000006"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "id": "77da571c-abd4-40bf-87c2-000000000006",
+              "title": "实验记录板",
+              "idea": "整理实验记录和报告给实验室同事。",
+              "mode": "new",
+              "platforms": [
+                "web",
+                "mobile"
+              ],
+              "repoPath": null,
+              "workspace": "/srv/fixtures/appfoundry/projects/77da571c-abd4-40bf-87c2-000000000006",
+              "baseCommit": null,
+              "deliveryCommit": null,
+              "checkpoint": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+              "protocolVersion": 4,
+              "status": "cancelled",
+              "currentStage": "verify",
+              "stages": {
+                "discovery": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:09:00.000Z",
+                  "finishedAt": "2026-12-09T09:10:00.000Z",
+                  "summary": "discovery 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "design": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:10:00.000Z",
+                  "finishedAt": "2026-12-09T09:11:00.000Z",
+                  "summary": "design 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "screens": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:11:00.000Z",
+                  "finishedAt": "2026-12-09T09:12:00.000Z",
+                  "summary": "screens 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "prototype": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:12:00.000Z",
+                  "finishedAt": "2026-12-09T09:13:00.000Z",
+                  "summary": "prototype 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "contracts": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:13:00.000Z",
+                  "finishedAt": "2026-12-09T09:14:00.000Z",
+                  "summary": "contracts 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "frontend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:14:00.000Z",
+                  "finishedAt": "2026-12-09T09:15:00.000Z",
+                  "summary": "frontend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "backend": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:15:00.000Z",
+                  "finishedAt": "2026-12-09T09:16:00.000Z",
+                  "summary": "backend 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "integration": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:16:00.000Z",
+                  "finishedAt": "2026-12-09T09:17:00.000Z",
+                  "summary": "integration 阶段已完成。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "verify": {
+                  "status": "skipped",
+                  "attempt": 2,
+                  "startedAt": "2026-12-09T09:26:00.000Z",
+                  "finishedAt": null,
+                  "summary": null,
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "debug": {
+                  "status": "succeeded",
+                  "attempt": 1,
+                  "startedAt": "2026-12-09T09:24:00.000Z",
+                  "finishedAt": "2026-12-09T09:25:00.000Z",
+                  "summary": "已修复窄屏证据区的溢出。",
+                  "model": {
+                    "model": "gpt-6.2-sol",
+                    "effort": "xhigh"
+                  }
+                },
+                "delivery": {
+                  "status": "pending",
+                  "attempt": 0
+                }
+              },
+              "models": {},
+              "createdAt": "2026-12-09T09:06:00.000Z",
+              "updatedAt": "2026-12-09T09:30:00.000Z",
+              "questions": [],
+              "conversation": [],
+              "answers": [],
+              "artifacts": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000000104",
+                  "stage": "verify",
+                  "path": ".appfoundry/verification.json",
+                  "label": "上次验收记录",
+                  "kind": "document",
+                  "createdAt": "2026-12-09T09:22:00.000Z"
+                }
+              ],
+              "events": [
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005151",
+                  "at": "2026-12-09T09:06:00.000Z",
+                  "type": "queued",
+                  "message": "运行已排队。"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005152",
+                  "at": "2026-12-09T09:15:00.000Z",
+                  "type": "stage-start",
+                  "message": "前端实现与后端实现已并行启动。",
+                  "stage": "backend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005153",
+                  "at": "2026-12-09T09:17:00.000Z",
+                  "type": "stage-complete",
+                  "message": "表单和页面已实现。",
+                  "stage": "frontend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005154",
+                  "at": "2026-12-09T09:18:00.000Z",
+                  "type": "stage-log",
+                  "message": "正在校验写入权限。",
+                  "stage": "backend"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005155",
+                  "at": "2026-12-09T09:22:00.000Z",
+                  "type": "repair",
+                  "message": "验证失败，安排第 1 次修复。",
+                  "stage": "debug"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005156",
+                  "at": "2026-12-09T09:25:00.000Z",
+                  "type": "stage-complete",
+                  "message": "已修复窄屏证据区的溢出。",
+                  "stage": "debug"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000005157",
+                  "at": "2026-12-09T09:26:00.000Z",
+                  "type": "stage-start",
+                  "message": "端到端复验已开始。",
+                  "stage": "verify"
+                },
+                {
+                  "id": "77da571c-abd4-40bf-87c2-000000009030",
+                  "at": "2026-12-09T09:30:00.000Z",
+                  "type": "cancelled",
+                  "message": "运行已取消。",
+                  "stage": "verify"
+                }
+              ],
+              "repairCount": 1,
+              "maxRepairs": 3,
+              "verification": {
+                "version": 1,
+                "passed": false,
+                "infrastructure": false,
+                "runner": "host",
+                "testedCommit": "e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8",
+                "attempt": 1,
+                "recordedAt": "2026-12-09T09:22:00.000Z",
+                "evidence": [
+                  {
+                    "id": "install-1",
+                    "kind": "install",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "ci",
+                      "--ignore-scripts",
+                      "--no-audit",
+                      "--no-fund"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 2410,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "锁定安装完成。"
+                  },
+                  {
+                    "id": "lint",
+                    "kind": "lint",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "lint"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 648,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "typecheck",
+                    "kind": "typecheck",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "typecheck"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 923,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": ""
+                  },
+                  {
+                    "id": "web-build",
+                    "kind": "build",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "build"
+                    ],
+                    "exitCode": 0,
+                    "signal": null,
+                    "durationMs": 1774,
+                    "passed": true,
+                    "infrastructure": false,
+                    "output": "静态构建完成。"
+                  },
+                  {
+                    "id": "web-e2e",
+                    "kind": "web-e2e",
+                    "cwd": ".",
+                    "command": "npm",
+                    "args": [
+                      "run",
+                      "test:e2e"
+                    ],
+                    "exitCode": 1,
+                    "signal": null,
+                    "durationMs": 3474,
+                    "passed": false,
+                    "infrastructure": false,
+                    "output": "窄屏证据区有横向溢出。"
+                  }
+                ],
+                "skipped": [],
+                "summary": "窄屏证据区有横向溢出。",
+                "at": "2026-12-09T09:22:00.000Z"
+              },
+              "error": null
+            }
+          }
+        },
+        "artifact-markdown": {
+          "request": {
+            "action": "artifact",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005",
+            "artifactId": "77da571c-abd4-40bf-87c2-000000000101"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "mime": "text/markdown",
+              "filename": "DESIGN.md",
+              "encoding": "utf8",
+              "content": "# 志愿者换班工具\n\n可换班次按日期排序，审批状态由列表明确显示。\n"
+            }
+          }
+        },
+        "artifact-png": {
+          "request": {
+            "action": "artifact",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005",
+            "artifactId": "77da571c-abd4-40bf-87c2-000000000102"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "mime": "image/png",
+              "filename": "workbench-desktop.png",
+              "encoding": "base64",
+              "content": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABQCAIAAABeYuqzAAAA2klEQVR4nO3VMQ1CQRRFwe8DG7SYwAKiUEhBTwUFWCAkm2X/meQIeHlT3O1wPGti2/QL4gEA0A4AgHYAALQDAKAdAADttufrrYkBANAOAIB2AAC0AwCg3VcAp8t1dNMfAWD+LwAUAwAAAAAAAAD8M4AA7DYAANoBANAOwAoAt/tDPwQAQDsAANoBANAOwF4ANC4AANoBWAFg+potGgAA7QAAaAcAQDsAewHQuAAAaAdgBYDpa7ZoAAC0AwCgHQAA7QDsBUDjAgCgHQAA7QAAaAcAQDsAANoBmNwHUb2BdR6p2SQAAAAASUVORK5CYII="
+            }
+          }
+        },
+        "artifact-verification": {
+          "request": {
+            "action": "artifact",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005",
+            "artifactId": "77da571c-abd4-40bf-87c2-000000000103"
+          },
+          "status": 200,
+          "body": {
+            "ok": true,
+            "data": {
+              "mime": "application/json",
+              "filename": "verification.json",
+              "encoding": "utf8",
+              "content": "{\n  \"version\": 1,\n  \"passed\": true,\n  \"infrastructure\": false,\n  \"runner\": \"host\",\n  \"testedCommit\": \"e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8e5f6a7b8\",\n  \"attempt\": 1,\n  \"recordedAt\": \"2026-12-09T09:18:00.000Z\",\n  \"evidence\": [\n    {\n      \"id\": \"install-1\",\n      \"kind\": \"install\",\n      \"cwd\": \".\",\n      \"command\": \"npm\",\n      \"args\": [\n        \"ci\",\n        \"--ignore-scripts\",\n        \"--no-audit\",\n        \"--no-fund\"\n      ],\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"durationMs\": 2410,\n      \"passed\": true,\n      \"infrastructure\": false,\n      \"output\": \"锁定安装完成。\"\n    },\n    {\n      \"id\": \"lint\",\n      \"kind\": \"lint\",\n      \"cwd\": \".\",\n      \"command\": \"npm\",\n      \"args\": [\n        \"run\",\n        \"lint\"\n      ],\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"durationMs\": 648,\n      \"passed\": true,\n      \"infrastructure\": false,\n      \"output\": \"\"\n    },\n    {\n      \"id\": \"typecheck\",\n      \"kind\": \"typecheck\",\n      \"cwd\": \".\",\n      \"command\": \"npm\",\n      \"args\": [\n        \"run\",\n        \"typecheck\"\n      ],\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"durationMs\": 923,\n      \"passed\": true,\n      \"infrastructure\": false,\n      \"output\": \"\"\n    },\n    {\n      \"id\": \"web-build\",\n      \"kind\": \"build\",\n      \"cwd\": \".\",\n      \"command\": \"npm\",\n      \"args\": [\n        \"run\",\n        \"build\"\n      ],\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"durationMs\": 1774,\n      \"passed\": true,\n      \"infrastructure\": false,\n      \"output\": \"静态构建完成。\"\n    },\n    {\n      \"id\": \"web-e2e\",\n      \"kind\": \"web-e2e\",\n      \"cwd\": \".\",\n      \"command\": \"npm\",\n      \"args\": [\n        \"run\",\n        \"test:e2e\"\n      ],\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"durationMs\": 3474,\n      \"passed\": true,\n      \"infrastructure\": false,\n      \"output\": \"班次列表和审批反馈的浏览器用例通过。\"\n    }\n  ],\n  \"skipped\": [],\n  \"summary\": \"浏览器验收通过。\",\n  \"at\": \"2026-12-09T09:18:00.000Z\"\n}"
+            }
+          }
+        }
+      },
+      "errors": {
+        "answer-incomplete": {
+          "request": {
+            "action": "answer",
+            "runId": "77da571c-abd4-40bf-87c2-000000000001",
+            "answers": [
+              {
+                "id": "audience",
+                "answer": "活动组织者。"
+              }
+            ]
+          },
+          "status": 400,
+          "body": {
+            "ok": false,
+            "error": "请逐一回答本轮问题。"
+          }
+        },
+        "answer-round-ended": {
+          "request": {
+            "action": "answer",
+            "runId": "77da571c-abd4-40bf-87c2-000000000001",
+            "answers": [
+              {
+                "id": "audience",
+                "answer": "活动组织者。"
+              },
+              {
+                "id": "deadline",
+                "answer": "提前两天。"
+              }
+            ]
+          },
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": "该运行当前没有等待回复的问题。"
+          }
+        },
+        "invalid-incremental-path": {
+          "request": {
+            "action": "start",
+            "title": "器材借用台",
+            "idea": "加入逾期筛选。",
+            "mode": "incremental",
+            "platforms": [
+              "web"
+            ],
+            "repoPath": "equipment-desk"
+          },
+          "status": 400,
+          "body": {
+            "ok": false,
+            "error": "增量运行需要工作器上的绝对仓库路径。"
+          }
+        },
+        "unknown-run": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000055"
+          },
+          "status": 404,
+          "body": {
+            "ok": false,
+            "error": "找不到该运行。"
+          }
+        },
+        "artifact-other-run": {
+          "request": {
+            "action": "artifact",
+            "runId": "77da571c-abd4-40bf-87c2-000000000004",
+            "artifactId": "77da571c-abd4-40bf-87c2-000000000102"
+          },
+          "status": 404,
+          "body": {
+            "ok": false,
+            "error": "找不到该产物。"
+          }
+        },
+        "artifact-file-unavailable": {
+          "request": {
+            "action": "artifact",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005",
+            "artifactId": "77da571c-abd4-40bf-87c2-000000000102"
+          },
+          "status": 404,
+          "body": {
+            "ok": false,
+            "error": "产物文件不可用。"
+          }
+        },
+        "models-terminal": {
+          "request": {
+            "action": "models",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005",
+            "models": {}
+          },
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": "此运行已经结束。"
+          }
+        },
+        "retry-not-failed": {
+          "request": {
+            "action": "retry",
+            "runId": "77da571c-abd4-40bf-87c2-000000000001"
+          },
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": "只有暂停在失败阶段的运行可以继续。"
+          }
+        },
+        "cancel-terminal": {
+          "request": {
+            "action": "cancel",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005"
+          },
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": "此运行已经结束。"
+          }
+        },
+        "confirmed-request-conflict": {
+          "request": {
+            "action": "start_from_spec",
+            "title": "另一份排班规格",
+            "platforms": [
+              "web"
+            ],
+            "requestId": "77da571c-abd4-40bf-87c2-000000000081",
+            "spec": {
+              "revision": 1,
+              "productMarkdown": "# 值日排班\n教师可以查看本周的教室值日表。",
+              "brief": {
+                "version": 1,
+                "audiences": [
+                  {
+                    "id": "teacher",
+                    "name": "值班教师",
+                    "needs": [
+                      "查看本周值日安排"
+                    ]
+                  }
+                ],
+                "flows": [
+                  {
+                    "id": "open-week",
+                    "platform": "web",
+                    "audienceId": "teacher",
+                    "trigger": "打开排班页",
+                    "steps": [
+                      "查看本周表格"
+                    ],
+                    "success": "显示每天的负责人",
+                    "edgeCases": [
+                      "假期显示无排班"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": "此请求编号已用于另一份规格。"
+          }
+        },
+        "auth-required": {
+          "request": {
+            "action": "list"
+          },
+          "status": 401,
+          "body": {
+            "ok": false,
+            "error": "需要控制台访问令牌。"
+          },
+          "transport": {
+            "authorization": "absent"
+          }
+        },
+        "origin-forbidden": {
+          "request": {
+            "action": "list"
+          },
+          "status": 403,
+          "body": {
+            "ok": false,
+            "error": "请求来源不在本机控制台。"
+          },
+          "transport": {
+            "origin": "https://other-origin.invalid"
+          }
+        },
+        "request-too-large": {
+          "request": {
+            "action": "start",
+            "title": "器材借用台",
+            "idea": "包含多个多字节段落的请求摘录。",
+            "platforms": [
+              "web"
+            ]
+          },
+          "status": 413,
+          "body": {
+            "ok": false,
+            "error": "请求内容超过大小上限。"
+          },
+          "transport": {
+            "bodyBytes": 100000,
+            "requestExcerpt": true
+          }
+        },
+        "response-too-large": {
+          "request": {
+            "action": "get",
+            "runId": "77da571c-abd4-40bf-87c2-000000000005"
+          },
+          "status": 413,
+          "body": {
+            "ok": false,
+            "error": "返回内容超过托管控制台上限。"
+          },
+          "transport": {
+            "responseBytes": 4310000,
+            "deployment": "vercel"
+          }
+        },
+        "unsupported-media-type": {
+          "request": {
+            "action": "list"
+          },
+          "status": 415,
+          "body": {
+            "ok": false,
+            "error": "操作请求需要 application/json。"
+          },
+          "transport": {
+            "contentType": "text/plain"
+          }
+        },
+        "service-unavailable": {
+          "request": {
+            "action": "list"
+          },
+          "status": 500,
+          "body": {
+            "ok": false,
+            "error": "控制服务暂时不可用。"
+          }
+        },
+        "hosted-not-configured": {
+          "request": {
+            "action": "list"
+          },
+          "status": 503,
+          "body": {
+            "ok": false,
+            "error": "控制服务尚未配置。"
+          },
+          "transport": {
+            "deployment": "vercel",
+            "configured": false
+          }
+        }
+      }
+    }
+  }
+}

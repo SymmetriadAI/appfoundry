@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "targets": [
+    {
+      "platform": "web",
+      "componentId": "workbench-web",
+      "stack": "React、TypeScript、Vite、Tailwind CSS 与按需使用的 shadcn/ui（Radix）",
+      "workspace": ".",
+      "build": "根目录 npm ci、npm run typecheck 与 npm run build。web/vite.config.ts 设置 web 为源目录，输出 dist/web/index.html 及 assets。",
+      "deployment": "本机通过 npm start 构建后由 bin/server.mjs 提供。Vercel 保持 Other 预设，发布 dist/web，并由同源 /api/control 接收请求。"
+    }
+  ],
+  "components": [
+    { "id": "workbench-web", "type": "web-client", "responsibility": "工作台、新建运行和运行详情，管理路由、鉴权提示、轮询、表单草稿和证据交互。" },
+    { "id": "local-console", "type": "node-server", "responsibility": "本机 127.0.0.1 的静态构建接入、Host 和 Origin 检查、可选令牌与控制 API，沿用内置工作器启动方式。" },
+    { "id": "hosted-console", "type": "vercel-function", "responsibility": "Vercel 静态站点的同源 Node API 入口，要求控制台令牌和托管存储配置。" },
+    { "id": "control-service", "type": "domain-service", "responsibility": "lib/control.mjs 与 lib/engine.mjs 负责操作分发、参数和状态校验及序列化公开结果。" },
+    { "id": "workflow-worker", "type": "node-worker", "responsibility": "执行工作流和阶段，管理租约、心跳、检查点和产物发布。本机内置或单独常驻。" },
+    { "id": "run-store", "type": "persistence", "responsibility": "lib/store.mjs 适配本机 SQLite 或 Supabase Postgres 与私有 Storage，继续使用现有状态事务和文件身份。" }
+  ],
+  "adapters": [
+    { "id": "web-local-control", "source": "workbench-web", "target": "local-console", "contract": "同源 JSON POST /api/control，一份接口供本机和托管共用，令牌由本机配置决定。" },
+    { "id": "web-hosted-control", "source": "workbench-web", "target": "hosted-console", "contract": "同源 JSON POST /api/control，携带 Bearer 令牌。" },
+    { "id": "local-dispatch", "source": "local-console", "target": "control-service", "contract": "沿用 dispatchControl、createController 和统一错误封装。" },
+    { "id": "hosted-dispatch", "source": "hosted-console", "target": "control-service", "contract": "同一分发器和控制器，保有 Vercel 配置检查及响应大小上限。" },
+    { "id": "control-store", "source": "control-service", "target": "run-store", "contract": "服务端读快照、事务更新与按运行和产物 ID 读内容。" },
+    { "id": "worker-store", "source": "workflow-worker", "target": "run-store", "contract": "共享状态和产物，沿用工作器租约及原子状态更新。" }
+  ],
+  "decisions": [
+    {
+      "id": "incremental-web-stack",
+      "decision": "保留根 npm 包、Node ESM 服务、Playwright、node:test 与既有的 Zod。仅给 Web 产品界面加 React、TypeScript 和 Vite。",
+      "rationale": "现有工作台是 public 下的 HTML、CSS 和 DOM 脚本。已确认规格选择轻量静态构建，以组件状态改善刷新、焦点和表单行为。API、MCP、工作器和存储已有可用实现，服务端渲染和第二套后端无对应需求。"
+    },
+    {
+      "id": "product-routes",
+      "decision": "web/src/App.tsx 提供独立产品布局。web/src/pages/Workbench.tsx、NewRun.tsx、RunDetail.tsx 分别承担各页面，使用 URLSearchParams、History API 和 popstate 管理现有 URL。",
+      "rationale": "三个视图共享根文档和品牌令牌，既有 ?run= 和 #run= 可直达。公开介绍页 site/ 在已确认范围之外，仓库也没有本次需要构建的原生界面。"
+    },
+    {
+      "id": "product-components",
+      "decision": "从官方 shadcn/ui Radix registry 复制实际使用的组件，保留上游来源和许可。App.tsx 从 ./components/ui/button 导入 Button 用于产品布局的实际操作。复用现有控制台的原生 dialog 模式，证据标签使用支持手动激活的键盘原语，普通字段使用原生表单语义。样式由构建生成，保持既有 CSP。",
+      "rationale": "现有控制台只有 CSS 和 DOM 拼装。通过 Vite 的 Tailwind 构建接入项目语义令牌，使用成熟键盘和弹层原语，依赖限于实际使用的组件。上游来源 https://ui.shadcn.com/docs/components/radix/button"
+    },
+    {
+      "id": "reuse-protocol",
+      "decision": "使用一个带类型的同源 fetch 客户端，复用现有动作、服务端校验和目录响应。浏览器用原生表单、Intl、Blob、URL 和 Clipboard API。",
+      "rationale": "保留所有真实操作和已保存运行。现有分发器、存储驱动、检查框架和阶段目录均适用。避免维护第二份阶段或校验逻辑及通用库替代品。"
+    },
+    {
+      "id": "scoped-static-build",
+      "decision": "前端拥有 web/ 及旧控制台入口文件，后端拥有 bin/server.mjs 的静态接入。根 npm 脚本、依赖、锁文件、Vercel 配置、忽略规则和联合测试由联调接入。",
+      "rationale": "两个工作树按不相交的路径开发。Vite 生成独立的 dist/web，保留现有 api/ 函数发现路径，构建输出可同时验证本机和托管入口。"
+    },
+    {
+      "id": "quality-tooling",
+      "decision": "保留 npm test 与 Chromium 安装脚本。集中添加 ESLint flat config 以及 TypeScript、React Hooks 和 JSX accessibility 规则，检查 web 源码和改动的 Node 入口；用 tsc --noEmit、Vite build 和 Playwright 真实浏览器分别验证。",
+      "rationale": "现有 package.json 与跟踪文件中有 npm 锁文件、Node 测试及 Playwright，但没有 lint 或类型检查配置。联调在 checks.json 注册真实命令、ruleFiles、testFiles、flowIds 和 caseIds。"
+    },
+    {
+      "id": "runtime-budgets",
+      "decision": "首次打开任一路由时 JavaScript gzip 总量 ≤200 KiB、CSS ≤45 KiB。500 条真实形状的列表和 250 条运行事件用于浏览器负载验证，详见 ACCEPTANCE.md。",
+      "rationale": "React 与组件依赖会增加首屏开销，历史与日志增长会增加渲染和轮询开销。现有存储读取全量快照，优先约束客户端请求、首屏资源与可重复测得的交互成本。"
+    }
+  ],
+  "uiSurfaces": [
+    {
+      "platform": "web",
+      "surface": "product",
+      "entryFile": "web/src/App.tsx",
+      "componentLibrary": {
+        "name": "shadcn/ui",
+        "source": "shadcn",
+        "componentFile": "web/src/components/ui/button.tsx",
+        "usageFile": "web/src/App.tsx",
+        "module": "./components/ui/button"
+      }
+    }
+  ]
+}

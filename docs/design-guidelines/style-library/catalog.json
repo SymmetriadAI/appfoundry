@@ -1,0 +1,4552 @@
+[
+  {
+    "id": "minimalism",
+    "number": 1,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Minimalism",
+    "zh": "极简主义",
+    "summary": "用留白、排版和少量操作，让主任务一眼可见。",
+    "aliases": [
+      "减法设计",
+      "留白",
+      "极简界面",
+      "less but better"
+    ],
+    "intent": "让用户第一次扫视就知道页面能做什么，以及下一步在哪里。让文字、间距和对齐承担信息层级，把装饰预算留给能表达产品身份或帮助判断的细节。",
+    "fit": [
+      "从单一输入起步的搜索和工具",
+      "个人工作区和专注写作",
+      "围绕一个行动组织的产品入口"
+    ],
+    "avoid": [
+      "依赖横向比较的大量数据",
+      "隐藏后会提高操作成本的高频功能"
+    ],
+    "guidelines": [
+      {
+        "title": "先画主任务路线",
+        "text": "从页面入口写出一个主任务和用户必须看到的条件，把主行动、必要状态和不可逆后果放在同一视区。低频设置按任务分组后再折叠。"
+      },
+      {
+        "title": "用间距划出结构",
+        "text": "先建立 8、16、24、40 px 的间距层级。组内收紧，组间拉开，待留白仍无法区分关系时再加分隔线。无独立操作的内容可以直接放在页面上。"
+      },
+      {
+        "title": "控制文字与颜色层级",
+        "text": "先用页面标题、正文和辅助信息三层字号或字重完成扫读。给主要操作一个强调色，为告警和错误保留独立语义。"
+      },
+      {
+        "title": "保留操作线索",
+        "text": "按钮应有稳定外形，正文链接可用下划线。输入框保留可见标签、焦点和具体错误，保证纯键盘操作也能识别下一步。"
+      },
+      {
+        "title": "在真实状态下验收",
+        "text": "用长标题、空结果和任务失败分别检查首屏。观察用户能否判断发生了什么、还能做什么，然后再删减重复说明。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Google 搜索首页",
+        "url": "https://www.google.com/",
+        "observe": "在未登录首页观察中央搜索框如何成为视觉焦点，辅助入口如何退到页边。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "Vitsœ 606 置物系统",
+        "url": "https://www.vitsoe.com/us/606",
+        "observe": "观察产品图片、短标题和规划入口之间的留白，以及同一信息层级如何跨区块延续。",
+        "scope": "局部运用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Dieter Rams · 良好设计十原则",
+        "url": "https://www.vitsoe.com/us/about/good-design",
+        "note": "设计师通过 Vitsœ 发布的原则，强调有用、可理解和有所节制。"
+      },
+      {
+        "title": "Nielsen Norman Group · 可用性十原则",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+        "note": "第八条给出用相关信息减少界面竞争的可用性依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#FAFAF7",
+      "surface": "#FFFFFF",
+      "ink": "#1B1C19",
+      "muted": "#555A51",
+      "accent": "#27644B",
+      "secondary": "#DDE8E0",
+      "motif": "集中于单一行动的大面积留白与清晰文字层级"
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "从同一字族的标题、正文和辅助信息三层开始。中文正文行高取 1.6–1.7，英文取 1.5–1.6。",
+        "中英混排保留句式大小写与正常字距。长标题在语义边界换行，主操作的文字保持完整。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "swiss",
+    "number": 2,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Swiss / International Typographic Style",
+    "zh": "瑞士国际主义",
+    "summary": "通过共享网格、无衬线排版和非对称构图建立秩序。",
+    "aliases": [
+      "瑞士风格",
+      "国际主义排版",
+      "国际字体风格",
+      "Swiss Style",
+      "网格",
+      "Neue Grafik"
+    ],
+    "intent": "国际主义排版从内容关系推导版面，让读者通过稳定的对齐坐标快速辨认标题、正文和图像之间的关系。非对称构图让局部醒目，同时保留整页的一致秩序。",
+    "fit": [
+      "文化机构、展览和研究项目",
+      "需要多语言和重复页面的品牌网站",
+      "强调信息清晰的专业服务"
+    ],
+    "avoid": [
+      "内容可变性高却只能靠绝对定位维持的排版",
+      "完全以自由拼贴和手写质感为主要表达的页面"
+    ],
+    "guidelines": [
+      {
+        "title": "建立可跨页复用的网格",
+        "text": "先按内容划分 4 至 12 列并明确栏沟和页面边距，给标题、正文、题注和媒体指定起止列。窄屏减少列数，并保留相同的信息关系。"
+      },
+      {
+        "title": "沿共享边线做非对称",
+        "text": "让大标题横跨多列，图像或日期占相邻的窄列。把偏移落在明确的网格线，并让同级内容共享基线或对齐边缘。"
+      },
+      {
+        "title": "建立字级和字重规则",
+        "text": "用一套无衬线家族和有限字重串联各级信息，中文和拉丁字使用可协调的字体。让左对齐正文自然换行，避免强制字距撑满列。"
+      },
+      {
+        "title": "让图像传达内容",
+        "text": "用摄影、几何图形或海报支持主题，图注紧邻图像并对齐到同一栏。强调色标记当前主题或行动，全文大面保持中性。"
+      },
+      {
+        "title": "检验换行和重排",
+        "text": "用中英混排、长地名和无图状态检查对齐。窄屏从 DOM 原始顺序自然流下，避免视觉上的错落重排改变读屏和键盘顺序。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Museum für Gestaltung Zürich",
+        "url": "https://museum-gestaltung.ch/en",
+        "observe": "在首页对照主导航、展览图片、展览标题和日期的横向起点，观察栏目怎样在重复网格中变化。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "Swissted 海报商店",
+        "url": "https://www.swissted.com/",
+        "observe": "观察海报列表的固定对齐，并点开一张海报比较海报内部的字号、几何图形和非对称留白。",
+        "scope": "专题案例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "瑞士国家图书馆 · The International Style 1950–1970",
+        "url": "https://www.nb.admin.ch/en/the-international-style-1950-1970",
+        "note": "介绍国际主义的历史脉络和网格、无衬线体、摄影等主要手法。"
+      },
+      {
+        "title": "SITED · Swiss Web Design",
+        "url": "https://sited.ch/swiss-web-design",
+        "note": "讨论网格和排版知识如何迁移到网站，并收录苏黎世设计博物馆。"
+      }
+    ],
+    "visual": {
+      "bg": "#F5F2EB",
+      "surface": "#FFFDF8",
+      "ink": "#1A1B17",
+      "muted": "#55524D",
+      "accent": "#BC2B26",
+      "secondary": "#E1DDD0",
+      "motif": "在明确的列网格上对齐的无衬线标题、题注与红色几何形"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Archivo",
+        "weight": "700"
+      },
+      "body": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Archivo",
+        "weight": "400"
+      },
+      "rules": [
+        "标题、栏眉和图注遵循同一个左对齐网格，以字重和网格跨度建立非对称层级。",
+        "同级中英文以实际字面高度和基线校准。短英文栏眉可以用大写与适度疏排，中文正文沿用自然字距。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Archivo",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Archivo",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "flat-design",
+    "number": 3,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Flat Design / Flat 2.0",
+    "zh": "扁平化设计",
+    "summary": "以平面色块和简洁图形组织信息，留足控件的可点击线索。",
+    "aliases": [
+      "扁平 2.0",
+      "Flat 2.0",
+      "平面设计",
+      "纯色表面",
+      "几何图标"
+    ],
+    "intent": "扁平化减少材质与装饰，把识读建立在形状、对比和相邻关系上。Flat 2.0 在这个基础上用少量边界、层次和状态变化，让用户能分清内容与控件。",
+    "fit": [
+      "跨设备的任务型网页",
+      "公共服务与后台表单",
+      "以图标和色块组织的移动界面"
+    ],
+    "avoid": [
+      "只靠颜色微差区分按钮与静态文字的页面",
+      "需要通过物理隐喻教用户操作的模拟器"
+    ],
+    "guidelines": [
+      {
+        "title": "用角色定义色面",
+        "text": "将背景、内容区、主行动和状态色定义为不同语义令牌。列表尤应依靠对齐和行间距分组，再用低调细线补足。"
+      },
+      {
+        "title": "给主按钮实体轮廓",
+        "text": "在纯色底上使用高对比填充、短动词和适当内边距。次要动作可用描边，正文链接需有下划线或其他持久可辨线索。"
+      },
+      {
+        "title": "把深度给控件和层级",
+        "text": "只在下拉菜单、托盘等真正盖住内容的表面放轻阴影，或用很薄的底缘加强按钮可按下感。避免每一行都浮起。"
+      },
+      {
+        "title": "成套设计图标与状态",
+        "text": "统一线宽、尺寸和图形复杂度，为不熟悉的图标加文字。逐项检查默认、悬停、按下、焦点、禁用和错误，并在触屏验证默认状态已可辨认。"
+      },
+      {
+        "title": "检查对比与键盘",
+        "text": "按 WCAG AA 检查普通文字的 4.5:1，以及识别控件和状态所需视觉信息相邻色的 3:1 要求。焦点标记应跨色面清楚可辨。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "GOV.UK · Check your State Pension forecast",
+        "url": "https://www.gov.uk/check-state-pension",
+        "observe": "查找 Start now 按钮，比较主操作实心色块、正文下划线和浅底内容区。用 Tab 检查焦点。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "GOV.UK Design System · Button",
+        "url": "https://design-system.service.gov.uk/components/button/",
+        "observe": "比较 Default、Secondary、Warning 和 Start 按钮的可操作外形与底缘，让视觉层级与动作类别对应。",
+        "scope": "官方示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nielsen Norman Group · Flat Design and Flat 2.0",
+        "url": "https://www.nngroup.com/articles/flat-design/",
+        "note": "概述扁平化演变，重点分析按钮可点击性和交互线索。"
+      },
+      {
+        "title": "W3C WCAG · 非文字对比度",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "note": "给出控件、状态和有意义图形所需的非文字对比度依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#EAEFF4",
+      "surface": "#FFFFFF",
+      "ink": "#19212B",
+      "muted": "#425269",
+      "accent": "#1453C3",
+      "secondary": "#C8D8F1",
+      "motif": "高对比纯色块与简单几何图标组成的路线选择器"
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Atkinson Hyperlegible Next",
+        "weight": "700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Atkinson Hyperlegible Next",
+        "weight": "400"
+      },
+      "rules": [
+        "正文用常规字重，按钮和输入控件的文字标签用 500–600。在实色背景上逐状态核对对比度。",
+        "标题和主操作保持不同层级。图标旁保留动作词，用真实长标签检查窄屏换行与控件高度。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "MiSans",
+          "en": "Atkinson Hyperlegible Next",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Atkinson Hyperlegible Next",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "modern-saas",
+    "number": 4,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Modern SaaS / Product UI",
+    "zh": "现代产品界面",
+    "summary": "用稳定的工作区结构、语义令牌和成套状态支撑日常操作。",
+    "aliases": [
+      "SaaS 界面",
+      "工作台",
+      "侧栏导航",
+      "设计令牌",
+      "Product UI",
+      "dashboard"
+    ],
+    "intent": "帮助用户在长期、重复的工作中形成操作习惯。把对象、状态和主动作的规则固定下来，使用户进入新页面时能借用已掌握的导航、焦点和反馈方式。",
+    "fit": [
+      "项目管理、开发者平台和运营台",
+      "需要跨页面操作同一组对象的协作软件",
+      "有持续迭代和多主题需求的产品"
+    ],
+    "avoid": [
+      "视觉自身承载叙事的品牌活动首屏",
+      "尚未定义用户任务便直接套用通用工作台模板"
+    ],
+    "guidelines": [
+      {
+        "title": "固定工作区的基本结构",
+        "text": "区分高频全局导航、当前对象的上下文与页面主操作。让搜索、筛选和新建在同类页面落在可预测的位置，并保持鼠标与键盘入口一致。"
+      },
+      {
+        "title": "用语义令牌管理表面",
+        "text": "定义表面、分隔线、主次文字、强调、焦点和状态色，让组件引用角色。不同主题分别校验这些角色的对比度。"
+      },
+      {
+        "title": "为对象设计完整状态",
+        "text": "先做列表、详情、编辑和校验的核心组件，再为无数据、筛选无结果、加载、权限不足、错误恢复和成功分别定义内容与操作。"
+      },
+      {
+        "title": "根据使用频率安排密度",
+        "text": "让导航略退于正在处理的对象，高频操作可直接触达。需要比较的行使用稳定列，低频元数据在展开后显示。小屏保留可达导航和明确返回。"
+      },
+      {
+        "title": "保证同类交互一致",
+        "text": "统一按钮文案、表单标签、弹窗焦点回收与保存反馈。支持有意义的快捷键，同时用菜单、按钮和提示提供显式入口。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "GitHub · Visual Studio Code Issues",
+        "url": "https://github.com/microsoft/vscode/issues",
+        "observe": "对照仓库导航、查询框、筛选和 issue 列表的位置，再打开一条 issue 查看对象详情与状态。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "Linear 产品演示",
+        "url": "https://linear.app/",
+        "observe": "在页面的产品界面演示中查看侧栏、Issue 列表到详情的连续层级，并对照真实产品团队的改版说明。",
+        "scope": "官方展示"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Linear · A calmer interface for a product in motion",
+        "url": "https://linear.app/now/behind-the-latest-design-refresh",
+        "note": "产品团队解释如何调整界面密度、固定头部操作位置及把实践沉淀为设计系统。"
+      },
+      {
+        "title": "Atlassian Design System · Foundations",
+        "url": "https://atlassian.design/foundations",
+        "note": "提供产品设计系统所需的令牌、排版、网格和动效基础。"
+      }
+    ],
+    "visual": {
+      "bg": "#F1F2F7",
+      "surface": "#FFFFFF",
+      "ink": "#202037",
+      "muted": "#54546C",
+      "accent": "#5143AA",
+      "secondary": "#E5E0FE",
+      "motif": "带持久侧栏、细分隔线和可预测导航的项目工作台"
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Geist",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Geist",
+        "weight": "400–500"
+      },
+      "utility": {
+        "label": "代码、标识和技术日志",
+        "zh": "Sarasa Mono SC",
+        "en": "Geist Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "给标题、表单标签、正文和辅助说明固定层级。例如正文 14–16 px，标签 14 px / 500。",
+        "代码、ID 和日志采用等宽拉丁字符，金额和日期优先使用正文的等宽数字特性。长中文字段名可换行，表格中的单位保留在可见范围。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "MiSans",
+          "en": "Geist",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Geist",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "bento-grid",
+    "number": 5,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Bento Grid",
+    "zh": "便当盒布局",
+    "summary": "用同一网格上的大小模块，安排一眼可比较的功能或内容。",
+    "aliases": [
+      "Bento",
+      "便当网格",
+      "便当盒",
+      "不对称卡片",
+      "Layout Pattern",
+      "模块化布局"
+    ],
+    "intent": "把彼此可独立理解的内容放入同一网格，并用不同面积编码优先级。读者可以先看主块，再按兴趣浏览其余模块。整体的语言仍由排版、用色和内容策略决定。",
+    "fit": [
+      "功能速览、作品集和产品价值展示",
+      "概览中存在轻重差异的监控模块"
+    ],
+    "avoid": [
+      "必须严格按步骤阅读的流程",
+      "需要同尺寸行列来比较数据的列表"
+    ],
+    "guidelines": [
+      {
+        "title": "先确定阅读顺序",
+        "text": "将主卖点或关键数据放首位，用较大的跨列模块承担它。用同样尺寸呈现同等优先级的事项，每一块只回答一个问题。"
+      },
+      {
+        "title": "统一栏沟和边缘",
+        "text": "为模块定义少量尺寸组合与一致的栏沟。让大小卡共用边线和统一内部留白，细分用内容层级解决。"
+      },
+      {
+        "title": "按 DOM 顺序响应式重排",
+        "text": "宽屏让重点模块跨列，窄屏改为简洁的单列或双列。先按读屏和键盘顺序编写 DOM，谨慎使用 grid-auto-flow: dense，以免视觉位置与焦点顺序错开。"
+      },
+      {
+        "title": "安排不同类型的信息",
+        "text": "为短数据、文案和图片分别指定布局比例，控制裁切范围并预留长文本空间。图文混排时让模块承担相似的信息负荷。"
+      },
+      {
+        "title": "明确可交互范围",
+        "text": "纯展示模块保留普通标题，有单一目的的卡片可含一个清晰链接。若模块内有多个操作，分别标注和聚焦每个操作。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "MAD Architects · Featured Works",
+        "url": "https://i-mad.com/",
+        "observe": "查看首页 Featured Works，比较项目图怎样用不同长宽比占据网格，再缩窄视窗观察作品的先后关系。",
+        "scope": "局部运用"
+      },
+      {
+        "title": "OEM · New Drugstore",
+        "url": "https://oem.care/",
+        "observe": "观察首页如何把产品照片、不同尺寸的短文案与形状轮廓放在同一组不对称模块中。",
+        "scope": "典型案例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MDN · CSS Grid 自动放置",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Auto-placement",
+        "note": "帮助检查网格自动放置、跨列项目和 dense 布局的视觉顺序。"
+      },
+      {
+        "title": "W3C WCAG · 内容重排",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "提供窄视区和放大时仍能阅读操作的验收依据。"
+      },
+      {
+        "title": "Save Design · Bento Grid 案例目录",
+        "url": "https://save.design/elements/bento-grid",
+        "note": "收录 MAD 和 OEM 的实际网页区块，便于对照页面局部与模块关系。"
+      }
+    ],
+    "visual": {
+      "bg": "#F5EDE3",
+      "surface": "#FFFAF0",
+      "ink": "#302019",
+      "muted": "#654E43",
+      "accent": "#A92F18",
+      "secondary": "#EFD0AE",
+      "motif": "一个跨两行的主模块与四个信息模块沿统一栏沟排列"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "为主卡和其余卡片设两档标题字号，同类卡片共用字号、字重与内边距。大数字采用等宽数字，单位保持紧邻。",
+        "卡片缩成单列时允许标题随内容换行。中英文超出时优先缩短文案或增加高度，字号保留同级关系。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Space Grotesk",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "editorial",
+    "number": 6,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Editorial / Magazine Design",
+    "zh": "编辑式设计",
+    "summary": "借助刊头、主图、栏宽和字号组织读者的注意力与阅读节奏。",
+    "aliases": [
+      "杂志式设计",
+      "编辑排版",
+      "Magazine",
+      "刊头",
+      "长文",
+      "多栏",
+      "衬线"
+    ],
+    "intent": "把栏目策划和内容优先级转化成读者能看见的版面结构。首页可以自由编排主次，进入正文则让标题、题注和阅读宽度服务于理解。",
+    "fit": [
+      "出版物、专题与内容策展",
+      "研究报告和品牌叙事",
+      "经常更新的内容首页"
+    ],
+    "avoid": [
+      "短时间内必须完成的重复操作",
+      "用夸张起伏的排版打断参数比较"
+    ],
+    "guidelines": [
+      {
+        "title": "先设定编辑层级",
+        "text": "每页明确一篇主内容，给它最大的标题或主图面积。其余入口按专题和阅读价值分组，用副标题和元数据形成一致的次级节奏。"
+      },
+      {
+        "title": "建立可长读的正文",
+        "text": "英文正文可先以约 60–75 个字符长作为试排起点，按中文和其他文字系统的字形宽度与实际行高调整。用内容列和题注列承载不同阅读节奏。"
+      },
+      {
+        "title": "让图像参与讲述",
+        "text": "主图优先提供人物、地点或作品信息。保留题注、版权和替代文本，分别准备横竖裁切，让主题在窄屏也完整可辨。"
+      },
+      {
+        "title": "控制装饰比例",
+        "text": "粗分隔线、引言和栏目标记分别承担换段、强调和定位。引用段和章节标题保持语义，显示字体只用于短标题。"
+      },
+      {
+        "title": "让多栏自然收拢",
+        "text": "手机正文改为单列，关联图片和题注跟随当前段落。用长标题、不同语言和文本放大检查断行，确保目录或返回链接可以用键盘访问。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "The Public Domain Review",
+        "url": "https://publicdomainreview.org/",
+        "observe": "从首页主文、作者署名和分类观察头条层级，再打开一篇 Essays 看题注、正文和扩展阅读。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "The Guardian 国际版",
+        "url": "https://www.theguardian.com/international",
+        "observe": "观察首页头条、分栏小稿与专题区如何用字号、图片面积和分隔线表达编辑优先级。",
+        "scope": "典型案例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "U.S. Web Design System · Typography",
+        "url": "https://designsystem.digital.gov/components/typography/",
+        "note": "给出网页正文行长、行高、字阶与跨尺寸排版实践。"
+      },
+      {
+        "title": "W3C WCAG · 内容重排",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "核对多栏和长文在缩放、窄屏下的阅读顺序与可达性。"
+      }
+    ],
+    "visual": {
+      "bg": "#EFE9DF",
+      "surface": "#FFFDF7",
+      "ink": "#252018",
+      "muted": "#61554C",
+      "accent": "#953527",
+      "secondary": "#DDD1B5",
+      "motif": "以大号衬线刊头、规则线和主次图文栏构成的编辑版面"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Zhuque Fangsong",
+        "en": "Newsreader",
+        "weight": "600–700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "Noto Serif SC",
+        "en": "Newsreader",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "栏目名、日期与图注",
+        "zh": "Noto Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "rules": [
+        "衬线字负责文章标题和长文，英文启用光学尺寸自动匹配。英文正文可从每行 55–70 个字符起调，中文从约 26–36 字起调。",
+        "图注、署名和日期沿用同一套较小的无衬线层级。优先保留图注的意义和对比度，避免通过极薄字重降级。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Zhuque Fangsong",
+          "en": "Newsreader",
+          "weight": "500–600",
+          "zhWeight": "400"
+        },
+        "body": {
+          "zh": "Noto Serif SC",
+          "en": "Newsreader",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "data-dense",
+    "number": 7,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Data-Dense / Command Center",
+    "zh": "数据密集型界面",
+    "summary": "以表格、趋势与状态聚合高密度信息，支持快速比较和下钻。",
+    "aliases": [
+      "数据密集",
+      "命令中心",
+      "监控",
+      "数字仪表盘",
+      "Dashboard",
+      "数据表格",
+      "时序图"
+    ],
+    "intent": "让日常值守和高频决策能在一屏内完成辨认、比较和定位。把时间、单位和状态的规则做得足够稳定，用户就能把注意力留给异常和下一步行动。",
+    "fit": [
+      "实时监控、运行控制台和交易记录",
+      "有大量同类条目需要对比的运营工具",
+      "需要从聚合追溯到原始事件的分析界面"
+    ],
+    "avoid": [
+      "只有少量一次性信息的新手流程",
+      "数据来源与告警口径尚未统一的状态总览"
+    ],
+    "guidelines": [
+      {
+        "title": "把决策所需信息置顶",
+        "text": "先确定用户在哪些条件下会行动，在视区上方提供范围、告警与最近刷新时间。细节按筛选或行展开逐步触达。"
+      },
+      {
+        "title": "维持表格的比较坐标",
+        "text": "文本左对齐，数值按小数和单位清晰右对齐，采用 tabular-nums。列名写清单位，排序方向有可读名称，跨屏保留关键标识列。"
+      },
+      {
+        "title": "区分异常与数据缺失",
+        "text": "给正常、警告、严重、过期、缺失分别定义文字与视觉符号。零值、未采集、失败和暂不可用保留独立语义。"
+      },
+      {
+        "title": "保证图表具有可读口径",
+        "text": "统一时区、时间颗粒度和选定窗口。趋势使用方便对照的同一刻度，用图例、直接标注或线型减少对颜色的依赖，并提供摘要或可访问的表格视图。"
+      },
+      {
+        "title": "让高密度仍可操作",
+        "text": "整表缩放时保留可见表头与聚焦轮廓，紧凑版与舒适版都保持足够的目标范围。在窄屏优先保留决策关键列，对二维表格提供有反馈的区域内滚动。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "CoinGecko · 市场总览",
+        "url": "https://www.coingecko.com/",
+        "observe": "观察排名表的数值对齐、涨跌文字和每行的小型趋势图怎样支持快速横向扫描。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "Grafana Play",
+        "url": "https://play.grafana.org/dashboards",
+        "observe": "从公开目录开启一个有数据的示例面板，改动顶部时间范围，观察共享时间选择器与密集图表之间的关系。",
+        "scope": "官方示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IBM Carbon · Data table",
+        "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+        "note": "介绍数据表的密度、选择、排序、展开与批量操作。"
+      },
+      {
+        "title": "Grafana · Dashboards",
+        "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/",
+        "note": "介绍仪表盘中的面板、查询、变量和时间范围。"
+      }
+    ],
+    "visual": {
+      "bg": "#101823",
+      "surface": "#182432",
+      "ink": "#F1F5F9",
+      "muted": "#A8BBCD",
+      "accent": "#5FE6AD",
+      "secondary": "#314254",
+      "motif": "深色工作台中并排的四个指标、对齐的数值列及带符号的状态行"
+    },
+    "typography": {
+      "heading": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "数值、时间与流水号",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "表头与正文保持明确的字重差。常用数据列采用等宽数字并按同一精度右对齐，单位单独标注或跟随列标题。",
+        "日志区预留容易辨认的行距，并核对字体对 0/O、1/l/I 及负号、小数点的区分。状态同时保留文字。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "warm-minimalism",
+    "number": 8,
+    "kind": "ui",
+    "category": "functional",
+    "name": "Warm Minimalism / Rounded Minimalism",
+    "zh": "温暖圆润极简",
+    "summary": "用暖色、圆润几何与留白营造亲和感，保留清晰操作线索。",
+    "aliases": [
+      "暖极简",
+      "圆角极简",
+      "暖白",
+      "自然色",
+      "亲和",
+      "Soft Minimalism"
+    ],
+    "intent": "延续极简的信息层级，用暖色调、尺度适中的圆角和熟悉文案降低进入任务的心理门槛。用稳定的排版和可辨的交互状态保留日常使用的效率。",
+    "fit": [
+      "生活方式、健康和个人成长产品",
+      "新手引导和支持咨询",
+      "轻量个人协作与效率工具"
+    ],
+    "avoid": [
+      "需要表达紧急程度的高风险工作台大面积使用柔和状态色",
+      "同一页面所有边界都用胶囊外形"
+    ],
+    "guidelines": [
+      {
+        "title": "用暖中性色建立表面",
+        "text": "先选带少量黄红底色的背景、较浅卡面和墨色正文，再分配陶土、橄榄或焦糖等强调色。错误和成功仍保留准确的语义线索。"
+      },
+      {
+        "title": "用圆角表示组件尺度",
+        "text": "按输入框、卡片、重点插图区域建立三档圆角。容器间保留同向的边缘关系，胶囊形适合短标签和特别强调的操作。"
+      },
+      {
+        "title": "把亲和感放进内容",
+        "text": "短标题用圆润但字形清晰的字体，提供具体、平静的任务用语。使用少量主题相关插图，留足文字和主按钮的可见空间。"
+      },
+      {
+        "title": "维护高对比与清晰状态",
+        "text": "在暖白和浅粉色上测试正文、细边界和焦点。给选中、错误和保存反馈增加文字或图标，阴影只用于卡片与背景的轻微分层。"
+      },
+      {
+        "title": "按长期使用复核",
+        "text": "走完开启、编辑、失败和返回流程，再检查友好视觉在深色模式及窄屏下是否仍准确呈现状态。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Headspace · Meditation",
+        "url": "https://www.headspace.com/meditation",
+        "observe": "在冥想主题页观察圆润形象、醒目的标题和动作区域如何搭配，部分区块也采用更鲜明的品牌色。",
+        "scope": "局部运用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple Developer · Behind the Design: Headspace",
+        "url": "https://developer.apple.com/news/?id=fkfnhq8u",
+        "note": "采访 Headspace 团队，解释易亲近的语气、形状与插画背后的设计目标。"
+      },
+      {
+        "title": "W3C WCAG · 最低对比度",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "为暖色、粉彩和圆润细字下的正文可读性提供测试基准。"
+      }
+    ],
+    "visual": {
+      "bg": "#F6EBE0",
+      "surface": "#FFF9F0",
+      "ink": "#31291F",
+      "muted": "#695747",
+      "accent": "#874536",
+      "secondary": "#EAD1B5",
+      "motif": "暖白底、陶土色主动作和不同大小的圆润模块"
+    },
+    "typography": {
+      "heading": {
+        "zh": "ChillRoundM",
+        "en": "Manrope",
+        "weight": "600–700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400"
+      },
+      "rules": [
+        "用圆润的标题和自然字距建立亲和感，中文正文保留清晰笔画。标题、提示和常规正文各用一套稳定字重。",
+        "正文行高取 1.55–1.7。暖色纸面上的说明用对比清楚的深色，避免淡色加细字重同时降低可读性。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "ChillRoundM",
+          "en": "Manrope",
+          "weight": "600–700",
+          "zhWeight": "400"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "glassmorphism",
+    "number": 9,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Glassmorphism",
+    "zh": "玻璃拟态",
+    "summary": "以半透明、背景模糊和边缘高光提示浮层及底层上下文。",
+    "aliases": [
+      "磨砂玻璃",
+      "毛玻璃",
+      "Frosted Glass",
+      "Acrylic",
+      "背景模糊",
+      "半透明"
+    ],
+    "intent": "隔出一个容易辨认的操作层，同时透出下一层的颜色和布局，帮助用户保持上下文。常见用途是浮动导航、短菜单或覆盖面板。",
+    "fit": [
+      "需要看见底层位置的短时菜单、浮动工具栏",
+      "有稳定背景的媒体页面",
+      "需要独立前景的空间界面"
+    ],
+    "avoid": [
+      "正文要覆盖随机照片或视频的长篇页面",
+      "已经叠加多层阴影、模糊和动画的操作台"
+    ],
+    "guidelines": [
+      {
+        "title": "把玻璃留给浮层",
+        "text": "选择有明确层级职责的一个表面使用玻璃，底层内容保持实色或可预测的渐变。正文、表格和多层弹窗优先保有不透明底。"
+      },
+      {
+        "title": "从浅色遮罩建立边界",
+        "text": "组合有色半透明底、背景模糊和轻边线。先在实际素材上调节不透明度，再决定模糊半径，保留足够的背景轮廓作为上下文。"
+      },
+      {
+        "title": "在最难背景上测对比",
+        "text": "让浮层经过明部、暗部和高纹理区域，测正文、控件边界和焦点。可以增加局部遮罩，或为明暗主题分别定义透明度。"
+      },
+      {
+        "title": "设置实色降级",
+        "text": "默认提供可读的不透明表面，再用 @supports 增强支持 backdrop-filter 的环境。在可检测的降低透明度偏好下回退实色，同时覆盖强制颜色模式。"
+      },
+      {
+        "title": "用实际设备验证合成开销",
+        "text": "控制浮层面积和同时存在的背景滤镜数量，检查低端手机滚动。把持续变化的背景留在小范围，并保证动画终止后界面仍清晰。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "SquarePlanet · Glassmorphism Generator",
+        "url": "https://hype4.academy/tools/glassmorphism-generator",
+        "observe": "调节 Blur、Transparency 与 Outline，观察实色、玻璃效果和文本清晰度之间的差异。",
+        "scope": "可交互示范"
+      },
+      {
+        "title": "OEM · New Drugstore",
+        "url": "https://oem.care/",
+        "observe": "查看首页不等大的内容模块，寻找落在产品照片前方的半透明卡片。比较有玻璃感的浮层与清晰的实色区域。",
+        "scope": "局部运用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Fluent 2 · Material",
+        "url": "https://fluent2.microsoft.design/material/",
+        "note": "将 Acrylic 磨砂材质用于短时弹出菜单等表面，说明不同材质的职责。"
+      },
+      {
+        "title": "MDN · backdrop-filter",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+        "note": "说明透明度前提、实现方式、背景根节点与兼容性。"
+      },
+      {
+        "title": "Save Design · OEM 首页局部",
+        "url": "https://save.design/element/1dba0ee4-8ae2-4475-9f19-7b9690a07d3b",
+        "note": "保存 OEM 主页区块画面，定位玻璃卡片在不对称布局里的位置。"
+      }
+    ],
+    "visual": {
+      "bg": "#BBC9F5",
+      "surface": "#EEF2FF",
+      "ink": "#18213D",
+      "muted": "#3E4C6A",
+      "accent": "#5940B8",
+      "secondary": "#E7B8E7",
+      "motif": "覆盖蓝紫色图形背景的半透明磨砂浮层，具有清晰边框"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400–500"
+      },
+      "rules": [
+        "玻璃层内的标题和关键控件标签优先取 600 或 500。避免细字和透明字，优先给文本提供稳定的颜色和材质底。",
+        "在明暗和高纹理背景上分别核对最差帧，必要时切成实色承载面。浮层过窄时让中英文名称完整换行。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Space Grotesk",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "liquid-glass",
+    "number": 10,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Liquid Glass",
+    "zh": "液态玻璃",
+    "summary": "以折射、高光和随背景变化的材质突出浮动控制层。",
+    "aliases": [
+      "苹果液态玻璃",
+      "折射",
+      "高光",
+      "adaptive glass",
+      "iOS 26",
+      "SwiftUI"
+    ],
+    "intent": "Apple 以动态玻璃材质把导航和控制层从内容上浮起，并让材质随光照、背景及交互条件改变。理解它可以从边缘折射、连贯形变和清晰的前景层级三个部分入手。",
+    "fit": [
+      "采用系统原生材质的 Apple 平台应用",
+      "有清晰降级方案的网页控制层演示",
+      "需要短时间使用的媒体控制或浮动导航"
+    ],
+    "avoid": [
+      "在任意浏览器都必须一致渲染的任务核心内容",
+      "内容密度高且背景持续变化的表格区域"
+    ],
+    "guidelines": [
+      {
+        "title": "明确内容与控制层",
+        "text": "把内容留在连续、可阅读的平面，将 Liquid Glass 保留给盖住内容的导航和控制。按钮的语义、图标和焦点由结构提供。"
+      },
+      {
+        "title": "优先采用系统材质",
+        "text": "Apple 平台先使用系统导航、工具栏和标准控件。在需要自定义玻璃组合时使用平台提供的玻璃能力，以得到适应背景和无障碍设置的行为。"
+      },
+      {
+        "title": "在网页分别实现景深和折射",
+        "text": "先做半透明遮罩和高光边缘，必要时加 SVG 位移或 WebGL 实验来近似曲面折射。网页仿制先测试各目标浏览器，提供可阅读的磨砂或实色回退。"
+      },
+      {
+        "title": "验证极端亮度与降级设置",
+        "text": "覆盖高亮、暗色、快速运动和多色背景，检查文字对比度、可点击指示与焦点。降低透明度、减少动态效果和强制颜色模式各自用等效控件呈现。"
+      },
+      {
+        "title": "让变形对应操作",
+        "text": "只在控件出现、合并或响应触控时轻微改变形状。正文和标签保持稳定，避免常态晃动或折射使文字难以定位。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "kube.io · Liquid Glass in the Browser",
+        "url": "https://kube.io/blog/liquid-glass-css-svg/",
+        "observe": "拉动文中的折射参数，或用 Chrome 查看页面末尾的合成效果。作者明确说明这是网页上的材质近似。",
+        "scope": "可交互示范"
+      },
+      {
+        "title": "liquid-glass-js Demo",
+        "url": "https://liquid-glass-js.vercel.app/",
+        "observe": "观察不同背景上的玻璃组件，比较边缘折射与高光怎样把控件和背后的图案分开。",
+        "scope": "组件示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple Design · Meet Liquid Glass",
+        "url": "https://developer.apple.com/videos/play/wwdc2025/219/",
+        "note": "Apple 原始发布与讲解，包含材质形变、背景适应和使用位置。"
+      },
+      {
+        "title": "Apple Human Interface Guidelines · Materials",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+        "note": "Apple 平台对系统材质、可读性和自定义表面的指导。"
+      }
+    ],
+    "visual": {
+      "bg": "#B5D5F4",
+      "surface": "#EEF8FF",
+      "ink": "#142B40",
+      "muted": "#34516A",
+      "accent": "#155DB1",
+      "secondary": "#E6BCF4",
+      "motif": "蓝色图形上悬浮的通透胶囊工具栏，沿弧面组织暗部与高光"
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400–500"
+      },
+      "rules": [
+        "原生 Apple 应用采用平台系统字体与动态字号。跨平台网页可用这组替代字体，按钮和短导航标签优先用 500。",
+        "保持文字位置和字重稳定，将折射、拉伸与高光控制在材质层。按放大字号和降低透明度后的状态核对导航标签。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "neumorphism",
+    "number": 11,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Neumorphism / Soft UI",
+    "zh": "新拟态",
+    "summary": "让组件仿佛从同色底面凸起或凹入，以微弱光影表达触感。",
+    "aliases": [
+      "Soft UI",
+      "新形态主义",
+      "内阴影",
+      "凸起",
+      "凹陷",
+      "双向阴影"
+    ],
+    "intent": "用同色表面、明暗成对的阴影和一致的光向形成压印感。局部用于拨键、旋钮或仪表时可以表达操作反馈，控件的形状、名称与状态同时需要足够明确。",
+    "fit": [
+      "小范围触感控件、音量面板",
+      "有少量大操作的概念仪表盘",
+      "能独立保持高可读性的装饰组件"
+    ],
+    "avoid": [
+      "必须一眼比较很多控件状态的密集表单",
+      "纯靠微弱凸凹来提示操作或选中"
+    ],
+    "guidelines": [
+      {
+        "title": "统一光源与高度",
+        "text": "背景和控件以相近色调起步。确定一个光向，每档高度成对设置亮侧与暗侧的外阴影。按下凹陷用相同光向的内阴影。"
+      },
+      {
+        "title": "额外编码交互状态",
+        "text": "在凸起和凹入之外，以可见边界、图标、选中标记或文案补充状态。开关给出当前值并关联标签，按钮记得做持久清晰的焦点环。"
+      },
+      {
+        "title": "单独核对颜色边界",
+        "text": "在文字、图标和识别组件必需的边界上测 WCAG 对比。模拟无阴影或强制颜色显示，确保控件仍可辨认、可操作。"
+      },
+      {
+        "title": "控制应用范围",
+        "text": "先选一个音量旋钮、短开关或状态牌验证触感。输入、长文、危险操作用稳定的边界和表面，复杂焦点与禁用状态分开处理。"
+      },
+      {
+        "title": "给高清和暗色各一套配方",
+        "text": "用 CSS 自定义属性维护阴影颜色、模糊和位移。检查视网膜级屏幕、低亮度设备与暗色主题，逐个测试凸起与凹陷。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Neumorphism.io",
+        "url": "https://neumorphism.io/",
+        "observe": "切换 Flat、Concave、Convex 与 Pressed 形状，调节光照距离和模糊，观察外阴影与内阴影的交替。",
+        "scope": "可交互示范"
+      },
+      {
+        "title": "Creative Tim · Soft UI Dashboard",
+        "url": "https://demos.creative-tim.com/soft-ui-dashboard/pages/dashboard.html",
+        "observe": "对照浅底统计模块和带软阴影的图标底板。它是 Soft UI 与常规后台组件结合的公开模板。",
+        "scope": "局部运用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Josh W. Comeau · Designing Beautiful Shadows in CSS",
+        "url": "https://www.joshwcomeau.com/css/designing-shadows/",
+        "note": "深入解释光源一致性、表面高度与 CSS 阴影分层，可用于实现凸起效果。"
+      },
+      {
+        "title": "W3C WCAG · 非文字对比度",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "note": "用于检查软阴影之外，控件轮廓和状态是否仍然可辨识。"
+      }
+    ],
+    "visual": {
+      "bg": "#E3E9EF",
+      "surface": "#E3E9EF",
+      "ink": "#253E50",
+      "muted": "#42596B",
+      "accent": "#145F75",
+      "secondary": "#F6FAFE",
+      "motif": "同色背景上由一亮一暗两道阴影形成的凸起与凹陷按钮"
+    },
+    "typography": {
+      "heading": {
+        "zh": "ChillRoundM",
+        "en": "Manrope",
+        "weight": "600–700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Atkinson Hyperlegible Next",
+        "weight": "400–500"
+      },
+      "rules": [
+        "凸起和压入控件沿用同一套文字规格。主要控件标签用 500，按下或选中同时给出可读的状态提示。",
+        "文字保持实色并与面板色核对对比度。短标签按实际内容居中，中文长标签用更宽控件或稳定换行。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "ChillRoundM",
+          "en": "Manrope",
+          "weight": "600",
+          "zhWeight": "400"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Manrope",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "claymorphism",
+    "number": 12,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Claymorphism",
+    "zh": "黏土拟态",
+    "summary": "用厚实圆角、内高光与柔软投影塑造充气黏土般的体积。",
+    "aliases": [
+      "粘土拟态",
+      "黏土风格",
+      "充气造型",
+      "软 3D",
+      "Puffy UI",
+      "玩具感"
+    ],
+    "intent": "借助玩具般的体积和色彩传递轻松、可尝试的体验。形状带来自成一体的立体感，适合开场插图、头像、成就或少量重点卡片。",
+    "fit": [
+      "教育、游戏化引导和轻量消费产品",
+      "插画、吉祥物、头像和成就反馈",
+      "为重点操作提供局部体积感"
+    ],
+    "avoid": [
+      "表格、密集导航和警告消息全面立体化",
+      "连续使用多块高饱和圆面抢夺阅读注意力"
+    ],
+    "guidelines": [
+      {
+        "title": "从厚实的单个轮廓开始",
+        "text": "先用饱满的圆角和简明几何定义角色或模块。避免挤扁、圆角相互碰撞或让三维轮廓遮住信息。"
+      },
+      {
+        "title": "把立体感拆成三层",
+        "text": "以浅侧内高光、深侧内阴影和轻柔外投影构成体积。多个对象共享光向，并让投影与对象到背景的距离一致。"
+      },
+      {
+        "title": "保有清楚的文字贴面",
+        "text": "让文字停在颜色平稳的正面，避免跨在高光与深色渐变上。大小和对比度分别检查图标、短标签和正文。"
+      },
+      {
+        "title": "用平面组件支撑密集任务",
+        "text": "让互动模块拥有可识别的标签、焦点和按下反馈。背景装饰图可忽略，链接和按钮保持可访问名称与明确的操作区域。"
+      },
+      {
+        "title": "按环境控制素材负担",
+        "text": "简单几何用 CSS 画圆角和阴影，复杂造型可用体积受控的图像。避免高开销的实时阴影变化，减少动态效果时保留清楚的完成反馈。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Made Good Designs · Claymorphism Generator",
+        "url": "https://madegooddesigns.com/tools/claymorphism-generator/",
+        "observe": "分别变动圆角、外投影和内侧明暗，检查卡面怎样从扁平色块变为充气感厚面。",
+        "scope": "可交互示范"
+      },
+      {
+        "title": "Remember Style · Claymorphism",
+        "url": "https://dev.remember.style/claymorphism",
+        "observe": "在开场和示范区观察圆块、卡面与按钮如何共享内高光和松软投影。",
+        "scope": "样式示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adrian Bece · Claymorphism: Will It Stick Around?",
+        "url": "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/",
+        "note": "介绍黏土拟态的视觉语汇、CSS 实现、作用范围与无障碍考量。"
+      },
+      {
+        "title": "W3C WCAG · 最低对比度",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "用于评估粉彩或阴影表面上的标签和文字。"
+      }
+    ],
+    "visual": {
+      "bg": "#F6E7F5",
+      "surface": "#FFE2D9",
+      "ink": "#402942",
+      "muted": "#68475E",
+      "accent": "#8A348D",
+      "secondary": "#E4C3F6",
+      "motif": "粉彩圆块带有内侧高光和柔软落影，呈现圆润的黏土体积"
+    },
+    "typography": {
+      "heading": {
+        "zh": "ChillRoundF",
+        "en": "Fraunces",
+        "weight": "700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400–500"
+      },
+      "rules": [
+        "厚实或柔和轮廓的标题只放在开场和成就等重点区域，正文、按钮与状态保持熟悉的无衬线字形。",
+        "标题走清楚的语义换行，英文短标题可用自然疏密，中文不要人工拉宽。文字优先放在单一平整色面上。"
+      ],
+      "landing": {
+        "hero": {
+          "zh": "ChillRoundF",
+          "en": "Fraunces",
+          "weight": "700",
+          "zhWeight": "400"
+        },
+        "heading": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "skeuomorphism",
+    "number": 13,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Skeuomorphism / Tactile UI",
+    "zh": "拟物化",
+    "summary": "借用实体物件的形状与操作逻辑，让数字控件更容易理解。",
+    "aliases": [
+      "拟物设计",
+      "触感界面",
+      "物理隐喻",
+      "旋钮",
+      "仪表",
+      "Skeuomorph"
+    ],
+    "intent": "让用户借用对真实工具的经验理解数字操作。通过旋钮、推杆、键盘或仪表的形状和行为预告结果，让操作与反馈相互呼应。",
+    "fit": [
+      "合成器、鼓机、音频工具和专业仪器",
+      "数字模拟器和硬件控制伴侣",
+      "物理操控方式能降低学习成本的教学"
+    ],
+    "avoid": [
+      "实体隐喻对目标人群陌生的任务",
+      "必须快速完成而模拟动作反而变慢的流程"
+    ],
+    "guidelines": [
+      {
+        "title": "选择已有认知的控件",
+        "text": "写清物理输入与数字结果的对应关系，让推杆沿数值方向走，旋钮拥有刻度和值。跨人群验证用户能否在交互前预测效果。"
+      },
+      {
+        "title": "先保证控件行为",
+        "text": "按键、开关和旋钮分别用适合的原生语义或可访问模式。给连续控制配可见当前值、标准键盘增减和必要的数字输入。"
+      },
+      {
+        "title": "统一材质与光照",
+        "text": "金属反光、面板压纹和塑料按钮沿同一光向分层。纹理留在大面与轮廓，读数和标签用稳定的高对比平面。"
+      },
+      {
+        "title": "用触感和状态相互解释",
+        "text": "按下、启动、暂停和达到极值时，提供能直接观察的状态。声音反馈让用户主动启用，并配合视觉提示支持静音操作。"
+      },
+      {
+        "title": "给触屏充分余量",
+        "text": "给小旋钮和仪表控件保留足够的触控区域。在小屏减少并排控件，并提供轻松撤销或恢复初始值的入口。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "OneMotion · Drum Machine",
+        "url": "https://www.onemotion.com/drum-machine/",
+        "observe": "从 Play 和节奏按钮进入，比较步进节拍网格、声音控件与传统鼓机的操作隐喻。",
+        "scope": "典型案例"
+      },
+      {
+        "title": "Ableton · Learning Synths Playground",
+        "url": "https://learningsynths.ableton.com/en/playground",
+        "observe": "用在线合成器比较混音、振荡器和滤波控制与实体合成器的功能映射。页面依赖 JavaScript 播放声音。",
+        "scope": "局部运用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nielsen Norman Group · Skeuomorphism",
+        "url": "https://www.nngroup.com/articles/skeuomorphism/",
+        "note": "区分外观模仿和已有认知如何帮助用户理解数字交互。"
+      },
+      {
+        "title": "W3C ARIA APG · Slider Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+        "note": "连续数值控件的语义、可访问名称、值和键盘交互规范。"
+      }
+    ],
+    "visual": {
+      "bg": "#242B2C",
+      "surface": "#303939",
+      "ink": "#FAF3DF",
+      "muted": "#C6CBBD",
+      "accent": "#F4BB64",
+      "secondary": "#5A655C",
+      "motif": "包含金属旋钮、按键和分段读数窗的音频面板"
+    },
+    "typography": {
+      "heading": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "仪表刻度、读数与面板编号",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "把等宽读数和刻度限定在仪表区域。按基线和小数点对齐数值，并使用可辨认符号表达方向、极性和量纲。",
+        "在纹理强的面板上给控件名称独立底色或实色文本，刻度和单位以可辨性优先。主说明与帮助文档使用常规正文。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "paper-e-ink",
+    "number": 14,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Paper / E-Ink / Analog UI",
+    "zh": "纸张与模拟质感",
+    "summary": "用哑光纸色、安静的图文层次和微弱颗粒营造纸面阅读感。",
+    "aliases": [
+      "纸张 UI",
+      "E Ink",
+      "电子墨水",
+      "纸感",
+      "拟纸",
+      "颗粒",
+      "Analog"
+    ],
+    "intent": "让读者将注意力留给文字、批注和阅读进度。纸页色调、页边距和题注提供熟悉的出版物线索，电子墨水设备可以进一步采用高对比、静态优先的布局。",
+    "fit": [
+      "笔记、阅读器、选读书目和档案",
+      "长期书写与批注",
+      "适配电子墨水、灰阶显示和打印的内容"
+    ],
+    "avoid": [
+      "颜色承担唯一状态识别的可视化",
+      "需要全屏高帧率拖动或动态刷新频繁的设备"
+    ],
+    "guidelines": [
+      {
+        "title": "单独校准纸底和墨色",
+        "text": "暖白或浅灰为大面，墨色为正文，辅色只用于标签或精选链接。底纹只放在低频装饰区域，不透明度以看不清颗粒也能辨读为起点。"
+      },
+      {
+        "title": "把纸面逻辑放进排版",
+        "text": "约束正文列宽，保留页边距与舒适行距，使用适合目标语言的文字。题注、脚注和批注靠近来源，在窄屏时顺随正文。"
+      },
+      {
+        "title": "兼顾刻度与灰阶",
+        "text": "用文字、划线、方块和图标呈现标记及批注层级。实际在灰阶设备和打印样张上检查细线粗细、浅色表格和焦点对比。"
+      },
+      {
+        "title": "为静态显示设计节奏",
+        "text": "需要兼顾电子墨水时，优先设计分页、短距离更新和无持续动画的反馈。网页保留搜索、键盘选择和深链接等数字化优势。"
+      },
+      {
+        "title": "准备去纹理版本",
+        "text": "纹理作为可移除的背景，并支持打印、简化对比和静态设备视图。若资源负担过大，用实色和规则线表达纸面即可。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Papyr.is",
+        "url": "https://www.papyr.is/",
+        "observe": "打开商品与 About，观察站点的纸质配色和电子墨水产品图，再比较 PDF 的大页边距、粗细清楚的线和高对比文字。",
+        "scope": "专题案例"
+      },
+      {
+        "title": "Human Scribble · Design Aesthetic Showcase",
+        "url": "https://chrislemke.github.io/website_designs/examples/Human_Scribble.html",
+        "observe": "在公开演示中观察纸张背景、手写批注和正文字体如何分开，使手工痕迹集中在少量区域。",
+        "scope": "样式示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Papyr.is · About",
+        "url": "https://www.papyr.is/about",
+        "note": "电子墨水内容作者说明如何用页边距、字色和线条改善可读性。"
+      },
+      {
+        "title": "U.S. Web Design System · Typography",
+        "url": "https://designsystem.digital.gov/components/typography/",
+        "note": "为迁移纸面阅读逻辑提供网页字体、列宽和行高基础。"
+      }
+    ],
+    "visual": {
+      "bg": "#E9DFC9",
+      "surface": "#FBF5E7",
+      "ink": "#322A20",
+      "muted": "#67594B",
+      "accent": "#754430",
+      "secondary": "#DCC8A5",
+      "motif": "暖色题页上的衬线刊头、细分隔线与线刻效果插画"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Zhuque Fangsong",
+        "en": "Source Serif 4",
+        "weight": "600–700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "Noto Serif SC",
+        "en": "Source Serif 4",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "手写感页边短注",
+        "zh": "LXGW WenKai GB",
+        "en": "Source Serif 4",
+        "weight": "400"
+      },
+      "rules": [
+        "以屏幕阅读设正文行高和栏宽，中文行高从 1.7 起，英文从 1.6 起。电子墨水或低对比纸面可将正文提高到 500。",
+        "朱雀仿宋用于书名与章节标题，长文沿用思源宋体，霞鹜文楷 GB 承载短批注。用实际设备检查细画、小号脚注与标点。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Zhuque Fangsong",
+          "en": "Source Serif 4",
+          "weight": "600",
+          "zhWeight": "400"
+        },
+        "body": {
+          "zh": "Noto Serif SC",
+          "en": "Source Serif 4",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "spatial-ui",
+    "number": 15,
+    "kind": "ui",
+    "category": "surface",
+    "name": "Spatial / Layered UI",
+    "zh": "空间层次设计",
+    "summary": "用深度、遮挡和前景控制层表达空间关系，让用户保持位置感。",
+    "aliases": [
+      "空间界面",
+      "分层界面",
+      "Z 轴",
+      "深度",
+      "浮层",
+      "spatial computing",
+      "3D 界面"
+    ],
+    "intent": "把上下文、当前任务和临时控件放在能被分辨的深度层。三维场景、浮动面板和相机移动的职责是解释对象之间的关系、提示导航位置和传达焦点。",
+    "fit": [
+      "地图、产品可视化和空间计算",
+      "需要保持位置感的复杂工作台",
+      "对象存在真实空间关系的探索体验"
+    ],
+    "avoid": [
+      "借大幅视差掩盖信息层级模糊的页面",
+      "只需完成短表单却需要加载三维场景的任务"
+    ],
+    "guidelines": [
+      {
+        "title": "为每一层写明职责",
+        "text": "先区分场景背景、互动对象、上下文面板、全局导航和模态覆盖。保持同级表面的尺寸、阴影、遮挡和点击优先级一致。"
+      },
+      {
+        "title": "让内容稳定可读",
+        "text": "把阅读用文本放在稳定、近似正对视线的平面。焦点变化可用少量边框、深度或尺寸辅助，避免用透视变形表达长文。"
+      },
+      {
+        "title": "控制视点变化",
+        "text": "相机移动应跟随显式选择且能回到初始视点。给缩放、旋转和平移配键盘和按钮入口，让空间导航无需精准拖动即可完成。"
+      },
+      {
+        "title": "把视觉叠层接回焦点顺序",
+        "text": "模态打开后正确切换焦点，关闭后回到触发入口。叠层遮住底层控件时，键盘也应到达当前可操作层，给 3D 场景提供文本或列表替代。"
+      },
+      {
+        "title": "按设备提供静态退路",
+        "text": "低性能环境保留必要布局与二维视图，限制同时绘制的阴影和模糊。系统偏好减弱动态时取消视差和摄像机飞行，并保持同一操作结果。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Google Earth · Web",
+        "url": "https://earth.google.com/web/",
+        "observe": "进入场景后观察地球、地点标记、地点详情和导航按钮各处于哪一层。缩放时关注哪些控件留在同一屏幕坐标。",
+        "scope": "典型案例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple Design · Principles of spatial design",
+        "url": "https://developer.apple.com/videos/play/wwdc2023/10072/",
+        "note": "Apple 设计团队说明如何用深度、缩放、沉浸和视野位置组织交互。"
+      },
+      {
+        "title": "W3C WCAG · 交互触发的动画",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        "note": "用于决定相机运动、视差和缩放动画如何提供减弱或关闭选项。"
+      }
+    ],
+    "visual": {
+      "bg": "#121D2B",
+      "surface": "#1F3044",
+      "ink": "#F1F6FD",
+      "muted": "#B7CBDA",
+      "accent": "#7CE0DE",
+      "secondary": "#334A67",
+      "motif": "独立面板与错开叠放的空间对象在不同深度呈现"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "utility": {
+        "label": "坐标、对象编号与轴刻度",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "导航和面板文字保持稳定的屏幕字号，只有对象注释随场景定位。需要随深度变化时，为它设清晰的最小视觉尺寸。",
+        "坐标、比例和对象编号使用固定精度和等宽数字。重要标签在旋转、缩放和遮挡前后始终保留可读位置。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Space Grotesk",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "brutalism",
+    "number": 16,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Brutalism",
+    "zh": "粗野主义",
+    "summary": "用显露的网页结构、直接排版和强烈对比传达原始感。",
+    "aliases": [
+      "Web Brutalism",
+      "Raw Web",
+      "原始网页",
+      "高反差",
+      "反装饰",
+      "不对称"
+    ],
+    "intent": "把网页的骨架变成表达本身。原生链接、紧贴内容的排版、锋利的分隔与直接的图像处理，使读者先感知内容和作者立场，也让页面看起来像一件未经修饰的媒介。",
+    "fit": [
+      "独立出版、艺术档案、展演节目单",
+      "创作者作品集、实验性品牌页面"
+    ],
+    "avoid": [
+      "需要统一预期和低学习成本的长流程服务",
+      "以破坏导航和文字可读性制造冲突感"
+    ],
+    "guidelines": [
+      {
+        "title": "让信息结构可见",
+        "text": "用真实标题、列表、表格和带下划线的链接建立骨架。先在关闭样式时检查阅读及 Tab 顺序，再加粗分隔、紧缩间距或引入不对称外边距。"
+      },
+      {
+        "title": "主标题负责冲击",
+        "text": "允许一处超大标题、字重断差或刻意偏移。正文保留舒适行距，操作标签保持常规字形。窄屏将偏移构图收回单列，允许标题换行。"
+      },
+      {
+        "title": "把原始感集中到一处",
+        "text": "从高对比黑白或早期网页链接色起步，把反差放在标题、图像或边框中的一个主机制。正文、日期、导航使用稳定样式。"
+      },
+      {
+        "title": "用语义保护高反差界面",
+        "text": "链接保留下划线，键盘焦点清晰可见。刻意拉伸、错切、反色等处理施加在装饰层，使用语义 HTML 保持屏幕阅读器、放大和打印可用。"
+      },
+      {
+        "title": "验收真实路径",
+        "text": "让测试者在移动端直接找到日期、地点或联系入口。若需要解释排列规则才能走完，减少断裂点并让关键入口回到惯常位置。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Berghain · 节目表",
+        "url": "https://www.berghain.berlin/en/",
+        "observe": "从节目列表进入活动详情，观察面向检索的日期、场地名和活动名如何形成强烈而直接的层级。",
+        "scope": "粗野表达"
+      },
+      {
+        "title": "Brutalist Websites · 站点档案",
+        "url": "https://brutalistwebsites.com/",
+        "observe": "查看首页档案的直白标题、接连排列的预览和克制的框架，感受目录本身如何贯彻原始网页感。",
+        "scope": "策展网站"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nielsen Norman Group · Brutalism and Antidesign",
+        "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
+        "note": "追溯网页粗野主义并区分功能优先的表达与故意给操作制造阻力的做法。"
+      },
+      {
+        "title": "W3C · Focus Visible",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "note": "为弱化传统控件修饰时的键盘焦点提供验收依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#F3F2EC",
+      "surface": "#FFFFFF",
+      "ink": "#171714",
+      "muted": "#4C4B44",
+      "accent": "#2525B3",
+      "secondary": "#DCD8CA",
+      "motif": "演出索引以超大紧排标题、粗分隔线和下划线链接呈现"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Archivo",
+        "weight": "800–900"
+      },
+      "body": {
+        "zh": "Glow Sans SC Normal",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "rules": [
+        "用一处超大标题和明显字重断差定调。标题字号以最窄容器能自然折行为准，中英共用左对齐轴与层级。",
+        "保留正文链接下划线和可辨焦点。行动标签使用常规字宽，整行全大写只用于短英文标题。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Archivo",
+          "weight": "800–900"
+        },
+        "body": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Archivo",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "neo-brutalism",
+    "number": 17,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Neo-Brutalism",
+    "zh": "新粗野主义",
+    "summary": "把粗描边、硬偏移阴影和高饱和色放进清晰可用的产品结构。",
+    "aliases": [
+      "Neobrutalism",
+      "Neubrutalism",
+      "Hard Shadow",
+      "粗黑边",
+      "硬阴影",
+      "高饱和色块"
+    ],
+    "intent": "让界面像能被拿起和按下的印刷品。硬边框和偏移阴影一眼交代元素边界和动作层级，色块则给创作者工具或年轻品牌以清晰、轻松的性格。",
+    "fit": [
+      "创作者产品、独立工具、活动站",
+      "需要鲜明品牌记忆点的注册和发布页"
+    ],
+    "avoid": [
+      "在高密度工作台的每个单元格叠加硬阴影",
+      "主要任务需要安静且严格的视觉编码时使用全彩边框"
+    ],
+    "guidelines": [
+      {
+        "title": "在基础网格上加硬边",
+        "text": "先建统一对齐和间距，再试主控件 2–3 px 深色描边、4–6 px 零模糊偏移阴影。在密集区逐级减为描边或分隔线。"
+      },
+      {
+        "title": "用饱和色区分主次",
+        "text": "设一到两个品牌色暖冷交替，主按钮用稳定填充，支持文本用深色。错误、成功等语义色另行设定并同时提供文字或图标。"
+      },
+      {
+        "title": "落实按压反馈",
+        "text": "按下时将控件朝阴影方向移近并缩短阴影，焦点额外画环。对触屏同样提供按下反馈，用固定布局盒保留命中区。"
+      },
+      {
+        "title": "用字重聚焦而非堆满",
+        "text": "大字号、高字重用于标题、价格或第一操作。表单说明与正文使用常规字重，窄屏允许多行标签以及足够大的可点击区域。"
+      },
+      {
+        "title": "留出阴影和焦点空间",
+        "text": "在网格的行列间距里计入最大阴影偏移。验证卡片边缘、弹窗裁切和可滚动列表不会剪掉焦点。减少动效模式下以边框、阴影改变完成反馈。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Gumroad · 创作者首页",
+        "url": "https://gumroad.com/",
+        "observe": "对比首页开场、卖家流程和客户故事，用分区色块、深色边界和大标题理解商业页面里的新粗野表达。",
+        "scope": "品牌案例"
+      },
+      {
+        "title": "Neobrutalism Components · 组件站",
+        "url": "https://www.neobrutalism.dev/",
+        "observe": "切换色盘并查看按钮和卡片示例，比较线宽、硬阴影和交互态如何形成可复用的组件规则。",
+        "scope": "组件示范"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Stylogeny · Neo-Brutalism",
+        "url": "https://stylogeny.com/styles/neo-brutalism/",
+        "note": "归纳硬阴影、边框、饱和色和可用布局的典型组合，并保留历史作品线索。"
+      },
+      {
+        "title": "W3C · Target Size (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+        "note": "核对带偏移、贴纸形轮廓和硬描边的实际可点击面积。"
+      }
+    ],
+    "visual": {
+      "bg": "#FFF5D9",
+      "surface": "#FFFDF4",
+      "ink": "#19191D",
+      "muted": "#45404A",
+      "accent": "#FF87C3",
+      "secondary": "#B6F17D",
+      "motif": "粉色和亮黄绿色块上的粗黑描边、无模糊偏移阴影与按压按钮"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Bricolage Grotesque",
+        "weight": "700–800"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400–500"
+      },
+      "rules": [
+        "粗体标题搭配有硬边的色块，短英文可用紧字距，中文保持正常字距和足够行高。",
+        "按钮和状态照正文体系设重。给窄屏的中文长标签留出换行空间，并在按下后重新检查字与底色的对比。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Bricolage Grotesque",
+          "weight": "700–800"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "bauhaus-geometric",
+    "number": 18,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Bauhaus / Geometric",
+    "zh": "包豪斯与几何主义",
+    "summary": "用网格、基础几何和有限配色把信息关系直接画出来。",
+    "aliases": [
+      "Bauhaus Typography",
+      "Geometric Design",
+      "现代主义",
+      "基础几何",
+      "原色",
+      "几何网格"
+    ],
+    "intent": "从设计要解决的问题倒推所需的形式，让排版、图形和图像使用同一套构成规则。借鉴包豪斯印刷中的几何、无衬线字和非对称网格，使展示具备鲜明结构且便于重组。",
+    "fit": [
+      "展览、平面设计和建筑教育",
+      "有清晰模块的创意工具、研究索引和品牌展示"
+    ],
+    "avoid": [
+      "信息关系尚未确定就先画满圆和三角",
+      "需要长篇阅读的正文采用过度几何化字形"
+    ],
+    "guidelines": [
+      {
+        "title": "由内容关系生成网格",
+        "text": "把类别、标题、说明和媒体先映射到列网格。允许非对称跨列，但复用列线和基线。窄屏保留同一信息顺序并回到单列。"
+      },
+      {
+        "title": "让几何形状有工作",
+        "text": "用圆、矩形或三角表达分类、进度或图像裁切，统一母形尺寸的倍数关系。使用参与导航的形状时添加标签，避免仅凭图形辨义。"
+      },
+      {
+        "title": "有限配色分区",
+        "text": "用近白与近黑承载正文，红、蓝、黄等强调色按需选一至两种。若颜色表示类别，同步提供标签或图形标记。"
+      },
+      {
+        "title": "用字级体现功能",
+        "text": "展示标题可用几何无衬线或模块字。长文本选可辨性更好的正文字体，以字号、字重和留白传达主次。汉字布局检查标点避头尾和中英混排。"
+      },
+      {
+        "title": "从小屏复核裁切",
+        "text": "文字使用可重排的 HTML，几何只负责分区或媒介容器。图片区改比例时保留主体，交互区域用矩形命中盒和可见焦点。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Letterform Archive · Bauhaus Typography at 100",
+        "url": "https://exhibitions.letterformarchive.org/bauhaus/exhibit/introduction",
+        "observe": "从导言进入展品章节，观察粗体无衬线、展品图块、边距和栏目关系如何把不同年代的材料排进同一阅读结构。",
+        "scope": "数字展览"
+      },
+      {
+        "title": "Stiftung Bauhaus Dessau · Digitaler Bauhausatlas",
+        "url": "https://atlas.bauhaus-dessau.de/",
+        "observe": "对照图片图集、期刊与档案入口的照片、标签和列结构，观察几何组织如何支撑资料索引。",
+        "scope": "当代应用"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Goethe-Institut · Typography & Screen Printing",
+        "url": "https://www.goethe.de/ins/ca/en/m/kul/kue/bau/ver/m03.html",
+        "note": "通过 Dessau 印刷工作坊阐述基础几何与有功能的排版改革。"
+      },
+      {
+        "title": "Letterform Archive · Typefaces Inspired by the Bauhaus",
+        "url": "https://letterformarchive.org/news/bauhaus-typefaces-part-two/",
+        "note": "以网格拼装圆、矩形和弧形的字样解释模块化构成。"
+      }
+    ],
+    "visual": {
+      "bg": "#F4E9D2",
+      "surface": "#FCF7E9",
+      "ink": "#171815",
+      "muted": "#4B432F",
+      "accent": "#BD2C1D",
+      "secondary": "#F2BC37",
+      "motif": "米白版面中的红圆、蓝色半圆截面、黄三角与非对称无衬线版式"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "400–500"
+      },
+      "rules": [
+        "标题、题注和正文沿同一非对称网格对齐，用比例和字重区分层级。先用一套字号梯度配合图形母形。",
+        "校对中英同栏的字号视觉重量及基线。保留中文标点和英文词间空格；几何变形只用于印刷式标题或图形。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Space Grotesk",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Space Grotesk",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "organic-biophilic",
+    "number": 19,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Organic / Biophilic Design",
+    "zh": "有机与自然主义",
+    "summary": "以自然素材、地景色彩和有机轮廓表达人与环境的联系。",
+    "aliases": [
+      "Organic UI",
+      "Biophilic",
+      "亲生物设计",
+      "自然主义",
+      "大地色",
+      "曲线",
+      "植物"
+    ],
+    "intent": "从具体的自然环境提取形态、材质和色调，让页面具备地点与来源感。将自然图景、抽象曲线或细微纹理安排在内容的节奏节点，使读者能够顺畅从情境进入任务。",
+    "fit": [
+      "自然教育、户外、生活方式、产地与材料故事",
+      "希望建立安静阅读节奏的健康服务公开页和个人工具"
+    ],
+    "avoid": [
+      "需要高密度即时比较的操作界面大面积铺设纹理",
+      "用自然意象暗示页面本身具备未经验证的健康功效"
+    ],
+    "guidelines": [
+      {
+        "title": "先选一个具体环境",
+        "text": "确定森林、海岸或岩层等真实母题，由素材提取主底色、墨色及少量生机色。统一照片的光线与色调，避免不同地域的图库素材堆叠。"
+      },
+      {
+        "title": "有机轮廓包裹媒介",
+        "text": "把非对称圆角、渐变或剪裁放在首图、照片边缘和章节过渡。导航、表单、按钮和卡片对齐到稳定网格，触屏命中区保持规则。"
+      },
+      {
+        "title": "给内容留出无纹理表面",
+        "text": "大底色可以有细微纸纹，正文及表单用纯色或有充分遮罩的承载面。按照片最亮和最暗位置测标题对比度，并为照片设置文字替代。"
+      },
+      {
+        "title": "把动态效果绑定阅读节奏",
+        "text": "轻微浮动、柔和过渡放在低频区域。素材超出屏幕即停，开启减弱动态效果时保留同样的内容层级和操作反馈。"
+      },
+      {
+        "title": "验证产地和操作并存",
+        "text": "在手机上确认用户能直达类别与购买入口，图片的原料与产地信息有文字可查。保持正文先进 DOM，视觉遮罩裁切不影响阅读。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Waterbody · 植物护肤品牌官网",
+        "url": "https://akwaterbody.com/",
+        "observe": "沿首页的阿拉斯加野地主题向下浏览，观察自然影像、色调和素材层叠如何将产地故事带入产品导航。",
+        "scope": "品牌案例"
+      },
+      {
+        "title": "Pachamama · 植物墙品牌官网",
+        "url": "https://www.pachamama-eco.com/",
+        "observe": "从首页浏览立体植物墙与生态系统的介绍，观察自然摄影、土色调与柔和形状怎样承载结构化服务信息。",
+        "scope": "服务网站"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Aliado Studio · Waterbody 设计复盘",
+        "url": "https://www.aliado.studio/waterbody",
+        "note": "设计团队说明如何用金色渐变、有机形状与图层实现阿拉斯加自然叙事。"
+      },
+      {
+        "title": "Terrapin Bright Green · 14 Patterns of Biophilic Design",
+        "url": "https://www.terrapinbrightgreen.com/reports/14-patterns/",
+        "note": "用于借鉴自然连接、仿生形态和材料联系。研究讨论建筑场景，网页中的用法属于视觉迁移。"
+      },
+      {
+        "title": "Rivers Digital · Pachamama 设计复盘",
+        "url": "https://www.riversdigital.com.au/work/pachamama",
+        "note": "网页设计团队说明如何用大地色、有机形状和带触感的纹理呈现品牌主题，同时检查语义、对比与键盘路径。"
+      }
+    ],
+    "visual": {
+      "bg": "#F2ECD9",
+      "surface": "#FCF8EB",
+      "ink": "#24382E",
+      "muted": "#485748",
+      "accent": "#456B4D",
+      "secondary": "#CDA66B",
+      "motif": "暖白版面上的植物叶形、天然色与独立的文字区域"
+    },
+    "typography": {
+      "heading": {
+        "zh": "LXGW WenKai GB",
+        "en": "Fraunces",
+        "weight": "500–600",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400–500"
+      },
+      "rules": [
+        "衬线标题承接自然图像的节奏。中英文统一标题块的边缘和留白，英文可用适度柔和的 Fraunces 字形。",
+        "在纹理或照片上把说明与按钮放入能稳定阅读的表面。中文正文留足行距，文字基线保持水平。"
+      ],
+      "landing": {
+        "hero": {
+          "zh": "LXGW WenKai GB",
+          "en": "Fraunces",
+          "weight": "500–600",
+          "zhWeight": "400"
+        },
+        "heading": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "DM Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "playful-memphis-whimsical",
+    "number": 20,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Playful / Memphis / Whimsical",
+    "zh": "趣味与孟菲斯风格",
+    "summary": "用几何图案、明快色彩和角色反馈调节任务的情绪与节奏。",
+    "aliases": [
+      "Memphis Design",
+      "Whimsical Design",
+      "Playful UI",
+      "明快",
+      "贴纸",
+      "角色",
+      "几何图案"
+    ],
+    "intent": "以不按常理搭配的图形、色彩和角色给常见任务一点意外感。孟菲斯是具有特定历史的设计运动，现代网页中的趣味表达可以借它的图案和反常规构成，也可以由品牌自己的形状语言发展出来。",
+    "fit": [
+      "学习、创作、儿童与消费产品",
+      "引导、成就、欢迎和轻量品牌叙事"
+    ],
+    "avoid": [
+      "警告、付款确认、错误恢复等高代价操作中加入抢眼玩笑",
+      "用角色或动画承担唯一的状态说明"
+    ],
+    "guidelines": [
+      {
+        "title": "先设形状语法",
+        "text": "选择两至三种几何母形，规定重复、变形、描边和交叠方式。用相同的曲率或角度让贴纸、插画和按钮看起来同属一个系统。"
+      },
+      {
+        "title": "把强色放在视觉焦点",
+        "text": "选择一个主动作色，背景和贴纸按版面轮换。将波点、折线和重复图案放入图像或低信息区，保持正文与表单底色干净。"
+      },
+      {
+        "title": "让角色承担一个任务",
+        "text": "角色可以预告课程、奖励完成或降低第一次操作的陌生感。用简明文字同时说明结果，避免失败时做庆祝动作或制造羞辱感。"
+      },
+      {
+        "title": "保持实际交互的规则性",
+        "text": "装饰形状可以倾斜，点击容器与焦点按规则排列。交互控制保持可触达，正文使用高可读字体和自然断行。"
+      },
+      {
+        "title": "为重复使用降噪",
+        "text": "欢迎和首次成就允许较强表现，后续高频确认用短反馈。装饰动画依据系统减弱动态效果设置降级，避免连续循环与抢焦点。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Duolingo · 语言学习成效页",
+        "url": "https://www.duolingo.com/efficacy",
+        "observe": "对照课程原理、研究和行动入口，观察原创角色与明快形状如何陪伴偏严肃的内容，并让标题和按钮维持独立层级。",
+        "scope": "趣味设计"
+      },
+      {
+        "title": "Memphis Milano · 产品目录",
+        "url": "https://memphis.it/en/products/",
+        "observe": "打开产品目录中的代表性家具和小物，查看高饱和形体、几何重复与表面图案怎样被清晰的线上目录承载。",
+        "scope": "孟菲斯作品档案"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Memphis Milano · History",
+        "url": "https://memphis.it/en/history/",
+        "note": "原组织的历史材料阐述色彩、材料、图案以及设计作为情感表达的出发点。"
+      },
+      {
+        "title": "Duolingo · The shape language of our art style",
+        "url": "https://blog.duolingo.com/shape-language-duolingos-art-style/",
+        "note": "产品设计团队解释用共享图形规则维持不同角色、物件和插画的一致性。"
+      }
+    ],
+    "visual": {
+      "bg": "#FFEEB5",
+      "surface": "#FFFBF0",
+      "ink": "#241A3B",
+      "muted": "#4E405F",
+      "accent": "#FC6293",
+      "secondary": "#53C8A1",
+      "motif": "有波点、折线贴纸和多彩几何角色的创意课程页，主要动作单独高亮"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Smiley Sans",
+        "en": "Bricolage Grotesque",
+        "weight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Manrope",
+        "weight": "400–500"
+      },
+      "rules": [
+        "得意黑用原生字重，留给一到两行的大标题和贴纸短词。栏目名和操作沿用正文无衬线字形。",
+        "中英短标题可有轻微角度或字号反差，菜单、问题和主要按钮保持正排，图案底上的字务必容易辨认。"
+      ],
+      "landing": {
+        "hero": {
+          "zh": "Smiley Sans",
+          "en": "Bricolage Grotesque",
+          "weight": "700",
+          "zhWeight": "400"
+        },
+        "heading": {
+          "zh": "MiSans",
+          "en": "Manrope",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Manrope",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "maximalism-collage",
+    "number": 21,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Maximalism / Collage",
+    "zh": "极繁与拼贴",
+    "summary": "让多种媒介、纹理和大胆排版层叠形成统一的叙事情境。",
+    "aliases": [
+      "Maximalism",
+      "Collage",
+      "Layered Editorial",
+      "剪贴",
+      "混合媒介",
+      "高密度视觉"
+    ],
+    "intent": "用强烈的并置关系让浏览者感到内容丰盛且具有作者性。混合摄影、手绘、标题和纹理能够传达文化、手工或现场感，阅读路径依靠明确的主图和节奏停顿维持。",
+    "fit": [
+      "品牌专题、展览、杂志、文化活动、创意项目",
+      "允许用户探索内容的专题首页或限时合作页"
+    ],
+    "avoid": [
+      "用户需要秒级比较的交易与监控界面",
+      "素材来源与授权不清的公众产品"
+    ],
+    "guidelines": [
+      {
+        "title": "给每屏一个主角",
+        "text": "先选主图或 主标题，再用次级场景图、手绘、纹理围绕它叠放。以亮度、尺度或对比区分真实层级，并在章节间留明显停顿。"
+      },
+      {
+        "title": "建有规则的素材库",
+        "text": "优先选二至三类媒介与一两款字体；为剪裁、边缘、颗粒和转角建立复用规则。用重复的色彩线索或网格基准连接不同材料。"
+      },
+      {
+        "title": "可见层跟随阅读层",
+        "text": "主要标题、说明和行动入口使用实际 HTML，并保持自然顺序。装饰可绝对定位，触摸和键盘交互留在主层，避免图层拦截按钮。"
+      },
+      {
+        "title": "为窄屏重组构图",
+        "text": "大屏允许重叠，窄屏把主图、核心文字和入口重排成一列，收起次一级贴纸与横向溢出。单独检查 200% 放大和小屏标题裁切。"
+      },
+      {
+        "title": "设素材体积上限",
+        "text": "用响应式图片提供合适尺寸，首屏重点只预加载一张必要主图。为有信息的影像写替代文本，纯装饰标为空替代，并整理可用授权。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "SEATED · 餐饮创意机构官网",
+        "url": "https://www.seated.nyc/",
+        "observe": "从首页进入项目索引，观察手绘字、纸纹、经裁切的摄影和拼贴主图如何跨过不同版面，同时由项目标题与 View project 入口维持浏览方向。",
+        "scope": "拼贴品牌网站"
+      },
+      {
+        "title": "Fck Oatly · Glebe Gate",
+        "url": "https://fckoatly.com/glebe-gate",
+        "observe": "查看争议专题中的社交媒体截图与品牌标题如何穿插，结合整页阅读顺序观察在线剪报的组织方式。",
+        "scope": "剪报专题"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MoMA · Collage",
+        "url": "https://www.moma.org/collection/terms/collage",
+        "note": "说明拼贴如何组合原本分离的材料，为异质影像和字体并置提供美术语境。"
+      },
+      {
+        "title": "MDN · Responsive Images",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+        "note": "说明如何通过响应式图像提供多尺寸素材与按视口重新构图。"
+      },
+      {
+        "title": "CSS Design Awards · SEATED",
+        "url": "https://www.cssdesignawards.com/sites/seated/48630/",
+        "note": "参照评审收录与网站截图，观察餐饮创意品牌的手绘、强排版和拼贴如何落实到网页。"
+      }
+    ],
+    "visual": {
+      "bg": "#242025",
+      "surface": "#FEF1D8",
+      "ink": "#211D20",
+      "muted": "#554756",
+      "accent": "#E8422F",
+      "secondary": "#EFD74B",
+      "motif": "重叠色纸、斜纹与粗体标题组成的印刷市集海报"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Archivo",
+        "weight": "800–900"
+      },
+      "body": {
+        "zh": "Noto Serif SC",
+        "en": "Source Serif 4",
+        "weight": "400–500"
+      },
+      "rules": [
+        "让高字重标题压住拼贴层次，带照片或图形的背景先检查最亮和最暗两种邻接。正文集中到稳定、易读的表面。",
+        "每屏先留一个中英都能辨认的主标题。贴纸里的短词可以错位，连续正文和项目列表共用稳定的对齐线。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Archivo",
+          "weight": "800–900"
+        },
+        "body": {
+          "zh": "Noto Serif SC",
+          "en": "Source Serif 4",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "retro-futurism-y2k-vaporwave",
+    "number": 22,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Retro-Futurism / Y2K / Vaporwave",
+    "zh": "复古未来主义",
+    "summary": "用早期数字媒介与材质符号构建怀旧的未来想象。",
+    "aliases": [
+      "Retro-Futurism",
+      "Y2K",
+      "Vaporwave",
+      "千禧年",
+      "蒸汽波",
+      "早期互联网",
+      "复古桌面",
+      "镀铬"
+    ],
+    "intent": "把过去对数字未来的想象变成今天可操作的网页体验。早期桌面、千禧年镀铬和蒸汽波色调分别来自不同语境，清楚选定主要参照能使怀旧表达更具体。",
+    "fit": [
+      "音乐、潮流、游戏、新媒体艺术和短期活动",
+      "面向创意受众的播放器、专题展示和品牌首屏"
+    ],
+    "avoid": [
+      "用早期网页的技术限制或低对比文字削弱现代可用性",
+      "将多个年代的符号平均铺满整个长期工作流"
+    ],
+    "guidelines": [
+      {
+        "title": "先锚定时间和媒介",
+        "text": "以一种桌面系统、一个网页年代或一种视觉文化作为母题。各自确立窗口边角、图标细节、色域和字体特征，其他历史符号只做少量辅助。"
+      },
+      {
+        "title": "把材质留给展示层",
+        "text": "金属或彩虹渐变适用于标题字、播放器外框或标志。导航、歌词、错误提示和播放状态使用稳定实色，文字可以直接缩放和选择。"
+      },
+      {
+        "title": "给复古窗口现代能力",
+        "text": "在宽屏安排可聚焦的窗口组，移动端重排成可纵向阅读的面板。窗口类区域始终提供键盘操作与明显退出方式，避免模拟系统对话框造成误解。"
+      },
+      {
+        "title": "限制频闪与自动音频",
+        "text": "视觉噪点与光泽默认静态或低频，系统要求减弱动态效果时隐藏循环。由用户显式启动音乐或视频，播放控件支持静音、停播与键盘访问。"
+      },
+      {
+        "title": "验证加载与兼容",
+        "text": "把重点视觉做成可压缩图像或轻量 CSS。提供静态回退，保留主标题、路径和内容，即便高级特效未加载也能访问。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Poolsuite · 复古互联网电台",
+        "url": "https://poolsuite.net/",
+        "observe": "进入电台后查看播放器窗口、像素图标和旧桌面式控件。它主要引用复古操作系统和夏日媒体文化。",
+        "scope": "现代再演绎"
+      },
+      {
+        "title": "Space Jam · 1996 原版官网",
+        "url": "https://www.spacejam.com/1996/",
+        "observe": "从星空首页点击行星形状的导航入口，观察早期网页用位图、圆形索引与图形链接组织内容的方式。",
+        "scope": "早期网页原例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Communication Arts · Poolside FM",
+        "url": "https://www.commarts.com/webpicks/poolside-fm",
+        "note": "案例说明复古窗口、音乐和动态视觉如何整合为可访问的电台主题。"
+      },
+      {
+        "title": "Web Design Museum · Web Design Exhibitions",
+        "url": "https://www.webdesignmuseum.org/exhibitions",
+        "note": "按年代整理网页、游戏和 Flash 资料，可定位色彩、布局和技术来源。"
+      }
+    ],
+    "visual": {
+      "bg": "#181735",
+      "surface": "#F3E7FF",
+      "ink": "#221B36",
+      "muted": "#5B426A",
+      "accent": "#EE7AD5",
+      "secondary": "#81DBEA",
+      "motif": "旧系统窗口、镀铬质感按钮和紫色椭圆波纹"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Unbounded",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "utility": {
+        "label": "时间码与曲目编号",
+        "zh": "Sarasa Mono SC",
+        "en": "Space Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "宽字形、渐变和发光集中到首屏一两行标题。用未来荧黑和 Unbounded 检查中英文各自的窄屏换行，使用正常字宽。",
+        "播放器、歌单和状态提示使用实色文字。时间码用等宽数字并共用分隔符和对齐方式。"
+      ],
+      "landing": {
+        "hero": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Unbounded",
+          "weight": "600–700"
+        },
+        "heading": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "cyberpunk-terminal-hud",
+    "number": 23,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Cyberpunk / Terminal / HUD",
+    "zh": "赛博朋克与终端风格",
+    "summary": "借由终端排版、网格和稀疏霓虹强调技术状态与控制边界。",
+    "aliases": [
+      "Cyberpunk",
+      "Terminal UI",
+      "HUD",
+      "Heads-up Display",
+      "暗色终端",
+      "霓虹",
+      "扫描线",
+      "等宽"
+    ],
+    "intent": "以仪表、日志和系统操作的语法表达精确、反应迅速的技术体验。赛博朋克是叙事美学，终端和 HUD 则提供真实的信息组织方式；可以根据产品任务选择其中的构件。",
+    "fit": [
+      "开发工具、运行日志、模拟遥测、游戏界面",
+      "需要传达技术世界观的体验和产品介绍"
+    ],
+    "avoid": [
+      "用过密扫描线和亮边框覆盖复杂内容",
+      "让绿色、红色或闪烁成为系统状态的唯一线索"
+    ],
+    "guidelines": [
+      {
+        "title": "从用户要定位的状态排起",
+        "text": "先把系统名、活动状态与下一步操作放在稳定区域。日志用等宽展示时间戳和标识，文档及长说明允许用易读的比例字体。"
+      },
+      {
+        "title": "让霓虹有语义",
+        "text": "用暗色底、多级明度表面与高对比主文字。霓虹只强调操作或少量高优先级信号，同时显示状态名称和图标，确保灰度下也能判读。"
+      },
+      {
+        "title": "在界面边缘使用装饰",
+        "text": "网格、角标、缺角和扫描线铺在低信息边缘，正文和数据的背景保持平稳。动画频闪遵守可访问阈值，优先选静态材质。"
+      },
+      {
+        "title": "保护日志操作",
+        "text": "日志更新时保留阅读和焦点位置，提供停止追踪、筛选、复制与跳到最新。移动端按优先级重排面板，超长行用显式换行或局部滚动。"
+      },
+      {
+        "title": "确定暗色环境下的边界",
+        "text": "单独检查禁用、焦点、选中和错误的可辨识度，关闭发光和透明效果时各仍能区分。保证放大后可见焦点不会被固定底栏遮住。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Cyberpunk 2077 · 官方宇宙门户",
+        "url": "https://www.cyberpunk.net/us/en/",
+        "observe": "查看官方首页不同产品入口的警示色、字形和类似 HUD 的画面边界，重点观察用于宣发的世界观表达。",
+        "scope": "赛博朋克表达"
+      },
+      {
+        "title": "GitHub CLI · 官方产品页",
+        "url": "https://cli.github.com/",
+        "observe": "在首屏终端演示和安装指令处检查命令、输出、平台选项如何沿列关系组织，参考真实终端构件。",
+        "scope": "终端组件"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · Windows Terminal Color Schemes",
+        "url": "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/color-schemes",
+        "note": "提供真实终端的前景、背景、选中与调色板语义。"
+      },
+      {
+        "title": "W3C · Use of Color",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "note": "为霓虹状态色配合文字和形状信号提供无障碍验收依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#0A1320",
+      "surface": "#101F2B",
+      "ink": "#DFEDF2",
+      "muted": "#A2B8C5",
+      "accent": "#65EBD1",
+      "secondary": "#F4D454",
+      "motif": "墨蓝终端中的等宽遥测日志、青色状态文字和雷达网格"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Rajdhani",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "utility": {
+        "label": "命令、日志与遥测值",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400–500",
+        "zhWeight": "400"
+      },
+      "rules": [
+        "窄身 Rajdhani 用在仪表标题。命令与标识符使用等宽字，检查 O/0、I/l/1，在发光背景上仍要能区分。",
+        "日志中的中文名称与拉丁编号按列布置，用布局对齐数值。说明与告警文字使用清晰实色，并用状态名称或图标补充霓虹色。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Rajdhani",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "pixel-art-retro-arcade",
+    "number": 24,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Pixel Art / Retro Arcade",
+    "zh": "像素与复古街机",
+    "summary": "用整倍数像素网格、有限色盘和记分板唤起街机质感。",
+    "aliases": [
+      "8-bit",
+      "Pixel UI",
+      "Pixel Art",
+      "Retro Arcade",
+      "8位",
+      "位图",
+      "记分板",
+      "像素字体"
+    ],
+    "intent": "将低分辨率时代的约束变成辨识度。稳定的像素单位、清晰轮廓和简洁分数反馈使用户迅速读懂画面，也让短流程拥有街机式的节奏。",
+    "fit": [
+      "小游戏、挑战、项目实验和轻量排行榜",
+      "可用像素插画表达状态或成就的活动页面"
+    ],
+    "avoid": [
+      "把高密度后台或长篇正文全部换成位图字体",
+      "模糊缩放关键像素图标或将全部信息绘入画布"
+    ],
+    "guidelines": [
+      {
+        "title": "选定网格与缩放倍率",
+        "text": "在 1× 网格上绘制，再按 2×、3× 或 4× 整倍数显示关键精灵图与标志。位图应用 image-rendering: pixelated 的同时检查设备像素比和小屏宽度。"
+      },
+      {
+        "title": "建立有限色盘",
+        "text": "给背景、轮廓、前景、动作和危险预留固定色角色。先用灰度验证形状可分，再加入品牌色；信息图例仍配有文字标签或图标。"
+      },
+      {
+        "title": "分开展示字和阅读字",
+        "text": "像素字用于标题、分数与短状态；说明、表单、错误与键盘提示使用相同尺度下更易读的字体。分数用等宽数码并带单位。"
+      },
+      {
+        "title": "统一操作反馈",
+        "text": "按钮可用一格高度或阴影变化呈现按下，得分用短变化提示。对屏幕阅读器提供有节制的状态播报，动效和音效由用户可控。"
+      },
+      {
+        "title": "给画布内容文字入口",
+        "text": "在画布外保留可聚焦的开始、暂停和重试控件，也提供状态摘要与输入说明。触屏使用足够大的方向键区域，支持键盘且保持触控可用。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "PICO-8 · Lexaloffle 官方页",
+        "url": "https://www.lexaloffle.com/pico-8.php",
+        "observe": "查看首屏的像素标志、示例画面与卡带入口，观察有限分辨率如何贯穿视觉媒介和产品规则。",
+        "scope": "像素产品页"
+      },
+      {
+        "title": "Celeste Classic · 官方浏览器版",
+        "url": "https://maddymakesgamesinc.itch.io/celesteclassic",
+        "observe": "启动嵌入式游戏，观察精灵、地形轮廓和提示在低分辨率下的层级。案例重点是网页内可交互的游戏画布。",
+        "scope": "街机交互"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lexaloffle · PICO-8",
+        "url": "https://www.lexaloffle.com/pico-8.php",
+        "note": "用真实平台规格举例固定分辨率、有限配色和输入如何共同约束设计。"
+      },
+      {
+        "title": "MDN · image-rendering",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering",
+        "note": "说明浏览器的图像缩放插值选项与保持像素边缘的方法。"
+      }
+    ],
+    "visual": {
+      "bg": "#252643",
+      "surface": "#313456",
+      "ink": "#F8F4DD",
+      "muted": "#CCCBDE",
+      "accent": "#F8D55D",
+      "secondary": "#79C9A0",
+      "motif": "深蓝街机面板上的像素精灵、整格边缘、分数与琥珀色按钮"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Fusion Pixel 12px Proportional SC",
+        "en": "Press Start 2P",
+        "weight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "rules": [
+        "像素标题用短字串，中文版选择简体中文字形，检查繁难字和缺字回退。两款每行分别排版时，从 24 CSS px 试起，匹配两者的原始像素网格。",
+        "长段说明、表单与重要反馈沿用正文文字体系。像素标题保持正常字形，避免额外描边、合成粗体和非整数缩放。"
+      ],
+      "landing": {
+        "hero": {
+          "zh": "Fusion Pixel 12px Proportional SC",
+          "en": "Press Start 2P",
+          "weight": "400"
+        },
+        "heading": {
+          "zh": "MiSans",
+          "en": "IBM Plex Sans",
+          "weight": "600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "quiet-luxury",
+    "number": 25,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Quiet Luxury",
+    "zh": "静奢主义",
+    "summary": "用克制的排版、空间和能看清工艺的影像体现品质。",
+    "aliases": [
+      "Understated Luxury",
+      "Quiet Luxury",
+      "静奢",
+      "低饱和",
+      "材质摄影",
+      "精致排版"
+    ],
+    "intent": "减少抢夺注意力的符号，让摄影、文字尺度与细节承担品质表达。采用经过控制的视觉关系，使人能慢读材料和工艺，并在需要时从展示自然切换到购买或联系。",
+    "fit": [
+      "高端时装、家具、建筑事务所和专业工作室",
+      "有一手材质影像与作品细节的目录和品牌页"
+    ],
+    "avoid": [
+      "品牌正在早期测试且缺少可证明质感的一手内容",
+      "用细浅字、隐藏导航或巨大的无用留白制造距离感"
+    ],
+    "guidelines": [
+      {
+        "title": "用材质和空间构成页面",
+        "text": "控制背景在少量中性色内。优先使用统一色温和构图的摄影，交替展现全貌和材质近景。让分组留白表达内容关系而非单纯拉长页面。"
+      },
+      {
+        "title": "让细节文字可读",
+        "text": "用字形、字重和行距区分标题与商品信息。细衬线可用于大标题，价格、库存、规格和说明在手机上尺寸足够且达到正文对比度要求。"
+      },
+      {
+        "title": "把功能优先级定下来",
+        "text": "用一个框线或高对比按钮明确主要操作，其余为克制的文本链接。订单、筛选、咨询和跳转有可见标签与键盘焦点。"
+      },
+      {
+        "title": "为影像做多屏排版",
+        "text": "预设主要摄影比例，并为手机提供独立剪裁。给作品图写清楚与选择有关的物件、材质或角度。同步核对慢网和图片缺失时的商品识别。"
+      },
+      {
+        "title": "用具体内容支撑高级感",
+        "text": "把工艺、尺度、材料、交付等可确认信息写入详情。用轻微层次变化过渡，少用长淡入、剪辑抢镜和依赖悬停才能见到的规格。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "The Row · 品牌官网",
+        "url": "https://www.therow.com/",
+        "observe": "比较首页的系列影像和 Shop by Look 入口。注意标题、导航和商品说明如何让出视觉空间给面料、廓形与陈列。",
+        "scope": "时装品牌"
+      },
+      {
+        "title": "LEMAIRE · 官方线上商店",
+        "url": "https://www.lemaire.fr/",
+        "observe": "从首页进入产品分类与产品详情，观察中性配色、摄影留白和简洁信息组如何在系列浏览和商品选择之间过渡。",
+        "scope": "品牌电商"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OpenDesign · The Row design analysis",
+        "url": "https://opendesign.cc/en/sites/the-row",
+        "note": "第三方提取记录提供字号、色彩与构图线索，需和实际页面对照阅读。"
+      },
+      {
+        "title": "W3C · Contrast (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "为中性色表面、浅色细字体与小尺寸规格文字设定可读性验收依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#EEE9E1",
+      "surface": "#FAF7F1",
+      "ink": "#252321",
+      "muted": "#5D554C",
+      "accent": "#5C4639",
+      "secondary": "#C8B6A5",
+      "motif": "低饱和的展品页，使用细致版式、米白留白和强调材料触感的图像区域"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Noto Serif SC",
+        "en": "Bodoni Moda",
+        "weight": "500–600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400–500"
+      },
+      "rules": [
+        "高笔画反差的衬线用于有足够字号和留白的展示标题。中英混排先用相同视觉力量校准字重，再调整大标题分行。",
+        "价格、库存、规格和按钮沿用正文无衬线。先在手机上校验笔画与背景对比，再给大标题调整光学字号。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Noto Serif SC",
+          "en": "Bodoni Moda",
+          "weight": "500–600"
+        },
+        "body": {
+          "zh": "MiSans",
+          "en": "Inter",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "soft-industrial",
+    "number": 26,
+    "kind": "ui",
+    "category": "expressive",
+    "name": "Soft Industrial",
+    "zh": "柔性工业主义",
+    "summary": "把仪器的精确、功能标签和触感转译为友好的数字控件。",
+    "aliases": [
+      "Soft Industrial Design",
+      "Instrument UI",
+      "柔性工业",
+      "圆润工业",
+      "硬件控制",
+      "仪表",
+      "功能标签"
+    ],
+    "intent": "把硬件仪器的精确、诚实标记和分组结构带进数字产品，再以偏柔和的几何和可感的反馈减轻操作门槛。AppFoundry 将这组特征命名为柔性工业主义，实作可以从具体产品的控制面板、产品网页和工业设计原则借鉴。",
+    "fit": [
+      "设备控制、自动化、AI Agent 工具和创意硬件网站",
+      "状态、工作模式与操作需要一眼分开的工具"
+    ],
+    "avoid": [
+      "关键状态缺少文字，仅依赖微小灯点或隐喻图形",
+      "用伪旋钮替代键盘、屏幕阅读器和触屏都能使用的原生控件"
+    ],
+    "guidelines": [
+      {
+        "title": "用工程精度组织布局",
+        "text": "先按设备、模式、读数与动作分组。采用统一间距与一到两档圆角，细分隔线对齐到同一网格。标签位置与单位格式跨模块一致。"
+      },
+      {
+        "title": "分开标签与读数的字形",
+        "text": "功能名称、错误说明和操作用清楚的比例字体。通道号、时间、设备编号和数据可用等宽字体并保留足够字号，从左到右稳定对齐。"
+      },
+      {
+        "title": "让控件触感指向功能",
+        "text": "有实际可调参数才使用旋钮等视觉隐喻。提供方向键、输入框或加减按钮的等效操作，显示当前值、单位和上下限。"
+      },
+      {
+        "title": "状态要像仪器一样可核对",
+        "text": "状态灯与文字、图标同时显示，区分没有数据、等待、运行、故障等。动作反馈区分执行中和执行完成，并可读取最近更新时间。"
+      },
+      {
+        "title": "用少量材质和强调色",
+        "text": "以暖灰或石墨色表面承载文字，柔和金属质感只出现在顶部区域或图像。强调色专注于状态和主要动作，移动端优先保留读数、名称和操作。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Teenage Engineering · OP–1 field",
+        "url": "https://teenage.engineering/products/op-1",
+        "observe": "观察白银色机身、彩色控制符号与锁定在网格上的功能说明如何传递专业仪器的精确感。",
+        "scope": "工业语言应用"
+      },
+      {
+        "title": "Playdate · 官方产品页",
+        "url": "https://play.date/",
+        "observe": "对照 Design 与 Specs 区域的手持影像、爆炸图、功能短标签，观察圆润机身、触感细节和技术规格如何放进同一网页。",
+        "scope": "产品叙事"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Vitsœ · Dieter Rams’ Ten Principles for Good Design",
+        "url": "https://www.vitsoe.com/us/about/good-design",
+        "note": "关于可理解、细节严谨和克制的工业设计原则，可迁移到功能标记与控件组织。"
+      },
+      {
+        "title": "Teenage Engineering · Playdate design",
+        "url": "https://teenage.engineering/designs/playdate",
+        "note": "借原设计者的产品记录核对旋钮、形体比例、颜色和物理交互语境。"
+      }
+    ],
+    "visual": {
+      "bg": "#DDE0DC",
+      "surface": "#F3F4F0",
+      "ink": "#222B29",
+      "muted": "#495853",
+      "accent": "#A94420",
+      "secondary": "#A9BEAE",
+      "motif": "暖色器材目录结合小圆角、材料与尺寸标注、金属旋钮和颜色指示"
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Manrope",
+        "weight": "600–700"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400–500"
+      },
+      "utility": {
+        "label": "通道、设备编号与读数",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "500",
+        "zhWeight": "400"
+      },
+      "rules": [
+        "标题使用端正几何字形，操作与说明的正文保留适中的字宽和可辨笔画。整排控制名称统一起始位置。",
+        "编号和时间使用等宽字，数值与单位分栏。行高和列宽要覆盖读数变化与最长状态说明，保证读数更新时版面稳定。"
+      ],
+      "landing": {
+        "heading": {
+          "zh": "Glow Sans SC Normal",
+          "en": "Manrope",
+          "weight": "600–700"
+        },
+        "body": {
+          "zh": "IBM Plex Sans SC",
+          "en": "IBM Plex Sans",
+          "weight": "400"
+        }
+      }
+    }
+  },
+  {
+    "id": "functional-motion",
+    "number": 1,
+    "kind": "motion",
+    "category": "interaction",
+    "name": "Minimal / Functional Motion",
+    "zh": "极简功能动效",
+    "summary": "用短促淡入与小幅位移交代状态和层级。",
+    "aliases": [
+      "微交互",
+      "productive motion",
+      "subtle animation",
+      "fade"
+    ],
+    "intent": "以最少的运动交代操作结果、内容出处和界面层级。看完过渡后，用户应能接着工作，并且知道展开了什么、焦点在哪里。",
+    "fit": [
+      "手风琴、筛选器和上下文菜单",
+      "高频工作台和设置页",
+      "低优先级的状态反馈"
+    ],
+    "avoid": [
+      "需要表现手势惯性或对象去向的拖拽",
+      "每次数据刷新都在移动整块界面"
+    ],
+    "guidelines": [
+      {
+        "title": "先定义状态变化",
+        "text": "给每段过渡标明触发、起点和终点。展开手风琴时，箭头方向与 aria-expanded 同步，内容随其所属标题出现。"
+      },
+      {
+        "title": "按频率给时长",
+        "text": "高频颜色或透明度变化可从 70–120 ms 起试，常用的局部展开可从 120–180 ms 起试。让内容和输入在状态生效时立即可用。"
+      },
+      {
+        "title": "把位移留给方向信息",
+        "text": "浮层由触发点偏移 2–6 px 即可暗示归属，其他背景变化可以直接用透明度，不必给整页统一入场。"
+      },
+      {
+        "title": "保留状态和焦点",
+        "text": "淡入结束前后都应能正确按 Tab。关闭时将焦点还给触发器，减少动态效果时用瞬时状态或短淡入保留状态提示。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "IBM Carbon · Accordion",
+        "url": "https://v10.carbondesignsystem.com/components/accordion/code/",
+        "observe": "在 React 实时演示点开标题，观察箭头方向与其下方内容一起变化，其他标题保持稳定。",
+        "scope": "官方演示"
+      },
+      {
+        "title": "Cora · 计费周期切换",
+        "url": "https://cora.computer/",
+        "observe": "滚到 Pick a plan，在 Yearly 和 Monthly 间切换。观察选中标记的移动与金额的短淡入。",
+        "scope": "品牌官网"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IBM Carbon · Motion",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+        "note": "工作型动效和表现型动效的区分，以及微交互时长基线。"
+      },
+      {
+        "title": "Apple HIG · Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "note": "反馈应简洁、有目的，可取消，且状态可以通过运动以外的方式表达。"
+      }
+    ],
+    "visual": {
+      "bg": "#e9eeec",
+      "surface": "#f7faf8",
+      "ink": "#1a2b26",
+      "muted": "#4d6259",
+      "accent": "#16775b",
+      "secondary": "#96c9b8",
+      "motif": "筛选面板从入口打开，再显示选定的状态",
+      "frames": [
+        "筛选关闭",
+        "面板出现",
+        "选中状态可见"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "让标签立即使用最终的字号和字重。确认、错误和展开反馈可淡入，正文行高与换行位置保持稳定。",
+        "中英文使用相同的文字层级。键盘焦点、选中状态和结果文字在减少动态效果时直接显示。"
+      ]
+    }
+  },
+  {
+    "id": "snappy-motion",
+    "number": 2,
+    "kind": "motion",
+    "category": "interaction",
+    "name": "Snappy Motion",
+    "zh": "敏捷动效",
+    "summary": "按下即反馈，以迅速启动和利落停稳强化响应。",
+    "aliases": [
+      "迅速响应",
+      "crisp motion",
+      "ease-out",
+      "toast"
+    ],
+    "intent": "让操作的因果关系在第一时间被看到。用户无需等到过渡结束即可继续输入，动画启动速度和可打断性比视觉时长本身更能决定体感。",
+    "fit": [
+      "高频快捷操作和浮层",
+      "短反馈通知",
+      "鼠标、触屏和键盘都要求快速响应的控件"
+    ],
+    "avoid": [
+      "交互结果未经确认却提前显示成功",
+      "复杂场景跳转中用户仍需追踪远距离对象"
+    ],
+    "guidelines": [
+      {
+        "title": "拆开按压和结果",
+        "text": "按下先给即时反馈，抬起完成正常触发。异步提交时先显示处理中，成功后的通知由真实结果驱动。"
+      },
+      {
+        "title": "前段完成大部分位移",
+        "text": "小型浮层可用 100–160 ms 的 ease-out 作为初值，位移短、起速快。退出前先保留可读时间，真正关闭时可以更快。"
+      },
+      {
+        "title": "允许逆转",
+        "text": "连续开关、快速换选项应从当前帧改变目标。保持关闭按钮和 Esc 可用，避免让输入等待动画内部计时器。"
+      },
+      {
+        "title": "验证关键输入路径",
+        "text": "低端机上检查首个可见反馈和连击稳定性。键盘焦点和读屏反馈与状态更新同步，减少动态效果时改为颜色或边线。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Sonner · Toast playground",
+        "url": "https://sonner.emilkowal.ski/",
+        "observe": "连续点击 Render a toast，再查看 Close Button 示例，注意通知如何立即进入、堆叠以及响应关闭。",
+        "scope": "组件演示"
+      },
+      {
+        "title": "Stripe · 产品导航",
+        "url": "https://stripe.com/",
+        "observe": "桌面端将指针依次移过 Products、Solutions 和 Developers，观察同一个浮层如何迅速更新尺寸和内容。",
+        "scope": "品牌官网"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Emil Kowalski · Great Animations",
+        "url": "https://emilkowal.ski/ui/great-animations",
+        "note": "对比不同缓动与按钮按压，解释速度如何影响交互观感。"
+      },
+      {
+        "title": "IBM Carbon · Motion",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+        "note": "用短时长和快速抵达的曲线处理轻量微交互。"
+      }
+    ],
+    "visual": {
+      "bg": "#e8ebfa",
+      "surface": "#f7f8ff",
+      "ink": "#252851",
+      "muted": "#535a88",
+      "accent": "#434cb3",
+      "secondary": "#a4b2f2",
+      "motif": "视图切换时选中线快速移位，列表更新为网格",
+      "frames": [
+        "列表视图",
+        "选中线快速移动",
+        "网格视图更新"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "MiSans",
+        "en": "Geist",
+        "weight": "700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Geist",
+        "weight": "400"
+      },
+      "rules": [
+        "按钮触发后先立即露出反馈。动效可移动容器或选中标记，保留按钮标签的字重和基线。",
+        "按较长的中英文标签预留容器空间，动效期间控制区域的尺寸和换行保持稳定。用真实状态文字区分成功、失败和等待。"
+      ]
+    }
+  },
+  {
+    "id": "spring-motion",
+    "number": 3,
+    "kind": "motion",
+    "category": "interaction",
+    "name": "Spring / Physics Motion",
+    "zh": "弹簧物理动效",
+    "summary": "延续手势速度与方向，让对象自然回弹或吸附。",
+    "aliases": [
+      "弹簧",
+      "惯性",
+      "spring physics",
+      "snap point",
+      "drag"
+    ],
+    "intent": "建立用户手势、对象速度与目标位置之间的连续关系。适量的回弹能交代边界，惯性和吸附则帮助用户预判放手后的结果。",
+    "fit": [
+      "拖拽卡片与排序",
+      "多档位底部抽屉",
+      "惯性画布和手势回弹"
+    ],
+    "avoid": [
+      "点击后只切换文字或颜色的高频控件",
+      "界面必须在严格一致的时刻结束的编排"
+    ],
+    "guidelines": [
+      {
+        "title": "拖动阶段直接跟手",
+        "text": "拖动用指针位移更新视觉位置，记录实际速度。松手时按方向、速度和距离选择目标，不跨过没有意义的停靠点。"
+      },
+      {
+        "title": "为质量与阻尼分别调参",
+        "text": "先定停止时间和允许的最大过冲，再调 stiffness、damping、mass。抽屉优先抑制回弹，小形状可以留少量过冲提示边界。"
+      },
+      {
+        "title": "重抓保持当前位置",
+        "text": "用户在回弹中重新抓取对象时，立即接管当前位置。在触屏验证慢拖、快甩、越界、取消，以及垂直滚动误触。"
+      },
+      {
+        "title": "提供拖拽以外的操作",
+        "text": "可用按钮、键盘操作或单击替代拖动。减少动态效果时撤掉惯性与反复振荡，同时保留目标位置和可见选中态。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Base UI · Drawer / Snap points",
+        "url": "https://base-ui.com/react/components/drawer#snap-points",
+        "observe": "打开 Snap points 抽屉，分别慢拖、快甩和换方向，观察如何在不同档位停稳。",
+        "scope": "官方演示"
+      },
+      {
+        "title": "Easing Graphs · Spring",
+        "url": "https://www.easing.dev/create/spring",
+        "observe": "在 Position Preview 调整 Mass、Stiffness 和 Damping，比较不同参数下的过冲幅度和停稳时间。可切换到 CSS 或 Motion 查看等效参数。",
+        "scope": "可交互工具"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Motion for React · Transitions",
+        "url": "https://motion.dev/docs/react-transitions",
+        "note": "弹簧参数、速度继承、惯性过渡和停止阈值。"
+      },
+      {
+        "title": "W3C · Dragging Movements",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+        "note": "对依赖拖动的功能提供无需拖动的单指针替代。"
+      }
+    ],
+    "visual": {
+      "bg": "#efe8f4",
+      "surface": "#faf5fb",
+      "ink": "#392642",
+      "muted": "#69536d",
+      "accent": "#865098",
+      "secondary": "#cbb1d7",
+      "motif": "圆点沿轨迹位移，越过终点后短暂回弹并停稳",
+      "frames": [
+        "对象开始移动",
+        "越过目标点",
+        "回到吸附点"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "ChillRoundM",
+        "en": "Manrope",
+        "weight": "700",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Manrope",
+        "weight": "400"
+      },
+      "rules": [
+        "把回弹施加在抽屉、卡片或拖动对象上，让附随文字整体平移。标题与正文沿用最终字重，避免在回弹中频繁改变重排。",
+        "为最长的中英文标签保留停靠空间。实机拖动时检查文字在过冲边缘没有被遮住，并确保停稳后能立即操作。"
+      ]
+    }
+  },
+  {
+    "id": "tactile-motion",
+    "number": 4,
+    "kind": "motion",
+    "category": "interaction",
+    "name": "Tactile / Physical Motion",
+    "zh": "触感动效",
+    "summary": "通过按压下沉、阴影压缩和释放恢复呈现接触感。",
+    "aliases": [
+      "按压",
+      "press feedback",
+      "physical button",
+      "elevation"
+    ],
+    "intent": "借有限的位移和光影变化，让用户直观区分悬停、按下、释放与选中。触感来自这些状态之间一致的物理线索，也能补充触屏上缺少悬停的反馈。",
+    "fit": [
+      "有明确按压含义的按钮",
+      "硬阴影或凸起界面",
+      "需要即时记录输入的触屏控件"
+    ],
+    "avoid": [
+      "文本输入区或小字号链接做整体缩放",
+      "对破坏性操作仅用压下表示确认"
+    ],
+    "guidelines": [
+      {
+        "title": "让光影与位移对应",
+        "text": "让按钮表面沿阴影方向移动 1–3 px，同时等量缩短阴影。软表面可以轻微缩放，保住边缘和文字的对比度。"
+      },
+      {
+        "title": "区分瞬时与持续状态",
+        "text": "按下反馈立即开始，释放可用 100–160 ms 缓和回位。切换按钮的选中态另用颜色、勾选和 aria-pressed 表达。"
+      },
+      {
+        "title": "保持命中区域固定",
+        "text": "将位移施加于按钮内部表面，保留原点击目标、焦点环和键盘原生语义。拖离后松手时取消该次激活。"
+      },
+      {
+        "title": "管理重绘与减弱动态",
+        "text": "小面积阴影可直接测性能，密集列表可用独立阴影层的透明度代替大量模糊重绘。减弱动态时保留颜色或边框反馈。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Neobrutalism.com · Button",
+        "url": "https://neobrutalism.com/docs/components/button",
+        "observe": "按住 Default 按钮看表面是否压入硬阴影，再松开对照恢复；用 Tab 检查焦点仍独立可见。",
+        "scope": "组件演示"
+      },
+      {
+        "title": "Emil Kowalski · Great Animations",
+        "url": "https://emilkowal.ski/ui/great-animations",
+        "observe": "对照文章中的按钮按压演示，比较轻微缩放对触感的影响。",
+        "scope": "交互文章"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG · Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "note": "按不同输入方式调整反馈强度，使反馈符合真实手势。"
+      },
+      {
+        "title": "Neobrutalism.com · Button",
+        "url": "https://neobrutalism.com/docs/components/button",
+        "note": "以位移配合阴影变化实现按压，并保留原生键盘行为。"
+      }
+    ],
+    "visual": {
+      "bg": "#f9edcc",
+      "surface": "#fff9ed",
+      "ink": "#292115",
+      "muted": "#62513d",
+      "accent": "#b4482c",
+      "secondary": "#ecc15d",
+      "motif": "硬阴影按钮表面下沉压缩阴影，松手恢复原高度",
+      "frames": [
+        "按钮抬起",
+        "按下压短阴影",
+        "释放后恢复"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "按键标签",
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "600"
+      },
+      "rules": [
+        "按键标签与表面沿相同方向轻移。保持字距和字重，纯色标签在按下及抬起时都要清晰。",
+        "先用实际中文动作词和英文标签测试按键宽度。英文尽量用短句式大小写，状态文字和焦点描边保留独立提示。"
+      ]
+    }
+  },
+  {
+    "id": "fluid-motion",
+    "number": 5,
+    "kind": "motion",
+    "category": "ambient",
+    "name": "Fluid / Morphing Motion",
+    "zh": "流体形变动效",
+    "summary": "通过轮廓的连续变化，把一种状态自然接到另一种。",
+    "aliases": [
+      "形状插值",
+      "SVG path morph",
+      "blob",
+      "morphing"
+    ],
+    "intent": "让同一个对象在不同形态之间保持可识别的连续性。轮廓可表达输入方向、状态演化和品牌性格，同时保留文字与操作界面的稳定。",
+    "fit": [
+      "品牌标记、声波和角色",
+      "形状变化对应真实输入的交互",
+      "产品介绍的低频过渡"
+    ],
+    "avoid": [
+      "关键正文、表单或点击区域变形",
+      "大量独立路径持续高频插值"
+    ],
+    "guidelines": [
+      {
+        "title": "先画关键姿态",
+        "text": "画出起始、形变最明显时和结束时的轮廓，保持重心或识别特征稳定。路径插值先核对闭合、点序和形状对应，对应错位会让边缘翻转。"
+      },
+      {
+        "title": "把形变绑定到意义",
+        "text": "手势型形变跟随输入连续更新。状态切换可从 250–500 ms 的柔和进出试起，拖动释放再给一次收敛。"
+      },
+      {
+        "title": "把内容放在独立层",
+        "text": "轮廓可在背景或插画层变化，文字和交互热区维持清晰。复杂路径只在需要时激活，测量低端机的绘制开销。"
+      },
+      {
+        "title": "准备稳定替代形态",
+        "text": "减少动态效果时给关键帧图形加状态文本。装饰形状对辅助技术隐藏，交互角色另提供可聚焦且有名称的控制。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Google Arts & Culture · Blob Opera",
+        "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw",
+        "observe": "拖曳角色上下改变音高，左右改变元音，观察身体轮廓随输入拉伸而角色身份保持可辨。",
+        "scope": "互动作品"
+      },
+      {
+        "title": "GSAP · MorphSVG",
+        "url": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/",
+        "observe": "查看文档内嵌形变演示，对照改变匹配方式后轮廓过渡的差异。",
+        "scope": "官方演示"
+      }
+    ],
+    "sources": [
+      {
+        "title": "GSAP · MorphSVG Plugin",
+        "url": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/",
+        "note": "SVG 路径转化、顶点对应与 shapeIndex 的技术说明。"
+      },
+      {
+        "title": "web.dev · High-performance CSS animations",
+        "url": "https://web.dev/articles/animations-guide",
+        "note": "判断布局、绘制与合成开销，并用开发者工具排查掉帧。"
+      }
+    ],
+    "visual": {
+      "bg": "#e8f0fd",
+      "surface": "#f7f9ff",
+      "ink": "#202b53",
+      "muted": "#4d5f7c",
+      "accent": "#4d54bd",
+      "secondary": "#a2b9ec",
+      "motif": "同一个有机轮廓平滑形变并保留重心",
+      "frames": [
+        "保持初始轮廓",
+        "轮廓连续拉伸",
+        "缓慢收敛成形"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "让形变改变容器轮廓。文字沿稳定基线布局，必要时在前后状态间交叉淡入淡出，保持称谓和状态清晰。",
+        "为中英文译文分别检查遮罩和裁切。连续形变完成前预留最终文字宽度，窄屏还要检查英文长词换行。"
+      ]
+    }
+  },
+  {
+    "id": "ambient-motion",
+    "number": 6,
+    "kind": "motion",
+    "category": "ambient",
+    "name": "Ambient / Breathing Motion",
+    "zh": "环境呼吸动效",
+    "summary": "用弱幅、慢速循环维持氛围或提示节拍。",
+    "aliases": [
+      "呼吸",
+      "ambient loop",
+      "breathing animation",
+      "渐弱循环"
+    ],
+    "intent": "让页面或代理角色在静置时仍有可感知的节奏。承担计时功能时，运动可以映射明确的阶段和真实时间，并给用户暂停或选择静态提示的控制。",
+    "fit": [
+      "呼吸训练、冥想和节拍引导",
+      "低优先级的品牌背景",
+      "伴随型代理的待命表现"
+    ],
+    "avoid": [
+      "模仿加载以掩盖没有进展的任务",
+      "密集工作台边缘的持续高对比运动"
+    ],
+    "guidelines": [
+      {
+        "title": "区分装饰和节拍",
+        "text": "环境装饰从 8–16 s 周期、1–3% 缩放等低扰动参数开始试。节拍指引用有意义的阶段计时，和文本提示同步。"
+      },
+      {
+        "title": "让循环平滑闭合",
+        "text": "起点和终点保持连续，避免亮度突变。只选一个缓慢变化的主对象，控制大面积缩放和周边视野干扰。"
+      },
+      {
+        "title": "提供暂停和静态读数",
+        "text": "提供易找、可键盘操作的暂停或隐藏控制。用户启用减少动态效果时，装饰改用静态图，节拍展示当前阶段和倒计时。"
+      },
+      {
+        "title": "按可见性调度",
+        "text": "切到后台或组件离屏时暂停绘制。根据真实时间重算应显示的相位，并依照产品定义决定计时器是否继续。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Ben Kaye · Breathing Timer",
+        "url": "https://ben-kaye.com/breathe/",
+        "observe": "观察气泡在吸气、停留、呼气时的大小变化，点气泡暂停，核对阶段文本与计时设置。",
+        "scope": "真实工具"
+      },
+      {
+        "title": "Resend · 首页方块",
+        "url": "https://resend.com/",
+        "observe": "在桌面首屏停留，看低对比的方块在背景里循环悬浮与扭转，标题和操作保持稳定。",
+        "scope": "品牌官网"
+      }
+    ],
+    "sources": [
+      {
+        "title": "W3C · Pause, Stop, Hide",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "note": "自动开始且与其他内容并行的非必要长时间动效，需提供暂停、停止或隐藏机制。"
+      },
+      {
+        "title": "Apple HIG · Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "note": "关于持续振荡、环境视野以及减少动态效果的设计考虑。"
+      }
+    ],
+    "visual": {
+      "bg": "#e9f1ea",
+      "surface": "#f6faf3",
+      "ink": "#273a28",
+      "muted": "#516954",
+      "accent": "#467049",
+      "secondary": "#a6c796",
+      "motif": "一颗呼吸气泡随节奏缓慢膨胀再收缩",
+      "frames": [
+        "吸气时扩张",
+        "顶部短暂停留",
+        "呼气时回落"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "LXGW WenKai GB",
+        "en": "Newsreader",
+        "weight": "500",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "节拍与倒计时",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "把慢速循环放在独立背景或节拍图形上。正文和当前阶段文字保持静止及恒定对比度。",
+        "节拍计时只更新数字，预留诸如 00:00 所需宽度。静态文字指出当前阶段，使关闭动效后依然可用。"
+      ]
+    }
+  },
+  {
+    "id": "soft-spring-motion",
+    "number": 7,
+    "kind": "motion",
+    "category": "ambient",
+    "name": "Soft Spring / Organic Motion",
+    "zh": "柔和弹性动效",
+    "summary": "以很小的过冲和自然收敛柔化短距离状态切换。",
+    "aliases": [
+      "柔和回弹",
+      "gentle spring",
+      "organic motion",
+      "soft settle"
+    ],
+    "intent": "通过轻而短的回弹让控件变化显得自然。把弹性感留在收尾，状态先明确到位，可为消费级产品和柔和圆角界面增加亲和力。",
+    "fit": [
+      "低频圆角开关和选择器",
+      "表情或角色的反馈",
+      "个人工具的轻量浮层"
+    ],
+    "avoid": [
+      "需要强调手势速度的长距离抛掷",
+      "抖动会妨碍阅读或连续编辑的文本区域"
+    ],
+    "guidelines": [
+      {
+        "title": "先设置低反弹",
+        "text": "从接近临界阻尼的弹簧开始。使用 Motion 时，可先试 visualDuration 约 0.25–0.35 s、bounce 接近 0，再按控件尺寸检查过冲。"
+      },
+      {
+        "title": "以短距离塑造弹性",
+        "text": "移动使用少量像素，缩放使用很小的比例变化。保持外框尺寸稳定，让内部滑块或指示点负责表达动感。"
+      },
+      {
+        "title": "复用语义一致的参数",
+        "text": "相似尺寸的选中指示器共享一组弹簧参数。快速反复切换时从当前视图过渡，并立即更新逻辑态。"
+      },
+      {
+        "title": "用稳态表达选中",
+        "text": "选中最终靠位置、颜色或标签读出。减少动态效果时直接切换到目标位置，必要时仅淡入状态颜色。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Motion · Layout animation",
+        "url": "https://motion.dev/examples/react-layout-animation",
+        "observe": "反复点击示例开关，观察圆点如何跟随状态滑动并轻柔收敛。",
+        "scope": "官方演示"
+      },
+      {
+        "title": "Motion · AnimateView Toggle",
+        "url": "https://motion.dev/examples/react-animate-view-toggle",
+        "observe": "操作开关，查看位移和颜色各如何交接，可对照源码中的弹簧配置。",
+        "scope": "官方演示"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Motion for React · Transitions",
+        "url": "https://motion.dev/docs/react-transitions",
+        "note": "使用 visualDuration 和 bounce 控制视觉到位和过冲。"
+      },
+      {
+        "title": "Apple HIG · Accessibility",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+        "note": "减弱动态时可提高弹簧阻尼、降低重复弹跳或以淡入代替位移。"
+      }
+    ],
+    "visual": {
+      "bg": "#f5e9e2",
+      "surface": "#fff8f4",
+      "ink": "#3a2928",
+      "muted": "#6b524d",
+      "accent": "#a05067",
+      "secondary": "#e6b3bb",
+      "motif": "圆形开关滑块经过一次小幅过冲后轻柔停稳",
+      "frames": [
+        "关态停住",
+        "滑块轻轻越过",
+        "新状态收敛"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "ChillRoundM",
+        "en": "Manrope",
+        "weight": "600",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "DM Sans",
+        "weight": "400"
+      },
+      "rules": [
+        "用统一字重保持柔和节奏。过冲只作用于滑块或图形，文字保持最终字号，开关状态在操作后立即更新。",
+        "根据较长的中英文词预留状态区域。文字换行和行高保持稳固，避免过冲把标签挤到第二行。"
+      ]
+    }
+  },
+  {
+    "id": "staggered-motion",
+    "number": 8,
+    "kind": "motion",
+    "category": "storytelling",
+    "name": "Staggered / Choreographed Motion",
+    "zh": "交错编排动效",
+    "summary": "按信息优先级组织一组元素的出场节奏。",
+    "aliases": [
+      "错峰入场",
+      "stagger",
+      "序列动效",
+      "choreography"
+    ],
+    "intent": "用出场顺序提示读者先看哪里、随后看哪里。把一组内容编成少量有关系的节拍，以局部延迟保持层次，又让整组内容及时可读。",
+    "fit": [
+      "品牌首页的标题、说明与主操作",
+      "首次展开的少量菜单项",
+      "引导流程分组"
+    ],
+    "avoid": [
+      "长列表逐条排队入场",
+      "回到已读区或过滤结果时反复强制播放"
+    ],
+    "guidelines": [
+      {
+        "title": "先排内容层级",
+        "text": "标题或容器先建立上下文，正文与操作随后。与用户行动有关的控件保持可见，即使视觉入场尚在进行。"
+      },
+      {
+        "title": "按组而非逐项",
+        "text": "从约 25–60 ms 的组间节拍起试，把 3–5 组内容的总出场控制在约 400–600 ms 内。需要更多项目时合并或封顶延迟。"
+      },
+      {
+        "title": "入口和出口分别处理",
+        "text": "展开菜单可以顺序进入，关闭则整组快速收束。连续打开、关闭或反向滚动时让当前动画可中断。"
+      },
+      {
+        "title": "保护阅读顺序",
+        "text": "以 DOM 顺序为准保持键盘与读屏逻辑。减弱动态、深链接进入或 JavaScript 不可用时直接展示完整内容。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Analogue · 首页",
+        "url": "https://analogueagency.com/",
+        "observe": "缓慢滚动首屏，观察标题的分离、光效和下方文字逐行显现的先后编排。",
+        "scope": "局部运用"
+      },
+      {
+        "title": "Motion · Animated navigation variants",
+        "url": "https://motion.dev/examples/react-variants",
+        "observe": "反复开关汉堡菜单，观察各菜单项如何依次进入，并比较关闭时的顺序。",
+        "scope": "官方演示"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Motion · Stagger",
+        "url": "https://motion.dev/docs/stagger",
+        "note": "定义组间延迟、顺序和起始位置，可对照嵌入演示观察节奏。"
+      },
+      {
+        "title": "Regards · Website animation examples",
+        "url": "https://www.regards.design/website-animations",
+        "note": "提供 Analogue 首屏动作的观察记录，便于核对实际作品。"
+      }
+    ],
+    "visual": {
+      "bg": "#e9edf5",
+      "surface": "#f8f9fc",
+      "ink": "#202c46",
+      "muted": "#556078",
+      "accent": "#3f63ae",
+      "secondary": "#a5bae4",
+      "motif": "三组内容按顺序显现，先出现的内容更早达到可读状态",
+      "frames": [
+        "第一组先显现",
+        "第二组跟进",
+        "三组全部就位"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Archivo",
+        "weight": "700"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "按标题、说明、操作的阅读顺序以整组文本入场。中文按语义短语分组，英文以整词或整行为单位。",
+        "按照目标语言的最终行数提前布局。键盘聚焦的链接或按钮立即可见，减少动态效果时按同一顺序完整显示。"
+      ]
+    }
+  },
+  {
+    "id": "cinematic-motion",
+    "number": 9,
+    "kind": "motion",
+    "category": "storytelling",
+    "name": "Cinematic Motion",
+    "zh": "电影感动效",
+    "summary": "用景别、镜头和转场组织产品或故事的揭示顺序。",
+    "aliases": [
+      "景别",
+      "镜头推进",
+      "reveal",
+      "cinematic transition",
+      "蒙太奇"
+    ],
+    "intent": "让广角空间、细节特写和场景转场依次回答读者的问题。以少数精心选择的叙事时刻聚焦对象或情绪，保持充分的停留时间和用户控制。",
+    "fit": [
+      "新产品介绍与拆解",
+      "专题首页和展览导览",
+      "通过空间视角解释结构的互动故事"
+    ],
+    "avoid": [
+      "频繁切换的业务详情页",
+      "运动本身会遮挡价格、说明或重要操作"
+    ],
+    "guidelines": [
+      {
+        "title": "先做镜头分镜",
+        "text": "为每个景别写明信息任务，例如全景讲位置，特写讲结构。相邻镜头保留一个主体或视觉锚点连接。"
+      },
+      {
+        "title": "让信息留在画面中",
+        "text": "进出场让位给稳定段，给标题和细节足够停留时间。将文案作为独立 HTML，字幕覆盖有意义的对白或音频。"
+      },
+      {
+        "title": "由用户控制播放",
+        "text": "提供启动、暂停、跳过或回到前一段。减少动态效果时使用镜头关键帧、说明和轻量淡入保留故事顺序。"
+      },
+      {
+        "title": "优先交付首帧",
+        "text": "首屏先显示静态封面与可操作内容。移动端准备合适裁切和码率，按段装载媒体，避免高分辨率镜头拖慢首屏。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Apple · AirPods Pro 3",
+        "url": "https://www.apple.com/airpods-pro/",
+        "observe": "滚到 Take a closer look，观察产品全景如何转入耳塞、传感器等细节，再回到上下文。",
+        "scope": "品牌官网"
+      },
+      {
+        "title": "Jesko Jets · 首页",
+        "url": "https://jeskojets.com/",
+        "observe": "首页入场先呈现机舱窗，再拉起遮光板揭示天空和主标题。注意如何用一个短镜头确立第一人称视角。",
+        "scope": "品牌官网"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG · Motion",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "note": "关于可取消运动、固定参考物以及大范围位移带来的空间不适。"
+      },
+      {
+        "title": "The Pudding · Storytelling",
+        "url": "https://pudding.cool/process/how-to-make-dope-shit-part-3/",
+        "note": "用叙事进度组织视觉变化，考虑用户快速跳过阶段的实现方式。"
+      }
+    ],
+    "visual": {
+      "bg": "#1a2136",
+      "surface": "#293650",
+      "ink": "#f4f2e9",
+      "muted": "#bbc4da",
+      "accent": "#e4aa71",
+      "secondary": "#6e8bb8",
+      "motif": "山脊画面改变取景范围，最后在稳定构图中显示标题",
+      "frames": [
+        "局部镜头",
+        "构图逐渐展开",
+        "全景停稳并呈现标题"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Noto Serif SC",
+        "en": "Playfair Display",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "字幕与屏幕说明",
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "500"
+      },
+      "rules": [
+        "将有细笔画的衬线字限定在大标题，短字幕与操作提示选用无衬线。给跨镜头字幕使用位置稳定的承载面，并逐帧检查亮部与暗部的对比度。",
+        "中英文字幕各自按自然语义换行，并以阅读较慢的版本确定停留时间。静态版本保留完整标题和说明。"
+      ]
+    }
+  },
+  {
+    "id": "scroll-motion",
+    "number": 10,
+    "kind": "motion",
+    "category": "storytelling",
+    "name": "Scroll-driven / Parallax Motion",
+    "zh": "滚动叙事动效",
+    "summary": "将视觉进度交给滚动，以章节或视差揭示关系。",
+    "aliases": [
+      "视差",
+      "scrollytelling",
+      "scroll timeline",
+      "sticky",
+      "滚动驱动"
+    ],
+    "intent": "让读者掌握叙事速度，并在上下滚动时追踪视觉变化与文字依据。可将滚动转成连续进度或离散章节，取决于变化本身需要展示什么。",
+    "fit": [
+      "数据专题与逐步标注的图解",
+      "产品拆解和功能叙事",
+      "有前后景层次的品牌体验"
+    ],
+    "avoid": [
+      "劫持原生滚动速度、方向或键盘",
+      "短而频繁的导航中使用大幅视差"
+    ],
+    "guidelines": [
+      {
+        "title": "先选择连续或章节",
+        "text": "根据注释或筛选条件离散更新时用步进触发，形状过渡或对照拖动则映射进度。每步可独立得到完整状态，便于快速滑动和反向返回。"
+      },
+      {
+        "title": "保留原生滚动",
+        "text": "通常用 CSS scroll/view timeline、position: sticky 或 IntersectionObserver。让触屏、键盘和锚点导航都可跳转。"
+      },
+      {
+        "title": "控制视差幅度和窄屏布局",
+        "text": "较轻的前后景差速通常已经足够。窄屏缩短固定区，文字与图形纵向并排有困难时用逐段内联图。"
+      },
+      {
+        "title": "交付静态读法",
+        "text": "减少动态效果时停用视差和固定镜头，内容按正常文档流展示。测试快速反向滚动、窄屏横竖切换和脚本不可用。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "The Pudding · Women's Pockets are Inferior",
+        "url": "https://pudding.cool/2018/08/pockets/",
+        "observe": "阅读介绍后继续滚动，让口袋轮廓和对照图跟随解释逐步进入，留意页面的静态阅读选项。",
+        "scope": "真实专题"
+      },
+      {
+        "title": "The Pudding · The historical cost of light",
+        "url": "https://pudding.cool/2020/12/lighting-cost/",
+        "observe": "从 Scroll down to turn the light on 开始，比较滚动与视觉场景切换的关系。",
+        "scope": "真实专题"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Pudding · An Introduction to Scrollama.js",
+        "url": "https://pudding.cool/process/introducing-scrollama/",
+        "note": "区分章节触发、章节细粒度进度和固定图示。"
+      },
+      {
+        "title": "MDN · CSS scroll-driven animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations",
+        "note": "原生滚动进度与视图进度时间线的实现依据。"
+      }
+    ],
+    "visual": {
+      "bg": "#eeeade",
+      "surface": "#fffcf2",
+      "ink": "#323229",
+      "muted": "#636352",
+      "accent": "#7c6035",
+      "secondary": "#c9ac7d",
+      "motif": "滚动进度推进时，画面内前景与远景以不同速率移动",
+      "frames": [
+        "进入叙事区",
+        "前后景分速移动",
+        "进度抵达末段"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Zhuque Fangsong",
+        "en": "Source Serif 4",
+        "weight": "600",
+        "zhWeight": "400"
+      },
+      "body": {
+        "zh": "Noto Serif SC",
+        "en": "Source Serif 4",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "章节进度与图注",
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "500"
+      },
+      "rules": [
+        "让文字留在正常文档流并沿自身基线滚动，视差集中于图形或背景。锚点和章节标题在关闭滚动动效后仍能直接到达。",
+        "中英文分别设定阅读宽度和行高。使用两种语言的长段落检查固定画面不会挡住正文，并保证图注与对应图形相邻。"
+      ]
+    }
+  },
+  {
+    "id": "kinetic-typography",
+    "number": 11,
+    "kind": "motion",
+    "category": "storytelling",
+    "name": "Kinetic Typography",
+    "zh": "动态字体",
+    "summary": "让文字的出现、位移或字轴变化承担叙事节拍。",
+    "aliases": [
+      "动态排版",
+      "variable font",
+      "kinetic type",
+      "split text"
+    ],
+    "intent": "把运动用在文字本身，让语义段落、重音或品牌字形以有节奏的方式进入视线。先保证词句读得清，并在一段足够长的稳态中理解内容。",
+    "fit": [
+      "品牌首页的主标题",
+      "创意工作室及发布活动",
+      "短标语、作品标题和导览重点"
+    ],
+    "avoid": [
+      "正文、价格、错误提示或其他需持续辨认的内容",
+      "多段长标题同时逐字符播放"
+    ],
+    "guidelines": [
+      {
+        "title": "明确表演单位",
+        "text": "先决定按段落、词、行或字素编排。中文、多语文本和组合字符应按正确语义断开，必要时用 Intl.Segmenter。"
+      },
+      {
+        "title": "先看清再表演",
+        "text": "短标题可从 250–500 ms 的一次性位移或遮罩揭示起试，完成后保持稳态。字宽变化预留空间，测试行宽与断行。"
+      },
+      {
+        "title": "保留原始语义文本",
+        "text": "视觉切片不重复朗读，保留一份可访问的标题。若标题含链接或强调，确保读屏和键盘可独立感知相应语义。"
+      },
+      {
+        "title": "限制动态区域",
+        "text": "用 transform 或遮罩优先避免布局波动。减少动态效果、字体加载失败或未开启脚本时直接显示完整标题。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Mason Obegi · Kinetic type",
+        "url": "https://masonobegi.com/demos/kinetic-type",
+        "observe": "将指针移过三个面板，分别观察字重变化、字内图片移动和文字沿曲线移动。",
+        "scope": "创作演示"
+      },
+      {
+        "title": "ATOM · Experimental Typography Lab",
+        "url": "https://atomtypelab.com/studio",
+        "observe": "在工作区输入一段短字，比较不同字形动效、粒子变化和文字何时还能读清。",
+        "scope": "真实工具"
+      }
+    ],
+    "sources": [
+      {
+        "title": "GSAP · SplitText",
+        "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
+        "note": "介绍按词、行和字符切分、重新断行、遮罩与辅助技术兼容。"
+      },
+      {
+        "title": "Motion · Text animation",
+        "url": "https://motion.dev/docs/text-animation",
+        "note": "对照文本揭示、滚动触发和字间节拍的实现。"
+      }
+    ],
+    "visual": {
+      "bg": "#f2e9df",
+      "surface": "#fffbf4",
+      "ink": "#362535",
+      "muted": "#6a525f",
+      "accent": "#a32258",
+      "secondary": "#dfa3bc",
+      "motif": "同一个单词经过字形拉伸与字距变化后清晰停稳",
+      "frames": [
+        "原始字形",
+        "拉伸并拉开字距",
+        "整词清晰停稳"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Bricolage Grotesque",
+        "weight": "700–800"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "rules": [
+        "中文按词组或句子编排，英文按整词或整行编排。未来荧黑可作固定字重的展示字，需要连续变重时选页面支持的可变字体，并按最宽状态预留空间。",
+        "用一份完整文本承载标题语义。动效结束或减少动态效果时直接显示完整、可读的句子，保留读屏顺序。"
+      ]
+    }
+  },
+  {
+    "id": "real-time-motion",
+    "number": 12,
+    "kind": "motion",
+    "category": "technical",
+    "name": "Data-driven / Real-time Motion",
+    "zh": "实时数据动效",
+    "summary": "把真实数据状态、更新节奏和变化方向变成清晰反馈。",
+    "aliases": [
+      "流式数据",
+      "实时图表",
+      "live data",
+      "streaming",
+      "telemetry"
+    ],
+    "intent": "帮助用户识别新信息到达、对象移动、任务完成以及更新中断。保留坐标、时间和身份等稳定参照，可以在频繁更新中对比并作判断。",
+    "fit": [
+      "地图、监控和数据仪表板",
+      "代理执行日志和实时状态",
+      "有稳定基线的时序数据"
+    ],
+    "avoid": [
+      "把模拟帧或预测值显示成实时观测",
+      "高频变化时让整张表重排、闪烁或反复播报"
+    ],
+    "guidelines": [
+      {
+        "title": "区分真实、插值和数据延迟",
+        "text": "实际数据和更新时间以来源为准。地图可在相邻观测间平滑移动，显示延时或过期，暂停插值后保持最后已知位置。"
+      },
+      {
+        "title": "稳定参照和对象身份",
+        "text": "保持一致的轴和刻度，更新按稳定键匹配。局部高亮值变化，表格尽量避免因实时排序移走焦点行。"
+      },
+      {
+        "title": "为数据和渲染分别限频",
+        "text": "接收端保留关键边界事件，渲染端合并高频更新。切到后台停止不必要的绘制，恢复后对齐最新记录。"
+      },
+      {
+        "title": "把提醒分级",
+        "text": "对重要状态显示标签、时间戳和静态指标；可暂停自动更新。读屏仅播报值得注意的状态，避免逐帧报值。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "FlightAware · Live Flight Tracker",
+        "url": "https://www.flightaware.com/live/map",
+        "observe": "打开跟踪地图，看飞机图标在同一地理参照中的位置更新，结合航班详情检查时间语境。",
+        "scope": "真实工具"
+      },
+      {
+        "title": "Windy.com · Wind map",
+        "url": "https://www.windy.com/",
+        "observe": "打开风图层并调整时间轴，观察粒子如何改变速度和方向。这里的运动表达气象资料及预报场。",
+        "scope": "数据驱动示例"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FlightAware · FAQ",
+        "url": "https://www.flightaware.com/about/faq/",
+        "note": "说明航迹报告如何更新、各数据源与时间延迟的差别。"
+      },
+      {
+        "title": "W3C · Status Messages",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+        "note": "给辅助技术传达等待、进度和结果，同时保持当前焦点。"
+      }
+    ],
+    "visual": {
+      "bg": "#e7eff1",
+      "surface": "#f6fafb",
+      "ink": "#22323d",
+      "muted": "#4d6874",
+      "accent": "#086e79",
+      "secondary": "#8bbec6",
+      "motif": "稳定图框内新增观测值，图表右侧与标题数值同步更新",
+      "frames": [
+        "建立当前基线",
+        "加入新观测",
+        "数值与图形对齐"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "仪表数字、时间与代码",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "每列先统一小数位，再用等宽数字右对齐。采用比例字宽的无衬线时，用 font-variant-numeric: tabular-nums 并验证字体支持。",
+        "把数值、单位及更新时间放在固定的位置。中英文单位长度、千分位、小数和负号都要用真实数据核对，更新时不横向推挤相邻列。"
+      ]
+    }
+  },
+  {
+    "id": "stepped-motion",
+    "number": 13,
+    "kind": "motion",
+    "category": "technical",
+    "name": "Retro / Pixel / Stepped Motion",
+    "zh": "复古阶跃动效",
+    "summary": "使用离散帧、像素网格和跳变节奏呈现街机或机械感。",
+    "aliases": [
+      "像素动效",
+      "sprite",
+      "steps easing",
+      "low-frame",
+      "街机"
+    ],
+    "intent": "把运动组织成清晰的离散姿态或刻度，呈现像素动画与机械跳档的质感。策略适合有意让观众看到帧之间的切换，并保持输入和状态反馈及时。",
+    "fit": [
+      "像素小游戏和街机启动页",
+      "有离散刻度的机械界面",
+      "复古品牌图形或可控的装饰"
+    ],
+    "avoid": [
+      "需要连续精度的滑杆和运动轨迹",
+      "把跳帧用于全部文字或关键闪烁反馈"
+    ],
+    "guidelines": [
+      {
+        "title": "区分渲染刷新和美术帧",
+        "text": "保持输入处理和相机更新灵敏。角色精灵之类的美术帧可独立以离散节拍播放，例如从约 8–12 帧/秒试起。"
+      },
+      {
+        "title": "确认 steps 的取样位置",
+        "text": "精灵表通常按帧宽和实际帧数算 background-position，并核对跳变在段首或段尾。像素图按整数比例缩放时保持边缘锐利。"
+      },
+      {
+        "title": "状态和帧号一同更新",
+        "text": "交互确认立即体现，镜头或背景可以延后半拍。机械计数器可离散切换，但最终数值始终以可读文本呈现。"
+      },
+      {
+        "title": "防止硬切变成闪光",
+        "text": "高对比大面积画面不反复亮灭。减少动态效果时保留关键姿势并减少帧数、振动和自动循环。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Google Doodles · PAC-MAN 30th Anniversary",
+        "url": "https://doodles.google/doodle/30th-anniversary-of-pac-man/",
+        "observe": "打开可玩版本，用方向键转弯，观察角色帧姿态与游戏位移如何配合。",
+        "scope": "互动作品"
+      },
+      {
+        "title": "Lexaloffle BBS · Celeste",
+        "url": "https://www.lexaloffle.com/bbs/?tid=2145",
+        "observe": "播放原版 PICO-8 游戏，比较角色静止、跳跃、冲刺时离散更换的轮廓与清晰视觉状态。",
+        "scope": "互动作品"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MDN · steps()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps",
+        "note": "各种 step-position、端点采样和离散时间切分。"
+      },
+      {
+        "title": "W3C · Three Flashes or Below Threshold",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+        "note": "检查闪光频率、面积和红色闪光等风险。"
+      }
+    ],
+    "visual": {
+      "bg": "#24273b",
+      "surface": "#353b54",
+      "ink": "#f7f2de",
+      "muted": "#c6c4d5",
+      "accent": "#f0ba57",
+      "secondary": "#96d2c3",
+      "motif": "像素图形在三个离散位置之间移动，每格都保留清晰形状",
+      "frames": [
+        "起始格",
+        "跳到第二格",
+        "第三格定住"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Fusion Pixel 12px Proportional SC",
+        "en": "Press Start 2P",
+        "weight": "400"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "rules": [
+        "缝合像素字体和 Press Start 2P 用于简短标题或分数。解释、操作和回退后的文字用清晰黑体，并在实际屏幕上核对像素边缘。",
+        "阶跃效果作用于像素图标或完整字组。说明、按钮标签和最终分数保持可见，暂停后仍能理解完整状态。"
+      ]
+    }
+  },
+  {
+    "id": "glitch-motion",
+    "number": 14,
+    "kind": "motion",
+    "category": "technical",
+    "name": "Glitch / Signal Motion",
+    "zh": "故障与信号动效",
+    "summary": "用短暂错位、扫描线和色差表现一次信号事件。",
+    "aliases": [
+      "数码故障",
+      "RGB split",
+      "scanline",
+      "signal disruption",
+      "chromatic glitch"
+    ],
+    "intent": "用短暂的信号异常表现科技感和场景转换。故障感在稳定画面上发生，结束后应迅速恢复到清楚、可交互的画面。",
+    "fit": [
+      "赛博朋克和实验性作品",
+      "章节切换或一次性品牌时刻",
+      "游戏场景中的信号叙事"
+    ],
+    "avoid": [
+      "全屏、高亮或高饱和红色反复闪烁",
+      "用乱码、抖动或颜色独自表达真实故障和可操作状态"
+    ],
+    "guidelines": [
+      {
+        "title": "建立稳定图层",
+        "text": "保留可阅读的主图和真实文本，只给装饰副本添加少量水平错位、分色或裁切。变化结束后恢复原始图层。"
+      },
+      {
+        "title": "把故障控制为一次事件",
+        "text": "单次可从 100–240 ms 非闪光的色差或裁切试起。用户频繁滚动和连续点击时合并或节流触发。"
+      },
+      {
+        "title": "单独校验闪光风险",
+        "text": "优先避开闪光。发生明显亮暗跃迁时需核对 WCAG 所述频率、面积、亮度和红色闪光阈值。"
+      },
+      {
+        "title": "提供扎实的静态状态",
+        "text": "减少动态效果时只保留静态分色纹理或完全移除装饰。真实信号异常另有文字提示，焦点和控件可操作性保持稳定。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "MP13 · Cyberpunk 模式",
+        "url": "https://mp13.eu/",
+        "observe": "在页顶选择黄色的 Try Cyberpunk Mode。观察短暂的启动动画、标题字符错位重组，以及内容恢复稳定后的样子。",
+        "scope": "真实网站"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MP13 · Cyberpunk mode 制作记录",
+        "url": "https://mp13.eu/blog/cyberpunk-mode/",
+        "note": "作者记录了轮播跳切、短时间 RGB 分色，以及移除高开销效果的实作。"
+      },
+      {
+        "title": "W3C · Three Flashes or Below Threshold",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+        "note": "校验闪光频率和阈值，覆盖较大区域以及红色闪光风险。"
+      },
+      {
+        "title": "MP13 · Cyberpunk mode 设计记录",
+        "url": "https://mp13.eu/blog/cyberpunk-mode/",
+        "note": "作者记录了启动动画、字符重组与 HUD 的实现，以及设计如何沿用原页面布局。"
+      }
+    ],
+    "visual": {
+      "bg": "#202637",
+      "surface": "#293549",
+      "ink": "#f1f4f7",
+      "muted": "#bdc7de",
+      "accent": "#68e0d8",
+      "secondary": "#df84a1",
+      "motif": "一处信号图形短暂发生色差和水平断层，然后恢复",
+      "frames": [
+        "信号画面稳定",
+        "局部色差错位",
+        "画面重归清晰"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Rajdhani",
+        "weight": "700"
+      },
+      "body": {
+        "zh": "IBM Plex Sans SC",
+        "en": "IBM Plex Sans",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "信号日志与代码",
+        "zh": "Sarasa Mono SC",
+        "en": "IBM Plex Mono",
+        "weight": "400"
+      },
+      "rules": [
+        "用独立的装饰层处理短暂分色或错位，保留一份位置稳定、完整可读的标题，按钮、错误信息和焦点反馈始终清晰。",
+        "中英文片段按完整字组切换。减少动态效果时交代信号状态并维持原文字形，避免用随机字符代替可读内容。"
+      ]
+    }
+  },
+  {
+    "id": "spatial-motion",
+    "number": 15,
+    "kind": "motion",
+    "category": "technical",
+    "name": "Spatial / 3D Motion",
+    "zh": "空间与三维动效",
+    "summary": "用透视、旋转和深度运动讲清对象的空间关系。",
+    "aliases": [
+      "三维",
+      "空间交互",
+      "WebGL",
+      "3d rotation",
+      "perspective",
+      "orbit"
+    ],
+    "intent": "让用户从新角度理解物体、空间或路线，并预测自己的动作会怎样改变视角。通过稳定参照和清晰的控制入口，让空间表达支持探索。",
+    "fit": [
+      "可旋转商品、藏品和零部件",
+      "室内空间、场景与地图探索",
+      "以三维场景本身作为内容的作品"
+    ],
+    "avoid": [
+      "在每个卡片和按钮上增加无意义倾斜",
+      "强迫用户绕场景寻找核心信息或操作"
+    ],
+    "guidelines": [
+      {
+        "title": "建立相机与参照规则",
+        "text": "设定合理的默认视角、旋转枢轴、缩放上下限和复位目标。保留地平线、网格或其他固定参照，减少无目的镜头移动。"
+      },
+      {
+        "title": "让运动贴合控制",
+        "text": "拖动、按键或触碰时立即响应。需要惯性时限制余速并提供随时复位，镜头位移不应与用户的手势方向冲突。"
+      },
+      {
+        "title": "保留二维入口",
+        "text": "信息标注和关键操作留在可访问 DOM，提供前后视角、复位按钮和静态图册入口。尊重减少动态效果，暂停自动旋转和过场。"
+      },
+      {
+        "title": "按设备能力分级",
+        "text": "先提供封面图片，按需加载模型和纹理。为移动端限制渲染分辨率、阴影与镜头复杂度，并在 WebGL 不可用时回退到静态内容。"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Bruno Simon · 3D Portfolio",
+        "url": "https://www.bruno-simon.com/",
+        "observe": "启动作品集，按方向键驾驶，观察车、相机、地面参照与项目标识之间的空间关系。",
+        "scope": "真实作品集"
+      },
+      {
+        "title": "Smithsonian · Apollo 11 Command Module",
+        "url": "https://3d.si.edu/object/3d/command-module-apollo-11%3Ad8c63e8a-4ebc-11ea-b77f-2e728ce88125",
+        "observe": "打开藏品的 3D 查看器并旋转，观察如何在不同视角维持同一件藏品的可辨识参照。",
+        "scope": "真实展览"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Smithsonian · Voyager Explorer Overview",
+        "url": "https://smithsonian.github.io/dpo-voyager/explorer/overview/",
+        "note": "了解三维藏品查看、相机层级、交互标注和内容结构。"
+      },
+      {
+        "title": "Apple HIG · Spatial layout",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout/",
+        "note": "根据层级、距离和外围运动管理空间注意力与舒适性。"
+      }
+    ],
+    "visual": {
+      "bg": "#20283a",
+      "surface": "#2e3b54",
+      "ink": "#eef1f8",
+      "muted": "#bfcae0",
+      "accent": "#91b8ed",
+      "secondary": "#d9a38d",
+      "motif": "叠层对象经过旋转与透视变化，在新的观察角度停稳",
+      "frames": [
+        "初始叠层视图",
+        "旋转并拉开深度",
+        "新视角下停稳"
+      ]
+    },
+    "typography": {
+      "heading": {
+        "zh": "Glow Sans SC Normal",
+        "en": "Space Grotesk",
+        "weight": "600"
+      },
+      "body": {
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "400"
+      },
+      "utility": {
+        "label": "空间标注与图例",
+        "zh": "MiSans",
+        "en": "Inter",
+        "weight": "500"
+      },
+      "rules": [
+        "让标注面向屏幕保持可读尺寸。摄像机旋转或缩放时把文字锚定在物体或二维覆盖层，避免透视压扁字形。",
+        "为中英文对象名各自预留标注空间并限制重叠。测试最近和最远视角，变换期间保留关键名称和替代列表。"
+      ]
+    }
+  }
+]
