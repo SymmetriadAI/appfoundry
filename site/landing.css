@@ -167,6 +167,9 @@ section:not(.hero) { padding-block: clamp(2.6rem, 6vw, 6rem); }
 .prototype-window { aspect-ratio: 16 / 9; }
 .prototype-window img { width: 100%; }
 .acceptance-window img { width: 100%; }
+.acceptance-evidence { margin-top: 1.1rem; padding-top: .78rem; border-top: 1px solid var(--story-rule); }
+.acceptance-evidence h4 { margin: 0; font-size: .91rem; }
+.acceptance-evidence ul { padding-inline-start: 1.2rem; margin: .4rem 0 0; color: var(--story-soft); font-size: .91rem; }
 .trail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .55rem; }
 .trail-link { display: inline-flex; align-items: center; gap: .4rem; color: #ffd1a9; min-block-size: 44px; font-weight: 650; }
 .trail-link:hover { text-decoration-thickness: 2px; }

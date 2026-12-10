@@ -34,5 +34,22 @@
       "id": "web-review-regressions",
       "exitCode": 0
     }
+  ],
+  "coveredCases": [
+    {
+      "id": "anonymous-landing-cta-web",
+      "evidenceCheck": "web-browser",
+      "verified": [
+        "A public page explains the Git deliverable and the attached acceptance evidence.",
+        "Its primary action opens the local setup section and presents both entry paths."
+      ]
+    },
+    {
+      "id": "get-started-instructions-web",
+      "evidenceCheck": "web-browser",
+      "verified": [
+        "The setup section includes the expected commands and prerequisites for the workbench and Codex MCP."
+      ]
+    }
   ]
 }
