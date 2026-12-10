@@ -1,8 +1,8 @@
 # AppFoundry
 
-**Turn confirmed specs into verifiable apps with Codex.**
+[![Turn confirmed specs into tested apps.](site/assets/appfoundry-hero.webp)](https://symmetriadai.github.io/appfoundry/en/)
 
-AppFoundry builds Web and native mobile apps from a specification you approve. Start from an empty project or extend an existing Git repository. Each delivery includes a Git commit you can check out, plus the acceptance evidence and independent review behind it.
+AppFoundry uses Codex to build web and native mobile apps from specs you approve. Start from an empty project or extend an existing Git repository. Each delivery includes a Git commit you can check out, plus the acceptance evidence and independent review behind it.
 
 [Website](https://symmetriadai.github.io/appfoundry/en/) · [Quick start](#quick-start) · [Gallery](#gallery) · [简体中文](README.zh-CN.md)
 

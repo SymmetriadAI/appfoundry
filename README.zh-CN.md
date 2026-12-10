@@ -1,5 +1,7 @@
 # AppFoundry
 
+[![将确认的规格变成经过测试的应用](site/assets/appfoundry-hero.webp)](https://symmetriadai.github.io/appfoundry/)
+
 **用 Codex 把确认的规格变成可验收的应用。**
 
 AppFoundry 按你确认的规格生成 Web 和原生移动应用。你可以从空仓库起步，也可以在已有 Git 仓库中继续开发。每次交付都有可检出的 Git 提交、实际运行的验收记录和独立审查结论。
