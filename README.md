@@ -4,7 +4,15 @@
 
 AppFoundry uses Codex to build web and native mobile apps from specs you approve. Start from an empty project or extend an existing Git repository. Each delivery includes a Git commit you can check out, plus the acceptance evidence and independent review behind it.
 
-[Website](https://symmetriadai.github.io/appfoundry/en/) · [Quick start](#quick-start) · [Gallery](#gallery) · [简体中文](README.zh-CN.md)
+[Gallery](#gallery) · [Website](https://symmetriadai.github.io/appfoundry/en/) · [Quick start](#quick-start) · [简体中文](README.zh-CN.md)
+
+## Gallery
+
+### AppFoundry Landing Page
+
+[![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
+
+AppFoundry built its own product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Live demo](https://symmetriadai.github.io/appfoundry/en/) · [Source](site/)
 
 ## What you get
 
@@ -44,14 +52,6 @@ Open a new Codex chat. For example, ask:
 > Help me specify a class chore roster as a Web app. Ask me about the users and acceptance criteria. When I approve the spec, start the run with AppFoundry.
 
 Codex calls `appfoundry_start_from_spec` to hand off the approved spec. Use `appfoundry_status` or the workbench to follow the run. See the [MCP handoff protocol](protocol/README.md#从已确认规格启动) and [local settings](.env.example) for details.
-
-## Gallery
-
-### AppFoundry Landing Page
-
-[![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
-
-AppFoundry built its own product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Live demo](https://symmetriadai.github.io/appfoundry/en/) · [Source](site/)
 
 ## Workflow and documentation
 
