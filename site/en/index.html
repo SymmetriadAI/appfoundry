@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Build web and native mobile apps from confirmed specs with Codex. Get a Git commit, test results and an independent review with every delivery.">
+  <title>AppFoundry | From confirmed specs to tested apps</title>
+  <link rel="canonical" href="https://symmetriadai.github.io/appfoundry/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://symmetriadai.github.io/appfoundry/">
+  <link rel="alternate" hreflang="en" href="https://symmetriadai.github.io/appfoundry/en/">
+  <link rel="alternate" hreflang="x-default" href="https://symmetriadai.github.io/appfoundry/">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner page-width">
+      <div class="brand">
+        <img src="../assets/appfoundry-mark.png" alt="" width="32" height="32">
+        <span>AppFoundry</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Main navigation">
+        <a class="resource-link" href="#gallery">Gallery</a>
+        <a class="resource-link" href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-width">
+      <section class="layout hero">
+        <div class="hero-copy">
+          <h1>Turn confirmed specs into tested apps.</h1>
+          <p>Build web and native mobile apps with Codex. Each delivery includes a Git commit you can check out and test results you can review.</p>
+          <a class="primary-link" href="#get-started">
+            <span>Get started</span>
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="process">
+          <figcaption>From spec to delivery</figcaption>
+          <!-- [html-validate-disable-next no-redundant-role: Retain list semantics in Safari with custom numbering.] -->
+          <ol class="process-list" role="list">
+            <li><span class="step-index" aria-hidden="true">01</span><span>Confirmed spec</span></li>
+            <li><span class="step-index" aria-hidden="true">02</span><span>Build and verify</span></li>
+            <li><span class="step-index" aria-hidden="true">03</span><span>Git commit and test results</span></li>
+          </ol>
+        </figure>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>What you can build</h2>
+        <p class="section-content">Start a new web or native mobile app from an empty repository, or make a focused change to a project you already have in Git.</p>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>How it works</h2>
+        <!-- [html-validate-disable-next no-redundant-role: Retain list semantics in Safari with custom numbering.] -->
+        <ol class="section-content workflow" role="list">
+          <li>
+            <span class="step-index" aria-hidden="true">01</span>
+            <div>
+              <strong>Prototype the screens and define the interfaces</strong>
+              <p>Use the approved spec to map what users see and how the frontend and backend interact.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">02</span>
+            <div>
+              <strong>Build and integrate</strong>
+              <p>Implement against the agreed contracts, then verify that the main user flows work end to end.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index" aria-hidden="true">03</span>
+            <div>
+              <strong>Run the checks and review the results</strong>
+              <p>The worker runs the project's checks. An independent review compares the implementation and tests against the spec. Blocking findings trigger repairs and another verification run.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="layout section-layout">
+        <h2>What you can verify</h2>
+        <dl class="section-content evidence">
+          <div>
+            <dt>Project artifacts</dt>
+            <dd>Inspect screen prototypes and interface contracts as the project takes shape.</dd>
+          </div>
+          <div>
+            <dt>Acceptance results</dt>
+            <dd>Read the executed checks and independent review findings.</dd>
+          </div>
+          <div>
+            <dt>Delivery commit</dt>
+            <dd>Check out the Git commit that matches the verified implementation.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="layout section-layout" aria-labelledby="gallery">
+        <h2 class="section-anchor" id="gallery" tabindex="-1">Gallery</h2>
+        <div class="section-content gallery-list">
+          <article class="gallery-entry">
+            <img src="../assets/landing-preview-en.webp" width="960" height="400" loading="lazy" decoding="async"
+              alt="The AppFoundry homepage with a Get started button and a three-step workflow">
+            <h3>AppFoundry landing page</h3>
+            <p>This product site started as an empty repository and was built with AppFoundry.</p>
+            <a class="resource-link" href="https://github.com/SymmetriadAI/appfoundry/tree/main/site">View site source</a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="access">
+      <div class="page-width">
+        <div class="layout section-layout">
+          <h2 class="section-anchor" id="get-started" tabindex="-1">Get started</h2>
+          <div class="access-content">
+            <div>
+              <p>You’ll need Node.js 22.13+, Git, and a compatible Codex CLI signed in to your account.</p>
+              <a class="resource-link" href="https://github.com/SymmetriadAI/appfoundry">AppFoundry on GitHub</a>
+              <p>Clone the public repository and install its dependencies before choosing how to start a run.</p>
+              <pre class="command"><code>git clone https://github.com/SymmetriadAI/appfoundry.git
+cd appfoundry
+npm ci --ignore-scripts
+npm run browser:install</code></pre>
+            </div>
+
+            <div class="access-path">
+              <h3>Local workbench</h3>
+              <p>Run this command from the repository root, then open the workbench on your machine.</p>
+              <pre class="command"><code>APPFOUNDRY_CODEX_NETWORK=1 npm start</code></pre>
+              <a class="resource-link" href="http://127.0.0.1:3847/"><span>Open the workbench at <code>127.0.0.1:3847</code></span></a>
+            </div>
+
+            <div class="access-path">
+              <h3>Codex MCP</h3>
+              <p>Register the MCP server from the repository root. In a new Codex chat, approve your spec and ask Codex to pass it to <code>appfoundry_start_from_spec</code>. Follow the run with <code>appfoundry_status</code>.</p>
+              <pre class="command"><code>codex mcp add appfoundry --env APPFOUNDRY_CODEX_NETWORK=1 -- "$(command -v node)" "$PWD/bin/mcp.mjs"</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

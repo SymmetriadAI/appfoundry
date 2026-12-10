@@ -4,7 +4,7 @@
 
 AppFoundry builds Web and native mobile apps from a specification you approve. Start from an empty project or extend an existing Git repository. Each delivery includes a Git commit you can check out, plus the acceptance evidence and independent review behind it.
 
-[Website](https://symmetriadai.github.io/appfoundry/) · [Quick start](#quick-start) · [Gallery](#gallery) · [简体中文](README.zh-CN.md)
+[Website](https://symmetriadai.github.io/appfoundry/en/) · [Quick start](#quick-start) · [Gallery](#gallery) · [简体中文](README.zh-CN.md)
 
 ## What you get
 
@@ -49,9 +49,9 @@ Codex calls `appfoundry_start_from_spec` to hand off the approved spec. Use `app
 
 ### AppFoundry Landing Page
 
-[![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview.webp)](https://symmetriadai.github.io/appfoundry/)
+[![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
 
-AppFoundry built its own product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Live demo](https://symmetriadai.github.io/appfoundry/) · [Source](site/)
+AppFoundry built its own product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Live demo](https://symmetriadai.github.io/appfoundry/en/) · [Source](site/)
 
 ## Workflow and documentation
 
@@ -65,7 +65,7 @@ At delivery, the workbench shows the workspace path and commit SHA. Outputs live
 - [Workbench development and tests](web/README.md)
 - [Hosted workbench deployment](docs/deploy.md)
 
-The [product site](https://symmetriadai.github.io/appfoundry/) is published to GitHub Pages from [`site/`](site/).
+The [product site](https://symmetriadai.github.io/appfoundry/en/) is published to GitHub Pages from [`site/`](site/).
 
 ## License
 
