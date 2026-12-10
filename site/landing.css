@@ -170,8 +170,16 @@
 }
 
 .masthead {
-  padding-block: calc(var(--content-gap) + env(safe-area-inset-top, 0px)) var(--content-gap);
+  padding-block: calc(var(--label-gap) + env(safe-area-inset-top, 0px)) var(--label-gap);
   border-block-end: var(--rule) solid var(--border);
+}
+
+.masthead-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--label-gap) var(--content-gap);
 }
 
 .brand {
@@ -365,6 +373,26 @@
   font-weight: var(--weight-strong);
 }
 
+.gallery-list {
+  display: grid;
+  gap: var(--action-gap);
+}
+
+.gallery-entry img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--rule) solid var(--border);
+}
+
+.gallery-entry h3 {
+  margin-block-start: var(--content-gap);
+}
+
+.gallery-entry p {
+  margin-block-start: var(--label-gap);
+}
+
 .access {
   padding-block-end: env(safe-area-inset-bottom, 0);
   border-block-start: var(--rule) solid var(--border);
@@ -375,14 +403,14 @@
   border-block-start: 0;
 }
 
-.access h2 {
+.section-anchor {
   position: relative;
   inline-size: fit-content;
   max-inline-size: 100%;
   scroll-margin-block-start: max(var(--group-gap), env(safe-area-inset-top, 0px));
 }
 
-.access h2:target::before {
+.section-anchor:target::before {
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(-3 * var(--unit));
@@ -412,6 +440,11 @@
   min-block-size: var(--min-target);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
+}
+
+.masthead .resource-link {
+  gap: 0.25em;
+  font-size: var(--size-label);
 }
 
 .resource-link:active {
@@ -500,7 +533,7 @@
   }
 
   .process-list li:last-child::before,
-  .access h2:target::before {
+  .section-anchor:target::before {
     border-color: Highlight;
   }
 }
