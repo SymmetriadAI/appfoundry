@@ -30,8 +30,8 @@ a:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid #1754c2; out
   min-block-size: 72px;
 }
 .masthead { border-bottom: 1px solid var(--line); }
-.wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.25rem; font-weight: 720; text-decoration: none; letter-spacing: -.04em; }
-.product-icon { border-radius: .43rem; }
+.wordmark { display: inline-flex; align-items: center; gap: 7px; font-size: 1.25rem; font-weight: 720; text-decoration: none; letter-spacing: -.04em; }
+.product-icon { flex: none; }
 .masthead nav, .site-footer nav { display: flex; gap: .06rem clamp(.8rem, 2.7vw, 2.3rem); flex-wrap: wrap; }
 .masthead nav a, .site-footer nav a {
   display: inline-flex;

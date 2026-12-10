@@ -86,7 +86,7 @@
 
 工作器读取本次 Codex 调用生成的原始 PNG，验证文件和真实透明像素，并原样保存到 `prototype/brand/logo.png`。该文件在「视觉原型」阶段提供预览和下载。页面原型通过 `brand/logo.png` 引用同一文件，工作器离线截图时嵌入图片。`prototype/images.json` 的可选 `logo` 字段记录生成运行、路径和尺寸，PNG 随规格冻结。
 
-前端复用这张透明 PNG。在本次运行生成 Logo 时，验收以 `brand-logo-web` 或 `brand-logo-mobile` 追踪对应界面的实际使用。协议 v5 的既有运行沿用已保存的应用图标与验收条目。
+前端复用这张透明 PNG，使用可见文本呈现产品名。页眉展示图与字标的组合，favicon 按标签页尺寸独立制作。本次运行生成 Logo 时，验收以 `brand-logo-web` 或 `brand-logo-mobile` 检查真实界面的素材加载、比例和可访问名称。协议 v5 的既有运行沿用已保存的应用图标与验收条目。
 
 ## 产品界面和 Landing Page
 
