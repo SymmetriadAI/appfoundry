@@ -66,8 +66,9 @@ test('fresh captures are required on a retry and missing or wrong-sized screensh
   assert.equal(visual.findings.length, 3);
   assert.ok(visual.findings.every(issue => issue.criterionId === landingCase(page)));
   await writeLandingReport(cwd, { passed: false, testedCommit: 'test-checkpoint', recordedAt: 'now', evidence: [],
-    review: { findings: visual.findings } }, visual);
+    review: { findings: visual.findings } }, visual, { review: { findings: [{ criterionId: landingCase(page), message: 'Earlier mobile layout finding' }] } });
   const report = await readFile(join(cwd, qaPath), 'utf8');
+  assert.match(report, /Earlier mobile layout finding/);
   assert.match(report, /blocked/);
   assert.match(report, /390px/);
 });
