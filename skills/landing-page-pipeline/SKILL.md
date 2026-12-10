@@ -1,0 +1,32 @@
+---
+name: landing-page-pipeline
+description: Design a public product landing page from repository evidence and two or three complementary visual references. Use for new landing pages or substantial redesigns, from positioning through rendered-page critique.
+---
+
+# Landing page production
+
+## Product discovery
+
+Read the confirmed scope, README, routes, working UI, available screenshots, brand assets and existing copy. Write PRODUCT_BRIEF.md. Identify the visitor, job, alternative, mechanism, concrete outcome, strongest proof and one primary conversion. Cite repository paths for shipped claims. Label planned capabilities and unknowns. Carry the requested language, audience and section-order constraints forward. A greenfield brief can establish intent, but cannot establish a shipped feature, endorsement or metric.
+
+## Reference distillation
+
+From an AppFoundry checkout use `npm run references -- <keywords>` or open its workbench design library. Search the landing reference catalog by product, visitor decision, proof, and composition. Select two or three distinct sites. Give each a different design question, such as making a workflow legible or timing the first request to sign up. Prefer evidence with a complete scroll and mobile view. Prioritize a relevant user-named example. Resource directories help find examples; a listing is not a studied page.
+
+Inspect rendered desktop and mobile evidence. For an archived capture, record the date, viewport coverage and original site. Follow the eye through the opening and scan the entire scroll. Compare hero focal point, typographic contrast, grid, palette, product imagery, section transitions, interactions, motion and CTA timing. Distinguish direct observation, inference and unavailable evidence. A still cannot prove motion, conversion, keyboard behavior or performance. In REFERENCE_STUDY.md compare the cases side by side. For each insight connect an observed detail to its likely function, a specific adaptation to this product and one tradeoff or pattern to avoid. Synthesize principles across cases. Use original copy, artwork, product UI and composition.
+
+## Creative direction
+
+Describe two or three genuinely different directions in DESIGN_DIRECTION.md. Vary the organizing idea, typography, product demonstration, composition and motion. Select one against the visitor's job, available proof and primary action. Name what each reference contributed and what was rejected. Honor an explicit approval checkpoint when present.
+
+## Product storytelling
+
+Write PAGE_STRUCTURE.md with each section's visitor question, takeaway, visual proof, transition and next action. Write actual localized headline, explanation, CTA and destination in COPY.md. Within the first viewport show what is offered, who benefits, and the next step. Use the real product doing a recognizable task. Keep only sections with a distinct job.
+
+## Visual design and implementation
+
+Write DESIGN.md covering the whole page, responsive art direction, typography, surfaces, spacing, image crops, components, focus, breakpoints and reduced motion. Compose an original hero and vary density as the evidence changes. Use the established project identity and working stack. Render visual prototypes, then implement the approved narrative and real CTA destinations on the shipping routes. Use the prototype as the visual target and the working product as the source of claims.
+
+## Visual QA
+
+Capture the running implementation at widths 1440, 1024 and 390. Exercise CTA destinations, forms where present, keyboard focus and reduced motion. Inspect overflow, image loading, layout, console errors and mobile reading order. Have an independent viewer look only at the rendered page and record the product, audience, benefit, next action and remaining confusion. Compare that reading to the brief and the chosen direction. Record evidence, blockers, corrections and the latest verification outcome in QA_REPORT.md. Fix critical issues and recapture. Deliver the runnable page, design documents and current screenshots.

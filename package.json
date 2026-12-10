@@ -17,7 +17,8 @@
     "test": "node --test",
     "test:e2e": "node --test --test-timeout=60000 web/tests/workbench.browser.mjs web/tests/real-control.browser.mjs web/tests/artifact-entitlement.browser.mjs web/tests/design-library.browser.mjs",
     "test:performance": "node --test --test-timeout=60000 web/tests/performance.browser.mjs",
-    "browser:install": "playwright install chromium"
+    "browser:install": "playwright install chromium",
+    "references": "node bin/landing-references.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

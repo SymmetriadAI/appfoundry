@@ -61,6 +61,7 @@ Codex 会调用 `appfoundry_start_from_spec` 交接已确认的规格。用 `app
 
 工作台会显示交付工作区和 Git 提交号。产物保存在 `APPFOUNDRY_HOME/projects/<run-id>`，交付仓库可以作为下一次增量运行的输入。
 
+- [检索 Landing Page 设计参考](docs/design-guidelines/landing-references/README.md)
 - [流程阶段、产物与增量开发](protocol/README.md)
 - [界面、动效与设计库](docs/design-guidelines/INDEX.md)
 - [本机与 Docker 验收](docs/harness.md)

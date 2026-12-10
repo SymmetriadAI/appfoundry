@@ -59,6 +59,7 @@ Codex calls `appfoundry_start_from_spec` to hand off the approved spec. Use `app
 
 At delivery, the workbench shows the workspace path and commit SHA. Outputs live under `APPFOUNDRY_HOME/projects/<run-id>`. You can use the delivered Git checkout as input to another run.
 
+- [Search the landing page reference library](docs/design-guidelines/landing-references/README.md)
 - [Workflow stages, artifacts, and incremental runs](protocol/README.md)
 - [Design styles, motion, and UI reference library](docs/design-guidelines/INDEX.md)
 - [Local and Docker verification](docs/harness.md)

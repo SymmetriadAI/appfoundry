@@ -1,0 +1,858 @@
+{
+  "providers": {
+    "awesome": {
+      "name": "Awesome Web Design References",
+      "url": "https://github.com/jays0606/awesome-web-design-references"
+    },
+    "designtaste": {
+      "name": "DesignTaste",
+      "url": "https://github.com/ethanplusai/designtaste"
+    },
+    "sqrap": {
+      "name": "Sqrap",
+      "url": "https://www.sqrap.com/designs.md"
+    }
+  },
+  "directories": [
+    {
+      "name": "Land-book",
+      "url": "https://land-book.com",
+      "focus": "整页构图",
+      "source": "https://github.com/pengsonal/design-inspo"
+    },
+    {
+      "name": "SaaS Landing Page",
+      "url": "https://saaslandingpage.com",
+      "focus": "SaaS 页面段落",
+      "source": "https://github.com/pengsonal/design-inspo"
+    },
+    {
+      "name": "Landing Love",
+      "url": "https://www.landing.love",
+      "focus": "滚动与动效",
+      "source": "https://github.com/pengsonal/design-inspo"
+    },
+    {
+      "name": "Supahero",
+      "url": "https://www.supahero.io",
+      "focus": "首屏构图",
+      "source": "https://github.com/pengsonal/design-inspo"
+    }
+  ],
+  "cases": [
+    {
+      "id": "29cm",
+      "name": "29CM",
+      "url": "https://www.29cm.co.kr/",
+      "provider": "awesome",
+      "style": "Editorial commerce",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/29cm/desktop-scroll.mp4",
+      "tags": [
+        "零售",
+        "电商",
+        "选品",
+        "retail",
+        "ecommerce",
+        "fashion",
+        "shopping"
+      ],
+      "question": "商品系列与购物入口怎样共用版面",
+      "checksums": {
+        "hero": "990d8942b0e0dbbb7f07ea49b533b640180030bb57fb6fc06c6c729d9302988e",
+        "desktop": "c7eaa5dd6b1c80c6395229ba8f95cd1f062bf4d23b4b1c24411cbf1c1a2673c5",
+        "mobile": "ac7b473a70161ebcd0c9dc9a7439f2a8e0beace658d4e137dd98eb8072458a37",
+        "scroll": "b4cf843930027690d6d3c14c4bac04497d9dcc6e5ffdd154de11e2575d154943"
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/",
+      "provider": "awesome",
+      "style": "Editorial clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/anthropic/desktop-scroll.mp4",
+      "tags": [
+        "研究",
+        "AI",
+        "咨询",
+        "research",
+        "editorial",
+        "consulting"
+      ],
+      "question": "怎样把复杂理念拆成主张和解释",
+      "checksums": {
+        "hero": "f47fe71775f2e6b15230e76d28668625569adef0e99e3048e8b126e4d7d3808a",
+        "desktop": "87877b512fcf10949624179a054961fa5cf7b6646b69618903334e40489d330b",
+        "mobile": "c98b66db0bf06e3c50da0e5d82b21b802d410a581e42df7738e1ba98d6105aa5",
+        "scroll": "27444af5ffe4329c223775b1bc5a84e6f613f7a83caba7500f04957ff11a8c3e"
+      }
+    },
+    {
+      "id": "arc-browser",
+      "name": "Arc / Dia",
+      "url": "https://arc.net/",
+      "provider": "awesome",
+      "style": "Playful product",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/arc-browser/desktop-scroll.mp4",
+      "tags": [
+        "消费软件",
+        "浏览器",
+        "下载",
+        "browser",
+        "consumer",
+        "download"
+      ],
+      "question": "如何用浏览器本身解释切换工具的价值",
+      "checksums": {
+        "hero": "b8a09aff03c25b367bb8e7cfcc3f97b82bd999648a36ac3673631d58e83a3c1e",
+        "desktop": "1c0cc076f37c98958f6b357894cb158681a1e4e55f50482b9db9ef7ff7464139",
+        "mobile": "3f4d24751e3242b87bd2ca127ddd2e1a85d7c199a5241bc5639b0c130151500d",
+        "scroll": "97ba81b87685da35677b78ab90c79a2b553220324fcfdc631c7bddc22733a7a4"
+      }
+    },
+    {
+      "id": "basement-studio",
+      "name": "Basement Studio",
+      "url": "https://basement.studio/",
+      "provider": "awesome",
+      "style": "Expressive studio",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/basement-studio/desktop-scroll.mp4",
+      "tags": [
+        "工作室",
+        "作品集",
+        "创意",
+        "creative",
+        "studio",
+        "portfolio"
+      ],
+      "question": "第一屏怎样建立作品的空间感",
+      "checksums": {
+        "hero": "b7fe10d20a8ce93a4feb5df0aad6be645f99e4f3f58f59e62a33500dfd78245b",
+        "desktop": "0c48418592f4d2de6eb5922c645436ca086aadb1ac066c080d6de522d24c4f06",
+        "mobile": "34a9b53336367f43ac731621752d7eb22ec49f38870fa74d372d2de94bf87ece",
+        "scroll": "c90353c14dbc5afb0df5714813fc49ab5645981c2c616be032411c87dbd41b1a"
+      }
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "url": "https://clerk.com/",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/clerk/desktop-scroll.mp4",
+      "tags": [
+        "开发者",
+        "身份认证",
+        "API",
+        "SaaS",
+        "developer",
+        "authentication",
+        "SDK",
+        "API"
+      ],
+      "question": "技术买家从价值主张到接入的距离",
+      "checksums": {
+        "hero": "e542a836ebff2fc425786beec0eeda6e51094bfe9c060b9eea45dbde1b533984",
+        "desktop": "fee4ac72845593b6d9d73dc1eef246b02eaef75ec80facd107fb2da4ad8f9d57",
+        "mobile": "eec12a250577af5bf8caf911db17d684cd5a434e77c8a7a57ffb075c0866c85e",
+        "scroll": "ab3bfec17fac9b8ed15acab136bfc7bfc3cc9c64fdd62a79e5c8edb68713c086"
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "url": "https://cursor.com/",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/cursor/desktop-scroll.mp4",
+      "tags": [
+        "开发者",
+        "AI",
+        "编程",
+        "工具",
+        "developer",
+        "coding",
+        "AI",
+        "editor",
+        "IDE"
+      ],
+      "question": "编辑器中的真实任务怎样解释产品",
+      "checksums": {
+        "hero": "bc5874c666ac3dd7df4ac5c258db934df3b9a39bb255326794ade49922e143a5",
+        "desktop": "5c0bf0a71953e992769c1cafb4c2e6cc24e03a5e0edb30f38dd24331e74a67b1",
+        "mobile": "78f9b8d45f0baf8037d210de5b4e68cdac776ae37b6de6fa0141bd836e5af0ea",
+        "scroll": "8242e39f49a979f6f7bf78c88fff484ef4f2a8686e7f395ccfbb1b64f6635aa6"
+      }
+    },
+    {
+      "id": "darkroom",
+      "name": "Darkroom",
+      "url": "https://darkroom.engineering/",
+      "provider": "awesome",
+      "style": "Expressive studio",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/darkroom/desktop-scroll.mp4",
+      "tags": [
+        "工作室",
+        "作品集",
+        "字体",
+        "creative",
+        "studio",
+        "typography"
+      ],
+      "question": "大字号怎样带出工作室个性",
+      "checksums": {
+        "hero": "6e8fc0fb46a1677fbddb8c6a9cc1b033970ded6bcf33c7ea0a541503fcee2a27",
+        "desktop": "94df09b6916f777f9c4660510b4d4756e39505363d776a79f4d33fcd6b5a9ece",
+        "mobile": "c3b51273b13277786ea368d78d9c3bc046796eaa6fccd61da3b7ac94b0ecc3a3",
+        "scroll": "d35a98ef9c417224b5278b585b4b6522758ac9fd2d0876daa05240365116a2cf"
+      }
+    },
+    {
+      "id": "family-co",
+      "name": "Family",
+      "url": "https://family.co/",
+      "provider": "awesome",
+      "style": "Playful product",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/family-co/desktop-scroll.mp4",
+      "tags": [
+        "消费产品",
+        "钱包",
+        "金融",
+        "consumer",
+        "wallet",
+        "finance",
+        "fintech"
+      ],
+      "question": "亲和形象怎样围绕一个清晰动作",
+      "checksums": {
+        "hero": "077e16a2d3d3745e96fee9a2d5797adff2808d78bd6edd7a41f3d9034c6b431c",
+        "desktop": "0e1f877c381b1b1bac115c55644ef731c5cd68e0aa8088acee5f6184da3dd075",
+        "mobile": "2bf089275ed6154a81c7cd9b458d5306ba30731cb15845e00da67252c30d689f",
+        "scroll": "ee68ad3724099448ba88e891ca47fd690d64ac1284a8ece9ebe9f0a29d6c5bce"
+      }
+    },
+    {
+      "id": "fora-travel",
+      "name": "Fora",
+      "url": "https://www.foratravel.com/",
+      "provider": "awesome",
+      "style": "Image-led brand",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/fora-travel/desktop-scroll.mp4",
+      "tags": [
+        "旅行",
+        "预订",
+        "服务",
+        "travel",
+        "booking",
+        "hospitality",
+        "service"
+      ],
+      "question": "目的地图像与咨询入口的先后",
+      "checksums": {
+        "hero": "fa8a09e6c5545a8f9de33c42ff9c7786c03608b5a06ba0cb7637209a0eff69aa",
+        "desktop": "f1429261fe697341a56c3b74fa82a9c974f6f9a1b6d1d8aafcf2975a2917d30a",
+        "mobile": "c943a8796a95cab4057781ea9bed15550c2b08d61fa71643208ed2e653f39f1c",
+        "scroll": "8cbe40382663617e77a1e8ee81f7566bfa9ebe4e763c04b00cff654e37a8fbab"
+      }
+    },
+    {
+      "id": "illoca-unseen",
+      "name": "Illoca",
+      "url": "https://illoca.unseen.co/",
+      "provider": "awesome",
+      "style": "Expressive studio",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/illoca-unseen/desktop-scroll.mp4",
+      "tags": [
+        "创意",
+        "插画",
+        "作品集",
+        "illustration",
+        "portfolio",
+        "art"
+      ],
+      "question": "手绘批注怎样组织观看顺序",
+      "checksums": {
+        "hero": "e1238ff6da572b985f6e776c3aec94b5f7a49af9c2f65938c5910664c80c59bd",
+        "desktop": "77ed371fa586b45c1635347c71308763416a3350067bf5c17cdb6bd560a4f4d9",
+        "mobile": "a1e7ce26dc2f15ec6b771e4b56090c4cbe541c2dfa8c6f65222e745019635771",
+        "scroll": "b0947a9f69adf54082500f293c31a1b9fabf623438ef604ea9d89d2af0689e2c"
+      }
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "url": "https://linear.app/",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/linear/desktop-scroll.mp4",
+      "tags": [
+        "开发者",
+        "SaaS",
+        "工作流",
+        "项目管理",
+        "developer",
+        "SaaS",
+        "workflow",
+        "project",
+        "management"
+      ],
+      "question": "工作流截图怎样把承诺变成可见证据",
+      "checksums": {
+        "hero": "b2e31391d8a6a28ca93b87efbc77f438a25d3602fb1e4bdf2ed59f23e75ee50e",
+        "desktop": "c49e689d3b7735a995f3c9ec14be5c25022965eceb38b1a03d6a5e12e6555e06",
+        "mobile": "1e35ae74a4c6d8ad3416d39be9d503738fc2482dac148524f62eb0775c836a6c",
+        "scroll": "6a467f89c6e98fee94048e8fa0e57b77f6fdbc1931db5e1e8c43aaa1d75232ae"
+      }
+    },
+    {
+      "id": "mobbin-mcp",
+      "name": "Mobbin MCP",
+      "url": "https://mobbin.com/mcp",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/mobbin-mcp/desktop-scroll.mp4",
+      "tags": [
+        "设计",
+        "开发者",
+        "MCP",
+        "接入",
+        "developer",
+        "design",
+        "integration",
+        "MCP"
+      ],
+      "question": "如何解释一个已有平台的新入口",
+      "checksums": {
+        "hero": "2b3fc556861be8b6401fc2fa3da73099e2276f3e424e4ec6278b5ff45ce4af91",
+        "desktop": "a54e213f9b68b146fcdfedace18029247de24eee3cee119c7ca34b2b305c67cd",
+        "mobile": "1f4d323a2fc73a7041ef6245829a6076f8599190f3e90d6c21d03a4d84bc68a4",
+        "scroll": "e7e70d5bfecb961bc6c939f097df045c39c1cb57f99e74e1ec248561c7be95c9"
+      }
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "url": "https://rive.app/",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/rive/desktop-scroll.mp4",
+      "tags": [
+        "设计工具",
+        "动效",
+        "开发者",
+        "design",
+        "animation",
+        "developer",
+        "editor"
+      ],
+      "question": "同一产品如何分流创作者和开发者",
+      "checksums": {
+        "hero": "e2dc27750870dcfd632c06b962177ed363f63668334b3765f8c471ce80c16c99",
+        "desktop": "a54a230cd083f0d9abad15aa5e69cc445f0fabdfd09cbfea6c8ca27776e7be6e",
+        "mobile": "2fbfebc708a210510f1fbf851ad84fcd479cb01d1074e7257cf2d021fa6b4ecc",
+        "scroll": "fd39436900241e353f920fd10c1b0b649dc9bbf875ac5a3c4ecd5d2de444e6a8"
+      }
+    },
+    {
+      "id": "teenage-engineering",
+      "name": "Teenage Engineering",
+      "url": "https://teenage.engineering/",
+      "provider": "awesome",
+      "style": "Expressive commerce",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/teenage-engineering/desktop-scroll.mp4",
+      "tags": [
+        "消费电子",
+        "音乐",
+        "硬件",
+        "hardware",
+        "electronics",
+        "audio",
+        "music",
+        "retail"
+      ],
+      "question": "如何用产品细节建立识别度",
+      "checksums": {
+        "hero": "bd2eb73ae3de29e776178f6a6d8ea7111e776fc41ca42dd896d7189fffbe6afd",
+        "desktop": "63b9737ef99914300abc0b645fda06abafe1cb67162b074cb9cf40eb248852bc",
+        "mobile": "12cf313c42f9007606c936c5236b9dbac79392788c7afdca815b80b0cc6a66b0",
+        "scroll": "5ccd83cae7e7de071bab69c7bba535884a4583091b6866394395e2215930e73b"
+      }
+    },
+    {
+      "id": "toss",
+      "name": "Toss",
+      "url": "https://toss.im/",
+      "provider": "awesome",
+      "style": "Image-led brand",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/toss/desktop-scroll.mp4",
+      "tags": [
+        "消费金融",
+        "支付",
+        "应用",
+        "consumer",
+        "finance",
+        "payments"
+      ],
+      "question": "生活场景怎样承载简短的产品承诺",
+      "checksums": {
+        "hero": "2b9d422e479439b3c7f98be2386d16f065dd572261989895cbac21e86736dbad",
+        "desktop": "fd3f3fbc343663c32858129a1ffc9165aa05b5e5b6e40fef1541b60715602928",
+        "mobile": "0abb20ad076f0117458a584acb00305d51816ae8c00d2caa6629a17ed3482c9d",
+        "scroll": "97af3059a3751cd4d9e33c97012de305f96caee6062ec3b21076940b03547be5"
+      }
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "url": "https://vercel.com/",
+      "provider": "awesome",
+      "style": "Product clarity",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/vercel/desktop-scroll.mp4",
+      "tags": [
+        "开发者",
+        "部署",
+        "云平台",
+        "developer",
+        "infrastructure",
+        "deployment",
+        "cloud"
+      ],
+      "question": "基础设施如何建立首屏焦点并引导接入",
+      "checksums": {
+        "hero": "31a27dbba8875779ff692cc2c3edf4fb26ba21617ca3292d758197f9a9445454",
+        "desktop": "fb2fd8d0d7e58da21d06103806337600d72462cdca69edea18ffc7ab808245e1",
+        "mobile": "2cb6315844c47da6d4d2e4b8166045ccf2602159c7e6476565c9cecfd47c091f",
+        "scroll": "3060f19aa5fb8cf71f54dd414a225904c0a64953e4448ac44bec850c2ca5cc38"
+      }
+    },
+    {
+      "id": "wearedirect",
+      "name": "Direct",
+      "url": "https://wearedirect.co/",
+      "provider": "awesome",
+      "style": "Expressive studio",
+      "source": "https://github.com/jays0606/awesome-web-design-references/tree/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect",
+      "date": "2026-09-25",
+      "images": {
+        "hero": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect/desktop-intro.jpg",
+        "desktop": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect/desktop-full.jpg",
+        "mobile": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect/mobile-full.jpg",
+        "scroll": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect/desktop-scroll.jpg"
+      },
+      "motion": "https://raw.githubusercontent.com/jays0606/awesome-web-design-references/b8c194d7e86239aa7a3fdb4cb267bce0ae29d220/evidence/2026-09-25/wearedirect/desktop-scroll.mp4",
+      "tags": [
+        "工作室",
+        "品牌",
+        "服务",
+        "branding",
+        "design",
+        "agency",
+        "studio"
+      ],
+      "question": "概念物与标题如何分工",
+      "checksums": {
+        "hero": "902ac7349e54e947975c36cec38af0e5c1ad18dce162911f209f3e78784cc0eb",
+        "desktop": "3a3341b84ae65d650762645c2648bfba861b3e3373cbf9d9a0c0baa551ba6ef9",
+        "mobile": "88493544ef81b1029e36ead860b5d82109bbe88ce0c96d513769c419e49f0a6b",
+        "scroll": "cc44978a381453aff29fcef1e56d91e9af34e6a8d548515a6f37aa4f259ae762"
+      }
+    },
+    {
+      "id": "subframe",
+      "name": "Subframe",
+      "url": "https://www.subframe.com/",
+      "provider": "designtaste",
+      "style": "Design tools / Light / Minimal / Product-led",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/subframe.jpg"
+      },
+      "tags": [
+        "设计工具",
+        "前端",
+        "SaaS",
+        "design",
+        "tool",
+        "frontend",
+        "SaaS"
+      ],
+      "question": "多种编辑任务如何在首屏构成一个示例",
+      "checksums": {
+        "desktop": "39f13bb039773a004821facdc710082c87a7edcebd3c6d8b3ade65bcbeca7b7f"
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "url": "https://www.notion.com/",
+      "provider": "designtaste",
+      "style": "SaaS / Light / Bold / Product-led",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-11-18",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/notion.jpg"
+      },
+      "tags": [
+        "协作",
+        "SaaS",
+        "知识库",
+        "team",
+        "collaboration",
+        "workspace"
+      ],
+      "question": "产品窗口与团队使用情境如何衔接",
+      "checksums": {
+        "desktop": "7ea6c6418d089eaeccdef37caca77ff193d43c29fc6505f163f04ca11609dcb4"
+      }
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "url": "https://mercury.com/",
+      "provider": "designtaste",
+      "style": "SaaS / Photographic / Editorial / Product-led",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-05",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/mercury.jpg"
+      },
+      "tags": [
+        "金融",
+        "银行",
+        "创业",
+        "banking",
+        "finance",
+        "startup"
+      ],
+      "question": "金融服务如何把抽象承诺落到具体动作",
+      "checksums": {
+        "desktop": "1ea1b76a05fa0863a88a043d3f2c5e13b679e8a6fffc1d2ac1a6b905cb527aea"
+      }
+    },
+    {
+      "id": "readymag",
+      "name": "Readymag",
+      "url": "https://readymag.com/",
+      "provider": "designtaste",
+      "style": "Design tools / Colorful / Editorial / Product-led",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/readymag.jpg"
+      },
+      "tags": [
+        "设计工具",
+        "作品集",
+        "排版",
+        "portfolio",
+        "editorial",
+        "publishing"
+      ],
+      "question": "作品如何同时展示编辑能力",
+      "checksums": {
+        "desktop": "5badef2d227d4c1409cd33e64d567d5f7a465296b0a6746340982f74002c700f"
+      }
+    },
+    {
+      "id": "nothing",
+      "name": "Nothing",
+      "url": "https://nothing.tech/",
+      "provider": "designtaste",
+      "style": "Product / Monochrome / Hardware / Bold",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/nothing.jpg"
+      },
+      "tags": [
+        "消费电子",
+        "硬件",
+        "手机",
+        "consumer",
+        "hardware",
+        "phone"
+      ],
+      "question": "材质特写怎样支撑购买决定",
+      "checksums": {
+        "desktop": "700cb7f1f501ca740cac53fda50b49f93020f2f1685913947d65a461101a1a7f"
+      }
+    },
+    {
+      "id": "daylight",
+      "name": "Daylight Computer",
+      "url": "https://daylightcomputer.com/",
+      "provider": "designtaste",
+      "style": "Product / Editorial / Warm / Hardware",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/daylight.jpg"
+      },
+      "tags": [
+        "硬件",
+        "阅读",
+        "电子纸",
+        "hardware",
+        "reading",
+        "tablet"
+      ],
+      "question": "使用环境怎样解释硬件差异",
+      "checksums": {
+        "desktop": "474a212f32b35af8794f56df91dcec16e84ce5af74609ba932e5ae10fe183f75"
+      }
+    },
+    {
+      "id": "spline",
+      "name": "Spline",
+      "url": "https://spline.design/",
+      "provider": "designtaste",
+      "style": "Design tools / Dark / Minimal / Product-led / YC",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/spline.jpg"
+      },
+      "tags": [
+        "设计工具",
+        "三维",
+        "交互",
+        "creative",
+        "tool",
+        "3d",
+        "interactive"
+      ],
+      "question": "创作输入与产出如何同屏互证",
+      "checksums": {
+        "desktop": "7172b41d4727a4dd0c41957bdb3af6a066dd558a9e8d20112a4c069e9dae6d00"
+      }
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "url": "https://stripe.com/",
+      "provider": "designtaste",
+      "style": "SaaS / Light / Colorful / Product-led / YC",
+      "source": "https://github.com/ethanplusai/designtaste/blob/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/sites.json",
+      "date": "2026-12-03",
+      "images": {
+        "desktop": "https://raw.githubusercontent.com/ethanplusai/designtaste/6abea81c30e60b4f1f0af1488025570610a33ce5/apps/gallery/assets/stripe.jpg"
+      },
+      "tags": [
+        "支付",
+        "金融",
+        "开发者",
+        "payments",
+        "API",
+        "finance"
+      ],
+      "question": "多类买家如何找到接入与咨询入口",
+      "checksums": {
+        "desktop": "aad202780374da0010055a800ef6bede67b904ca3b5778d8b1709a2122f17ceb"
+      }
+    },
+    {
+      "id": "viewport",
+      "name": "Viewport",
+      "url": "https://viewport.co/",
+      "provider": "sqrap",
+      "style": "minimal, technical",
+      "source": "https://www.sqrap.com/designs/viewport.co.md",
+      "date": "2026-12-03",
+      "images": {
+        "thumbnail": "https://www.sqrap.com/shots/f7d8644e-7e14-4085-86dc-b6d4a530efec/home-desktop-sm.webp?v=2026-12-03T06%3A27%3A11.676Z"
+      },
+      "tags": [
+        "设计工具",
+        "归档",
+        "作品集",
+        "archive",
+        "creative",
+        "design",
+        "tool"
+      ],
+      "question": "怎样从设计过程里的素材解释归档价值",
+      "checksums": {
+        "thumbnail": "940bfc0dffcb3be73f0b8b1c3495bd859ac4cf32c695c8789278ca3b52fc52ad"
+      }
+    },
+    {
+      "id": "holcomb",
+      "name": "Holcomb",
+      "url": "https://holcombstudio.com/",
+      "provider": "sqrap",
+      "style": "editorial, luxury",
+      "source": "https://www.sqrap.com/designs/holcombstudio.com.md",
+      "date": "2026-12-03",
+      "images": {
+        "thumbnail": "https://www.sqrap.com/shots/0ab4aa5f-2cf5-4c9e-9aa1-c5b1e2a24a6d/home-desktop-sm.webp?v=2026-12-03T06%3A18%3A42.302Z"
+      },
+      "tags": [
+        "家居",
+        "电商",
+        "生活方式",
+        "home",
+        "kitchen",
+        "retail",
+        "ecommerce"
+      ],
+      "question": "生活照片怎样引出商品选择",
+      "checksums": {
+        "thumbnail": "d6f6c66b13e1841e662d36d432c254f1810ccccdc969b0de9219663554c6f6cc"
+      }
+    },
+    {
+      "id": "universal-sans",
+      "name": "Universal Sans",
+      "url": "https://www.universalsans.com/#v2.0.0.50.25.40.50.1111111111111111111.01.01.450",
+      "provider": "sqrap",
+      "style": "technical, bold-type",
+      "source": "https://www.sqrap.com/designs/universalsans.com.md",
+      "date": "2026-12-03",
+      "images": {
+        "thumbnail": "https://www.sqrap.com/shots/e7ec5c52-a547-4ecb-8852-89a071b9d8d7/home-desktop-sm.webp?v=2026-12-03T06%3A29%3A14.440Z"
+      },
+      "tags": [
+        "字体",
+        "排版",
+        "设计工具",
+        "type",
+        "typography",
+        "variable",
+        "font"
+      ],
+      "question": "控件的可见效果如何解释可变字体",
+      "checksums": {
+        "thumbnail": "b68c83e3ff55d5dbbf817e5c500d3bbc71d3df6a0a1dcd24c07e8b5df7e33976"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Icon } from '../components/Icon';
 import { catalogHref, groups, matches, preview, searchStyles, styles, typographyText, type Category, type Style } from './catalog';
+import { LandingReferences } from './LandingReferences';
 import { TypographyGuide } from './TypographyGuide';
 import '../styles.css';
 import './library.css';
@@ -51,6 +52,7 @@ function Catalog({ initialQuery, initialCategory }: { initialQuery: string; init
   return <>
     <section className="library-intro">
       <h1>设计库</h1>
+      <a className="guide-back" href="?view=landing">Landing Page 参考库 →</a>
       <p>查找界面风格和动效的设计宗旨、实施指南与网页案例。</p>
       <SearchField id="style-search" label="搜索设计库" placeholder="搜索风格、字体或网页案例"
         value={query} onChange={next => update(next, category)} />
@@ -178,12 +180,13 @@ function Library() {
   const params = new URLSearchParams(location.search);
   const initialQuery = params.get('q') ?? '';
   const initialCategory = groups.find(group => group.id === params.get('category'))?.id ?? 'all';
+  const isLanding = params.get('view') === 'landing';
   const detailId = params.get('style');
   const style = styles.find(item => item.id === detailId);
   const back = catalogHref(initialQuery, initialCategory);
   useEffect(() => {
-    document.title = style ? `${style.zh} · 设计库 · AppFoundry` : '设计库 · AppFoundry';
-  }, [style]);
+    document.title = isLanding ? 'Landing Page 参考库 · AppFoundry' : style ? `${style.zh} · 设计库 · AppFoundry` : '设计库 · AppFoundry';
+  }, [style, isLanding]);
 
   return <>
     <a className="skip-link" href="#library-main">跳到主内容</a>
@@ -197,7 +200,7 @@ function Library() {
       </div>
     </header>
     <main id="library-main" className="library-shell" tabIndex={-1}>
-      {style ? <Detail style={style} back={back} />
+      {isLanding ? <LandingReferences /> : style ? <Detail style={style} back={back} />
         : detailId !== null ? <div className="library-empty"><h1>找不到该样式</h1>
           <p><a href={back}>返回设计目录</a></p></div>
           : <Catalog initialQuery={initialQuery} initialCategory={initialCategory} />}
