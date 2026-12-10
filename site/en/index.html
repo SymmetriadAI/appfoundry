@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="x-default" href="https://symmetriadai.github.io/appfoundry/en/">
   <link rel="icon" href="../assets/mark-small.webp">
   <link rel="stylesheet" href="../landing.css">
+  <script defer src="../walkthrough.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,30 +57,57 @@
           <div class="links">
             <a href="../assets/first-build-verification.json">View verification record</a>
             <a href="https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site">View original source</a>
+            <a href="#walkthrough">Follow this build <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="audit" aria-labelledby="workflow">
-      <div class="shell audit-inner">
-        <div>
-          <h2 id="workflow">How a run works</h2>
-          <ol class="workflow" role="list">
-            <li><h3>Approve the spec</h3><p>Begin with an idea or bring an existing Git repository. Review the screens, scope, and acceptance criteria before the build.</p></li>
-            <li><h3>Build and verify</h3><p>Codex implements the approved scope and runs the project’s checks. A separate Codex review checks the implementation and test evidence against the spec.</p></li>
-            <li><h3>Open the delivered workspace</h3><p>Run info in the workbench shows the workspace path and delivery commit. Open that workspace to inspect the source already checked out at that commit.</p></li>
-          </ol>
-          <p class="mobile-qa">Native app verification requires the target platform SDK, a simulator or device, and the project’s test tools.</p>
-          <div class="links"><a href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">Read the full workflow</a></div>
+    <section class="build-story" aria-labelledby="walkthrough">
+      <div class="shell">
+        <header class="story-head">
+          <h2 class="anchor" id="walkthrough" tabindex="-1">Follow one real build</h2>
+          <p>The first AppFoundry site began with an empty repository. See the brief, the prototype, and the checks from that same run.</p>
+        </header>
+        <div class="build-trail" data-build-trail data-label="Stages of the first build">
+          <div class="trail-tabs" data-trail-tabs hidden>
+            <button id="brief-tab" type="button" aria-controls="build-brief">Approved brief</button>
+            <button id="prototype-tab" type="button" aria-controls="build-prototype">Screen prototype</button>
+            <button id="acceptance-tab" type="button" aria-controls="build-acceptance">Acceptance results</button>
+          </div>
+          <article class="trail-panel trail-brief" id="build-brief" data-trail-panel>
+            <div class="trail-narrative"><h3>Decide what to ship.</h3><p>The brief gave the first page a specific job. The prototype could then be judged against it.</p><a class="trail-link trail-next" href="#build-prototype">See the prototype <span aria-hidden="true">→</span></a></div>
+            <blockquote class="brief-paper">
+              <p class="brief-label">What the visitor should be able to do</p>
+              <p class="brief-quote">Understand what AppFoundry delivers, then find the real path to starting a first project.</p>
+              <p>First-time developers and technical leads evaluating AppFoundry.</p>
+              <p class="brief-credit">Excerpt from the confirmed brief, translated from Chinese.</p>
+            </blockquote>
+          </article>
+          <article class="trail-panel trail-prototype" id="build-prototype" data-trail-panel>
+            <div class="trail-narrative">
+              <h3>See the page before the build.</h3><p>The desktop prototype made the heading, the path to setup, and the delivery story visible while the layout could still change.</p>
+              <a class="trail-link" href="../assets/first-build-prototype.webp">Open the original prototype <span aria-hidden="true">↗</span></a>
+              <a class="trail-link trail-next" href="#build-acceptance">See how it was verified <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="prototype-window"><img src="../assets/first-build-prototype.webp" width="1240" height="2359" alt="Desktop prototype from the original AppFoundry landing page run" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="trail-panel trail-acceptance" id="build-acceptance" data-trail-panel>
+            <div class="trail-narrative">
+              <h3>Inspect the evidence.</h3><p>The original run passed seven checks and a separate Codex review. The run detail links the reports and records the delivery commit and checked-out workspace.</p>
+              <div class="trail-actions">
+                <a class="trail-link" href="../assets/first-build-verification.json">View verification record <span aria-hidden="true">↗</span></a>
+                <a class="workbench-capture-link trail-link" href="../assets/workbench-verification.webp">Open the workbench screenshot <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="acceptance-window"><img src="../assets/workbench-verification.webp" width="1290" height="930" alt="Workbench showing the completed original run and its acceptance reports" loading="lazy" decoding="async"></figure>
+          </article>
         </div>
-        <figure>
-          <img src="../assets/workbench-verification.webp" width="1290" height="930" alt="AppFoundry workbench showing the delivered run titled AppFoundry 全新 Landing Page, ten completed stages and the acceptance reports" loading="lazy" decoding="async">
-          <figcaption>
-            <p>The original “AppFoundry 全新 Landing Page” run, opened in the current workbench from an isolated copy. The selected acceptance stage shows Passed and lists its review reports.</p>
-            <a class="workbench-capture-link" href="../assets/workbench-verification.webp">Open the full workbench screenshot <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+        <div class="story-next">
+          <p>Start with an empty project or bring an existing Git repository. Native app verification requires the target SDK, a simulator or device, and the project’s test tools.</p>
+          <a class="trail-link" href="#get-started">Try it on your project <span aria-hidden="true">↓</span></a>
+          <a class="trail-link" href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">Workflow protocol</a>
+        </div>
       </div>
     </section>
 

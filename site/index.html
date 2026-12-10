@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="x-default" href="https://symmetriadai.github.io/appfoundry/en/">
   <link rel="icon" href="./assets/mark-small.webp">
   <link rel="stylesheet" href="./landing.css">
+  <script defer src="./walkthrough.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -56,30 +57,57 @@
           <div class="links">
             <a href="./assets/first-build-verification.json">查看验收记录</a>
             <a href="https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site">查看原版源码</a>
+            <a href="#walkthrough">看看这个项目怎么做出来 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="audit" aria-labelledby="workflow">
-      <div class="shell audit-inner">
-        <div>
-          <h2 id="workflow">从规格到交付</h2>
-          <ol class="workflow" role="list">
-            <li><h3>确认规格</h3><p>从想法起步，也可以接着改已有的 Git 仓库。开工前确认页面、范围和验收标准。</p></li>
-            <li><h3>构建并验证</h3><p>Codex 按已确认的范围实现并运行项目检查。独立的 Codex 审查会对照规格，核对实现和测试结果。</p></li>
-            <li><h3>打开交付工作区</h3><p>工作台的「运行信息」会显示工作区路径和交付提交。打开这个工作区，就能查看已经检出到该提交的源码。</p></li>
-          </ol>
-          <p class="mobile-qa">原生移动应用的验收需要目标平台的 SDK、模拟器或真机，以及项目所需的测试工具。</p>
-          <div class="links"><a href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">查看完整流程协议</a></div>
+    <section class="build-story" aria-labelledby="walkthrough">
+      <div class="shell">
+        <header class="story-head">
+          <h2 class="anchor" id="walkthrough" tabindex="-1">看一个项目怎样做出来</h2>
+          <p>AppFoundry 的第一个官网从空仓库开始。沿同一次运行看规格、原型和验收结果。</p>
+        </header>
+        <div class="build-trail" data-build-trail data-label="首个项目的构建阶段">
+          <div class="trail-tabs" data-trail-tabs hidden>
+            <button id="brief-tab" type="button" aria-controls="build-brief">确认的规格</button>
+            <button id="prototype-tab" type="button" aria-controls="build-prototype">页面原型</button>
+            <button id="acceptance-tab" type="button" aria-controls="build-acceptance">验收结果</button>
+          </div>
+          <article class="trail-panel trail-brief" id="build-brief" data-trail-panel>
+            <div class="trail-narrative"><h3>先确认要交付什么。</h3><p>规格给官网定了一个可核对的目标。接下来就能用原型检查页面是否做到了。</p><a class="trail-link trail-next" href="#build-prototype">接着看页面原型 <span aria-hidden="true">→</span></a></div>
+            <blockquote class="brief-paper">
+              <p class="brief-label">首屏需要让访客做到什么</p>
+              <p class="brief-quote">在首屏理解产品适合完成什么，然后能找到实际的起步路径。</p>
+              <p>第一次评估 AppFoundry 的开发者和技术团队负责人。</p>
+              <p class="brief-credit">摘自该项目已确认的规格。</p>
+            </blockquote>
+          </article>
+          <article class="trail-panel trail-prototype" id="build-prototype" data-trail-panel>
+            <div class="trail-narrative">
+              <h3>开工前先看结果长什么样。</h3><p>用真实的桌面原型检查标题、安装入口和交付叙事。版式还来得及调整。</p>
+              <a class="trail-link" href="./assets/first-build-prototype.webp">打开原版原型 <span aria-hidden="true">↗</span></a>
+              <a class="trail-link trail-next" href="#build-acceptance">接着看验收结果 <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="prototype-window"><img src="./assets/first-build-prototype.webp" width="1240" height="2359" alt="首个 AppFoundry 官网页面的桌面原型" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="trail-panel trail-acceptance" id="build-acceptance" data-trail-panel>
+            <div class="trail-narrative">
+              <h3>最后看验收证据。</h3><p>原始运行通过了七项检查和独立 Codex 审查。运行详情里能查报告、交付提交，以及已经检出源码的工作区。</p>
+              <div class="trail-actions">
+                <a class="trail-link" href="./assets/first-build-verification.json">查看验收记录 <span aria-hidden="true">↗</span></a>
+                <a class="workbench-capture-link trail-link" href="./assets/workbench-verification.webp">打开工作台原图 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="acceptance-window"><img src="./assets/workbench-verification.webp" width="1290" height="930" alt="工作台展示首个官网已交付及其验收报告" loading="lazy" decoding="async"></figure>
+          </article>
         </div>
-        <figure>
-          <img src="./assets/workbench-verification.webp" width="1290" height="930" alt="AppFoundry 工作台中的「AppFoundry 全新 Landing Page」运行，显示十个阶段已完成及验收报告" loading="lazy" decoding="async">
-          <figcaption>
-            <p>在隔离工作台里打开「AppFoundry 全新 Landing Page」原始运行记录。图中选中的验收阶段显示通过状态和审查报告。</p>
-            <a class="workbench-capture-link" href="./assets/workbench-verification.webp">打开工作台原图 <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+        <div class="story-next">
+          <p>可以从空仓库起步，也可以接着改已有的 Git 仓库。验收原生应用需要目标 SDK、模拟器或真机，以及项目的测试工具。</p>
+          <a class="trail-link" href="#get-started">用自己的项目试一次 <span aria-hidden="true">↓</span></a>
+          <a class="trail-link" href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">完整流程协议</a>
+        </div>
       </div>
     </section>
 

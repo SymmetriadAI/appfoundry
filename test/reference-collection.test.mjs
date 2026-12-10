@@ -147,3 +147,26 @@ test('bounded shortlist and frozen evidence validate distinct sites and survive 
   db.close();
   await assert.rejects(syncReferences({ home, providers: [] }), /already active|Another reference/);
 });
+
+test('story search returns the visible sequence, indexes its terminology, and expires a stale capture', async t => {
+  const home = await temp(t);
+  const { default: profiles } = await import('../docs/design-guidelines/landing-references/story-profiles.json', { with: { type: 'json' } });
+  const { saveCard } = await import('../lib/reference-store.mjs');
+  const image = 'https://raw.githubusercontent.com/example/project/main/desktop-full.jpg';
+  const card = {
+    id: 'linear', name: 'Linear', url: 'https://linear.app/', provider: 'awesome', style: 'Editorial',
+    date: '2026-09-25', source: 'https://example.com', question: '', tags: ['saas'], images: {desktop: image},
+    checksums: {desktop: profiles.linear.checksum}, design: { purpose: 'Issues' },
+  };
+  const db = openReferences({home, write:true});
+  try {
+    saveCard(db, card, 'current', new Map());
+    const [story] = findReferences('产品演示 工作流', {home, story:true});
+    assert.equal(story.id, 'linear');
+    assert.equal(story.story.coverage, 'full');
+    assert.ok(story.story.sections.every(s=>s.question && s.evidence && s.transition));
+    saveCard(db, {...card, checksums:{desktop:'a'.repeat(64)}}, 'next', new Map());
+    assert.deepEqual(findReferences('linear', {home, story:true}), []);
+    assert.equal(getReference('linear', {home}).story, undefined);
+  } finally { db.close(); }
+});
