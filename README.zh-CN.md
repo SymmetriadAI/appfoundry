@@ -1,6 +1,6 @@
 # AppFoundry
 
-[![将确认的规格变成经过测试的应用](site/assets/appfoundry-hero.webp)](https://symmetriadai.github.io/appfoundry/)
+[![从项目构想开始，交付可继续开发的代码](site/assets/readme-hero-zh.webp)](https://symmetriadai.github.io/appfoundry/)
 
 **用 Codex 把确认的规格变成可验收的应用。**
 
@@ -10,11 +10,9 @@ AppFoundry 按你确认的规格生成 Web 和原生移动应用。你可以从�
 
 ## Gallery
 
-### AppFoundry 的第一个官网
+### AppFoundry 产品官网
 
-[![AppFoundry 首屏展示接入入口与三步生成流程](site/assets/landing-preview.webp)](https://symmetriadai.github.io/appfoundry/)
-
-AppFoundry 从空仓库生成了首个官网，已通过 Chromium、Firefox 和 WebKit 验收。[当前官网](https://symmetriadai.github.io/appfoundry/) · [首版源码](https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site) · [验收记录](site/assets/first-build-verification.json)
+官网用一个社区花园日志示例，展示初始项目构想，以及 AppFoundry 实际运行后提出的范围问题。[访问官网](https://symmetriadai.github.io/appfoundry/) · [浏览源码](site/) · [查看示例运行](https://symmetriadai.github.io/appfoundry/#gallery)
 
 ## 你会得到什么
 

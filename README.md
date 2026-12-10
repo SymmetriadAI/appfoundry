@@ -1,6 +1,6 @@
 # AppFoundry
 
-[![Turn confirmed specs into tested apps.](site/assets/appfoundry-hero.webp)](https://symmetriadai.github.io/appfoundry/en/)
+[![Build from a brief. Keep the code.](site/assets/readme-hero-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
 
 AppFoundry uses Codex to build web and native mobile apps from specs you approve. Start from an empty project or extend an existing Git repository. Each delivery includes a Git commit you can check out, plus the acceptance evidence and independent review behind it.
 
@@ -8,11 +8,9 @@ AppFoundry uses Codex to build web and native mobile apps from specs you approve
 
 ## Gallery
 
-### AppFoundry’s first landing page
+### The AppFoundry website
 
-[![AppFoundry homepage showing the setup button and the three-step workflow](site/assets/landing-preview-en.webp)](https://symmetriadai.github.io/appfoundry/en/)
-
-AppFoundry built its first product site from an empty repository and verified it in Chromium, Firefox and WebKit. [Current site](https://symmetriadai.github.io/appfoundry/en/) · [Original source](https://github.com/SymmetriadAI/appfoundry/tree/f29bf6613989cbb02dfe35db43cca7bcf4990cef/site) · [Verification record](site/assets/first-build-verification.json)
+The product site follows a sample garden journal from its initial brief to the scope questions AppFoundry generated in a real run. [Visit the website](https://symmetriadai.github.io/appfoundry/en/) · [Browse the source](site/) · [See the sample run](https://symmetriadai.github.io/appfoundry/en/#gallery)
 
 ## What you get
 
