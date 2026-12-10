@@ -67,12 +67,14 @@ if (args[0] === '--cache') {
       limit: { type: 'string', default: '12' },
       source: { type: 'string' },
       paired: { type: 'boolean' },
+      story: { type: 'boolean' },
     },
   });
   const rows = findReferences(positionals.join(' '), {
     limit: Number(values.limit),
     provider: values.source,
     paired: values.paired,
+    story: values.story,
   });
   if (values.json) console.log(JSON.stringify(rows, null, 2));
   else
@@ -84,7 +86,7 @@ if (args[0] === '--cache') {
           ' · ' +
           entry.style +
           '\n  ' +
-          (entry.question || entry.design?.purpose || '') +
+          (entry.story && values.story ? entry.story.thesis : entry.question || entry.design?.purpose || '') +
           '\n  ' +
           entry.source +
           '\n  ' +

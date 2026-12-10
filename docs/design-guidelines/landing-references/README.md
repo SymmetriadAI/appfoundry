@@ -38,3 +38,7 @@ The source material remains attributed to its respective owners. The library sup
 The worker derives short queries from the product brief and sends a small ranked shortlist to the model. It selects two or three different websites, including at least one with full desktop and mobile evidence. The research session receives the selected images from local storage, then compares the observations with the current product. The run records search phrases, card revisions and image hashes in `selection.json` alongside `REFERENCE_STUDY.md`. [Production skill](../../../skills/landing-page-pipeline/SKILL.md)
 
 A fresh installation includes a [starter index](CASES.md). For disconnected environments that use only the starter index, `npm run references -- --cache` can prewarm those captures before going offline.
+
+## Browse section stories
+
+Open the [story cards with their archived captures](STORIES.md). Use `npm run references -- search "产品演示 工作流" --story` or the workbench filter **有区块叙事分析**. Story cards record the visitor’s question, the visible product evidence, the reason for the next section, and verified links to other routes when available. They mark full and partial captures. Each profile in [story-profiles.json](story-profiles.json) applies to its recorded desktop image SHA-256. A new archive image automatically removes the old observations from search until the profile is checked against the new image. To add a profile, read the actual full scroll, record concrete visual cues, and cite dates and destinations for any route you verified.

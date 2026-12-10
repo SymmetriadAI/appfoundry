@@ -92,18 +92,87 @@ section:not(.hero) { padding-block: clamp(2.6rem, 6vw, 6rem); }
 .links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; font-size: .9375rem; }
 .links a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--rust); font-weight: 650; }
 .links a:hover { text-decoration-thickness: 2px; }
-.audit { border-block: 1px solid var(--line); background: #eee9de; }
-.audit-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.4rem, 6vw, 6rem); align-items: center; }
-.workflow { list-style: none; counter-reset: steps; margin: 1.3rem 0 0; padding: 0; }
-.workflow li { position: relative; counter-increment: steps; padding: .8rem 0 .8rem 2.5rem; border-top: 1px solid #c8beb0; }
-.workflow li::before { content: counter(steps, decimal-leading-zero); position: absolute; inset-inline-start: 0; color: var(--rust); font: 650 .85rem/1.5 ui-monospace, monospace; }
-.mobile-qa { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
-.workflow h3 { font-size: 1.12rem; letter-spacing: -.026em; }
-.workflow p { margin-top: .25rem; color: var(--muted); }
-.audit figure { max-inline-size: 43rem; }
-.workbench-capture-link { display: inline-flex; align-items: center; gap: .4rem; min-inline-size: 44px; min-block-size: 44px; color: var(--rust); font-weight: 650; }
-.audit figcaption { margin-top: .5rem; color: var(--muted); font-size: .87rem; }
-.audit img { width: 100%; border: 1px solid #bbb1a4; border-radius: .25rem; }
+/* The walkthrough uses the same run as the Gallery above. */
+.build-story {
+  --story-rule: #564338;
+  --story-soft: #e2cfc1;
+  background: #241b17;
+  color: #fff4e8;
+}
+.story-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: end;
+  gap: 1rem 3rem;
+  margin-bottom: 2rem;
+}
+.story-head p, .trail-narrative p, .story-next p { color: var(--story-soft); }
+.story-head p { max-width: 37ch; }
+.build-story :focus-visible { outline-color: #ffe7b9; }
+.build-story .anchor:target { text-decoration-color: #ffbe88; }
+.trail-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--story-rule);
+}
+.trail-tabs[hidden], .trail-panel[hidden] { display: none; }
+.trail-tabs button {
+  min-inline-size: 0;
+  min-block-size: 56px;
+  background: transparent;
+  border: 0;
+  padding: .7rem .9rem;
+  color: var(--story-soft);
+  cursor: pointer;
+  text-align: start;
+  font-weight: 650;
+}
+.trail-tabs button + button { border-inline-start: 1px solid var(--story-rule); }
+.trail-tabs button[aria-selected="true"] {
+  color: #fff6e9;
+  background: #3a2a22;
+  box-shadow: inset 0 -3px #f5ad74;
+}
+.trail-tabs button:hover { background: #433028; color: #fff6e9; }
+.trail-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 5rem);
+  min-height: 370px;
+  padding: clamp(1.2rem, 4vw, 3.25rem) 0;
+}
+.trail-panel + .trail-panel { border-top: 1px solid var(--story-rule); }
+.trail-tabs:not([hidden]) ~ .trail-panel { border-top: 0; }
+.trail-narrative h3 { font-size: clamp(1.65rem, 3.2vw, 3.3rem); letter-spacing: -.047em; }
+.trail-narrative p { margin-top: .85rem; max-width: 39ch; }
+.brief-paper {
+  margin: 0;
+  background: #f6ecdc;
+  color: #35271f;
+  border-inline-start: 4px solid #be5931;
+  padding: clamp(1.1rem, 3.7vw, 3rem);
+  box-shadow: 0 8px 25px #100b0838;
+}
+.brief-label { font-weight: 680; color: #7b3218; font-size: .9rem; }
+.brief-quote {
+  font-family: "Iowan Old Style", Georgia, "Songti SC", serif;
+  font-size: clamp(1.35rem, 2.6vw, 2.7rem);
+  line-height: 1.13;
+  margin-block: .66rem 1rem;
+}
+.brief-credit { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #d4c5b6; color: #675548; font-size: .84rem; }
+.prototype-window, .acceptance-window { overflow: hidden; background: #100c09; border: 1px solid #8d6c59; border-radius: .36rem; }
+.trail-link.trail-next { display: flex; inline-size: fit-content; margin-top: .2rem; }
+.prototype-window { aspect-ratio: 16 / 9; }
+.prototype-window img { width: 100%; }
+.acceptance-window img { width: 100%; }
+.trail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .55rem; }
+.trail-link { display: inline-flex; align-items: center; gap: .4rem; color: #ffd1a9; min-block-size: 44px; font-weight: 650; }
+.trail-link:hover { text-decoration-thickness: 2px; }
+.story-next { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; border-top: 1px solid var(--story-rule); padding-top: .85rem; }
+.story-next p { flex: 1 1 23rem; max-width: 54ch; margin-inline-end: auto; font-size: .925rem; }
+.workbench-link { gap: .4rem; }
 .setup-head p { color: var(--muted); margin-top: .8rem; }
 .setup-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.5rem; }
 .setup-steps > div { border-top: 1px solid var(--line); padding-block: 1rem; }
@@ -134,9 +203,13 @@ pre.command {
 .foot nav { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; }
 .foot small { color: var(--muted); }
 :lang(zh-CN) h1, :lang(zh-CN) h2, :lang(zh-CN) h3 { letter-spacing: -.043em; }
+@media (min-width: 768px) {
+  .trail-prototype { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .trail-prototype .prototype-window { grid-area: 1 / 1; }
+  .trail-prototype .trail-narrative { grid-area: 1 / 2; }
+}
 @media (max-width: 1119px) {
-  .audit-inner, .setup-steps { grid-template-columns: minmax(0, 1fr); }
-  .audit figure { max-inline-size: none; }
+  .setup-steps { grid-template-columns: minmax(0, 1fr); }
   .gallery-project {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
@@ -157,6 +230,11 @@ pre.command {
   .hero h1 { font-size: clamp(2.4rem, 10.25vw, 3.9rem); line-height: 1.04; letter-spacing: -.043em; }
   :lang(zh-CN) .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.7rem); }
   .hero p { max-width: 35ch; }
+  .story-head, .trail-panel { grid-template-columns: minmax(0, 1fr); }
+  .story-head { margin-bottom: 1.3rem; }
+  .trail-panel { min-height: 0; }
+  .trail-tabs button { padding-inline: .57rem; font-size: .875rem; }
+  .story-next p { flex-basis: 100%; }
 
 }
 @media (prefers-reduced-motion: reduce) {
@@ -165,4 +243,5 @@ pre.command {
 @media (forced-colors: active) {
   .hero-art, .hero::after { display: none; }
   .hero .action { border: 1px solid ButtonText; }
+  .trail-tabs button[aria-selected="true"] { border-bottom: 3px solid Highlight; }
 }

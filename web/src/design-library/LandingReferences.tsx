@@ -15,9 +15,11 @@ export function LandingReferences() {
   const params = new URLSearchParams(location.search);
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [provider, setProvider] = useState(params.get('source') ?? '');
+  const [story, setStory] = useState(params.get('story') === '1');
   const [archive, setArchive] = useState<{
     query: string;
     provider: string;
+    story: boolean;
     total: number;
     rows: ReferenceEntry[];
   } | null>(null);
@@ -28,9 +30,9 @@ export function LandingReferences() {
   useEffect(() => {
     const abort = new AbortController();
     const timer = setTimeout(() => {
-      liveControl({ action: 'search_references', query, provider }, abort.signal, getToken())
+      liveControl({ action: 'search_references', query, provider, story }, abort.signal, getToken())
         .then((result) => {
-          if (!abort.signal.aborted) setArchive(result.indexed ? { query, provider, ...result } : null);
+          if (!abort.signal.aborted) setArchive(result.indexed ? { query, provider, story, ...result } : null);
         })
         .catch(() => {
           if (!abort.signal.aborted) setArchive(null);
@@ -40,7 +42,7 @@ export function LandingReferences() {
       clearTimeout(timer);
       abort.abort();
     };
-  }, [query, provider]);
+  }, [query, provider, story]);
   useEffect(
     () => () => {
       imageRequest.current?.abort();
@@ -74,21 +76,23 @@ export function LandingReferences() {
     }
   }
   const terms = query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const current = archive?.query === query && archive.provider === provider ? archive : null;
+  const current = archive?.query === query && archive.provider === provider && archive.story === story ? archive : null;
   const cases: ReferenceEntry[] =
     current?.rows ??
-    catalog.cases.filter((entry) => {
+    (story ? [] : catalog.cases.filter((entry) => {
       const text = [entry.name, entry.id, entry.provider, entry.style, entry.question, ...entry.tags]
         .join(' ')
         .toLowerCase();
       return (!provider || provider === entry.provider) && terms.every((term) => text.includes(term));
-    });
-  function update(q: string, source: string) {
+    }));
+  function update(q: string, source: string, onlyStories = story) {
     setQuery(q);
     setProvider(source);
+    setStory(onlyStories);
     const params = new URLSearchParams({ view: 'landing' });
     if (q) params.set('q', q);
     if (source) params.set('source', source);
+    if (onlyStories) params.set('story', '1');
     history.replaceState(history.state, '', '?' + params.toString());
   }
   return (
@@ -119,6 +123,10 @@ export function LandingReferences() {
                 </option>
               ))}
             </select>
+          </label>
+          <label className="reference-story-filter">
+            <input type="checkbox" checked={story} onChange={event => update(query, provider, event.target.checked)} />
+            有区块叙事分析
           </label>
         </div>
       </header>
@@ -156,6 +164,23 @@ export function LandingReferences() {
                 {'motion' in entry && entry.motion && <a href={entry.motion}>滚动录屏</a>}
                 <a href={entry.source}>来源 · {entry.date}</a>
               </p>
+              {entry.story && (
+                <details className="reference-card reference-story" open={story || undefined}>
+                  <summary>{entry.story.coverage === 'full' ? '整页叙事' : '区块叙事 · 部分归档'}</summary>
+                  <p>{entry.story.thesis}</p>
+                  <ol>
+                    {entry.story.sections.map(section => (
+                      <li key={section.title}>
+                        <strong>{section.title} · {section.position}</strong>
+                        <p>{section.question}</p><p>{section.evidence}</p><p>下一段 · {section.transition}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  {entry.story.handoffs.map(handoff => (
+                    <p key={handoff.destination}><a href={handoff.destination}>{handoff.action}</a> · {handoff.purpose}<br />{handoff.evidence}</p>
+                  ))}
+                </details>
+              )}
               {entry.design && (
                 <details className="reference-card">
                   <summary>设计卡</summary>
@@ -209,7 +234,7 @@ export function LandingReferences() {
         </dialog>
       )}
       {!cases.length && (
-        <button className="library-secondary" type="button" onClick={() => update('', '')}>
+        <button className="library-secondary" type="button" onClick={() => update('', '', false)}>
           清除搜索和筛选
         </button>
       )}

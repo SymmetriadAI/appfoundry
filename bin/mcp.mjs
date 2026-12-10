@@ -62,10 +62,10 @@ function tool(name, description, inputSchema, invoke, readOnlyHint = false) {
 }
 
 tool('search_references', '从本地设计库离线检索已预处理的 Landing Page 参考。返回实际视图、来源及设计卡。', {
-  query:z.string().max(600),limit:z.number().int().min(1).max(12).default(5),paired:z.boolean().optional(),
-}, async ({query,limit,paired})=>{
+  query:z.string().max(600),limit:z.number().int().min(1).max(12).default(5),paired:z.boolean().optional(),story:z.boolean().optional().describe('只返回有逐区块分析的案例'),
+}, async ({query,limit,paired,story})=>{
   const {findReferences}=await import('../lib/reference-retrieval.mjs');
-  return {references:findReferences(query,{limit,paired})};
+  return {references:findReferences(query,{limit,paired,story})};
 }, true);
 
 tool('start', '由后台澄清需求的入口。适合用户只想提交初步想法、由工作器生成问题的情况。若用户希望在当前聊天中澄清，先和用户对话并确认规格，再使用 appfoundry_start_from_spec。', {

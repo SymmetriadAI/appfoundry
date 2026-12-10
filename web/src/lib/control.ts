@@ -54,9 +54,14 @@ export type Mutation = Start | { action: 'answer'; runId: string; expectedRound:
   { action: 'models'; runId: string; changes: Models; expectedModels: Models } | { action: 'cancel'; runId: string; expectedStatus?: 'failed' } |
   { action: 'retry'; runId: string } & ({ continueRepair?: never; expectedVerifyAttempt?: number } |
     { continueRepair: true; expectedVerifyAttempt: number });
+export type ReferenceStory = {
+  coverage:'full'|'partial'; thesis:string;
+  sections:{title:string; role:string; position:string; question:string; evidence:string; transition:string}[];
+  handoffs:{action:string; destination:string; evidence:string; purpose:string}[];
+};
 export type ReferenceEntry = {id:string; name:string; url:string; source:string; date:string; style:string; tags:string[]; question:string;
-  images:Partial<Record<string,string>>; motion?:string; revision?:string; design?:Record<string,string|string[]>};
-type ReferenceRequest = {action:'search_references';query:string;provider:string} | {action:'reference_image';id:string;view:string;revision:string};
+  images:Partial<Record<string,string>>; motion?:string; revision?:string; design?:Record<string,string|string[]>; story?:ReferenceStory};
+type ReferenceRequest = {action:'search_references';query:string;provider:string;story?:boolean} | {action:'reference_image';id:string;view:string;revision:string};
 type ControlRequest = ReferenceRequest | Mutation | { action: 'list' } | { action: 'get'; runId: string } |
   { action: 'artifact'; runId: string; artifactId: string };
 type ControlResult<T extends ControlRequest> =
