@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="description" content="AppFoundry 用 Codex 将确认的规格推进到可验收的 Web 和原生移动应用，交付 Git 提交和验收证据。">
   <title>AppFoundry｜用 Codex 交付可验收的应用</title>
+  <link rel="canonical" href="https://symmetriadai.github.io/appfoundry/">
   <link rel="stylesheet" href="./landing.css">
 </head>
 <body class="landing">
   <a class="skip-link" href="#main">跳到正文</a>
 
   <header class="masthead">
-    <div class="brand page-width">
-      <img src="./assets/appfoundry-mark.png" alt="" width="32" height="32">
-      <span>AppFoundry</span>
+    <div class="masthead-inner page-width">
+      <div class="brand">
+        <img src="./assets/appfoundry-mark.png" alt="" width="32" height="32">
+        <span>AppFoundry</span>
+      </div>
+      <a class="resource-link" href="#gallery">作品 <span lang="en">Gallery</span></a>
     </div>
   </header>
 
@@ -92,12 +97,25 @@
           </div>
         </dl>
       </section>
+
+      <section class="layout section-layout" aria-labelledby="gallery">
+        <h2 class="section-anchor" id="gallery" tabindex="-1">作品 <span lang="en">Gallery</span></h2>
+        <div class="section-content gallery-list">
+          <article class="gallery-entry">
+            <img src="./assets/landing-preview.webp" width="960" height="380" loading="lazy" decoding="async"
+              alt="AppFoundry 首页首屏，左侧展示接入入口，右侧展示生成与验收流程">
+            <h3 lang="en">AppFoundry Landing Page</h3>
+            <p>用 AppFoundry 从空仓库生成的产品介绍页，经过 Chromium、Firefox 和 WebKit 验收。</p>
+            <a class="resource-link" href="https://github.com/SymmetriadAI/appfoundry/tree/main/site">查看介绍页源码</a>
+          </article>
+        </div>
+      </section>
     </div>
 
     <section class="access">
       <div class="page-width">
         <div class="layout section-layout">
-          <h2 id="get-started" tabindex="-1">如何接入 AppFoundry</h2>
+          <h2 class="section-anchor" id="get-started" tabindex="-1">如何接入 AppFoundry</h2>
           <div class="access-content">
             <div>
               <p>你需要 Node.js 22.13+、Git，以及兼容且已登录的 Codex CLI。</p>
