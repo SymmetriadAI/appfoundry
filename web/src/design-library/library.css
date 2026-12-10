@@ -296,3 +296,22 @@
   .font-table { font-size: .875rem; }
   .font-table th, .font-table td { padding-inline: .3125rem; }
 }
+
+.reference-controls, .reference-views { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.reference-controls label { display: grid; gap: .25rem; font-weight: 600; }
+.reference-controls input, .reference-controls select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  border: 1px solid var(--control);
+  border-radius: .375rem;
+  padding: .5rem .75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.reference-list { list-style: none; padding: 0; }
+.reference-list li { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.reference-list h2 { font-size: 1.25rem; }
+.reference-list h2 + p { color: var(--muted); }
+.reference-views { margin-block: .5rem; }
+.reference-views a { padding-block: .25rem; text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 40rem) { .reference-list li { grid-template-columns: 1fr; gap: .5rem; } }

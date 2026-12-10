@@ -14,6 +14,7 @@
 | [视觉参考图 Prompt Guide v3](visual-reference-prompts/APPFOUNDRY.md) | 按各页受众和页面类型选择 To B 或 To C 原型模块，并指导前端对照截图实现。 |
 | [AppFoundry 设计库](style-library/README.md) | 26 种界面风格和 15 种动效的可搜索目录与指南，含原创样式图、真实网页案例和参考资料。 |
 | [界面风格选型](style-selection.md) | 根据受众、任务、设备和增量范围确定视觉方向。 |
+| [Landing Page 案例检索](landing-references/README.md) | 按产品问题查找真实站点、证据范围和渲染截图。 |
 | [Landing Page Design](../../skills/landing-page-design/SKILL.md) | 按阶段提供转化策略、页面结构和 E2E 指引，使用项目主风格与令牌。 |
 
 ## 流水线中的设计技能

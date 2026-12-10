@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { appIconAssets, appIconExports, appIconSource } from '../lib/stage-app-icon.mjs';
+import { designFiles, landingCase, landingRoot, selectionPath } from '../lib/landing-pipeline.mjs';
 import { brandLogoPath } from '../lib/stage-brand-logo.mjs';
 import { planPaths, sealStagePlan, validateStagePlan, verifyFreeze } from '../lib/stage-plan.mjs';
 
@@ -301,4 +302,31 @@ test('web-i18n-product', async ({page}) => {
   await expect(page.getByRole('heading', {name: 'Library'})).toBeVisible();
 });`);
   await verifyFreeze(cwd, { ...run, planDigest }, { checks: true });
+});
+
+test('v8 blocks missing landing visual criteria and freezes the actual research and copy before implementation', async t => {
+  const { cwd, put } = await fixture(t);
+  const run = { ...newRun, protocolVersion: 8 };
+  const read = async path => JSON.parse(await readFile(join(cwd, path), 'utf8'));
+  const pages = await read('.appfoundry/pages.json');
+  const page = pages.pages[0];
+  page.surface = 'landing';
+  await put('.appfoundry/pages.json', pages);
+  const architecture = await read(planPaths.architecture);
+  architecture.uiSurfaces = [{ platform: 'web', surface: 'landing', entryFile: 'app/page.tsx' }];
+  await put(planPaths.architecture, architecture);
+  await put('.appfoundry/prototype/images.json', { version: 1, images: [], logo: { runId: run.id, path: brandLogoPath, width: 100, height: 100 } });
+  await put(brandLogoPath, 'fixture logo');
+  const cases = [...criteria.cases, ...['brand-logo-web', 'web-i18n-landing'].map(id => ({ ...criteria.cases[1], id }))];
+  await put(planPaths.acceptance, { version: 1, cases });
+  await assert.rejects(sealStagePlan(cwd, run), /Missing landing visual acceptance/);
+  cases.push({ ...criteria.cases[1], id: landingCase(page) });
+  await put(planPaths.acceptance, { version: 1, cases });
+  await assert.rejects(sealStagePlan(cwd, run), /selection.json/);
+  await put(selectionPath, { version: 1, runId: run.id, pages: [page.id], referenceIds: ['linear', 'subframe'] });
+  for (const name of designFiles) await put(landingRoot + '/' + name, 'Accepted material for ' + name);
+  const { digest } = await sealStagePlan(cwd, run);
+  await verifyFreeze(cwd, { ...run, planDigest: digest });
+  await put(landingRoot + '/COPY.md', 'Changed after approval.');
+  await assert.rejects(verifyFreeze(cwd, { ...run, planDigest: digest }), /Frozen specification changed.*COPY.md/);
 });

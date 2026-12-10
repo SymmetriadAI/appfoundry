@@ -147,3 +147,22 @@ test('all guide deep links and actual images load on a narrow viewport', async t
   await page.getByRole('heading', { name: '找不到该样式' }).waitFor();
   assert.deepEqual(calls, []);
 });
+
+test('landing reference search opens a case from the design library and preserves the source filter', async t => {
+  const { page } = await browserPage(t, () => success(workbench()), { viewport: { width: 390, height: 844 } });
+  await page.goto(host.url + route);
+  await page.getByRole('link', { name: /Landing Page 参考库/ }).press('Enter');
+  const search = page.getByRole('searchbox', { name: '搜索案例' });
+  await search.fill('旅行');
+  await page.getByRole('status').getByText('1 个案例', { exact: true }).waitFor();
+  const entry = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Fora', exact: true }) });
+  assert.match(await entry.getByRole('link', { name: '手机长图' }).getAttribute('href'), /mobile-full.jpg$/);
+  await page.getByLabel('资料来源').selectOption('sqrap');
+  await page.getByRole('button', { name: '清除搜索和筛选' }).waitFor();
+  await page.reload();
+  assert.equal(await search.inputValue(), '旅行');
+  assert.equal(await page.getByLabel('资料来源').inputValue(), 'sqrap');
+  await page.getByRole('button', { name: '清除搜索和筛选' }).click();
+  await page.getByRole('link', { name: '首屏缩略图' }).first().waitFor();
+  await noOverflow(page);
+});
