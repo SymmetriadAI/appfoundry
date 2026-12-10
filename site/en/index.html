@@ -68,7 +68,7 @@
           <ol class="workflow" role="list">
             <li><h3>Approve the spec</h3><p>Begin with an idea or bring an existing Git repository. Review the screens, scope, and acceptance criteria before the build.</p></li>
             <li><h3>Build and verify</h3><p>Codex implements the approved scope and runs the project’s checks. A separate Codex review checks the implementation and test evidence against the spec.</p></li>
-            <li><h3>Check out the delivery</h3><p>Inspect the results in the workbench and use the delivered Git commit to continue where the run left off.</p></li>
+            <li><h3>Open the delivered workspace</h3><p>Run info in the workbench shows the workspace path and delivery commit. Open that workspace to inspect the source already checked out at that commit.</p></li>
           </ol>
           <p class="mobile-qa">Native app verification requires the target platform SDK, a simulator or device, and the project’s test tools.</p>
           <div class="links"><a href="https://github.com/SymmetriadAI/appfoundry/blob/main/protocol/README.md">Read the full workflow</a></div>
@@ -101,7 +101,8 @@
           <h3>Use the workbench</h3>
           <p>Start here to describe your app and follow its build in a browser.</p>
           <pre class="command"><code><span class="command-line">APPFOUNDRY_CODEX_NETWORK=1 npm start</span></code></pre>
-          <p>After the server starts, <a class="workbench-link" href="http://127.0.0.1:3847/">open the local workbench</a> and choose New run (<span lang="zh-CN">新建运行</span>).</p>
+          <p>After the server starts, choose New run (<span lang="zh-CN">新建运行</span>) in the workbench.</p>
+          <div class="links"><a class="workbench-link" href="http://127.0.0.1:3847/">Open the local workbench <span aria-hidden="true">↗</span></a></div>
         </div>
         <div>
           <h3>Or start in Codex chat</h3>
