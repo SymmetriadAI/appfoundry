@@ -6,7 +6,15 @@
 
 AppFoundry 按你确认的规格生成 Web 和原生移动应用。你可以从空仓库起步，也可以在已有 Git 仓库中继续开发。每次交付都有可检出的 Git 提交、实际运行的验收记录和独立审查结论。
 
-[产品官网](https://symmetriadai.github.io/appfoundry/) · [快速开始](#快速开始) · [作品展示](#gallery) · [English](README.md)
+[作品展示](#gallery) · [产品官网](https://symmetriadai.github.io/appfoundry/) · [快速开始](#快速开始) · [English](README.md)
+
+## Gallery
+
+### AppFoundry Landing Page
+
+[![AppFoundry 首屏展示接入入口与三步生成流程](site/assets/landing-preview.webp)](https://symmetriadai.github.io/appfoundry/)
+
+这是 AppFoundry 从空仓库生成的产品介绍页，已通过 Chromium、Firefox 和 WebKit 验收。[在线体验](https://symmetriadai.github.io/appfoundry/) · [页面源码](site/)
 
 ## 你会得到什么
 
@@ -46,14 +54,6 @@ codex mcp add appfoundry --env APPFOUNDRY_CODEX_NETWORK=1 -- "$(command -v node)
 > 我想做一个班级值日表 Web 应用。先跟我确认使用者和验收条件，等我确认规格后，用 AppFoundry 开始生成。
 
 Codex 会调用 `appfoundry_start_from_spec` 交接已确认的规格。用 `appfoundry_status` 或工作台查看进度。更多细节见 [MCP 规格交接协议](protocol/README.md#从已确认规格启动)和[本机配置](.env.example)。
-
-## Gallery
-
-### AppFoundry Landing Page
-
-[![AppFoundry 首屏展示接入入口与三步生成流程](site/assets/landing-preview.webp)](https://symmetriadai.github.io/appfoundry/)
-
-这是 AppFoundry 从空仓库生成的产品介绍页，已通过 Chromium、Firefox 和 WebKit 验收。[在线体验](https://symmetriadai.github.io/appfoundry/) · [页面源码](site/)
 
 ## 流程与文档
 
