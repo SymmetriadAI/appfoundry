@@ -1,4 +1,6 @@
-<h1 align="center"><img src="site/assets/brand-mark.png" width="36" height="36" alt="" align="absmiddle"> AppFoundry</h1>
+<h1 align="center"><img src="docs/brand/appfoundry-logo.webp" width="46" height="46" alt="" align="absmiddle"> AppFoundry</h1>
+
+[![A wireframe passes through a blue A-shaped foundry and emerges as a web and mobile app.](docs/brand/appfoundry-hero.webp)](#quick-start)
 
 <p align="center">
   <strong><a href="#quick-start">Quick start</a></strong> ·
@@ -9,8 +11,6 @@
 </p>
 
 [AppFoundry](https://symmetriadai.github.io/appfoundry/en/) is an open-source workbench from [Symmetriad AI](https://github.com/SymmetriadAI). Describe a web or native mobile app in plain language. Codex writes the code on your computer. AppFoundry runs the project's checks, then a separate Codex session reviews the result against your requirements. You keep the source code, Git history and test results.
-
-[![Start a project in AppFoundry. The form takes a project name, target platform and short description.](site/assets/readme-hero-en.webp)](#quick-start)
 
 ## Quick start
 

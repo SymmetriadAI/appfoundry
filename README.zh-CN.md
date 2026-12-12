@@ -1,4 +1,6 @@
-<h1 align="center"><img src="site/assets/brand-mark.png" width="36" height="36" alt="" align="absmiddle"> AppFoundry</h1>
+<h1 align="center"><img src="docs/brand/appfoundry-logo.webp" width="46" height="46" alt="" align="absmiddle"> AppFoundry</h1>
+
+[![一张线框图穿过 AppFoundry 的蓝色 A 形铸造机，变成网页和手机应用。](docs/brand/appfoundry-hero.webp)](#快速开始)
 
 <p align="center">
   <strong><a href="#快速开始">快速开始</a></strong> ·
@@ -9,8 +11,6 @@
 </p>
 
 [AppFoundry](https://symmetriadai.github.io/appfoundry/) 是 [Symmetriad AI](https://github.com/SymmetriadAI) 开源的应用开发工作台。用几句话描述你想做的网页或原生移动应用，Codex 会在你的电脑上编写代码。AppFoundry 运行测试后，再由独立的 Codex 会话对照需求审查结果。交付后，你可以带着源码、Git 提交记录和验收报告继续开发。
-
-[![在 AppFoundry 工作台填写项目名称、目标平台和产品构想](site/assets/readme-hero-zh.webp)](#快速开始)
 
 ## 快速开始
 
