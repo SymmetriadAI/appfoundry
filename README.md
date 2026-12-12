@@ -1,6 +1,8 @@
 <h1 align="center"><img src="docs/brand/appfoundry-logo.webp" width="46" height="46" alt="" align="absmiddle"> AppFoundry</h1>
 
-[![A wireframe passes through a blue A-shaped foundry and emerges as a web and mobile app.](docs/brand/appfoundry-hero.webp)](#quick-start)
+<p align="center"><strong>From spec to working app in one pipeline.</strong></p>
+
+[![Concept illustration of a product spec going through AppFoundry and emerging as a travel website, a garden journal and a running app.](docs/brand/appfoundry-pipeline.webp)](#quick-start)
 
 <p align="center">
   <strong><a href="#quick-start">Quick start</a></strong> ·
@@ -10,7 +12,20 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[AppFoundry](https://symmetriadai.github.io/appfoundry/en/) is an open-source workbench from [Symmetriad AI](https://github.com/SymmetriadAI). Describe a web or native mobile app in plain language. Codex writes the code on your computer. AppFoundry runs the project's checks, then a separate Codex session reviews the result against your requirements. You keep the source code, Git history and test results.
+[AppFoundry](https://symmetriadai.github.io/appfoundry/en/) is an open-source app builder from [Symmetriad AI](https://github.com/SymmetriadAI). You define who the app is for and what they need to do. From that spec, one Codex pipeline designs, builds and tests a web or native mobile app. You get a working project with source code, Git history and instructions to run and deploy it.
+
+<details>
+<summary><strong>Our philosophy</strong></summary>
+
+**Build the whole product.** A garden journal is ready to use when a volunteer can save a note, close the page and find it again tomorrow. AppFoundry takes that flow through design, implementation, integration and testing, then delivers a Git repository you can keep developing.
+
+**Settle the important decisions first.** Should a note stay on one device or be shared with the whole garden team? Your answer shapes both the interface and how the app stores data. AppFoundry captures those decisions in the product spec before writing code.
+
+**Design for the people using it.** A garden journal can use muted greens and generous spacing for long entries. A running app needs high-contrast numbers you can read at a glance. The layout, typography and motion should fit the task.
+
+**Turn requirements into executable checks.** If notes must survive a refresh, a browser test saves a note, reloads the page and looks for that exact entry. A separate Codex review compares the implementation and tests with the spec. Blocking findings feed back into repair and retesting.
+
+</details>
 
 ## Quick start
 

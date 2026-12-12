@@ -1,6 +1,8 @@
 <h1 align="center"><img src="docs/brand/appfoundry-logo.webp" width="46" height="46" alt="" align="absmiddle"> AppFoundry</h1>
 
-[![一张线框图穿过 AppFoundry 的蓝色 A 形铸造机，变成网页和手机应用。](docs/brand/appfoundry-hero.webp)](#快速开始)
+<p align="center"><strong>从需求到可交付的应用，一条流水线完成。</strong></p>
+
+[![概念图展示了产品规格如何经过 AppFoundry 流水线，生成旅行网站、花园日志和跑步应用。](docs/brand/appfoundry-pipeline.webp)](#快速开始)
 
 <p align="center">
   <strong><a href="#快速开始">快速开始</a></strong> ·
@@ -10,7 +12,20 @@
   <a href="README.md">English</a>
 </p>
 
-[AppFoundry](https://symmetriadai.github.io/appfoundry/) 是 [Symmetriad AI](https://github.com/SymmetriadAI) 开源的应用开发工作台。用几句话描述你想做的网页或原生移动应用，Codex 会在你的电脑上编写代码。AppFoundry 运行测试后，再由独立的 Codex 会话对照需求审查结果。交付后，你可以带着源码、Git 提交记录和验收报告继续开发。
+[AppFoundry](https://symmetriadai.github.io/appfoundry/) 是 [Symmetriad AI](https://github.com/SymmetriadAI) 开源的应用生成工具。你来定义谁会用这款应用、需要完成什么任务。需求明确后，AppFoundry 通过一条由 Codex 驱动的流水线完成设计、开发、联调和测试。你会拿到可运行的 Web 或原生移动应用，以及完整源码、Git 历史和部署说明。
+
+<details>
+<summary><strong>我们的理念</strong></summary>
+
+**把整个产品做出来。** 志愿者今天在花园日志里写下一条笔记，关掉网页，明天回来还能找到它。为了让这件事从头到尾都能做成，AppFoundry 把输入表单、数据存储和记录列表接起来，交付一个能运行、能继续开发的 Git 项目。
+
+**先定义需求。** 一条笔记只保存在自己的设备上，还是整个花园团队都能看见？这个选择会改变界面和数据存储方式。AppFoundry 在写代码之前，先把这些关键决定写进产品规格（Spec）。
+
+**让风格适合场景。** 花园日志可以用柔和的绿色和宽松的行距，方便慢慢读笔记。跑步应用更适合高对比度的大数字，让人一眼读清配速。布局、字体和动效都应该服务于使用者当下的任务。
+
+**把约定变成可执行的检查。** 如果需求写着「刷新后记录还在」，浏览器测试就要保存一条笔记，刷新页面，再找到刚才那条记录。独立的 Codex 会话会对照规格审查实现和测试，发现阻塞问题后，流水线会修复并重新测试。
+
+</details>
 
 ## 快速开始
 
