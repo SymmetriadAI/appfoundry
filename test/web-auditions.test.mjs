@@ -229,6 +229,37 @@ test('consumer design skips a second competition and still proves every live ste
     await assert.rejects(verifyAuditions(cwd, run, webTasks, webTrials), /Stale task proof/);
   });
 
+test('a syntax failure sends the proposed lines back for repair before judging or publishing',
+  { skip: chromiumUnavailable }, async t => {
+    const { input, put } = await workspace(t);
+    input.run.protocolVersion = 34;
+    Object.assign(input.webTasks.tasks[0], { market: 'tob', exploration: 'interaction' });
+    await put(paths.webCompositions, input.webTasks);
+    let proposals = 0, judged = 0;
+    const result = await auditionTasks(input, { callModel(pass, { prompt, parseResponse }) {
+      if (pass === 'web-task-judge') {
+        judged++;
+        assert.equal(proposals, 2);
+        assert.doesNotMatch(prompt, /original code|priorScope|runtime\.records/);
+        return parseResponse(ballot(['first', 'second'], ['tob']));
+      }
+      const { modules, priorScope, correction } = JSON.parse(prompt.split('\n\n').at(-1));
+      const change = (line, replacement, css) => parseResponse({
+        edits: [{ pageIds: ['queue'], from: line, to: line, replacement }], css,
+      });
+      if (++proposals === 1) return change(3, 'return <main data-af-page="queue"><h1>In place</h2>', 'button{padding:12px}');
+      assert.match(correction, /closing|tag/);
+      assert.match(priorScope, /padding:12px/);
+      const broken = modules[0].lines.find(line => line.includes('In place</h2>'));
+      return change(Number(broken.split(' ')[0]), broken.replace(/^\d+ /, '').replace('</h2>', '</h1>'), '');
+    } });
+    assert.equal(judged, 1);
+    assert.equal(result.report.groups[0].failures[0].round, 'alternative-1');
+    const sources = result.report.groups[0].candidates.map(({ source }) => JSON.parse(result.files.get(source.path)));
+    const repaired = sources.find(item => item.pages[0].jsx.includes('In place</h1>'));
+    assert.match(repaired.css, /padding:12px/);
+  });
+
 test('after a wrong-record failure both candidates inherit the corrected binding and scoped style',
   { skip: chromiumUnavailable }, async t => {
     const { input, put } = await workspace(t);
