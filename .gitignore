@@ -14,7 +14,9 @@ node_modules/
 *.pem
 *.pfx
 *.sqlite
+*.sqlite-*
 *.sqlite3
+*.sqlite3-*
 .vercel/
 .DS_Store
 /dist/
@@ -29,3 +31,10 @@ test-results/
 
 # Personal guides, review notes and reports stay outside the published documentation.
 /docs-local/
+
+# Local reference exports from older public checkouts.
+/docs/design-guidelines/[0-9]*/
+/docs/design-guidelines/modern_ui_motion_design_reference.md
+/docs/design-guidelines/visual-reference-prompts/README.md
+/docs/design-guidelines/visual-reference-prompts/examples/
+/docs/design-guidelines/visual-reference-prompts/prompts/05_frontend_implementation.txt
