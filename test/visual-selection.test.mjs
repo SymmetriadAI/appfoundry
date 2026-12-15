@@ -376,3 +376,46 @@ test('blind readings precede the brief, bind to each render and require corrobor
   await writeFile(join(ctx.cwd, captures[0].path), 'changed');
   await assert.rejects(verifyVisualEvidence(ctx.cwd, run, captures), /outdated/);
 });
+
+test('rechecks reuse only byte-identical readings and still review every task in context', async t => {
+  const ctx = await fixture(t);
+  const captures = ['desktop', 'narrow'].map(viewport =>
+    ({ pageId: 'queue', path: viewport + '.png', platform: 'web', viewport }));
+  const firstViews = new Map(captures.map(shot => [shot.path, Buffer.from('viewport')]));
+  for (const shot of captures) await writeFile(join(ctx.cwd, shot.path), 'full page');
+  const task = { id: 'approval', actor: 'manager', market: 'tob', roles: ['operate'], pageIds: ['queue'],
+    goal: 'Decide', exploration: 'interaction' };
+  const interactionChoices = [{ owner: 'queue', taskIds: ['approval'], signature: 'Inline evidence comparison' }];
+  const readingCache = new Map();
+  let glances = 0, reviews = 0;
+  const assess = () => reviewPrototypes({ ...ctx, run: { ...run, protocolVersion: 34, webTasks: { tasks: [task] } },
+    captures, firstViews, pages: [{ id: 'queue' }], handoff: { guidance: {}, images: [] }, interactionChoices, readingCache,
+    async callModel(pass, { images, prompt, parseResponse }) {
+      if (pass === 'visual-glance') {
+        glances++;
+        assert.doesNotMatch(prompt, /Inline evidence|manager/);
+        return parseResponse(reading);
+      }
+      reviews++;
+      const data = JSON.parse(prompt.split('\n\n').at(-1));
+      assert.match(prompt, /No static studies/);
+      assert.deepEqual(data.interactionChoices, interactionChoices);
+      assert.equal(data.pageScope[0].tasks[0].actor, 'manager');
+      assert.equal(data.audiences.tob.weights.modernity, 20);
+      assert.equal(images.length, 2);
+      assert.equal(data.readings.length, 2);
+      return parseResponse({ observations: [{ pageId: 'queue', desktop: 'wide', narrow: 'stacked' }],
+        consistency: 'shared comparison', issues: [], comparisons: comparisons(data.readings) });
+    } });
+  await assess();
+  const report = await assess();
+  assert.deepEqual(report.interactionChoices, interactionChoices);
+  assert.equal(glances, 2);
+  firstViews.set(captures[0].path, Buffer.from('new viewport'));
+  await assess();
+  assert.equal(glances, 3);
+  await writeFile(join(ctx.cwd, captures[1].path), 'new below the fold');
+  await assess();
+  assert.equal(glances, 4);
+  assert.equal(reviews, 4);
+});
