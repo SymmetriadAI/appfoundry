@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { focus, responsiveStudies as studies, decision, reading, comparisons } from '../test-support/visual-studies.mjs';
 import { STAGE_GRAPH } from '../lib/catalog.mjs';
+import { dispatchControl } from '../lib/control.mjs';
 import { createController, hasReviewScreens } from '../lib/engine.mjs';
 import { validateSurfacePlan } from '../lib/stage-ui.mjs';
 import { validateScreens, validateTokens } from '../lib/stage-validation.mjs';
@@ -128,7 +129,7 @@ for (const split of [false, true]) test('relaxed produces an independent bilingu
   skip: chromiumUnavailable || process.platform === 'win32', timeout: 60000,
 }, async t => {
   const { home, store, controller } = await fixture(t);
-  const { id: runId } = await controller.startFromSpec({ ...request, reviewGates: ['prototype'],
+  const { id: runId } = await controller.startFromSpec({ ...request, reviewGates: split ? ['prototype'] : ['direction', 'prototype'],
     spec: { ...spec, productMarkdown: '# AppFoundry 本地工具\n在本机获取启动命令。' } });
   const cli = join(home, 'design-cli');
   await writeFile(cli, `#!/usr/bin/env node
@@ -148,7 +149,9 @@ if (fields.firstSeen) {
 if (fields.reviews && fields.tieBreak) {
   assert.ok(process.argv.includes('read-only'));
   const { studyBallot } = require(${JSON.stringify(fileURLToPath(new URL('../test-support/audience-ballot.mjs', import.meta.url)))});
-  fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1], JSON.stringify(studyBallot(fields)));
+  const ballot = studyBallot(fields);
+  ballot.reviews.C.blocker = 'The copy action is covered.';
+  fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1], JSON.stringify(ballot));
   process.exit(0);
 }
 if (fields.flowId || fields.A || fields.winner || fields.observations) {
@@ -183,12 +186,14 @@ assert.equal(data.availableMotionPatterns, undefined);
 assert.equal(data.visualReferencePrompts, undefined);
 if (prompt.includes('AppFoundry design stage')) {
   assert.ok(data.optionalReferences);
-  assert.equal(data.visualSelection.winner, 'B');
+  assert.equal(data.visualSelection.winner, ${split} ? 'B' : 'A');
+  assert.equal(data.visualSelection.signature, (${split} ? 'B' : 'A') + ' crop marks');
   write('DESIGN.md', 'Local commands with a compact heading.');
   write('DESIGN-GUIDELINES.md', 'Preserve contrast and text wrapping.');
   write('design-tokens.json', { version:1, color:{background:'#ffffff',text:'#101010',accent:'#153060'},
     typography:{family:'system-ui',sizes:{heading:18}},spacing:{gap:12} });
 } else if (prompt.includes('AppFoundry screens stage')) {
+  assert.equal(data.visualSelection.winner, ${split} ? 'B' : 'A');
   assert.match(data.webDesignContract, /primaryAction/);
   write('SCREENS.md', 'Copy the command on this page.');
   assert.match(data.parallelPrototype, /useProduct/);
@@ -225,6 +230,7 @@ if (prompt.includes('AppFoundry design stage')) {
 } else if (prompt.includes('AppFoundry backend stage')) {
   assert.deepEqual(data.ownedPaths, []);
 } else if (prompt.includes('AppFoundry frontend stage')) {
+  assert.equal(data.visualSelection.winner, ${split} ? 'B' : 'A');
   assert.equal(JSON.parse(fs.readFileSync('.appfoundry/acceptance.json','utf8')).interactions[0].caseId, 'copy-feedback');
   assert.ok(fs.existsSync('.appfoundry/motion-audit.mjs'));
   assert.ok(data.approvedReactFiles.includes('src/approved/local.jsx'));
@@ -275,6 +281,25 @@ fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1],J
         assert.equal(hasReviewScreens(running.artifacts, running.stages.prototype.attempt), false);
       },
     }) });
+  if (!split) {
+    await worker.tick();
+    const draft = await controller.get({ runId });
+    assert.equal(draft.status, 'waiting', draft.error);
+    assert.equal(draft.stages.design.status, 'waiting');
+    assert.equal(draft.directionReview.recommended, 'B');
+    assert.equal(draft.directionReview.candidates.length, 3);
+    assert.equal(draft.directionReview.candidates[0].images.length, 2);
+    assert.equal(draft.artifacts.some(file => file.path === '.appfoundry/DESIGN.md'), false);
+    const choose = (choice, expectedAttempt = draft.directionReview.attempt) =>
+      dispatchControl(controller, { runId, action: 'review_direction', expectedAttempt, choice });
+    await assert.rejects(choose('D'), { status: 400 });
+    await assert.rejects(choose('C'), { status: 409 });
+    await assert.rejects(choose('A', 2), { status: 409 });
+    await assert.rejects(controller.answer({ runId, answers: [] }), { status: 409 });
+    const confirmed = await choose('A');
+    assert.equal(confirmed.directionReview.choice, 'A');
+    await assert.rejects(choose('B'), { status: 409 });
+  }
   for (const stage of ['screens', 'prototype', 'prototype']) {
     await worker.tick();
     const run = await controller.get({ runId });
@@ -305,6 +330,13 @@ fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1],J
   const source = path => execFileSync('git', ['show', implemented.checkpoint + ':' + path],
     { cwd: implemented.workspace, encoding: 'utf8' });
   const visual = JSON.parse(source('.appfoundry/visual-review.json'));
+  if (!split) {
+    const choice = JSON.parse(source('.appfoundry/visual-choice.json'));
+    assert.equal(choice.choice, 'A');
+    assert.equal(choice.selectionDigest, implemented.webTasks.selectionDigest);
+    assert.equal(JSON.parse(source('.appfoundry/visual-selection.json')).decision.winner, 'B');
+    assert.equal(ready.events.filter(e => e.type === 'visual-selected').length, 1);
+  }
   assert.deepEqual(visual.issues, []);
   assert.equal(visual.readings.length, 4);
   assert.equal(visual.comparisons.length, 4);

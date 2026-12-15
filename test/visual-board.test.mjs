@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { BENCHMARK_CASES } from '../lib/landing-eval.mjs';
+import { directionOptions, saveDirection } from '../lib/direction-review.mjs';
 import { fingerprint, paths, readJSON } from '../lib/stage-files.mjs';
 import { representativeScenes } from '../lib/visual-board.mjs';
 import { selectVisuals, selectionArtifacts, visualHandoff } from '../lib/visual-selection.mjs';
@@ -226,6 +227,22 @@ test('static comparison excludes interactive actors and verifies the chosen scen
     const selected = await visualHandoff(cwd, scope);
     assert.equal(selected.guidance.winner, 'A');
     assert.equal(selected.images.length, 4);
+    const selectionDigest = (await fingerprint(cwd, [paths.visualSelection])).get(paths.visualSelection);
+    const options = directionOptions(await readJSON(cwd, paths.visualSelection));
+    assert.deepEqual(options.candidates.map(c => c.eligible), [true, false, true]);
+    const approved = { ...scope, webTasks: { selectionDigest }, reviewGates: ['direction'],
+      directionReview: { ...options, choice: 'C', attempt: 1, selectionDigest } };
+    await saveDirection(cwd, approved);
+    const operator = await visualHandoff(cwd, approved);
+    assert.deepEqual(operator.images, await Promise.all(options.candidates[2].images.map(path => realpath(join(cwd, path)))));
+    assert.equal(operator.guidance.winner, 'C');
+    assert.equal(operator.guidance.signature, 'C crop marks');
+    assert.deepEqual(operator.guidance.direction, themes.C);
+    await writeFile(join(cwd, paths.visualChoice), '{}');
+    await assert.rejects(visualHandoff(cwd, approved), /altered visual approval/);
+    approved.directionReview.choice = 'B';
+    await saveDirection(cwd, approved);
+    await assert.rejects(visualHandoff(cwd, approved), /ineligible/);
     source.flows = source.flows.slice(1);
     await writeFile(join(cwd, paths.brief), JSON.stringify(source));
     assert.equal((await select()).length, 7);

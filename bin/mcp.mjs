@@ -32,7 +32,7 @@ const startInput = {
   platforms: z.array(platform).min(1).max(2),
   repoPath: z.string().max(2048).optional().describe('增量模式下工作器机器上的 Git 仓库绝对路径'),
   models: models.optional(), maxRepairs: z.number().int().min(0).max(8).optional(),
-  reviewGates: z.array(z.literal('prototype')).max(1).optional().describe('选择 prototype 时在截图完成后等待用户确认。'),
+  reviewGates: z.array(z.enum(['direction', 'prototype'])).max(2).optional().describe('新 Web 项目有静态候选时，direction 在编写设计前等待选定方向。prototype 在原型截图完成后等待确认。'),
   requestId: z.uuid().optional().describe('本次启动的 UUID。重试相同请求时复用此编号。'),
 };
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/);
@@ -117,6 +117,9 @@ tool('review_requirements', '仅在 requirementsReview 存在时使用。展示�
   scopeItem: z.string().min(1).max(48).optional().describe('仅在 revise 时指定要改判的领域项 id。反馈以纳入或排除开头，写明新的范围和理由。'),
   decision: z.enum(['approve', 'revise']), feedback: z.string().min(1).max(6000).optional(),
 }, controller.review_requirements);
+tool('review_direction', '展示 directionReview.candidates 的桌面与窄屏截图，按用户明确选择提交一个可用方向。', {
+  runId, expectedAttempt: z.number().int().positive(), choice: z.enum(['A', 'B', 'C']),
+}, controller.review_direction);
 tool('review_prototype', '处理等待确认的原型。先查看 prototypeReview.attempt、revisionCount、revisionLimit 和最新截图，再按用户明确决定确认或提交本轮反馈。', {
   runId,
   expectedAttempt: z.number().int().positive(),

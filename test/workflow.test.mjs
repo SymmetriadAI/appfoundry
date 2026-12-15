@@ -685,6 +685,18 @@ test('delivery can resume an acknowledged reservation whose response was lost be
   assert.deepEqual((await store.read()).uploads, {});
 });
 
+test('review gates are unique, stable across retries, and direction applies to new Web projects', async t => {
+  const { controller } = await fixture(t);
+  const input = { title: 'Choose direction', idea: 'An original notebook', platforms: ['web'],
+    requestId: 'cc74ae2a-a56b-45ad-b87b-f1687632d2ca', reviewGates: ['prototype', 'direction'] };
+  const created = await controller.start(input);
+  assert.equal((await controller.start({ ...input, reviewGates: ['direction', 'prototype'] })).id, created.id);
+  for (const patch of [{ reviewGates: ['direction', 'direction'] }, { reviewGates: ['unknown'] },
+    { mode: 'incremental', repoPath: tmpdir() }, { platforms: ['mobile'] }]) {
+    await assert.rejects(controller.start({ ...input, ...patch }), { status: 400 });
+  }
+});
+
 test('legacy projects retain the single revision and ignore an inflated budget', () => {
   assert.deepEqual(prototypeBudget({ protocolVersion: 33, prototypeReview: { revisionUsed: true, revisionLimit: 8 } }),
     { revisionCount: 1, revisionLimit: 1 });

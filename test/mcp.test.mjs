@@ -59,6 +59,7 @@ test('Codex-compatible stdio client can start and read a durable run', async tas
     assert.equal(inputSchema.additionalProperties, false);
     assert.equal('workflow' in inputSchema.properties, false);
     assert.equal('directBuild' in inputSchema.properties, false);
+    assert.deepEqual(inputSchema.properties.reviewGates.items.enum, ['direction', 'prototype']);
   }
   const handoff = tools.find(tool => tool.name === 'appfoundry_start_from_spec');
   assert.ok(handoff?.inputSchema.required.includes('spec'));
@@ -109,6 +110,7 @@ test('Codex-compatible stdio client can start and read a durable run', async tas
   assert.deepEqual((await controller.get({ runId })).answers, [{ id: 'audience', answer: '学生' }]);
   const modelUpdate = await call('models', { runId, models: { frontend: { model: 'provider/model', effort: 'ultra' } } });
   assert.equal(modelUpdate.structuredContent.models.frontend.model, 'provider/model');
+  assert.equal((await call('review_direction', { runId, expectedAttempt: 1, choice: 'B' })).isError, true);
   assert.equal((await call('review_prototype', { runId, expectedAttempt: 1, decision: 'approve' })).isError, true);
   assert.equal((await call('retry', { runId })).isError, true);
   const artifactId = '11111111-2222-4333-8444-555555555555';
