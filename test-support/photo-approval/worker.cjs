@@ -61,7 +61,7 @@ function respond() {
   if (fs.existsSync('.appfoundry/reference/pending.png')) {
     const images = process.argv.flatMap((arg, i) => arg === '--image' ? [process.argv[i + 1]] : []);
     const isAuthor = prompt.includes('AppFoundry prototype stage');
-    if (isAuthor || (fields.pages && fields.css) || fields.observations) {
+    if (isAuthor || ((fields.pages || fields.edits) && fields.css) || fields.observations) {
       const context = isAuthor ? data() : JSON.parse(prompt.trim().split('\n\n').at(-1));
       const [ref] = context.pageReferences.entries;
       assert.deepEqual(ref.targets, [{ pageId: 'queue', features: ['approve-photo'] }]);
@@ -77,6 +77,19 @@ function respond() {
     proposal.route = '/';
     proposal.steps.push(op('reload', '', ''), op('text', 'status', 'Pending', '1'));
     return { trials: [proposal] };
+  }
+  if (fields.edits && fields.css) {
+    assert.equal(flag('--sandbox'), 'read-only');
+    const { modules } = JSON.parse(prompt.trim().split('\n\n').at(-1));
+    assert.deepEqual(modules.map(m => m.pageId), ['queue']);
+    const edits = modules[0].lines.filter(line => line.includes('article')).map(row => {
+      const from = Number(row.split(' ')[0]);
+      const replacement = row.slice(row.indexOf(' ') + 1).replace('<article key={row.key}>',
+        '<details key={row.key} open={row.state === "pending"}><summary>{row.label}</summary>').replace('</article>', '</details>');
+      return { pageIds: ['queue'], from, to: from, replacement };
+    });
+    assert.equal(edits.length, 2);
+    return { edits, css: 'details{padding:16px;border:1px solid #789}summary{padding:10px}' };
   }
   if (fields.pages && fields.css) {
     assert.equal(flag('--sandbox'), 'read-only');

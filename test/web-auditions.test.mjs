@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { contentDigest } from '../lib/assurance.mjs';
+import { applyEdits, numberedViews } from '../lib/audition-edits.mjs';
 import { trialSheet } from '../lib/audition-playback.mjs';
 import { publishAuditions, verifyAuditions } from '../lib/audition-proof.mjs';
 import { compileStyles, reactComponents, reactPage, reactStyles } from '../lib/react-prototype.mjs';
@@ -80,6 +81,27 @@ async function workspace(t) {
 
 const alternative = wrong => ({ pages: [{ pageId: 'queue', jsx: view({ name: 'ContactSheet', wrong }) }],
   css: ':scope { background: #004477; color: white; display:grid; padding: 20px; gap: 1rem }' });
+
+test('compact alternatives use original coordinates, respect page boundaries and preserve untouched sources', () => {
+  const pages = ['list', 'detail', 'audit'].map(pageId => ({ pageId, jsx: ['a', 'b', 'c', 'd', pageId, ''].join('\n') }));
+  const source = { pages, css: '' };
+  const input = numberedViews(source);
+  assert.deepEqual(input[1], { pageId: 'detail', sameAs: 'list', lines: ['5 detail'] });
+  assert.equal(numberedViews({ pages: [{ pageId: 'large', jsx: 'x'.repeat(180001) }] }), undefined);
+  const change = (pageIds, from, to, replacement = '') => ({ pageIds, from, to, replacement });
+  const edit = (...edits) => applyEdits(source, { edits, css: '' });
+  const updated = edit(change(['list'], 4, 4), change(['list', 'detail'], 1, 2, 'new\ntext\nhere'));
+  assert.deepEqual(updated.pages.map(page => page.jsx),
+    ['new\ntext\nhere\nc\nlist\n', 'new\ntext\nhere\nc\nd\ndetail\n', pages[2].jsx]);
+  assert.equal(pages[0].jsx, 'a\nb\nc\nd\nlist\n');
+  assert.throws(() => edit(change(['outside'], 1, 1)), /Invalid page/);
+  assert.throws(() => edit(change(['detail'], 3, 7)), /line range/);
+  assert.throws(() => edit(change(['detail'], 3, 2)), /line range/);
+  assert.throws(() => edit(change(['list'], 1, 3), change(['list'], 3, 4)), /Overlapping/);
+  assert.throws(() => edit(change(['list', 'detail'], 1, 5)), /same lines/);
+  assert.throws(() => edit(change(['list'], 1, 6)), /Invalid edited/);
+  assert.throws(() => edit(change(['list'], 2, 2, 'b')), /Change the interaction/);
+});
 
 test('only working alternatives reach the blind judge, winning JSX ships into the draft, and edits require a replay',
   { skip: chromiumUnavailable }, async t => {
@@ -207,6 +229,40 @@ test('consumer design skips a second competition and still proves every live ste
     await assert.rejects(verifyAuditions(cwd, run, webTasks, webTrials), /Stale task proof/);
   });
 
+test('after a wrong-record failure both candidates inherit the corrected binding and scoped style',
+  { skip: chromiumUnavailable }, async t => {
+    const { input, put } = await workspace(t);
+    input.run.protocolVersion = 34;
+    Object.assign(input.webTasks.tasks[0], { market: 'tob', exploration: 'interaction' });
+    await put(paths.webCompositions, input.webTasks);
+    await put(reactPage('queue'), view({ wrong: true }));
+    let proposals = 0;
+    const result = await auditionTasks(input, { callModel(pass, { prompt, parseResponse }) {
+      if (pass === 'web-task-judge') return parseResponse(ballot(['first', 'second'], ['tob']));
+      const { modules, priorScope, correction } = JSON.parse(prompt.split('\n\n').at(-1));
+      const lines = modules[0].lines;
+      const change = (line, replacement, css) => parseResponse({
+        edits: [{ pageIds: ['queue'], from: line, to: line, replacement }], css,
+      });
+      if (++proposals === 1) {
+        assert.match(correction, /failed at records/);
+        const index = lines.findIndex(line => line.includes('runtime.records[i]'));
+        return change(index + 1, lines[index].replace(/^\d+ /, '').replace('runtime.records[i]', 'row'), 'button{padding:12px}');
+      }
+      assert.match(priorScope, /padding:12px/);
+      assert.match(lines.join('\n'), /runtime.commit\(row.key/);
+      const heading = lines.findIndex(line => line.includes('<h1>Queue'));
+      return change(heading + 1, '  return <main data-af-page="queue"><h1>Review together</h1>', 'main{display:grid}');
+    } });
+    assert.equal(proposals, 2);
+    assert.equal(result.report.groups[0].failures[0].round, 'initial');
+    for (const { source } of result.report.groups[0].candidates) {
+      const candidate = JSON.parse(result.files.get(source.path));
+      assert.match(candidate.css, /padding:12px/);
+      assert.doesNotMatch(candidate.pages[0].jsx, /runtime\.records\[i\]/);
+    }
+  });
+
 test('interactive ranking binds professional priorities to replayed candidates and rejects a changed winner',
   { skip: chromiumUnavailable }, async t => {
     const { input, put } = await workspace(t);
@@ -216,7 +272,13 @@ test('interactive ranking binds professional priorities to replayed candidates a
     await put(paths.webCompositions, webTasks);
     const callModel = async (pass, { prompt, parseResponse }) => {
       assert.match(prompt, /"modernity":20/);
-      if (pass === 'web-task-alternative') return parseResponse(alternative(false));
+      if (pass === 'web-task-alternative') {
+        const { modules } = JSON.parse(prompt.split('\n\n').at(-1));
+        assert.deepEqual(modules.map(m => m.pageId), ['queue']);
+        assert.match(modules[0].lines[2], /3 .*<h1>Queue/);
+        return parseResponse({ edits: [{ pageIds: ['queue'], from: 3, to: 3,
+          replacement: '  return <main data-af-page="queue"><h1>ContactSheet</h1>' }], css: alternative(false).css });
+      }
       assert.equal(pass, 'web-task-judge');
       assert.doesNotMatch(prompt, /function Queue|ContactSheet|clarity and continuity >=4/);
       return parseResponse(ballot(['first', 'second'], ['tob'],
