@@ -385,6 +385,12 @@ test('visual art direction guide stays bounded, untruncated, and rejects symlink
   assert.match(guide.excerpt, /regeneratedVisuals/);
   assert.ok(!guide.excerpt.includes('[Excerpt shortened]') && !guide.excerpt.includes('\uFFFD'));
   assert.ok(Buffer.byteLength(guide.excerpt) <= 4_500);
+  const author = await loadVisualArtDirection(undefined, { stage: 'prototype' });
+  assert.match(author.excerpt, /Full-Bleed Scenes/);
+  assert.doesNotMatch(author.excerpt, /DESIGN\.md|regeneratedVisuals/);
+  const review = await loadVisualArtDirection(undefined, { stage: 'review' });
+  assert.match(review.excerpt, /regeneratedVisuals/);
+  assert.doesNotMatch(review.excerpt, /DESIGN\.md|Brand Logo|Full-Bleed Scenes/);
 
   const directory = await temporaryDirectory(t);
   const outside = join(directory, 'outside.md');

@@ -387,12 +387,15 @@ test('worker pairs concurrent PNGs with original prompts while authoring HTML', 
     assert.equal(options.sandbox, 'read-only');
     assert.equal(options.imageGeneration, true);
     assert.equal(JSON.parse(options.prompt.split('Image description JSON:')[1]), jobs[i].prompt);
+    assert.doesNotMatch(options.prompt, /DESIGN\.md|regeneratedVisuals/);
+    assert.match(options.prompt, i ? /Full-Bleed Scenes/ : /Brand Logo/);
+    assert.doesNotMatch(options.prompt, i ? /Brand Logo/ : /Full-Bleed Scenes/);
     options.onThreadStarted(threads[i]);
     calls.push(pass);
     if (i === 1) both.resolve();
     else await both.promise;
     return { questions: [] };
-  });
+  }, undefined, undefined, { protocolVersion: 34 });
   assert.deepEqual(calls, ['brand-image', 'visual-image']);
   assert.equal(result.draft, 'page');
   assert.deepEqual(result.artwork.logo, transparentPng);
