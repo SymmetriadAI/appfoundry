@@ -143,10 +143,60 @@ test('shared language and media controls keep the split hook mounted when an ima
 });
 
 test('React previews reject imports outside the pinned browser libraries', async () => {
-  for (const code of ['import "node:fs"', 'import "./page.jsx"', 'import("react")', 'require("os")']) {
+  for (const code of ['import "node:fs"', 'import "./page.jsx"', 'import("react")', 'require("os")',
+    'import "@radix-ui/react-dialog/dist/index.js"', 'import("@radix-ui/react-select")', 'import "react-dom"']) {
     await assert.rejects(bundlePage(code + '; export default () => <main/>', 'landing'), /unsupported preview import/);
   }
 });
+
+test('pinned dialogs, popovers and selects work offline with keyboard focus and dismissal',
+  { skip: chromiumUnavailable }, async t => {
+    const browser = await launchChromium();
+    t.after(() => browser.close());
+    const bundle = await bundlePage(`
+      import * as Dialog from '@radix-ui/react-dialog';
+      import * as Popover from '@radix-ui/react-popover';
+      import * as Select from '@radix-ui/react-select';
+      export default function Page() {
+        return <main>
+          <Dialog.Root><Dialog.Trigger>Approve</Dialog.Trigger><Dialog.Portal><Dialog.Content>
+            <Dialog.Title>Confirm release</Dialog.Title><Dialog.Description>Check the version</Dialog.Description>
+            <Dialog.Close>Return</Dialog.Close>
+          </Dialog.Content></Dialog.Portal></Dialog.Root>
+          <Popover.Root><Popover.Trigger>Details</Popover.Trigger><Popover.Portal>
+            <Popover.Content aria-label="Release notes">Version 17</Popover.Content>
+          </Popover.Portal></Popover.Root>
+          <Select.Root defaultValue="today"><Select.Trigger aria-label="Window"><Select.Value /></Select.Trigger>
+            <Select.Portal><Select.Content><Select.Viewport>
+              <Select.Item value="today"><Select.ItemText>Today</Select.ItemText></Select.Item>
+              <Select.Item value="tomorrow"><Select.ItemText>Tomorrow</Select.ItemText></Select.Item>
+            </Select.Viewport></Select.Content></Select.Portal>
+          </Select.Root>
+        </main>
+      }`, 'approval');
+    const { page, load, check } = await openPreview(browser, { bundle, css: '', assets: new Map(),
+      viewport: { width: 390, height: 844 }, locale: 'en' });
+    await load();
+    page.setDefaultTimeout(4000);
+    for (const [trigger, title] of [['Approve', 'Confirm release'], ['Details', 'Release notes']]) {
+      const button = page.getByRole('button', { name: trigger });
+      await button.press('Enter');
+      const dialog = page.getByRole('dialog', { name: title });
+      await dialog.waitFor();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden' });
+      await page.locator('button:focus').filter({ hasText: trigger }).waitFor();
+    }
+    const menu = page.getByRole('combobox', { name: 'Window' });
+    await menu.press('Enter');
+    await page.getByRole('option', { name: 'Today' }).waitFor();
+    await page.keyboard.press('ArrowDown');
+    await page.locator('[role=option]:focus').filter({ hasText: 'Tomorrow' }).waitFor();
+    await page.keyboard.press('Enter');
+    await page.getByRole('listbox').waitFor({ state: 'hidden' });
+    assert.equal(await menu.textContent(), 'Tomorrow');
+    check();
+  });
 
 test('offline React preview preserves state across languages, blocks network and surfaces render errors', {
   skip: chromiumUnavailable,
