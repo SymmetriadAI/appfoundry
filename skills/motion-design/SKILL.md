@@ -11,11 +11,11 @@ Start with the change a user needs to notice or understand. Identify its trigger
 
 ## Find useful motion
 
-Walk the main flow and identify points where the user could lose track of an object, an action's outcome, or the relationship between screens. Prioritize the moments with both an observable state change and a task benefit. Keep the static version as a first choice for repetitive actions.
+Walk the main flow and identify points where the user could lose track of an object, an action's outcome, or the relationship between screens. Prioritize the moments with both an observable state change and a task benefit. For product UI, map transitions to the change: route continuity and return focus, disclosure and its chevron, tab selection, dialog origin, a short press, or a live-state dot. A repeated data refresh can update in place.
 
 ## Choreography
 
-For coordinated entrances and exits, show the content required for the next action first. Order supporting changes by their relationship to that action. Keep important controls available throughout and handle a new input from the current visual state. Use a small number of reusable patterns across similar screens.
+For coordinated entrances and exits, show the content required for the next action first. Order supporting changes by their relationship to that action. Keep important controls available throughout and handle a new input from the current visual state. On public pages, keep the hero copy and CTA available from the first frame. Consider a visual transition when it helps follow an interaction or change of context. For static pages, check that the information and actions remain clear without any transition.
 
 ## Diagnose motion
 
@@ -23,7 +23,7 @@ Compare the failing transition with its intended starting, interrupted, and endi
 
 ## Web
 
-Use an inexpensive CSS transition for local feedback when the existing component is sufficient. Choose properties in light of the actual layout and avoid forcing layout work on each frame of small decorative changes. Match enter and exit behavior to focus, pointer hit testing, and async transitions. Honor `prefers-reduced-motion` for nonessential movement.
+Use an inexpensive CSS transition for local feedback when the existing component is sufficient. Choose properties in light of the actual layout and avoid forcing layout work on each frame of small decorative changes. Match enter and exit behavior to focus, pointer hit testing, and async transitions. Start local effects around 100–160 ms, showcase/panel transitions around 180–260 ms, and route entrances around 180–240 ms; combine opacity with composited transform or SVG stroke-dashoffset. Use native view transitions for same-origin MPA pages or feature-detect document.startViewTransition with SPA routing. Use view() timelines for scroll reveals and subtle scroll-depth motion on artwork over a visible baseline. Put nonessential motion inside prefers-reduced-motion: no-preference. Keep focus, links, and input immediately usable and use the static final states when motion is reduced.
 
 ## Expo and React Native
 

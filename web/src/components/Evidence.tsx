@@ -1,10 +1,11 @@
+import { t, useLocale } from '../lib/locale';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Badge, Time } from './Common';
 import { Icon } from './Icon';
 import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { ControlError, type Artifact, type ArtifactContent, type ControlClient, type Model, type Run, type Stage } from '../lib/control';
-import { timestamp } from '../lib/presentation';
+import { timestamp, verificationState } from '../lib/presentation';
 
 const tabs = [
   { id: 'artifacts', label: '产物' }, { id: 'logs', label: '阶段日志' }, { id: 'activity', label: '全部动态' },
@@ -107,17 +108,17 @@ function ArtifactPreview({ client, runId, artifactId, label, access, deny, retry
     return () => controller.abort();
   }, [client, runId, artifactId, access, deny]);
 
-  if (!preview) return <p role="status" aria-busy="true">正在读取产物</p>;
+  if (!preview) return <p role="status" aria-busy="true">{t("正在读取产物")}</p>;
   if (preview.kind === 'text') {
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The overflow region needs keyboard scrolling.
-    return <pre tabIndex={0} aria-label={`${label}的原文`}>{preview.text}</pre>;
+    return <pre tabIndex={0} aria-label={t("{0}的原文", label)}>{preview.text}</pre>;
   }
   if (preview.kind === 'image') return <RasterPreview blob={preview.blob} label={label}
     onFailure={() => setPreview({ kind: 'error', message: '图片无法显示。' })} />;
-  if (preview.kind === 'unsupported') return <p>请下载此文件以查看。</p>;
+  if (preview.kind === 'unsupported') return <p>{t("请下载此文件以查看。")}</p>;
   return <div className="actions">
-    <p role="status">{preview.message}</p>
-    <Button variant="outline" type="button" onClick={retry}>重新读取产物</Button>
+    <p role="status">{t(preview.message)}</p>
+    <Button variant="outline" type="button" onClick={retry}>{t("重新读取产物")}</Button>
   </div>;
 }
 
@@ -192,52 +193,57 @@ function ArtifactRow({ file, client, runId, open, onToggle, latest }: {
         <strong className="file-title">{label}</strong>
         {file.label && file.label !== file.path && <code>{file.path}</code>}
         {(latest || file.createdAt) && <span className="meta">
-          {latest && '最新'}{latest && file.createdAt && ' · '}{file.createdAt && <Time value={file.createdAt} />}
+          {latest && t('最新')}{latest && file.createdAt && ' · '}{file.createdAt && <Time value={file.createdAt} />}
         </span>}
       </div>
       <Button ref={previewButton} className="artifact-preview-button" data-artifact={file.id} variant="outline" type="button"
         aria-expanded={open} aria-controls={open ? previewId : undefined}
-        onClick={() => !open && !access ? retryPreview() : onToggle(!open)}>{open ? '关闭预览' : '预览'}</Button>
+        onClick={() => !open && !access ? retryPreview() : onToggle(!open)}>{open ? t('关闭预览') : t('预览')}</Button>
       <Button className="artifact-download" variant="outline" size="icon-lg" type="button" disabled={downloading || !access}
-        aria-label={`下载 ${label}`} onClick={() => void readDownload()}><Icon name="download" /></Button>
+        aria-label={t("下载 {0}", label)} onClick={() => void readDownload()}><Icon name="download" /></Button>
     </div>
     <p className={download || downloading ? 'artifact-feedback meta' : 'sr-only'} role="status">
-      {downloading ? '正在准备下载' : download}
+      {downloading ? t('正在准备下载') : download && t(download)}
     </p>
     {(open || !access) && <div id={previewId} className="preview-body">
-      {!access ? <div className="actions"><p role="status">没有访问权限。</p>
-        <Button variant="outline" type="button" onClick={retryPreview}>重新读取产物</Button></div> :
+      {!access ? <div className="actions"><p role="status">{t("没有访问权限。")}</p>
+        <Button variant="outline" type="button" onClick={retryPreview}>{t("重新读取产物")}</Button></div> :
         <ArtifactPreview key={attempt} client={client} runId={runId} artifactId={file.id} label={label}
           access={access} deny={deny} retry={retryPreview} />}
     </div>}
   </li>;
 }
 
-function Artifacts({ files, runId, client, pinStage, requestedReport, latestReportId }: {
-  files: Artifact[]; runId: string; client: ControlClient; pinStage: () => void;
+export function Artifacts({ files, runId, client, pinStage, requestedReport, latestReportId, gallery = false }: {
+  gallery?: boolean; files: Artifact[]; runId: string; client: ControlClient; pinStage?: () => void;
   requestedReport?: EvidenceRequest; latestReportId?: string;
 }) {
-  const [selection, setSelection] = useState<{ request?: EvidenceRequest; opened?: string }>();
-  const opened = selection?.request === requestedReport ? selection?.opened : requestedReport?.artifactId;
-  if (!files.length) return <p className="empty-evidence">这个阶段还没有产物</p>;
-  return <ul className="artifact-list">{files.map(file =>
-    <ArtifactRow key={file.id} file={file} client={client} runId={runId} open={opened === file.id}
+  const [selection, setSelection] = useState<{ request?: EvidenceRequest; opened: string[] }>();
+  const opened = selection && selection.request === requestedReport ? selection.opened : requestedReport ? [requestedReport.artifactId] : [];
+  if (!files.length) return <p className="empty-evidence">{t("这个阶段还没有产物")}</p>;
+  const groupOpen = files.every(file => opened.includes(file.id));
+  return <>{gallery && <Button type="button" variant="outline" aria-expanded={groupOpen}
+    onClick={() => setSelection({ request: requestedReport, opened: groupOpen ? [] : files.map(file => file.id) })}>
+    {t(groupOpen ? '收起本组图片' : '展开本组图片')}</Button>}
+    <ul className={gallery ? 'artifact-list review-gallery' : 'artifact-list'}>{files.map(file =>
+    <ArtifactRow key={file.id} file={file} client={client} runId={runId} open={opened.includes(file.id)}
       latest={latestReportId === file.id} onToggle={open => {
-        if (open) pinStage();
-        setSelection({ request: requestedReport, opened: open ? file.id : undefined });
-      }} />)}</ul>;
+        if (open) pinStage?.();
+        setSelection({ request: requestedReport, opened: open ? [...opened, file.id] : opened.filter(id => id !== file.id) });
+      }} />)}</ul></>;
 }
 
 const Events = memo(function Events({ logs, stage, labels }: {
   logs: Run['events']; stage?: string; labels: Map<string, string>;
 }) {
+  useLocale();
   const visible = (logs ?? []).filter(event => !stage || stage === event.stage).reverse()
     .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
-  if (!visible.length) return <p className="empty-evidence">{stage ? '暂无阶段日志' : '暂无运行动态'}</p>;
-  return <ol className="events" aria-label="最新事件在前">{visible.map((event, index) =>
+  if (!visible.length) return <p className="empty-evidence">{stage ? t('暂无阶段日志') : t('暂无运行动态')}</p>;
+  return <ol className="events" aria-label={t("最新事件在前")}>{visible.map((event, index) =>
     <li key={event.id ?? `${event.at}-${event.type}-${visible.length - index}`}>
       <Time value={event.at} />
-      <div>{!stage && event.stage && <small className="meta">{labels.get(event.stage) ?? event.stage}</small>}
+      <div>{!stage && event.stage && <small className="meta">{t(labels.get(event.stage) ?? event.stage)}</small>}
         <p>{event.message || event.type}</p></div>
     </li>)}</ol>;
 });
@@ -246,28 +252,47 @@ function Verification({ run, verifyId, repairId, onReport, report }: {
   run: Run; verifyId: string; repairId: string; onReport: () => void; report?: Artifact;
 }) {
   const record = run.verification;
-  const attempt = run.stages?.[verifyId]?.attempt;
-  const repairing = run.currentStage === repairId && (run.status === 'queued' || run.status === 'running');
-  const activeVerification = run.currentStage === verifyId && (run.status === 'queued' || run.status === 'running');
-  const oldRecord = Boolean(record && (repairing || (activeVerification &&
-    (run.status === 'queued' || (attempt ?? 0) > (record.attempt ?? 0) ||
-      Date.parse(run.stages?.[verifyId]?.startedAt ?? '') > Date.parse(record.at ?? record.recordedAt ?? '')))));
+  const { repairing, activeVerification, oldRecord } = verificationState(run, verifyId, repairId);
   const loop = record && !record.passed && (repairing || Boolean(run.repairCount) || (activeVerification && oldRecord));
-  return <section className="verify-block" aria-label="验收结果">
-    {!record ? <span className="meta">暂无验收结果</span> : <>
+  const motion = record?.evidence?.flatMap(item => item.motion ?? []) ?? [];
+  return <section className="verify-block" aria-label={t("验收结果")}>
+    {!record ? <span className="meta">{t("暂无验收结果")}</span> : <>
       <div className="verify-header">
-        <div className="verify-title"><Icon name="check-circle" /><strong>{oldRecord ? '上次验收' : '验收结果'}</strong>
+        <div className="verify-title"><Icon name="check-circle" /><strong>{oldRecord ? t('上次验收') : t('验收结果')}</strong>
           <Badge status={record.passed ? 'passed' : 'rejected'} /></div>
         {(record.at || record.recordedAt) && <span className="meta"><Time value={record.at ?? record.recordedAt} /></span>}
       </div>
       {record.summary && <p className="evidence-prose">{record.summary}</p>}
+      {motion.length > 0 && <details>
+        <summary>{t('浏览器动效观测')}</summary>
+        {motion.map((sample, index) => <div key={index}>
+          <p><strong>{sample.reducedMotion ? t('减弱动态') : t('正常动态')}</strong>
+            {' · '}{t('采样时同时运行的动画最多 {0} 个', sample.activeAnimationCount)}
+            {' · '}{sample.exercised ? t('已操作页面') : t('仅页面采样')}</p>
+          {sample.findings.length > 0 && <ul>{sample.findings.map((item, i) =>
+            <li className="evidence-prose" key={i}>{item.element} {item.detail}</li>)}</ul>}
+        </div>)}
+      </details>}
+      {record.review?.reused && <p className="meta">{t('代码和验收证据未变，沿用上次审查结果。')}</p>}
+      {!!record.review?.resolvedIds?.length && <p className="meta">{t('本轮已解决 {0} 项', record.review.resolvedIds.length)}</p>}
+      {!!record.review?.findings?.length && <details>
+        <summary>{t('待解决问题（{0}）', record.review.findings.length)}</summary>
+        <ul>{record.review.findings.map((finding, index) => <li key={finding.id ?? index} className="evidence-prose">
+          {finding.status && <strong>{finding.status === 'open' ? t('仍未解决') : t('新增问题')} · </strong>}
+          <code>{finding.criterionId}</code> {finding.message}
+        </li>)}</ul>
+      </details>}
+      {!!record.review?.suggestions?.length && <details>
+        <summary>{t('改进建议（不阻塞交付）')}</summary>
+        <ul>{record.review.suggestions.map((note, index) => <li key={index}>{note}</li>)}</ul>
+      </details>}
       {loop && <div className="repair-route">
-        <span>验证失败</span><Icon name="chevron" />{repairing ? <strong>修复中</strong> : <span>{run.stages?.[repairId]?.status === 'succeeded' ? '修复完成' : '修复'}</span>}
-        <Icon name="chevron" />{activeVerification ? <strong>{run.status === 'queued' ? '待复验' : '复验中'}</strong> : <span>复验</span>}
-        {typeof run.repairCount === 'number' && typeof run.maxRepairs === 'number' && <span>· 已完成 {run.repairCount} / {run.maxRepairs} 轮</span>}
+        <span>{t("验证失败")}</span><Icon name="chevron" />{repairing ? <strong>{t("修复中")}</strong> : <span>{run.stages?.[repairId]?.status === 'succeeded' ? t('修复完成') : t('修复')}</span>}
+        <Icon name="chevron" />{activeVerification ? <strong>{run.status === 'queued' ? t('待复验') : t('复验中')}</strong> : <span>{t("复验")}</span>}
+        {typeof run.repairCount === 'number' && typeof run.maxRepairs === 'number' && <span>{t('· 已完成 {0} / {1} 轮', run.repairCount, run.maxRepairs)}</span>}
       </div>}
     </>}
-    {report && <button className="verify-link" type="button" onClick={onReport}>查看验收报告<Icon name="chevron" /></button>}
+    {report && <button className="verify-link" type="button" onClick={onReport}>{t("查看验收报告")}<Icon name="chevron" /></button>}
   </section>;
 }
 
@@ -322,21 +347,22 @@ export function Evidence({ run, stage, labels, defaults, client, tab, changeTab,
 
   return <section ref={section} id="stage-evidence" className="panel evidence" aria-labelledby="evidence-title">
     <div className="evidence-header">
-      <Button variant="ghost" className="return-stages" type="button" onClick={showStages}><Icon name="back" />返回阶段列表</Button>
-      <div className="evidence-heading"><h2 id="evidence-title" tabIndex={-1}>{stage.label}</h2><Badge status={entry?.status ?? 'pending'} /></div>
-      {stageSummary && <p className="evidence-summary evidence-prose">{stageSummary}</p>}
+      <Button variant="ghost" className="return-stages" type="button" onClick={showStages}><Icon name="back" />{t("返回阶段列表")}</Button>
+      <div className="evidence-heading"><h2 id="evidence-title" tabIndex={-1}>{t(stage.label)}</h2><Badge prototypeReview={stage.id === 'prototype'}
+        requirementsReview={!!run.requirementsReview} status={entry?.status ?? 'pending'} /></div>
+      {stageSummary && <p className="evidence-summary evidence-prose">{stageSummary === stage.description ? t(stageSummary) : stageSummary}</p>}
       <div className="stage-meta meta">
-        {model && <span>模型 <code>{model.model} · {model.effort}</code></span>}
-        {!!entry?.attempt && <span>第 {entry.attempt} 次尝试</span>}
-        {entry?.startedAt && <span>开始于 <time dateTime={entry.startedAt} title={timestamp(entry.startedAt).full}>{timestamp(entry.startedAt).clock}</time></span>}
-        {entry?.finishedAt && <span>结束于 <time dateTime={entry.finishedAt} title={timestamp(entry.finishedAt).full}>{timestamp(entry.finishedAt).clock}</time></span>}
+        {model && <span>{t("模型 ")}<code>{model.model} · {model.effort}</code></span>}
+        {!!entry?.attempt && <span>{t('第 {0} 次尝试', entry.attempt)}</span>}
+        {entry?.startedAt && <span>{t("开始于 ")}<time dateTime={entry.startedAt} title={timestamp(entry.startedAt).full}>{timestamp(entry.startedAt).clock}</time></span>}
+        {entry?.finishedAt && <span>{t("结束于 ")}<time dateTime={entry.finishedAt} title={timestamp(entry.finishedAt).full}>{timestamp(entry.finishedAt).clock}</time></span>}
       </div>
     </div>
     {stage.id === verifyId && !failedStageInHeader &&
       <Verification run={run} verifyId={verifyId} repairId={repairId} report={tab !== 'artifacts' ? report : undefined} onReport={focusReport} />}
     <Tabs value={tab} onValueChange={value => { pinStage(); changeTab(value as EvidenceTab); }} activationMode="manual">
-      <TabsList variant="line" className="evidence-tabs" aria-label="阶段证据">
-        {tabs.map(item => <TabsTrigger key={item.id} value={item.id}>{item.label}</TabsTrigger>)}
+      <TabsList variant="line" className="evidence-tabs" aria-label={t("阶段证据")}>
+        {tabs.map(item => <TabsTrigger key={item.id} value={item.id}>{t(item.label)}</TabsTrigger>)}
       </TabsList>
       <TabsContent className="evidence-content" value="artifacts">
         {tab === 'artifacts' && <Artifacts key={stage.id} files={files} runId={run.id} client={client} pinStage={pinStage}

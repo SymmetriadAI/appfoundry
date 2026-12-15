@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "sources": {
+    "github-removal": {
+      "app": "GitHub",
+      "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization",
+      "basis": "移除成员会改变组织资源的访问权，需考虑独立授权和本地副本。"
+    },
+    "github-seats": {
+      "app": "GitHub",
+      "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization",
+      "basis": "按用户付费的组织发出邀请前须有可用许可。"
+    },
+    "github-review": {
+      "app": "GitHub",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "basis": "开启旧批准失效选项后，评审内容变化会使原批准失效。"
+    },
+    "stripe-retry": {
+      "app": "Stripe",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "basis": "API v1 在执行开始后保存同一幂等键的结果，可用于响应丢失后的重试。"
+    },
+    "stripe-delivery": {
+      "app": "Stripe",
+      "url": "https://docs.stripe.com/webhooks",
+      "basis": "事件可能重复投递或乱序到达。"
+    },
+    "stripe-expiry": {
+      "app": "Stripe",
+      "url": "https://docs.stripe.com/api/checkout/sessions/expire",
+      "basis": "过期的结账会话无法再完成付款。"
+    },
+    "mastodon-follow": {
+      "app": "Mastodon",
+      "url": "https://docs.joinmastodon.org/methods/follow_requests/",
+      "basis": "作者能查看、接受或拒绝待处理的关注申请。"
+    },
+    "mastodon-block": {
+      "app": "Mastodon",
+      "url": "https://docs.joinmastodon.org/user/moderating/",
+      "basis": "屏蔽会解除关注关系，同服务器登录用户的主页可见性也受影响。"
+    },
+    "play-cancel": {
+      "app": "Google Play",
+      "url": "https://support.google.com/googleplay/answer/7018481?hl=en",
+      "basis": "普通订阅取消续费后，已付费时段仍可使用。"
+    },
+    "team": { "app": "光屿", "file": "lib/gallery-pilot.mjs", "basis": "团队图库按工作区授权和计费。" },
+    "person": { "app": "映迹", "file": "lib/gallery-pilot.mjs", "basis": "独立的申请代次、单次通知和即时撤销的私密内容访问权。" }
+  },
+  "flows": [
+    {
+      "id": "revoked-member-link", "rule": "tob-member-revocation", "sources": ["github-removal","team"],
+      "title": "移除成员后用原会话重开链接",
+      "when": "资源仅由当前团队授权，撤权立即生效。检查新请求，排除已经下载的副本。",
+      "steps": [
+        ["reader","join-team","以有效成员身份进入团队"],
+        ["reader","open-album","打开私有资源并确认原始链接可读"],
+        ["admin","admin-removes-reader","在独立会话中移除读者"],
+        ["reader","read-old-link","沿用旧会话重新请求同一链接"]
+      ],
+      "outcome": "deny", "facts": { "bytes": 0 }
+    },
+    {
+      "id": "last-seat-race", "rule": "tob-seat-limit", "sources": ["github-seats"],
+      "title": "两个管理员同时邀请最后一个席位",
+      "when": "发出邀请即占席，禁止超额。两位管理员邀请不同账号，用同步点确保并发。",
+      "steps": [
+        ["owner","one-seat-left","仅保留一个可用席位"],
+        ["admins","open-two-invites","两个会话分别读取同一剩余额度"],
+        ["admins","submit-concurrently","同时提交并等待两个事务结束"],
+        ["owner","read-reservations","重新读取生效的邀请与席位余额"]
+      ],
+      "outcome": "accept", "facts": { "new-invites": 1, "free-seats": 0 }
+    },
+    {
+      "id": "approval-after-edit", "rule": "tob-approval-version", "sources": ["github-review"],
+      "title": "关键内容修改后尝试沿用旧批准",
+      "when": "批准绑定内容版本，关键字段修改必须重新审批，操作者不能绕过审批。",
+      "steps": [
+        ["author","submit-v1","提交初版"],
+        ["reviewer","approve-v1","审批通过并保留原执行入口"],
+        ["author","edit-material-field","修改金额或其他受审字段并保存新版"],
+        ["operator","execute-old-approval","用原批准尝试执行新版"]
+      ],
+      "outcome": "reject", "facts": { "executions": 0, "needs-review": true }
+    },
+    {
+      "id": "checkout-retry", "rule": "tob-entitlement-replay", "sources": ["stripe-retry","team"],
+      "title": "支付入口已创建但客户端超时",
+      "when": "同一笔订单在有效幂等窗口内以相同参数、相同请求键重试。核对服务方的真实对象数量。",
+      "steps": [
+        ["payer","start-checkout","创建一个结账会话"],
+        ["transport","lose-response","服务端成功后丢弃响应"],
+        ["payer","retry-same-order","重试同一订单并读取结账会话"]
+      ],
+      "outcome": "accept", "facts": { "checkouts": 1 }
+    },
+    {
+      "id": "refund-late-payment", "rule": "tob-entitlement-replay", "sources": ["stripe-delivery","team"],
+      "title": "退款后旧支付事件再次到达",
+      "when": "全额退款按产品约定立即撤销权益。业务上拒绝再次发放，传输层可确认收件。",
+      "steps": [
+        ["payer","pay","完成支付并确认权益已生效"],
+        ["operator","refund","全额退款且确认权益已收回"],
+        ["provider","replay-paid","重投旧支付事件并重读有效权益"]
+      ],
+      "outcome": "reject", "facts": { "grants": 0 }
+    },
+    {
+      "id": "checkout-workspace-switch", "rule": "tob-checkout-tenant", "sources": ["team"],
+      "title": "支付中途切换工作区",
+      "when": "下单时确定受益团队，管理员同时属于两个团队。核对双方新增权益。",
+      "steps": [
+        ["payer","start-checkout","在团队甲创建订单"],
+        ["payer","switch-team","切换到团队乙"],
+        ["provider","complete-payment","完成原订单付款"],
+        ["payer","read-quota","重读两个团队的额度"]
+      ],
+      "outcome": "accept", "facts": { "payer-grants": 1, "other-grants": 0 }
+    },
+    {
+      "id": "stale-follow-approval", "rule": "toc-follow-generation", "sources": ["mastodon-follow","person"],
+      "title": "撤回重提后批准旧申请",
+      "when": "批准按申请 ID 区分代次，反向关注关系独立。批准旧申请不能消费新待办。",
+      "steps": [
+        ["author","reverse-approved","建立作者已关注申请人的反向关系"],
+        ["requester","request","提交并保存首个申请 ID"],
+        ["requester","withdraw","撤回首次申请"],
+        ["requester","request","提交新申请并确认 ID 不同"],
+        ["author","approve","批准保存的首个 ID"]
+      ],
+      "profile": "follow-approval", "generation": 1,
+      "outcome": "reject", "facts": { "pending": 1, "readable": false, "notices": 0, "reverse": "approved" }
+    },
+    {
+      "id": "current-follow-approval", "rule": "toc-follow-generation", "sources": ["mastodon-follow","person"],
+      "title": "撤回重提后批准新申请",
+      "when": "批准按申请 ID 区分代次，授权后只发一条通知，反向关注关系独立。",
+      "steps": [
+        ["author","reverse-approved","建立作者已关注申请人的反向关系"],
+        ["requester","request","提交首次申请"],
+        ["requester","withdraw","撤回首次申请"],
+        ["requester","request","提交并保存新申请 ID"],
+        ["author","approve","批准新申请并核对可读性、待办、通知和反向关系"]
+      ],
+      "profile": "follow-approval", "generation": 2,
+      "outcome": "accept", "facts": { "pending": 0, "readable": true, "notices": 1, "reverse": "approved" }
+    },
+    {
+      "id": "blocked-feed-cursor", "rule": "toc-feed-cursor", "sources": ["mastodon-block","person"],
+      "title": "拉黑后继续用旧游标翻页",
+      "when": "分页需要重新判断关系。先确认后页含目标作者的内容及仍有权限的对照内容。",
+      "steps": [
+        ["reader","follow","建立已授权的关注关系"],
+        ["reader","open-feed","加载第一页并保存游标"],
+        ["author","author-blocks","在另一会话拉黑读者"],
+        ["reader","next-page","使用旧游标读取下一页，核对目标作者的内容"]
+      ],
+      "outcome": "accept", "facts": { "visible": false }
+    },
+    {
+      "id": "blocked-media-links", "rule": "toc-private-media", "sources": ["mastodon-block","person"],
+      "title": "拉黑后用旧链接查阅私密内容",
+      "when": "产品承诺下一次读取立即失效，且读者没有其他授权渠道。",
+      "steps": [
+        ["author","publish","发布私密作品"],
+        ["author","grant-read","授予读者权限"],
+        ["reader","save-links","确认各入口可用并保存链接"],
+        ["author","block-reader","拉黑读者"],
+        ["reader","reopen","分别检查原图、缩略图、详情元数据和列表"]
+      ],
+      "outcome": "deny", "facts": { "original": false, "thumbnail": false, "metadata": false, "listed": false }
+    },
+    {
+      "id": "expired-reservation-retry", "rule": "toc-reservation", "sources": ["stripe-expiry"],
+      "title": "名额释放后原用户沿旧链接付款",
+      "when": "过期释放名额，订单绑定一次结账会话，禁止超卖。使用受控时钟和支付测试环境。",
+      "steps": [
+        ["first","hold-last-slot","锁定最后一个名额并保存付款链接"],
+        ["clock","expire-hold","推进到锁定期结束并确认名额释放"],
+        ["second","buy-slot","另一人购买并取得有效凭证"],
+        ["first","pay-expired-session","从旧链接付款并核对两人的订单和流水"]
+      ],
+      "outcome": "reject", "facts": { "first-charges": 0, "first-tickets": 0, "second-tickets": 1 }
+    },
+    {
+      "id": "cancel-before-renewal", "rule": "toc-subscription", "sources": ["play-cancel"],
+      "title": "取消自动续费后跨过结算日",
+      "when": "普通预付订阅，取消仅停止下次续费，无额外宽限期、分期承诺或其他权益来源。",
+      "steps": [
+        ["subscriber","subscribe","购买一期并保存到期时点"],
+        ["subscriber","cancel-renewal","取消自动续费并重读状态"],
+        ["subscriber","use-paid-period","在到期前使用付费能力并记录结果"],
+        ["clock","advance-past-renewal","跨过续费时间，核对账单和访问记录"]
+      ],
+      "outcome": "accept", "facts": { "usable-before-expiry": true, "usable-after-expiry": false, "renewal-charges": 0 }
+    }
+  ]
+}

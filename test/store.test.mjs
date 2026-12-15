@@ -10,6 +10,26 @@ import { createStore } from '../lib/store.mjs';
 const run = promisify(execFile);
 const storeModule = new URL('../lib/store.mjs', import.meta.url).href;
 
+test('a competing first connection does not lose a local worker update during WAL startup', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-store-wal-'));
+  const first = new DatabaseSync(join(home, 'state.sqlite'));
+  first.exec('BEGIN IMMEDIATE');
+  const release = setTimeout(() => first.exec('COMMIT'), 100);
+  try {
+    const store = createStore({ home, url: '', key: '' });
+    let calls = 0;
+    await store.transact(state => { state.count = ++calls; });
+    assert.equal(calls, 1);
+    assert.equal((await store.read()).count, 1);
+    assert.equal(first.prepare('PRAGMA journal_mode').get().journal_mode, 'wal');
+  } finally {
+    clearTimeout(release);
+    first.close();
+    await rm(home, { recursive: true, force: true });
+  }
+});
+
 test('independent local processes serialize updates and retain artifacts on restart', async () => {
   const home = await mkdtemp(join(tmpdir(), 'appfoundry-store-'));
   try {
@@ -99,4 +119,43 @@ test('Supabase keeps artifact traffic on authenticated storage routes', async (t
   await store.putArtifact('run', 'preview.png', binary, 'image/png');
   assert.deepEqual(await store.getArtifact('run', 'preview.png'), { bytes: binary, mime: 'image/png' });
   assert.equal(await store.getArtifact('run', 'absent.png'), null);
+});
+
+test('terminal history compaction preserves details, idempotency metadata and artifact access across restart', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-history-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const store = createStore({ home, url: '', key: '' });
+  const run = { id: 'complete', title: 'Archived', status: 'completed', createdAt: '2025-01-01', updatedAt: '2025-01-02',
+    events: [{ message: 'verified' }], specRequest: { id: 'request' }, artifacts: [{ id: 'report' }] };
+  await store.transact(state => { state.runs[run.id] = run; });
+  await store.putArtifact(run.id, 'report', Buffer.from('ok'), 'text/plain');
+  await store.archiveFinished(run);
+  assert.equal(Object.keys((await store.read({ compact: true, activeOnly: true })).runs).length, 0);
+  const compact = (await store.read({ compact: true })).runs.complete;
+  assert.ok(compact.archive);
+  assert.equal(compact.events, undefined);
+  assert.deepEqual(compact.specRequest, run.specRequest);
+  const reopened = createStore({ home, url: '', key: '' });
+  assert.deepEqual((await reopened.read({ runId: run.id })).runs.complete, run);
+  assert.equal(Buffer.from((await reopened.getArtifact(run.id, 'report')).bytes).toString(), 'ok');
+});
+
+test('mixed active and archived list pages, terminal mutations and idempotent starts survive history eviction', async t => {
+  const { createController } = await import('../lib/engine.mjs');
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-history-list-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const store = createStore({ home, url: '', key: '' });
+  const api = createController(store);
+  const input = { requestId: '68149e6f-07f5-4266-b1e4-e008a5283e70', title: 'Archived project', idea: 'A journal', platforms: ['web'] };
+  const archived = await api.start(input);
+  await api.cancel({ runId: archived.id });
+  await store.archiveFinished((await store.read()).runs[archived.id]);
+  const active = await api.start({ ...input, requestId: undefined, title: 'Second project' });
+  const first = await api.list({ limit: 1 });
+  const next = await api.list({ limit: 1, cursor: first.nextCursor });
+  assert.deepEqual([...first.runs, ...next.runs].map(run => run.id), [active.id, archived.id]);
+  assert.equal((await api.list({ cursor: archived.id })).runs.length, 0);
+  assert.equal((await api.start(input)).status, 'cancelled');
+  await assert.rejects(api.cancel({ runId: archived.id }), { status: 409 });
+  await assert.rejects(api.start({ ...input, idea: 'Different content' }), { status: 409 });
 });

@@ -1,24 +1,28 @@
 ---
 name: minimal-frontend
-description: 新建、实现或改版前端页面及其 UI 组件时使用。围绕用户当前任务精简文案、数据和控件，突出主要操作，并在交付前逐项删减冗余元素。也适用于已有页面的精简审查。
+description: Use when creating or revising pages and UI components. Remove repeated information and unnecessary controls while preserving visual hierarchy, brand identity, and interaction quality.
 ---
 
-# 极简前端页面
+# Minimal Frontend
 
-## 实现时
+Give each piece of information a purpose. A focused page leaves room for expressive typography, imagery, texture, depth, and interaction. Match the visual treatment to the product.
 
-- **确定当前任务。** 先明确用户来这一页要判断什么、完成什么，以及行动前必须知道什么。只展示服务于这些目的的内容。留白可以保留，不能用欢迎语、总结、示例统计或装饰文案填满页面。
-- **压缩文案。** 标题用简短、明确的名称。按钮写出动作，必要时带上对象，如「导出账单」。标题、字段标签或按钮已讲清的意思只表达一次。省去逐控件的说明，确实影响操作的条件用短句放在相关控件旁。
-- **按需要展示细节。** 核心数据和主要操作直接可见。次要信息用位置、字号或字重降低视觉优先级。低频术语可用 Tooltip，按需查看的短详情可用 Popover，较长内容可折叠。金额单位、提交后果、错误原因等影响当前判断的信息就地展示。
-- **精简界面结构。** 优先通过对齐、邻近关系和留白分组。只有分组仍难以辨认时才加卡片、边框或分割线。合并表达同一事实的统计模块和状态标签，移除纯装饰元素。每个按钮都应有可用的操作结果。
-- **保持清晰可用。** 用间距、对齐和视觉编码表达简单关系，形成简洁、紧凑的现代布局。为阅读和点击保留足够空间，保证文字对比度和键盘焦点清晰。状态要有颜色之外的线索，图标按钮要有可访问名称，隐藏的详情要能通过键盘和触屏打开。
+## Implementation
 
-例如，退款确认页应直接显示退款金额、到账账户和「确认退款」。保留会改变实际退款金额的手续费说明，把偶尔需要核对的计算明细折叠起来。省去「在此页面确认退款」和重复显示金额的卡片。
+- **Identify the task.** What decision or action brought the user here? What must they know before acting? Cut empty greetings, explanations that repeat a heading, invented metrics, and sections added to fill space. Use whitespace to set the pace.
+- **Say it once.** Let a heading, field label, or button carry its own meaning. Name the action and, when helpful, its object, as in “Export statement”. Invest in the details that make the product recognizable. Depending on the chosen style, these might include custom illustrations, subtle lighting and gradients, precise grids, glass or metal surfaces, display type, interactive demos, and smooth transitions.
+- **Reveal detail as needed.** Keep the main conclusion and action visible. Place units, consequences, and error reasons next to the decision they affect. Use position, size, and weight to subordinate supporting text. Put infrequent settings and optional details in a popover, tooltip, or disclosure.
+- **Group related content.** Use proportion, alignment, surface contrast, and spacing to show relationships. Avoid wrapping every paragraph in a card. Merge statistics and status labels that express the same fact. Make each control produce a real result.
+- **Preserve access.** Check text contrast, visible keyboard focus, narrow layouts, and touch input without hover. Pair color with another status cue, give icon buttons accessible names, and make hidden details available by keyboard and touch.
 
-## 交付前自检
+On a refund screen, show the amount, destination account, and “Confirm refund” action together. Show fees that affect the amount received and collapse the calculation. Remove the repeated amount card and the sentence telling users to confirm the refund here.
 
-1. 逐段读可见文案。删去重复标题、复述数据含义的描述，以及删后仍能理解并操作的句子。
-2. 逐个检查模块与控件。说清它支持哪项判断或操作，没有实际用途就删除。沿主要操作走一遍，确认每个保留的按钮产生预期结果。
-3. 用删减后的页面完成当前任务。核对必需的业务条件、操作反馈、可读性和无障碍入口。若删掉某个元素仍能同样准确地理解并完成任务，优先删除它。
+On a public landing page, replace filler feature cards and invented metrics with a memorable hero, a clear value proposition, and a working product demo.
 
-实现或改版时，把自检发现的问题直接修好再交付。仅受托审查时，指出具体元素和修改建议。
+## Pre-delivery checklist
+
+1. Read the visible copy. Remove repeated headings, restatements, and words that add no information.
+2. Verify each value and exercise each control. Remove filler metrics and competing secondary actions. Preserve artwork and motion that support the visual focus, brand identity, and product demo.
+3. Complete the primary task. Check key conditions, feedback, contrast, keyboard navigation, and narrow screens. Confirm that the result feels deliberate and visually polished in the chosen style.
+
+When implementing or redesigning, fix the issues you find before delivery. For a review, identify the affected elements and recommend specific changes.

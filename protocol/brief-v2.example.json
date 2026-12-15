@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "audiences": [
+    { "id": "operator", "name": "工作台操作者", "needs": ["终止误发的任务并保留已发布的文件"] }
+  ],
+  "flows": [
+    {
+      "id": "start-and-unblock-run",
+      "platform": "web",
+      "audienceId": "operator",
+      "trigger": "从任务列表进入正在执行的运行详情",
+      "steps": ["打开取消确认框", "明确确认取消", "查看取消结果与原产物"],
+      "success": "服务确认后显示已取消，原产物可读。",
+      "edgeCases": ["按 Escape 关闭确认框", "确认时任务已经交付"],
+      "features": [
+        {
+          "id": "cancel-run",
+          "title": "取消运行",
+          "kind": "cancel",
+          "needs": [1],
+          "steps": [1, 2, 3],
+          "edges": [1, 2],
+          "expected": "未确认时零次取消请求，确认后只发一次，冲突时展示最新状态。",
+          "page": { "id": "run-detail", "route": "/?run=:runId", "states": ["confirm-cancel", "cancelled", "delivered"] },
+          "operationId": "control",
+          "decisions": {
+            "permission": { "source": "fact", "evidence": "持有当前控制台访问权的操作者可取消", "value": "持有当前控制台访问权的操作者可取消。" },
+            "confirmation": { "source": "confirmed", "value": "确认框默认聚焦继续运行，Escape 关闭。" },
+            "retention": { "source": "confirmed", "value": "保留已发布的文件和 Git 检查点。" },
+            "conflict": { "source": "fact", "evidence": "接口返回 409 时重新获取详情", "value": "接口返回 409 时重新获取详情，不显示取消成功。" },
+            "recovery": { "source": "excluded", "value": "已取消的任务只可查看，本版不提供恢复。" }
+          },
+          "machine": {
+            "initial": "running",
+            "states": ["running", "confirm-cancel", "cancelled", "delivered"],
+            "terminal": ["cancelled", "delivered"],
+            "events": ["open", "dismiss", "confirm", "finish"],
+            "transitions": [
+              { "from": "running", "event": "open", "to": "confirm-cancel", "effects": {} },
+              { "from": "running", "event": "dismiss", "to": null },
+              { "from": "running", "event": "confirm", "to": null },
+              { "from": "running", "event": "finish", "to": "delivered", "effects": {} },
+              { "from": "confirm-cancel", "event": "open", "to": null },
+              { "from": "confirm-cancel", "event": "dismiss", "to": "running", "effects": {} },
+              { "from": "confirm-cancel", "event": "confirm", "to": "cancelled", "effects": { "files": "keep", "checkpoints": "keep" } },
+              { "from": "confirm-cancel", "event": "finish", "to": "delivered", "effects": {} }
+            ],
+            "forbidden": [{ "from": "delivered", "to": "cancelled" }]
+          }
+        }
+      ]
+    }
+  ],
+  "assurance": {
+    "version": 1,
+    "links": [
+      { "source": "idea-1", "targets": ["cancel-run.permission"] },
+      { "source": "idea-2", "targets": ["cancel-run.confirmation"] },
+      { "source": "idea-3", "targets": ["cancel-run.retention"] },
+      { "source": "idea-4", "targets": ["cancel-run.conflict"] },
+      { "source": "idea-5", "targets": ["cancel-run.recovery"] },
+      { "source": "prd-1", "targets": ["cancel-run.permission", "cancel-run.confirmation"] },
+      { "source": "prd-2", "targets": ["cancel-run.retention", "cancel-run.recovery"] },
+      { "source": "prd-3", "targets": ["cancel-run.conflict"] }
+    ],
+    "rules": [{
+      "feature": "cancel-run",
+      "entity": "run",
+      "access": { "operator": "allow" },
+      "exceptions": [
+        { "edge": 1, "expected": "回到运行详情，未发送取消请求。" },
+        { "edge": 2, "expected": "刷新详情并显示已交付，原产物可读。" }
+      ],
+      "success": "cancelled",
+      "confirmation": { "via": "confirm-cancel", "event": "confirm" },
+      "observable": { "running": null, "confirm-cancel": "confirm-cancel", "cancelled": "cancelled", "delivered": "delivered" },
+      "effects": { "files": "keep", "checkpoints": "keep" }
+    }]
+  }
+}

@@ -1,4 +1,4 @@
-import { efforts, type Start } from './control';
+import { efforts, markets, type Start } from './control';
 
 type PendingStart = Start & { requestId: string };
 const storageKey = 'appfoundry.pending-starts.v1';
@@ -7,15 +7,18 @@ export function startKey(request: Start) {
   const models = Object.entries(request.models).sort(([a], [b]) => a.localeCompare(b))
     .map(([id, value]) => [id, value.model, value.effort]);
   return JSON.stringify([request.mode, request.title, request.idea, [...request.platforms].sort(),
-    request.repoPath, request.maxRepairs, models]);
+    request.repoPath, request.maxRepairs, models, request.reviewGates, request.market]);
 }
 
 function isPendingStart(value: Partial<PendingStart> | null): value is PendingStart {
   return value?.action === 'start' && typeof value.requestId === 'string' &&
     /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value.requestId) &&
     (value.mode === 'new' || value.mode === 'incremental') &&
+    (value.market === undefined || markets.includes(value.market)) &&
+    !('workflow' in value) && !('directBuild' in value) &&
     typeof value.title === 'string' && typeof value.idea === 'string' &&
     (value.repoPath === undefined || typeof value.repoPath === 'string') &&
+    (value.reviewGates === undefined || (Array.isArray(value.reviewGates) && value.reviewGates.length === 1 && value.reviewGates[0] === 'prototype')) &&
     (value.maxRepairs === undefined || Number.isInteger(value.maxRepairs)) &&
     Array.isArray(value.platforms) && value.platforms.length > 0 &&
     value.platforms.every(platform => platform === 'web' || platform === 'mobile') &&

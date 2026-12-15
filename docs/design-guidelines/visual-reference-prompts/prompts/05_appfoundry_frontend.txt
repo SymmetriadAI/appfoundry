@@ -1,11 +1,7 @@
-# Implement an approved prototype
+AppFoundry — Frontend handoff
 
-## Preserve the Product Context
+Read the approved specifications and match each prototype to the same route, language, viewport and state. Reproduce the composition, type hierarchy, spacing, materials and focal artwork that distinguish the approved page. Use the project's semantic tokens and existing component contracts. If an interaction changes the layout from its pictured resting state, implement the intended keyboard, touch, focus and reduced-motion behavior.
 
-Match the reference to the route, locale, viewport and state you are building. Use the approved copy, design tokens, components and real data contract. Keep the primary task easy to find. Reproduce the hierarchy, proportions, alignment, typography and image framing with responsive components. Reserve space for slow assets and longer labels. Never embed a prototype screenshot as the finished interface.
+Preserve each surface's purpose. Operational UI keeps the current state and available actions easy to scan. A public landing page carries the approved brand expression, evidence and primary conversion path into its own layout. Render approved visuals at the intended size and crop, with responsive sources and appropriate alt text. Keep the full headline and action understandable over any artwork at the supported sizes.
 
-For a workbench, keep status, next actions and recovery paths visible. For a public page, connect each product claim to visible evidence and a working destination. Use accessible names, keyboard navigation, visible focus and reduced motion. Handle loading, empty, error and completed states where the workflow needs them.
-
-## Final Visual Review
-
-Open the built page at the reference sizes and at intermediate widths. Compare the reading order, wrapping, spacing, crop and control placement. Use realistic content and test the primary action with keyboard and touch. Check for clipping, horizontal overflow, obscured controls and broken links. Fix discrepancies in the implementation and repeat the relevant checks.
+Check the built page with realistic content at matching viewports. Inspect headline wrapping, CTA visibility, section rhythm, art placement, and loading, empty, error and success states where relevant. Exercise the real routes and controls with keyboard and touch. Resolve observed mismatches within the accepted design and implementation scope.

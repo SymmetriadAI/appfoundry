@@ -86,13 +86,13 @@ test('visual guide modules are bounded and loaded from ordinary local files', as
   const prompts = await loadVisualReferencePrompts([
     'foundation', 'tobProduct', 'tocProduct', 'tobLanding', 'tocLanding', 'frontend',
   ]);
-  assert.match(prompts.foundation.excerpt, /Production Readiness/);
-  assert.match(prompts.tobProduct.excerpt, /Workflow-First Information Architecture/);
-  assert.match(prompts.tocProduct.excerpt, /Design Around Real Consumer Behavior/);
-  assert.match(prompts.tobLanding.excerpt, /Understand the B2B Buying Context/);
-  assert.match(prompts.tocLanding.excerpt, /Consumer Conversion Journey/);
-  assert.match(prompts.frontend.excerpt, /Preserve the Product Context/);
-  assert.match(prompts.frontend.excerpt, /Final Visual Review/);
+  assert.match(prompts.foundation.excerpt, /minmax\(0, 1fr\)/);
+  assert.match(prompts.tobProduct.excerpt, /5:2:2:2/);
+  assert.match(prompts.tocProduct.excerpt, /240px per card/);
+  assert.match(prompts.tobLanding.excerpt, /5:7 copy-to-visual/);
+  assert.match(prompts.tocLanding.excerpt, /390×844/);
+  assert.match(prompts.frontend.excerpt, /Preserve each surface's purpose/);
+  assert.match(prompts.frontend.excerpt, /Check the built page with realistic content/);
   assert.ok(Object.values(prompts).every(({ excerpt }) =>
     !excerpt.includes('[Excerpt shortened]') && !excerpt.includes('\uFFFD')));
 
@@ -118,43 +118,30 @@ test('a mixed product routes each target by its surface and audience', posixOnly
     { ...native, visualReferenceAudience: 'toc' }];
   await pages(targets, targets.map(page => page.id));
   const mixed = await probe('prototype', { protocolVersion: 5, platforms: ['web', 'mobile'] });
-  assert.deepEqual(mixed.request.visualReferenceModesByPage, {
-    demo: ['tobLanding'], workspace: ['tobProduct'], download: ['tocLanding'], 'mobile-workspace': ['tocProduct'],
-  });
-  assert.deepEqual(new Set(Object.keys(mixed.request.visualReferencePrompts)),
-    new Set(['foundation', 'tobLanding', 'tobProduct', 'tocLanding', 'tocProduct']));
-  assert.match(mixed.header, /exactly one page mode/);
-  assert.match(mixed.header, /worker-side Chromium capture/);
-  assert.match(mixed.header, /The main H1 inherits heading unless typography[.]landing[.]hero is set/);
-  assert.match(mixed.header, /system fonts with language-appropriate fallbacks/);
-  assert.match(mixed.header, /intended buyer or decision maker/);
-  assert.match(mixed.header, /primary end user and task/);
+  assert.equal(mixed.request.visualReferencePrompts, undefined);
+  assert.equal(mixed.request.visualReferenceModesByPage, undefined);
+  assert.deepEqual(mixed.request.pagesToPrototype.map(p => p.visualReferenceAudience), ['tob','tob','toc','toc']);
   assert.ok(!JSON.stringify(mixed.request).includes('UNTRUSTED CHECKOUT PROMPT'));
   assert.deepEqual(mixed.request.pagesToPrototype.map(page => page.id), targets.map(page => page.id));
 
   await pages(targets, ['download']);
   const delta = await probe('prototype', { protocolVersion: 5 });
-  assert.deepEqual(delta.request.visualReferenceModesByPage, { download: ['tocLanding'] });
-  assert.deepEqual(Object.keys(delta.request.visualReferencePrompts), ['foundation', 'tocLanding']);
+  assert.deepEqual(delta.request.pagesToPrototype.map(p => p.id), ['download']);
 
   await pages([landing, native], ['mobile-workspace']);
   const workOnMobile = await probe('prototype', { protocolVersion: 4, platforms: ['mobile'] });
-  assert.deepEqual(workOnMobile.request.visualReferenceModesByPage, { 'mobile-workspace': ['tobProduct', 'tocProduct'] });
-  assert.deepEqual(Object.keys(workOnMobile.request.visualReferencePrompts), ['foundation', 'tobProduct', 'tocProduct']);
+  assert.deepEqual(workOnMobile.request.pagesToPrototype.map(p => p.id), ['mobile-workspace']);
 });
 
-test('unclassified pages use candidates from their own surface and old projects retain product mode', posixOnly, async t => {
+test('unclassified pages keep their own surface and old projects retain product mode', posixOnly, async t => {
   const { cli, cwd, pages, probe } = await fixture(t);
   await pages([landing, product], ['home']);
   const unknownLanding = await probe('prototype', { protocolVersion: 4 });
-  assert.deepEqual(unknownLanding.request.visualReferenceModesByPage, { home: ['tobLanding', 'tocLanding'] });
-  assert.deepEqual(Object.keys(unknownLanding.request.visualReferencePrompts), ['foundation', 'tobLanding', 'tocLanding']);
-  assert.match(unknownLanding.header, /record the assumption/);
+  assert.equal(unknownLanding.request.visualReferencePrompts, undefined);
 
   await pages([{ ...product, surface: undefined }], ['workspace']);
   const legacy = await probe('prototype', { protocolVersion: 1 });
-  assert.deepEqual(legacy.request.visualReferenceModesByPage, { workspace: ['tobProduct', 'tocProduct'] });
-  assert.deepEqual(Object.keys(legacy.request.visualReferencePrompts), ['foundation', 'tobProduct', 'tocProduct']);
+  assert.equal(legacy.request.visualReferencePrompts, undefined);
 
   await pages([landing, product], []);
   const empty = await probe('prototype', { protocolVersion: 5 });
@@ -167,7 +154,7 @@ test('unclassified pages use candidates from their own surface and old projects 
     /visualReferenceAudience must be "tob" or "toc"/);
 });
 
-test('only frontend with relevant prototype images receives the implementation guide', posixOnly, async t => {
+test('frontend receives only relevant prototype images without fixed reference prompts', posixOnly, async t => {
   const { cwd, pages, probe, put } = await fixture(t);
   await pages([landing, product], ['workspace']);
   await put(paths.openapi, { openapi: '3.1.0', info: { title: 'Local app', version: '1.0.0' }, paths: {} });
@@ -182,9 +169,7 @@ test('only frontend with relevant prototype images receives the implementation g
   await put(path, fixturePng);
   await put(paths.prototypeIndex, { version: 1, images: [{ pageId: 'workspace', path }] });
   const frontend = await probe('frontend', { protocolVersion: 1 });
-  assert.deepEqual(Object.keys(frontend.request.visualReferencePrompts), ['frontend']);
-  assert.match(frontend.request.visualReferencePrompts.frontend.source, /05_appfoundry_frontend\.txt$/);
-  assert.match(frontend.header, /accepted specifications, design tokens, selected kit/);
+  assert.equal(frontend.request.visualReferencePrompts, undefined);
   assert.deepEqual(frontend.images, [await realpath(join(cwd, path))]);
   const backend = await probe('backend', { protocolVersion: 1 });
   assert.equal(backend.request.visualReferencePrompts, undefined);
@@ -243,8 +228,6 @@ test('a frozen app-icon-only handoff leaves the page implementation guide inacti
   const logoFrontend = await probe('frontend', { ...logoRun, planDigest: logoPlan.digest });
   assert.equal(logoFrontend.request.appIcon, undefined);
   assert.equal(logoFrontend.request.brandLogo.runId, logoRun.id);
-  assert.match(logoFrontend.header, /Scope these roles to the landing layout/);
-  assert.match(logoFrontend.header, /body from typography[.]landing[.]body, then existing typography[.]landingFamily, then system fonts/);
   assert.equal(logoFrontend.request.visualReferencePrompts, undefined);
   assert.deepEqual(logoFrontend.images, [await realpath(join(cwd, brandLogoPath))]);
 });

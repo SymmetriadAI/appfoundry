@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare direct trains and connections in Rail Atlas, a local China railway timetable.">
+  <link rel="icon" href="./rail-mark.svg" type="image/svg+xml">
+  <title>Rail Atlas — China railway planner</title>
+</head>
+<body data-af-page="planner">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="12306 home · Rail Atlas"><img src="./rail-mark.svg" alt="" width="34" height="34">Rail Atlas<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="home" href="/" aria-current="page">Home</a>
+        <div class="booking">
+          <button type="button" id="booking" aria-expanded="false" aria-controls="booking-menu">Booking <span aria-hidden="true">⌄</span></button>
+          <div id="booking-menu" class="booking-menu" hidden><button type="button" id="tickets">Tickets <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </nav>
+      <span class="header-note"><i></i> 12306 · STUDY EDITION</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="overline"><span></span> THE CHINA RAIL PLANNER</p>
+        <h1 id="hero-title">Plan your trip <br>by <em>rail.</em></h1>
+        <p class="intro">Compare direct trains, connections and fares across China in one local timetable.</p>
+      </div>
+      <figure class="hero-visual">
+        <img src="./rail-corridor.svg" width="720" height="376" alt="Illustrated high-speed train on the Beijing–Shanghai corridor.">
+        <figcaption><span><i></i> BEIJING ↔ SHANGHAI</span><span>HIGH-SPEED CORRIDOR</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="planner" aria-labelledby="planner-title">
+      <div class="planner-head">
+        <h2 id="planner-title"><span class="rail-icon" id="planner-icon" aria-hidden="true"></span>Ticket search</h2>
+        <span class="timezone"><span></span> CHINA STANDARD TIME · UTC+8</span>
+      </div>
+      <form id="search-form" autocomplete="off" novalidate>
+        <div class="form-fields">
+          <div class="field station">
+            <label for="from">From</label>
+            <div class="input-line"><span class="field-icon" data-icon="departure"></span><input id="from" type="text" placeholder="Departure city" aria-controls="from-panel" aria-expanded="false" role="combobox" spellcheck="false"></div>
+            <div id="from-panel" class="picker station-picker" aria-label="Departure cities" hidden></div>
+          </div>
+          <button type="button" id="swap" class="swap" aria-label="Swap cities">⇄</button>
+          <div class="field station">
+            <label for="to">To</label>
+            <div class="input-line"><span class="field-icon" data-icon="arrival"></span><input id="to" type="text" placeholder="Arrival city" aria-controls="to-panel" aria-expanded="false" role="combobox" spellcheck="false"></div>
+            <div id="to-panel" class="picker station-picker" aria-label="Arrival cities" hidden></div>
+          </div>
+          <div class="field date">
+            <label for="date">Date</label>
+            <div class="input-line"><span class="field-icon" data-icon="calendar"></span><input id="date" type="text" placeholder="YYYY-MM-DD" aria-controls="date-panel" aria-expanded="false" role="combobox" spellcheck="false"></div>
+            <div id="date-panel" class="picker date-picker" role="dialog" aria-label="Date picker" hidden></div>
+          </div>
+          <button id="search" class="primary" type="submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="results" hidden></div>
+    <section class="shortcuts" aria-labelledby="shortcut-title">
+      <h2 id="shortcut-title">Quick Guide</h2>
+      <div class="route-list">
+        <button type="button" data-route="Shanghai,Beijing"><span>Shanghai <b>→</b> Beijing</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="Beijing,Shanghai"><span>Beijing <b>→</b> Shanghai</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="Yancheng,Lhasa"><span>Yancheng <b>→</b> Lhasa</span><span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer">
+    <span class="footer-brand">Rail Atlas<span>.</span></span>
+    <p>Independent study of rail search · Sample timetable only · No real bookings.</p>
+  </footer>
+  <dialog id="journey" aria-labelledby="journey-title">
+    <div class="dialog-head"><h2 id="journey-title">Journey details</h2><button type="button" id="close-journey" aria-label="Close journey details" autofocus>×</button></div>
+    <div id="journey-content"></div>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

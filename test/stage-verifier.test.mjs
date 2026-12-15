@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -13,8 +13,8 @@ const report = {
 const caseIds = ['find-items', 'item-access', 'search-keyboard'];
 const passingResponse = { summary: '验收条件都有执行证据。', reviewedCaseIds: caseIds, findings: [] };
 
-async function setup(t, response, { ui = true } = {}) {
-  const cwd = await mkdtemp(join(tmpdir(), 'appfoundry-independent-review-'));
+async function setup(t, response, { ui = true, screenshots = [], priority, fullGuidance = false } = {}) {
+  const cwd = await realpath(await mkdtemp(join(tmpdir(), 'appfoundry-independent-review-')));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, '.appfoundry'));
   const acceptance = { version: 1, cases: [
@@ -32,11 +32,15 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const args = process.argv.slice(2);
 const get = (option) => args[args.indexOf(option) + 1];
+const images = args.flatMap((arg, index) => arg === '--image' ? [args[index + 1]] : []);
+assert.deepEqual(images, ${JSON.stringify(screenshots.map(path => join(cwd, path)))});
 assert.equal(args[0], 'exec');
 assert.equal(get('--sandbox'), 'read-only');
 assert.ok(args.includes('--ephemeral'));
 assert.equal(get('--model'), 'gpt-6.2-astra');
 assert.ok(args.includes('model_reasoning_effort="high"'));
+if (${priority !== undefined}) assert.equal(args.includes('service_tier="priority"'), ${priority === true});
+assert.equal(process.env.APPFOUNDRY_CODEX_SERVICE_TIER, undefined);
 const schema = JSON.parse(fs.readFileSync(get('--output-schema'), 'utf8'));
 assert.deepEqual(schema.required, ['summary', 'reviewedCaseIds', 'findings']);
 const prompt = fs.readFileSync(0, 'utf8');
@@ -54,6 +58,9 @@ if (${ui}) {
   assert.deepEqual(skills.map(({ skill }) => skill).sort(), [
     'design-system', 'interface-design', 'minimal-frontend', 'motion-design', 'web-design-guidelines',
   ]);
+  const minimal = skills.find(({ skill }) => skill === 'minimal-frontend').excerpt;
+  assert.match(minimal, /Pre-delivery checklist/);
+  assert.equal(minimal.includes('Identify the task'), ${fullGuidance});
   assert.ok(skills.some(({ source, excerpt }) => source === 'motion-design/SKILL.md' && excerpt.includes('Replay rapid input')));
   assert.ok(skills.some(({ source, excerpt }) => source === 'web-design-guidelines/SKILL.md' && excerpt.includes('Keep focus visible')));
 } else {
@@ -65,6 +72,31 @@ fs.writeFileSync(get('--output-last-message'), ${JSON.stringify(JSON.stringify(r
 }
 
 const cliTest = { skip: process.platform === 'win32' && 'Subprocess fixture requires a POSIX executable script.' };
+
+test('independent review uses the run’s original Web skill profile', cliTest, async t => {
+  {
+    const context = await setup(t, passingResponse, { fullGuidance: false });
+    context.run = { ...context.run, protocolVersion: 18 };
+    assert.equal((await runIndependentReview(context)).passed, true);
+  }
+});
+
+test('priority inference is opt-in at the worker while model, effort and sandbox remain unchanged', cliTest, async t => {
+  const key = 'APPFOUNDRY_CODEX_SERVICE_TIER';
+  const old = process.env[key];
+  t.after(() => { if (old === undefined) delete process.env[key]; else process.env[key] = old; });
+  for (const priority of [false, true]) {
+    if (priority) process.env[key] = 'priority';
+    else delete process.env[key];
+    const settings = await setup(t, passingResponse, { priority });
+    const events = [];
+    const result = await runIndependentReview({ ...settings, onEvent: e => events.push(e) });
+    assert.ok(result.passed);
+    assert.equal(events.some(e => e.message.endsWith(' / Fast')), priority);
+  }
+  process.env[key] = 'other';
+  await assert.rejects(runIndependentReview(await setup(t, passingResponse)), /APPFOUNDRY_CODEX_SERVICE_TIER/);
+});
 
 test('independent review inspects only selected platforms and accepts a complete clear result', cliTest, async (t) => {
   const events = [];
@@ -96,6 +128,15 @@ test('no review pass can omit a required case', cliTest, async (t) => {
   await assert.rejects(runIndependentReview(await setup(t, response)), /did not cover every/);
 });
 
+test('passing all authored cases cannot waive a separate scope challenge', cliTest, async t => {
+  const context = await setup(t, passingResponse);
+  context.run = { ...context.run, protocolVersion: 14, requirements: { scope: { profile: 'custom' } } };
+  const challenge = { id: 'review-custom-search', kind: 'functional', platform: 'web', feature: 'search',
+    challenge: 'Check empty results on reload', expected: 'The latest query is kept', parentCases: ['find-items'] };
+  await writeFile(join(context.cwd, '.appfoundry/requirements.json'), JSON.stringify({ reviewCases: [challenge] }));
+  await assert.rejects(runIndependentReview(context), /did not cover every/);
+});
+
 test('finding evidence cannot escape the worktree or cite an invented line', cliTest, async (t) => {
   const finding = {
     criterionId: 'find-items', kind: 'functional', evidencePath: 'link.js', line: 1,
@@ -114,4 +155,27 @@ test('failed command evidence cannot trigger or be overwritten by reviewer outpu
     cwd: '/missing-project', run, cli: '/no-such-cli',
     report: { passed: true, evidence: [{ passed: false, exitCode: 1 }] },
   }), /passing deterministic verification report/);
+});
+
+test('visual blockers cite attached actual screenshots and retain a source anchor', cliTest, async t => {
+  const prototype = '.appfoundry/prototype/workbench-narrow.png';
+  const actual = 'test-results/appfoundry/workbench-narrow-en.png';
+  const response = { ...passingResponse, findings: [{
+    criterionId: 'search-keyboard', kind: 'ui', line: 2, evidencePath: 'service.js',
+    screenshotPath: actual, message: '窄屏的搜索输入未留下足够的标签宽度。',
+  }] };
+  const mid = 'test-results/appfoundry/mid-search.png';
+  const fixture = await setup(t, response, { screenshots: [prototype, actual, mid] });
+  await mkdir(join(fixture.cwd, '.appfoundry/prototype'));
+  await mkdir(join(fixture.cwd, 'test-results/appfoundry'), { recursive: true });
+  const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nksAAAAASUVORK5CYII=', 'base64');
+  await writeFile(join(fixture.cwd, prototype), image);
+  await writeFile(join(fixture.cwd, actual), image);
+  await writeFile(join(fixture.cwd, mid), image);
+  const { pageId, locale, viewport } = { pageId: 'workbench', locale: 'en', viewport: 'narrow' };
+  await writeFile(join(fixture.cwd, '.appfoundry/prototype/images.json'),
+    JSON.stringify({ images: [{ pageId, locale, viewport, path: prototype }] }));
+  fixture.report = { ...report, evidence: [{ ...report.evidence[0],
+    snapshots: [{ pageId, locale, viewport, path: actual }, { pageId, path: mid, transition: 'search', ms: 118 }] }] };
+  assert.deepEqual(await runIndependentReview(fixture), { ...response, passed: false });
 });

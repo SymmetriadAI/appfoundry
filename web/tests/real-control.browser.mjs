@@ -11,11 +11,71 @@ import { test } from 'node:test';
 import { promisify } from 'node:util';
 import { build, data, launch, noOverflow, refocus, repo, runHref, screenshot, serveBuild } from './browser-harness.mjs';
 import { createController } from '../../lib/engine.mjs';
+import { flowJourney } from '../../lib/user-flows.mjs';
+import { optionalDesignGuidance } from '../../lib/design-references.mjs';
 import { createStore } from '../../lib/store.mjs';
 import { createWorker } from '../../lib/worker.mjs';
 import vercel from '../../vercel.json' with { type: 'json' };
 
 const runCommand = promisify(execFile);
+
+test('design reviews reach new project recommendations through the control API and SQLite', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-library-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const store = createStore({ home, url: '', key: '' });
+  const controller = createController(store);
+  const server = await serveBuild({ controller });
+  t.after(() => server.close());
+  const browser = await launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const id = 'pixel-art-retro-arcade';
+  const route = server.url + '/design-library.html?view=review&item=' + id;
+  await page.goto(route);
+  await page.getByRole('heading', { name: '像素与复古街机', exact: true }).waitFor();
+  await noOverflow(page);
+  await screenshot(page, 'design-review-pixel.png');
+  await page.getByLabel('新运行推荐方式').selectOption('only');
+  await page.getByText('推荐方式已保存').waitFor();
+  const stale = await browser.newPage({ locale: 'zh-CN', reducedMotion: 'reduce' });
+  await stale.goto(route);
+  const draft = stale.locator('#review-note');
+  await draft.fill('建议只用于个人作品集');
+  const note = page.locator('#review-note');
+  await note.fill('仅在短图标上使用像素图形');
+  await page.getByRole('button', { name: '选为精选' }).click();
+  await page.getByText('撤销', { exact: true }).waitFor();
+  const conflict = stale.waitForResponse(response => response.url().endsWith('/api/control') &&
+    response.request().postDataJSON().action === 'review_design');
+  await stale.getByRole('button', { name: '排除推荐' }).click();
+  await stale.getByRole('button', { name: '载入最新结果' }).click();
+  const saved = stale.getByRole('article').getByText(/当前记录为「仅在短图标上使用像素图形」/);
+  await saved.waitFor();
+  assert.deepEqual({
+    conflict: (await conflict).status() === 409,
+    'peer-note-visible': await saved.isVisible(),
+    'draft-intact': await draft.inputValue() === '建议只用于个人作品集',
+  }, flowJourney('review-draft-conflict', 'reviewer').facts);
+  await stale.close();
+  await page.goto(route);
+  await note.waitFor();
+  assert.equal(await note.inputValue(), '仅在短图标上使用像素图形');
+  assert.equal(await page.getByLabel('新运行推荐方式').inputValue(), 'only');
+  const project = { title: '晨间记录', idea: '像素手账，支持打卡', platforms: ['web'] };
+  const first = await controller.start(project);
+  await page.getByRole('button', { name: '排除推荐' }).click();
+  await page.getByText('撤销', { exact: true }).waitFor();
+  const second = await controller.start(project);
+  const { runs } = await store.read();
+  const input = run => optionalDesignGuidance(project.idea, 'build', { selection: runs[run.id].designSelection });
+  const withSample = await input(first);
+  assert.deepEqual(withSample.styleIds, [id]);
+  assert.deepEqual(withSample.benchmarks, []);
+  assert.doesNotMatch(JSON.stringify(withSample), /仅在短图标/);
+  assert.deepEqual((await input(second)).images, []);
+  const restarted = createController(createStore({ home, url: '', key: '' }));
+  assert.equal((await restarted.design_reviews()).items[id].status, 'excluded');
+});
 
 test('recovery-after-repair-budget · 从验收失败经 HTTP 追加修复、复验和 Git 交付', async t => {
   const home = await mkdtemp(join(tmpdir(), 'appfoundry-recovery-'));
@@ -60,7 +120,7 @@ test('recovery-after-repair-budget · 从验收失败经 HTTP 追加修复、复
       return { summary: stage };
     },
   });
-  for (let index = 0; index < 12 && await worker.tick(); index++) {}
+  for (let index = 0; index < 12 && await worker.tick(); index++) { /* Drive the worker until the queue is idle. */ }
   const failed = await inspect();
   assert.equal(failed.status, 'failed', failed.error);
   assert.equal(failed.repairCount, 1, `停在 ${failed.currentStage}，${failed.error}`);
@@ -69,7 +129,7 @@ test('recovery-after-repair-budget · 从验收失败经 HTTP 追加修复、复
 
   const browser = await launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } });
   const responses = action => page.waitForResponse(response => response.url().endsWith('/api/control') &&
     response.request().postDataJSON().action === action);
   const repair = page.getByRole('button', { name: '增加 1 轮并继续修复' });
@@ -214,7 +274,7 @@ test('local-server-real-contract · auth-denial-and-recovery', async t => {
     await browser.close();
     assert.ok(browserLogs.every(entry => !entry.includes(fixtureToken)), '浏览器日志不应包含访问令牌');
   });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } });
   page.on('console', entry => browserLogs.push(entry.text()));
   page.on('pageerror', error => browserLogs.push(error.message));
   const api = [];
@@ -301,7 +361,7 @@ test('two editors merge disjoint model settings and explicitly resolve same-stag
   t.after(() => server.close());
   const browser = await launch();
   t.after(() => browser.close());
-  const context = await browser.newContext();
+  const context = await browser.newContext({ locale: 'zh-CN' });
   const a = await context.newPage();
   const b = await context.newPage();
   for (const page of [a, b]) {
@@ -363,7 +423,7 @@ test('an offline assigned worker stays visible and a failed run can be ended fro
 
   const browser = await launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 } });
   await page.goto(server.url);
   await page.getByText('等待原执行器恢复', { exact: true }).waitFor();
   await page.getByRole('link', { name: title }).click();

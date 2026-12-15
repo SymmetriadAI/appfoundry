@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { chromium } from 'playwright';
+import { chromiumUnavailable } from '../test-support/browser.mjs';
 import { launchChromium } from '../lib/browser-host.mjs';
 import { appIconAssets, appIconExports, appIconSource } from '../lib/stage-app-icon.mjs';
 import { brandLogoPath, brandLogoReference } from '../lib/stage-brand-logo.mjs';
@@ -16,7 +16,7 @@ import { checkpointStage } from '../lib/workspace.mjs';
 
 const run = { id: 'original', mode: 'new', platforms: ['web'], protocolVersion: 5 };
 const unavailable = process.platform === 'win32' ? 'Executable fixture requires POSIX.'
-  : !existsSync(chromium.executablePath()) ? 'Install Playwright Chromium to run prototype capture.' : false;
+  : chromiumUnavailable;
 const svg = (mark) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${mark}</svg>`;
 const background = '<rect width="1024" height="1024" fill="#13243b"/>';
 const design = svg(background + '<path d="M512 220 802 768H222Z" fill="#e4b650"/>');

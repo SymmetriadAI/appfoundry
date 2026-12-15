@@ -1,0 +1,291 @@
+{
+  "protocol": "242225c41383e9183aa985635b8e815f17f50dc0495da7214619b3bc048e3d03",
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "method": "Last upstream test step started before teardown, excluding fixture events",
+  "stops": [
+    {
+      "location": "helpers.ts:96",
+      "count": 64,
+      "ids": [
+        "SCN-REQ-1.3-03",
+        "SCN-REQ-1.4-01",
+        "SCN-REQ-1.4-03",
+        "SCN-REQ-1.4-04",
+        "SCN-REQ-1.4-05",
+        "SCN-REQ-1.6-01",
+        "SCN-REQ-1.7-01",
+        "SCN-REQ-1.7-02",
+        "SCN-REQ-1.7-03",
+        "SCN-REQ-1.8-01",
+        "SCN-REQ-1.10-01",
+        "SCN-REQ-1.11-01",
+        "SCN-REQ-1.12-01",
+        "SCN-REQ-1.13-01",
+        "SCN-REQ-1.14-01",
+        "SCN-REQ-3.2-01",
+        "SCN-REQ-3.5-01",
+        "SCN-REQ-3.10-01",
+        "SCN-REQ-4.1-01",
+        "SCN-REQ-4.4-01",
+        "SCN-REQ-4.4-02",
+        "SCN-REQ-4.5-01",
+        "SCN-REQ-4.6-01",
+        "SCN-REQ-4.7-01",
+        "SCN-REQ-5.1-01",
+        "SCN-REQ-5.1-02",
+        "SCN-REQ-5.2-01",
+        "SCN-REQ-5.2-02",
+        "SCN-REQ-5.3-01",
+        "SCN-REQ-5.3-02",
+        "SCN-REQ-5.4-01",
+        "SCN-REQ-5.5-01",
+        "SCN-REQ-5.6-01",
+        "SCN-REQ-5.7-01",
+        "SCN-REQ-5.8-01",
+        "SCN-REQ-5.9-01",
+        "SCN-REQ-5.9-02",
+        "SCN-REQ-5.9-03",
+        "SCN-REQ-5.10-01",
+        "SCN-REQ-5.10-02",
+        "SCN-REQ-5.11-01",
+        "SCN-REQ-5.11-02",
+        "SCN-REQ-5.12-01",
+        "SCN-REQ-5.12-02",
+        "SCN-REQ-5.13-01",
+        "SCN-REQ-5.13-02",
+        "SCN-REQ-5.14-01",
+        "SCN-REQ-5.15-01",
+        "SCN-REQ-5.16-01",
+        "SCN-REQ-5.17-01",
+        "SCN-REQ-5.18-01",
+        "SCN-REQ-5.19-01",
+        "SCN-REQ-6.2-01",
+        "SCN-REQ-6.3-01",
+        "SCN-REQ-6.4-01",
+        "SCN-REQ-6.5-01",
+        "SCN-REQ-6.7-01",
+        "SCN-REQ-6.8-01",
+        "SCN-REQ-7.4-01",
+        "SCN-REQ-7.5-01",
+        "SCN-REQ-7.7-01",
+        "SCN-REQ-7.8-01",
+        "SCN-REQ-8.1-01",
+        "SCN-REQ-8.4-01"
+      ]
+    },
+    {
+      "location": "helpers.ts:159",
+      "count": 36,
+      "ids": [
+        "SCN-REQ-2.4-01",
+        "SCN-REQ-2.4-03",
+        "SCN-REQ-2.6-01",
+        "SCN-REQ-2.7-01",
+        "SCN-REQ-2.8-01",
+        "SCN-REQ-2.8-02",
+        "SCN-REQ-2.8-03",
+        "SCN-REQ-2.9-01",
+        "SCN-REQ-2.10-01",
+        "SCN-REQ-2.10-02",
+        "SCN-REQ-2.10-03",
+        "SCN-REQ-2.11-01",
+        "SCN-REQ-2.12-01",
+        "SCN-REQ-2.13-01",
+        "SCN-REQ-2.14-01",
+        "SCN-REQ-2.15-01",
+        "SCN-REQ-2.16-01",
+        "SCN-REQ-3.1-01",
+        "SCN-REQ-3.3-01",
+        "SCN-REQ-3.3-02",
+        "SCN-REQ-3.4-01",
+        "SCN-REQ-3.6-01",
+        "SCN-REQ-3.6-02",
+        "SCN-REQ-3.6-03",
+        "SCN-REQ-3.6-04",
+        "SCN-REQ-3.6-05",
+        "SCN-REQ-3.6-06",
+        "SCN-REQ-3.7-01",
+        "SCN-REQ-3.7-02",
+        "SCN-REQ-3.8-01",
+        "SCN-REQ-3.9-01",
+        "SCN-REQ-3.11-01",
+        "SCN-REQ-3.12-01",
+        "SCN-REQ-3.13-01",
+        "SCN-REQ-3.14-01",
+        "SCN-REQ-3.15-01"
+      ]
+    },
+    {
+      "location": "helpers.ts:67",
+      "count": 22,
+      "ids": [
+        "SCN-REQ-1.2-01",
+        "SCN-REQ-1.2-02",
+        "SCN-REQ-1.3-01",
+        "SCN-REQ-1.3-02",
+        "SCN-REQ-1.3-04",
+        "SCN-REQ-1.3-05",
+        "SCN-REQ-1.3-06",
+        "SCN-REQ-1.3-07",
+        "SCN-REQ-1.4-02",
+        "SCN-REQ-1.5-02",
+        "SCN-REQ-4.2-01",
+        "SCN-REQ-4.2-02",
+        "SCN-REQ-4.2-03",
+        "SCN-REQ-4.2-04",
+        "SCN-REQ-4.3-01",
+        "SCN-REQ-6.1-01",
+        "SCN-REQ-6.6-01",
+        "SCN-REQ-6.9-01",
+        "SCN-REQ-8.2-01",
+        "SCN-REQ-8.3-01",
+        "SCN-REQ-8.3-02",
+        "SCN-REQ-8.3-03"
+      ]
+    },
+    {
+      "location": "helpers.ts:367",
+      "count": 7,
+      "ids": [
+        "SCN-REQ-9.1-01",
+        "SCN-REQ-9.2-01",
+        "SCN-REQ-9.2-02",
+        "SCN-REQ-9.2-03",
+        "SCN-REQ-9.3-01",
+        "SCN-REQ-9.3-02",
+        "SCN-REQ-9.3-03"
+      ]
+    },
+    {
+      "location": "helpers.ts:327",
+      "count": 5,
+      "ids": [
+        "SCN-REQ-7.1-01",
+        "SCN-REQ-7.2-01",
+        "SCN-REQ-7.3-01",
+        "SCN-REQ-7.3-02",
+        "SCN-REQ-7.6-01"
+      ]
+    },
+    {
+      "location": "helpers.ts:147",
+      "count": 2,
+      "ids": [
+        "SCN-REQ-2.3-03",
+        "SCN-REQ-2.3-04"
+      ]
+    },
+    {
+      "location": "REQ-1.1.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-1.1-01"
+      ]
+    },
+    {
+      "location": "REQ-1.5.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-1.5-01"
+      ]
+    },
+    {
+      "location": "REQ-1.5.spec.ts:26",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-1.5-03"
+      ]
+    },
+    {
+      "location": "REQ-1.9.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-1.9-01"
+      ]
+    },
+    {
+      "location": "REQ-1.15.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-1.15-01"
+      ]
+    },
+    {
+      "location": "REQ-2.1.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.1-01"
+      ]
+    },
+    {
+      "location": "REQ-2.2.spec.ts:7",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.2-01"
+      ]
+    },
+    {
+      "location": "REQ-2.2.spec.ts:16",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.2-02"
+      ]
+    },
+    {
+      "location": "REQ-2.2.spec.ts:25",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.2-03"
+      ]
+    },
+    {
+      "location": "REQ-2.3.spec.ts:8",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.3-01"
+      ]
+    },
+    {
+      "location": "helpers.ts:27",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.3-02"
+      ]
+    },
+    {
+      "location": "REQ-2.4.spec.ts:24",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.4-02"
+      ]
+    },
+    {
+      "location": "ui.ts:54",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.5-01"
+      ]
+    },
+    {
+      "location": "ui.ts:178",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-2.5-02"
+      ]
+    },
+    {
+      "location": "REQ-9.4.spec.ts:8",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-9.4-01"
+      ]
+    },
+    {
+      "location": "REQ-9.4.spec.ts:18",
+      "count": 1,
+      "ids": [
+        "SCN-REQ-9.4-02"
+      ]
+    }
+  ]
+}

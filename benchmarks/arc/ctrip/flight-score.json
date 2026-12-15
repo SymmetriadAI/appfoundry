@@ -1,0 +1,2372 @@
+{
+  "track": "diagnostic-v1",
+  "candidate": "3eeaa570dedad3eea0844d236c475866155d6f3bc1ca74622472453ba114bbaa",
+  "protocol": "242225c41383e9183aa985635b8e815f17f50dc0495da7214619b3bc048e3d03",
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "totals": {
+    "total": 152,
+    "passed": 0,
+    "failed": 24,
+    "timedOut": 128,
+    "unrun": 0,
+    "requirements": 97,
+    "completeRequirements": 0
+  },
+  "groups": [
+    {
+      "id": "REQ-1",
+      "name": "账号入口",
+      "total": 30,
+      "passed": 0,
+      "failed": 10,
+      "timedOut": 20,
+      "unrun": 0,
+      "requirements": 15,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-2",
+      "name": "航班搜索与选舱",
+      "total": 28,
+      "passed": 0,
+      "failed": 2,
+      "timedOut": 26,
+      "unrun": 0,
+      "requirements": 16,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-3",
+      "name": "下单与支付",
+      "total": 22,
+      "passed": 0,
+      "failed": 0,
+      "timedOut": 22,
+      "unrun": 0,
+      "requirements": 15,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-4",
+      "name": "订单管理",
+      "total": 11,
+      "passed": 0,
+      "failed": 5,
+      "timedOut": 6,
+      "unrun": 0,
+      "requirements": 7,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-5",
+      "name": "常用预订资料",
+      "total": 28,
+      "passed": 0,
+      "failed": 0,
+      "timedOut": 28,
+      "unrun": 0,
+      "requirements": 19,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-6",
+      "name": "个人设置",
+      "total": 9,
+      "passed": 0,
+      "failed": 3,
+      "timedOut": 6,
+      "unrun": 0,
+      "requirements": 9,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-7",
+      "name": "航班动态",
+      "total": 9,
+      "passed": 0,
+      "failed": 0,
+      "timedOut": 9,
+      "unrun": 0,
+      "requirements": 8,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-8",
+      "name": "报销凭证",
+      "total": 6,
+      "passed": 0,
+      "failed": 4,
+      "timedOut": 2,
+      "unrun": 0,
+      "requirements": 4,
+      "completeRequirements": 0
+    },
+    {
+      "id": "REQ-9",
+      "name": "机场交通",
+      "total": 9,
+      "passed": 0,
+      "failed": 0,
+      "timedOut": 9,
+      "unrun": 0,
+      "requirements": 4,
+      "completeRequirements": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "SCN-REQ-1.1-01",
+      "requirement": "REQ-1.1",
+      "status": "timedOut",
+      "ms": 10317,
+      "file": "REQ-1.1.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.2-01",
+      "requirement": "REQ-1.2",
+      "status": "failed",
+      "ms": 9257,
+      "file": "REQ-1.2.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-1.2-02",
+      "requirement": "REQ-1.2",
+      "status": "failed",
+      "ms": 9383,
+      "file": "REQ-1.2.spec.ts",
+      "line": 12
+    },
+    {
+      "id": "SCN-REQ-1.3-01",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9284,
+      "file": "REQ-1.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.3-02",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9250,
+      "file": "REQ-1.3.spec.ts",
+      "line": 13
+    },
+    {
+      "id": "SCN-REQ-1.3-03",
+      "requirement": "REQ-1.3",
+      "status": "timedOut",
+      "ms": 10281,
+      "file": "REQ-1.3.spec.ts",
+      "line": 21
+    },
+    {
+      "id": "SCN-REQ-1.3-04",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9312,
+      "file": "REQ-1.3.spec.ts",
+      "line": 30
+    },
+    {
+      "id": "SCN-REQ-1.3-05",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9365,
+      "file": "REQ-1.3.spec.ts",
+      "line": 43
+    },
+    {
+      "id": "SCN-REQ-1.3-06",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9302,
+      "file": "REQ-1.3.spec.ts",
+      "line": 56
+    },
+    {
+      "id": "SCN-REQ-1.3-07",
+      "requirement": "REQ-1.3",
+      "status": "failed",
+      "ms": 9223,
+      "file": "REQ-1.3.spec.ts",
+      "line": 69
+    },
+    {
+      "id": "SCN-REQ-1.4-01",
+      "requirement": "REQ-1.4",
+      "status": "timedOut",
+      "ms": 10242,
+      "file": "REQ-1.4.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.4-02",
+      "requirement": "REQ-1.4",
+      "status": "failed",
+      "ms": 9259,
+      "file": "REQ-1.4.spec.ts",
+      "line": 26
+    },
+    {
+      "id": "SCN-REQ-1.4-03",
+      "requirement": "REQ-1.4",
+      "status": "timedOut",
+      "ms": 10240,
+      "file": "REQ-1.4.spec.ts",
+      "line": 34
+    },
+    {
+      "id": "SCN-REQ-1.4-04",
+      "requirement": "REQ-1.4",
+      "status": "timedOut",
+      "ms": 10236,
+      "file": "REQ-1.4.spec.ts",
+      "line": 50
+    },
+    {
+      "id": "SCN-REQ-1.4-05",
+      "requirement": "REQ-1.4",
+      "status": "timedOut",
+      "ms": 10275,
+      "file": "REQ-1.4.spec.ts",
+      "line": 66
+    },
+    {
+      "id": "SCN-REQ-1.5-01",
+      "requirement": "REQ-1.5",
+      "status": "timedOut",
+      "ms": 10239,
+      "file": "REQ-1.5.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.5-02",
+      "requirement": "REQ-1.5",
+      "status": "failed",
+      "ms": 9297,
+      "file": "REQ-1.5.spec.ts",
+      "line": 14
+    },
+    {
+      "id": "SCN-REQ-1.5-03",
+      "requirement": "REQ-1.5",
+      "status": "timedOut",
+      "ms": 10266,
+      "file": "REQ-1.5.spec.ts",
+      "line": 24
+    },
+    {
+      "id": "SCN-REQ-1.6-01",
+      "requirement": "REQ-1.6",
+      "status": "timedOut",
+      "ms": 10235,
+      "file": "REQ-1.6.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-1.7-01",
+      "requirement": "REQ-1.7",
+      "status": "timedOut",
+      "ms": 10237,
+      "file": "REQ-1.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.7-02",
+      "requirement": "REQ-1.7",
+      "status": "timedOut",
+      "ms": 10239,
+      "file": "REQ-1.7.spec.ts",
+      "line": 24
+    },
+    {
+      "id": "SCN-REQ-1.7-03",
+      "requirement": "REQ-1.7",
+      "status": "timedOut",
+      "ms": 10269,
+      "file": "REQ-1.7.spec.ts",
+      "line": 35
+    },
+    {
+      "id": "SCN-REQ-1.8-01",
+      "requirement": "REQ-1.8",
+      "status": "timedOut",
+      "ms": 10233,
+      "file": "REQ-1.8.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-1.9-01",
+      "requirement": "REQ-1.9",
+      "status": "timedOut",
+      "ms": 10239,
+      "file": "REQ-1.9.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.10-01",
+      "requirement": "REQ-1.10",
+      "status": "timedOut",
+      "ms": 10238,
+      "file": "REQ-1.10.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.11-01",
+      "requirement": "REQ-1.11",
+      "status": "timedOut",
+      "ms": 10240,
+      "file": "REQ-1.11.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.12-01",
+      "requirement": "REQ-1.12",
+      "status": "timedOut",
+      "ms": 10243,
+      "file": "REQ-1.12.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-1.13-01",
+      "requirement": "REQ-1.13",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-1.13.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.14-01",
+      "requirement": "REQ-1.14",
+      "status": "timedOut",
+      "ms": 10271,
+      "file": "REQ-1.14.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-1.15-01",
+      "requirement": "REQ-1.15",
+      "status": "timedOut",
+      "ms": 10271,
+      "file": "REQ-1.15.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.1-01",
+      "requirement": "REQ-2.1",
+      "status": "timedOut",
+      "ms": 10262,
+      "file": "REQ-2.1.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.2-01",
+      "requirement": "REQ-2.2",
+      "status": "timedOut",
+      "ms": 10286,
+      "file": "REQ-2.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.2-02",
+      "requirement": "REQ-2.2",
+      "status": "timedOut",
+      "ms": 10302,
+      "file": "REQ-2.2.spec.ts",
+      "line": 14
+    },
+    {
+      "id": "SCN-REQ-2.2-03",
+      "requirement": "REQ-2.2",
+      "status": "timedOut",
+      "ms": 10268,
+      "file": "REQ-2.2.spec.ts",
+      "line": 23
+    },
+    {
+      "id": "SCN-REQ-2.3-01",
+      "requirement": "REQ-2.3",
+      "status": "timedOut",
+      "ms": 10282,
+      "file": "REQ-2.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.3-02",
+      "requirement": "REQ-2.3",
+      "status": "timedOut",
+      "ms": 10263,
+      "file": "REQ-2.3.spec.ts",
+      "line": 14
+    },
+    {
+      "id": "SCN-REQ-2.3-03",
+      "requirement": "REQ-2.3",
+      "status": "failed",
+      "ms": 9421,
+      "file": "REQ-2.3.spec.ts",
+      "line": 21
+    },
+    {
+      "id": "SCN-REQ-2.3-04",
+      "requirement": "REQ-2.3",
+      "status": "failed",
+      "ms": 9406,
+      "file": "REQ-2.3.spec.ts",
+      "line": 31
+    },
+    {
+      "id": "SCN-REQ-2.4-01",
+      "requirement": "REQ-2.4",
+      "status": "timedOut",
+      "ms": 10294,
+      "file": "REQ-2.4.spec.ts",
+      "line": 6
+    },
+    {
+      "id": "SCN-REQ-2.4-02",
+      "requirement": "REQ-2.4",
+      "status": "timedOut",
+      "ms": 10285,
+      "file": "REQ-2.4.spec.ts",
+      "line": 22
+    },
+    {
+      "id": "SCN-REQ-2.4-03",
+      "requirement": "REQ-2.4",
+      "status": "timedOut",
+      "ms": 10248,
+      "file": "REQ-2.4.spec.ts",
+      "line": 33
+    },
+    {
+      "id": "SCN-REQ-2.5-01",
+      "requirement": "REQ-2.5",
+      "status": "timedOut",
+      "ms": 10290,
+      "file": "REQ-2.5.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-2.5-02",
+      "requirement": "REQ-2.5",
+      "status": "timedOut",
+      "ms": 10254,
+      "file": "REQ-2.5.spec.ts",
+      "line": 11
+    },
+    {
+      "id": "SCN-REQ-2.6-01",
+      "requirement": "REQ-2.6",
+      "status": "timedOut",
+      "ms": 10264,
+      "file": "REQ-2.6.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-2.7-01",
+      "requirement": "REQ-2.7",
+      "status": "timedOut",
+      "ms": 10281,
+      "file": "REQ-2.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.8-01",
+      "requirement": "REQ-2.8",
+      "status": "timedOut",
+      "ms": 10266,
+      "file": "REQ-2.8.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.8-02",
+      "requirement": "REQ-2.8",
+      "status": "timedOut",
+      "ms": 10246,
+      "file": "REQ-2.8.spec.ts",
+      "line": 15
+    },
+    {
+      "id": "SCN-REQ-2.8-03",
+      "requirement": "REQ-2.8",
+      "status": "timedOut",
+      "ms": 10283,
+      "file": "REQ-2.8.spec.ts",
+      "line": 23
+    },
+    {
+      "id": "SCN-REQ-2.9-01",
+      "requirement": "REQ-2.9",
+      "status": "timedOut",
+      "ms": 10235,
+      "file": "REQ-2.9.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.10-01",
+      "requirement": "REQ-2.10",
+      "status": "timedOut",
+      "ms": 10457,
+      "file": "REQ-2.10.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.10-02",
+      "requirement": "REQ-2.10",
+      "status": "timedOut",
+      "ms": 10241,
+      "file": "REQ-2.10.spec.ts",
+      "line": 13
+    },
+    {
+      "id": "SCN-REQ-2.10-03",
+      "requirement": "REQ-2.10",
+      "status": "timedOut",
+      "ms": 10282,
+      "file": "REQ-2.10.spec.ts",
+      "line": 21
+    },
+    {
+      "id": "SCN-REQ-2.11-01",
+      "requirement": "REQ-2.11",
+      "status": "timedOut",
+      "ms": 10273,
+      "file": "REQ-2.11.spec.ts",
+      "line": 6
+    },
+    {
+      "id": "SCN-REQ-2.12-01",
+      "requirement": "REQ-2.12",
+      "status": "timedOut",
+      "ms": 10297,
+      "file": "REQ-2.12.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.13-01",
+      "requirement": "REQ-2.13",
+      "status": "timedOut",
+      "ms": 10271,
+      "file": "REQ-2.13.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-2.14-01",
+      "requirement": "REQ-2.14",
+      "status": "timedOut",
+      "ms": 10312,
+      "file": "REQ-2.14.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.15-01",
+      "requirement": "REQ-2.15",
+      "status": "timedOut",
+      "ms": 10352,
+      "file": "REQ-2.15.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-2.16-01",
+      "requirement": "REQ-2.16",
+      "status": "timedOut",
+      "ms": 10297,
+      "file": "REQ-2.16.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.1-01",
+      "requirement": "REQ-3.1",
+      "status": "timedOut",
+      "ms": 10238,
+      "file": "REQ-3.1.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-3.2-01",
+      "requirement": "REQ-3.2",
+      "status": "timedOut",
+      "ms": 10280,
+      "file": "REQ-3.2.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-3.3-01",
+      "requirement": "REQ-3.3",
+      "status": "timedOut",
+      "ms": 10244,
+      "file": "REQ-3.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.3-02",
+      "requirement": "REQ-3.3",
+      "status": "timedOut",
+      "ms": 10238,
+      "file": "REQ-3.3.spec.ts",
+      "line": 16
+    },
+    {
+      "id": "SCN-REQ-3.4-01",
+      "requirement": "REQ-3.4",
+      "status": "timedOut",
+      "ms": 10230,
+      "file": "REQ-3.4.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-3.5-01",
+      "requirement": "REQ-3.5",
+      "status": "timedOut",
+      "ms": 10263,
+      "file": "REQ-3.5.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.6-01",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10328,
+      "file": "REQ-3.6.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.6-02",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10253,
+      "file": "REQ-3.6.spec.ts",
+      "line": 15
+    },
+    {
+      "id": "SCN-REQ-3.6-03",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10269,
+      "file": "REQ-3.6.spec.ts",
+      "line": 24
+    },
+    {
+      "id": "SCN-REQ-3.6-04",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10265,
+      "file": "REQ-3.6.spec.ts",
+      "line": 30
+    },
+    {
+      "id": "SCN-REQ-3.6-05",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10274,
+      "file": "REQ-3.6.spec.ts",
+      "line": 40
+    },
+    {
+      "id": "SCN-REQ-3.6-06",
+      "requirement": "REQ-3.6",
+      "status": "timedOut",
+      "ms": 10667,
+      "file": "REQ-3.6.spec.ts",
+      "line": 51
+    },
+    {
+      "id": "SCN-REQ-3.7-01",
+      "requirement": "REQ-3.7",
+      "status": "timedOut",
+      "ms": 10700,
+      "file": "REQ-3.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.7-02",
+      "requirement": "REQ-3.7",
+      "status": "timedOut",
+      "ms": 10769,
+      "file": "REQ-3.7.spec.ts",
+      "line": 17
+    },
+    {
+      "id": "SCN-REQ-3.8-01",
+      "requirement": "REQ-3.8",
+      "status": "timedOut",
+      "ms": 10573,
+      "file": "REQ-3.8.spec.ts",
+      "line": 6
+    },
+    {
+      "id": "SCN-REQ-3.9-01",
+      "requirement": "REQ-3.9",
+      "status": "timedOut",
+      "ms": 11116,
+      "file": "REQ-3.9.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-3.10-01",
+      "requirement": "REQ-3.10",
+      "status": "timedOut",
+      "ms": 10241,
+      "file": "REQ-3.10.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-3.11-01",
+      "requirement": "REQ-3.11",
+      "status": "timedOut",
+      "ms": 10334,
+      "file": "REQ-3.11.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.12-01",
+      "requirement": "REQ-3.12",
+      "status": "timedOut",
+      "ms": 10471,
+      "file": "REQ-3.12.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.13-01",
+      "requirement": "REQ-3.13",
+      "status": "timedOut",
+      "ms": 10863,
+      "file": "REQ-3.13.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.14-01",
+      "requirement": "REQ-3.14",
+      "status": "timedOut",
+      "ms": 10306,
+      "file": "REQ-3.14.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-3.15-01",
+      "requirement": "REQ-3.15",
+      "status": "timedOut",
+      "ms": 10292,
+      "file": "REQ-3.15.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-4.1-01",
+      "requirement": "REQ-4.1",
+      "status": "timedOut",
+      "ms": 11233,
+      "file": "REQ-4.1.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-4.2-01",
+      "requirement": "REQ-4.2",
+      "status": "failed",
+      "ms": 9574,
+      "file": "REQ-4.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-4.2-02",
+      "requirement": "REQ-4.2",
+      "status": "failed",
+      "ms": 9552,
+      "file": "REQ-4.2.spec.ts",
+      "line": 16
+    },
+    {
+      "id": "SCN-REQ-4.2-03",
+      "requirement": "REQ-4.2",
+      "status": "failed",
+      "ms": 9434,
+      "file": "REQ-4.2.spec.ts",
+      "line": 26
+    },
+    {
+      "id": "SCN-REQ-4.2-04",
+      "requirement": "REQ-4.2",
+      "status": "failed",
+      "ms": 9346,
+      "file": "REQ-4.2.spec.ts",
+      "line": 36
+    },
+    {
+      "id": "SCN-REQ-4.3-01",
+      "requirement": "REQ-4.3",
+      "status": "failed",
+      "ms": 9266,
+      "file": "REQ-4.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-4.4-01",
+      "requirement": "REQ-4.4",
+      "status": "timedOut",
+      "ms": 10231,
+      "file": "REQ-4.4.spec.ts",
+      "line": 6
+    },
+    {
+      "id": "SCN-REQ-4.4-02",
+      "requirement": "REQ-4.4",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-4.4.spec.ts",
+      "line": 25
+    },
+    {
+      "id": "SCN-REQ-4.5-01",
+      "requirement": "REQ-4.5",
+      "status": "timedOut",
+      "ms": 10267,
+      "file": "REQ-4.5.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-4.6-01",
+      "requirement": "REQ-4.6",
+      "status": "timedOut",
+      "ms": 10283,
+      "file": "REQ-4.6.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-4.7-01",
+      "requirement": "REQ-4.7",
+      "status": "timedOut",
+      "ms": 10278,
+      "file": "REQ-4.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.1-01",
+      "requirement": "REQ-5.1",
+      "status": "timedOut",
+      "ms": 10262,
+      "file": "REQ-5.1.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.1-02",
+      "requirement": "REQ-5.1",
+      "status": "timedOut",
+      "ms": 10540,
+      "file": "REQ-5.1.spec.ts",
+      "line": 15
+    },
+    {
+      "id": "SCN-REQ-5.2-01",
+      "requirement": "REQ-5.2",
+      "status": "timedOut",
+      "ms": 10255,
+      "file": "REQ-5.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.2-02",
+      "requirement": "REQ-5.2",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-5.2.spec.ts",
+      "line": 18
+    },
+    {
+      "id": "SCN-REQ-5.3-01",
+      "requirement": "REQ-5.3",
+      "status": "timedOut",
+      "ms": 10305,
+      "file": "REQ-5.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.3-02",
+      "requirement": "REQ-5.3",
+      "status": "timedOut",
+      "ms": 10276,
+      "file": "REQ-5.3.spec.ts",
+      "line": 17
+    },
+    {
+      "id": "SCN-REQ-5.4-01",
+      "requirement": "REQ-5.4",
+      "status": "timedOut",
+      "ms": 10254,
+      "file": "REQ-5.4.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.5-01",
+      "requirement": "REQ-5.5",
+      "status": "timedOut",
+      "ms": 10242,
+      "file": "REQ-5.5.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.6-01",
+      "requirement": "REQ-5.6",
+      "status": "timedOut",
+      "ms": 10324,
+      "file": "REQ-5.6.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.7-01",
+      "requirement": "REQ-5.7",
+      "status": "timedOut",
+      "ms": 10275,
+      "file": "REQ-5.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.8-01",
+      "requirement": "REQ-5.8",
+      "status": "timedOut",
+      "ms": 10232,
+      "file": "REQ-5.8.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.9-01",
+      "requirement": "REQ-5.9",
+      "status": "timedOut",
+      "ms": 10261,
+      "file": "REQ-5.9.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.9-02",
+      "requirement": "REQ-5.9",
+      "status": "timedOut",
+      "ms": 10272,
+      "file": "REQ-5.9.spec.ts",
+      "line": 17
+    },
+    {
+      "id": "SCN-REQ-5.9-03",
+      "requirement": "REQ-5.9",
+      "status": "timedOut",
+      "ms": 10277,
+      "file": "REQ-5.9.spec.ts",
+      "line": 26
+    },
+    {
+      "id": "SCN-REQ-5.10-01",
+      "requirement": "REQ-5.10",
+      "status": "timedOut",
+      "ms": 10276,
+      "file": "REQ-5.10.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.10-02",
+      "requirement": "REQ-5.10",
+      "status": "timedOut",
+      "ms": 10248,
+      "file": "REQ-5.10.spec.ts",
+      "line": 25
+    },
+    {
+      "id": "SCN-REQ-5.11-01",
+      "requirement": "REQ-5.11",
+      "status": "timedOut",
+      "ms": 10239,
+      "file": "REQ-5.11.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.11-02",
+      "requirement": "REQ-5.11",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-5.11.spec.ts",
+      "line": 25
+    },
+    {
+      "id": "SCN-REQ-5.12-01",
+      "requirement": "REQ-5.12",
+      "status": "timedOut",
+      "ms": 10249,
+      "file": "REQ-5.12.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.12-02",
+      "requirement": "REQ-5.12",
+      "status": "timedOut",
+      "ms": 10239,
+      "file": "REQ-5.12.spec.ts",
+      "line": 25
+    },
+    {
+      "id": "SCN-REQ-5.13-01",
+      "requirement": "REQ-5.13",
+      "status": "timedOut",
+      "ms": 10235,
+      "file": "REQ-5.13.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.13-02",
+      "requirement": "REQ-5.13",
+      "status": "timedOut",
+      "ms": 10236,
+      "file": "REQ-5.13.spec.ts",
+      "line": 25
+    },
+    {
+      "id": "SCN-REQ-5.14-01",
+      "requirement": "REQ-5.14",
+      "status": "timedOut",
+      "ms": 10244,
+      "file": "REQ-5.14.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.15-01",
+      "requirement": "REQ-5.15",
+      "status": "timedOut",
+      "ms": 10233,
+      "file": "REQ-5.15.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-5.16-01",
+      "requirement": "REQ-5.16",
+      "status": "timedOut",
+      "ms": 10256,
+      "file": "REQ-5.16.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.17-01",
+      "requirement": "REQ-5.17",
+      "status": "timedOut",
+      "ms": 10236,
+      "file": "REQ-5.17.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.18-01",
+      "requirement": "REQ-5.18",
+      "status": "timedOut",
+      "ms": 10235,
+      "file": "REQ-5.18.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-5.19-01",
+      "requirement": "REQ-5.19",
+      "status": "timedOut",
+      "ms": 10259,
+      "file": "REQ-5.19.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-6.1-01",
+      "requirement": "REQ-6.1",
+      "status": "failed",
+      "ms": 9320,
+      "file": "REQ-6.1.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-6.2-01",
+      "requirement": "REQ-6.2",
+      "status": "timedOut",
+      "ms": 10689,
+      "file": "REQ-6.2.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-6.3-01",
+      "requirement": "REQ-6.3",
+      "status": "timedOut",
+      "ms": 13532,
+      "file": "REQ-6.3.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-6.4-01",
+      "requirement": "REQ-6.4",
+      "status": "timedOut",
+      "ms": 13180,
+      "file": "REQ-6.4.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-6.5-01",
+      "requirement": "REQ-6.5",
+      "status": "timedOut",
+      "ms": 11895,
+      "file": "REQ-6.5.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-6.6-01",
+      "requirement": "REQ-6.6",
+      "status": "failed",
+      "ms": 10287,
+      "file": "REQ-6.6.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-6.7-01",
+      "requirement": "REQ-6.7",
+      "status": "timedOut",
+      "ms": 10664,
+      "file": "REQ-6.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-6.8-01",
+      "requirement": "REQ-6.8",
+      "status": "timedOut",
+      "ms": 10326,
+      "file": "REQ-6.8.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-6.9-01",
+      "requirement": "REQ-6.9",
+      "status": "failed",
+      "ms": 9500,
+      "file": "REQ-6.9.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-7.1-01",
+      "requirement": "REQ-7.1",
+      "status": "timedOut",
+      "ms": 10264,
+      "file": "REQ-7.1.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-7.2-01",
+      "requirement": "REQ-7.2",
+      "status": "timedOut",
+      "ms": 10275,
+      "file": "REQ-7.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-7.3-01",
+      "requirement": "REQ-7.3",
+      "status": "timedOut",
+      "ms": 10261,
+      "file": "REQ-7.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-7.3-02",
+      "requirement": "REQ-7.3",
+      "status": "timedOut",
+      "ms": 10533,
+      "file": "REQ-7.3.spec.ts",
+      "line": 21
+    },
+    {
+      "id": "SCN-REQ-7.4-01",
+      "requirement": "REQ-7.4",
+      "status": "timedOut",
+      "ms": 10389,
+      "file": "REQ-7.4.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-7.5-01",
+      "requirement": "REQ-7.5",
+      "status": "timedOut",
+      "ms": 10291,
+      "file": "REQ-7.5.spec.ts",
+      "line": 6
+    },
+    {
+      "id": "SCN-REQ-7.6-01",
+      "requirement": "REQ-7.6",
+      "status": "timedOut",
+      "ms": 10257,
+      "file": "REQ-7.6.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-7.7-01",
+      "requirement": "REQ-7.7",
+      "status": "timedOut",
+      "ms": 10242,
+      "file": "REQ-7.7.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-7.8-01",
+      "requirement": "REQ-7.8",
+      "status": "timedOut",
+      "ms": 10271,
+      "file": "REQ-7.8.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-8.1-01",
+      "requirement": "REQ-8.1",
+      "status": "timedOut",
+      "ms": 10344,
+      "file": "REQ-8.1.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-8.2-01",
+      "requirement": "REQ-8.2",
+      "status": "failed",
+      "ms": 9375,
+      "file": "REQ-8.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-8.3-01",
+      "requirement": "REQ-8.3",
+      "status": "failed",
+      "ms": 9278,
+      "file": "REQ-8.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-8.3-02",
+      "requirement": "REQ-8.3",
+      "status": "failed",
+      "ms": 9264,
+      "file": "REQ-8.3.spec.ts",
+      "line": 13
+    },
+    {
+      "id": "SCN-REQ-8.3-03",
+      "requirement": "REQ-8.3",
+      "status": "failed",
+      "ms": 9250,
+      "file": "REQ-8.3.spec.ts",
+      "line": 22
+    },
+    {
+      "id": "SCN-REQ-8.4-01",
+      "requirement": "REQ-8.4",
+      "status": "timedOut",
+      "ms": 10247,
+      "file": "REQ-8.4.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-9.1-01",
+      "requirement": "REQ-9.1",
+      "status": "timedOut",
+      "ms": 10253,
+      "file": "REQ-9.1.spec.ts",
+      "line": 4
+    },
+    {
+      "id": "SCN-REQ-9.2-01",
+      "requirement": "REQ-9.2",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-9.2.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-9.2-02",
+      "requirement": "REQ-9.2",
+      "status": "timedOut",
+      "ms": 10234,
+      "file": "REQ-9.2.spec.ts",
+      "line": 13
+    },
+    {
+      "id": "SCN-REQ-9.2-03",
+      "requirement": "REQ-9.2",
+      "status": "timedOut",
+      "ms": 10230,
+      "file": "REQ-9.2.spec.ts",
+      "line": 20
+    },
+    {
+      "id": "SCN-REQ-9.3-01",
+      "requirement": "REQ-9.3",
+      "status": "timedOut",
+      "ms": 10237,
+      "file": "REQ-9.3.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-9.3-02",
+      "requirement": "REQ-9.3",
+      "status": "timedOut",
+      "ms": 10260,
+      "file": "REQ-9.3.spec.ts",
+      "line": 13
+    },
+    {
+      "id": "SCN-REQ-9.3-03",
+      "requirement": "REQ-9.3",
+      "status": "timedOut",
+      "ms": 10263,
+      "file": "REQ-9.3.spec.ts",
+      "line": 26
+    },
+    {
+      "id": "SCN-REQ-9.4-01",
+      "requirement": "REQ-9.4",
+      "status": "timedOut",
+      "ms": 10232,
+      "file": "REQ-9.4.spec.ts",
+      "line": 5
+    },
+    {
+      "id": "SCN-REQ-9.4-02",
+      "requirement": "REQ-9.4",
+      "status": "timedOut",
+      "ms": 10261,
+      "file": "REQ-9.4.spec.ts",
+      "line": 15
+    }
+  ],
+  "trace": {
+    "linked": {
+      "total": 37,
+      "passed": 0,
+      "failed": 14,
+      "timedOut": 23,
+      "unrun": 0,
+      "requirements": 19,
+      "completeRequirements": 0
+    },
+    "unlinked": {
+      "total": 115,
+      "passed": 0,
+      "failed": 10,
+      "timedOut": 105,
+      "unrun": 0,
+      "requirements": 78,
+      "completeRequirements": 0
+    },
+    "rows": [
+      {
+        "requirement": "REQ-1.1",
+        "features": [
+          "set-trip-type"
+        ],
+        "note": "默认打开 Flights，未逐项规定未登录首页入口",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.2",
+        "features": [
+          "log-in-demo-customer"
+        ],
+        "note": "仅提供密码登录，未约定短信模式切换",
+        "total": 2,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 2,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.3",
+        "features": [
+          "log-in-demo-customer"
+        ],
+        "note": "约定了用户名密码和失败提示，未覆盖邮箱、手机号、协议",
+        "total": 7,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 6,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.4",
+        "features": [],
+        "note": null,
+        "total": 5,
+        "passed": 0,
+        "timedOut": 4,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.5",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.6",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.7",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.8",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.9",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.10",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.11",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.12",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.13",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.14",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-1.15",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.1",
+        "features": [
+          "set-trip-type"
+        ],
+        "note": "明确约定单程、往返和多程模式",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.2",
+        "features": [
+          "set-travel-criteria"
+        ],
+        "note": "填写出发到达城市，未要求互换、热门或拼音选择",
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.3",
+        "features": [
+          "add-return-date",
+          "set-travel-criteria"
+        ],
+        "note": "约定了返程日期边界，未约定低价日历",
+        "total": 4,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 2,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.4",
+        "features": [
+          "search-sample-flights",
+          "view-flight-matches"
+        ],
+        "note": "包含有结果和无结果，未指定题库航班和同城规则",
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.5",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.6",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.7",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.8",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.9",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.10",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.11",
+        "features": [
+          "choose-single-fare"
+        ],
+        "note": "展示票价和规则，未明确展开与收起",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.12",
+        "features": [
+          "choose-single-fare"
+        ],
+        "note": "选择航班和舱位，未约定具体航班号或价格",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.13",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.14",
+        "features": [
+          "reset-flight-search",
+          "search-sample-flights"
+        ],
+        "note": "空结果后允许重置或修改搜索条件",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.15",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-2.16",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.1",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.2",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.3",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.4",
+        "features": [
+          "enter-passenger-details"
+        ],
+        "note": "仅约定填写姓名，未要求新增乘机人弹窗",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.5",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.6",
+        "features": [],
+        "note": null,
+        "total": 6,
+        "passed": 0,
+        "timedOut": 6,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.7",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.8",
+        "features": [
+          "submit-unpaid-order",
+          "open-checkout-order"
+        ],
+        "note": "提交后创建待付款订单，乘机人和联系信息要求不同",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.9",
+        "features": [
+          "start-checkout-payment",
+          "pay-from-checkout"
+        ],
+        "note": "明确约定模拟支付宝支付和状态变更",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.10",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.11",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.12",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.13",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.14",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-3.15",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.1",
+        "features": [
+          "open-account-orders"
+        ],
+        "note": "从账号打开本人订单",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.2",
+        "features": [
+          "view-account-order-history",
+          "view-paid-trip-groups"
+        ],
+        "note": "分组展示已付款行程，未逐项约定状态筛选",
+        "total": 4,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 4,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.3",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.4",
+        "features": [
+          "view-payment-deadline",
+          "view-order-itinerary-details"
+        ],
+        "note": "查看订单详情、倒计时和退改规则",
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.5",
+        "features": [
+          "open-cancellation-dialog",
+          "cancel-unpaid-order"
+        ],
+        "note": "确认取消待付款订单并保留为已关闭",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.6",
+        "features": [
+          "keep-unpaid-order"
+        ],
+        "note": "放弃取消仍可支付",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-4.7",
+        "features": [
+          "open-account-orders"
+        ],
+        "note": "本人订单隔离，游客订单不移入账号",
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.1",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.2",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.3",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.4",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.5",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.6",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.7",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.8",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.9",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.10",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.11",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.12",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.13",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.14",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.15",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.16",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.17",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.18",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-5.19",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.1",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.2",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.3",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.4",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.5",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.6",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.7",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.8",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-6.9",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.1",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.2",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.3",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.4",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.5",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.6",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.7",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-7.8",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-8.1",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-8.2",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 1,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-8.3",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 0,
+        "failed": 3,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-8.4",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-9.1",
+        "features": [],
+        "note": null,
+        "total": 1,
+        "passed": 0,
+        "timedOut": 1,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-9.2",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-9.3",
+        "features": [],
+        "note": null,
+        "total": 3,
+        "passed": 0,
+        "timedOut": 3,
+        "failed": 0,
+        "unrun": 0
+      },
+      {
+        "requirement": "REQ-9.4",
+        "features": [],
+        "note": null,
+        "total": 2,
+        "passed": 0,
+        "timedOut": 2,
+        "failed": 0,
+        "unrun": 0
+      }
+    ]
+  }
+}

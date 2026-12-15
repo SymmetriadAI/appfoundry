@@ -1,3 +1,6 @@
+import { flushSync } from 'react-dom';
+import { LanguageSelect } from './components/LanguageSelect';
+import { t, useLocale } from './lib/locale';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Notice, ReadNotice, Time } from './components/Common';
 import { Icon } from './components/Icon';
@@ -16,6 +19,8 @@ const detailInterval = (run?: Run) => run && ['completed', 'cancelled', 'failed'
 const mutationFeedback = {
   start: '运行已创建',
   answer: '回答已提交',
+  review_requirements: '规格确认结果已提交',
+  review_prototype: '原型确认结果已提交',
   models: '模型配置已保存',
   retry: '运行已重新排队',
   cancel: '运行已取消',
@@ -37,7 +42,7 @@ function Connect({ connect, invalid, pending, message }: {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!value.trim()) {
-      input.current?.setCustomValidity('请输入访问令牌。');
+      input.current?.setCustomValidity(t('请输入访问令牌。'));
       input.current?.reportValidity();
       return;
     }
@@ -46,9 +51,9 @@ function Connect({ connect, invalid, pending, message }: {
   }
 
   return <form className="narrow panel auth-card" onSubmit={submit} aria-busy={pending}>
-    <h1 tabIndex={-1}>连接控制台</h1>
+    <h1 tabIndex={-1}>{t("连接控制台")}</h1>
     <div className="field">
-      <label htmlFor="token">访问令牌</label>
+      <label htmlFor="token">{t("访问令牌")}</label>
       <input id="token" ref={input} type="password" required autoComplete="off" value={value}
         aria-invalid={invalid} aria-describedby={message ? 'auth-error' : undefined}
         onChange={event => {
@@ -57,11 +62,12 @@ function Connect({ connect, invalid, pending, message }: {
         }} />
       {message && <small id="auth-error" role="alert" className="field-error">{message}</small>}
     </div>
-    <div className="actions"><Button type="submit" disabled={pending}>{pending ? '正在连接' : '连接'}</Button></div>
+    <div className="actions"><Button type="submit" disabled={pending}>{pending ? t('正在连接') : t('连接')}</Button></div>
   </form>;
 }
 
 export default function App() {
+  const locale = useLocale();
   const [href, setHref] = useState(currentHref);
   const [auth, setAuth] = useState<'required' | 'forbidden'>();
   const [authError, setAuthError] = useState<string>();
@@ -71,14 +77,16 @@ export default function App() {
   const [startRequests] = useState(readPendingStarts);
   const [recoveredDraft] = useState(() => restoreDraft([...startRequests.values()].at(-1)));
   const [draft, setDraft] = useState<NewDraft>(recoveredDraft);
+  const [prototypeDrafts, setPrototypeDrafts] = useState(() => new Map<string, string>());
   const [answerDrafts, setAnswerDrafts] = useState(() => new Map<string, AnswerDraft>());
   const [mutation, setMutation] = useState<{ href: string; action: Mutation['action'] }>();
-  const [notice, setNotice] = useState<{ href: string; message: string; failure?: boolean }>();
+  const [notice, setNotice] = useState<{ href: string; message: string; detail?: string; failure?: boolean }>();
   const [listNeedsRefresh, setListNeedsRefresh] = useState(false);
   const [initialToken] = useState(getToken);
   const token = useRef(initialToken);
   const authority = useRef(new AbortController());
   const current = useRef(href);
+  const routeTransition = useRef<ViewTransition | null>(null);
   const routeVisit = useRef(0);
   const pendingWrite = useRef<AbortController | null>(null);
   const connecting = useRef(false);
@@ -98,7 +106,7 @@ export default function App() {
     }
     setSession(previous => previous + 1);
     setAuth(error.status === 401 ? 'required' : 'forbidden');
-    setAuthError(hadToken ? error.message : undefined);
+    setAuthError(hadToken || error.status === 403 ? error.message : undefined);
     setNotice(undefined);
   }, []);
 
@@ -117,7 +125,20 @@ export default function App() {
     }
   }, [revoke]);
 
-  const readList = useCallback((signal: AbortSignal) => client({ action: 'list' }, signal), [client]);
+  const readList = useCallback(async (signal: AbortSignal) => {
+    const first = await client({ action: 'list' }, signal);
+    const runs = [...first.runs];
+    const seen = new Set<string>();
+    let cursor = first.nextCursor;
+    while (cursor) {
+      if (seen.has(cursor)) throw new Error('分页游标无效。');
+      seen.add(cursor);
+      const page = await client({ action: 'list', cursor }, signal);
+      runs.push(...page.runs);
+      cursor = page.nextCursor;
+    }
+    return { ...first, runs };
+  }, [client]);
   const readDetail = useCallback((signal: AbortSignal) => client({ action: 'get', runId: runId! }, signal), [client, runId]);
   const list = usePoll(listKey, !auth, runId ? 20_000 : href === newHref ? 20_000 : 5_000, readList);
   const detail = usePoll(detailKey, !auth && Boolean(runId), detailInterval, readDetail);
@@ -128,7 +149,31 @@ export default function App() {
     : worker.online ? '执行器在线' : '执行器离线';
   const workbenchReady = href === '/' && Boolean(list.data || list.error);
   const action = notice?.href === href ? notice : undefined;
+  const actionMessage = action ? t(action.message) + t(action.detail ?? '') : undefined;
   const busy = mutation && (mutation.href === href ? mutation.action : 'another-operation');
+
+  const changeView = useCallback((next: string, direction: 'forward' | 'back' | 'replace') => {
+    current.current = next;
+    const visit = ++routeVisit.current;
+    routeTransition.current?.skipTransition();
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      delete document.documentElement.dataset.navigation;
+      setHref(next);
+      return;
+    }
+    document.documentElement.dataset.navigation = direction;
+    const transition = document.startViewTransition(() => {
+      if (routeVisit.current === visit) flushSync(() => setHref(next));
+    });
+    routeTransition.current = transition;
+    void transition.ready.catch(() => {});
+    void transition.finished.finally(() => {
+      if (routeTransition.current === transition) {
+        routeTransition.current = null;
+        if (routeVisit.current === visit) delete document.documentElement.dataset.navigation;
+      }
+    }).catch(() => {});
+  }, []);
 
   const navigate = useCallback<Navigate>((next, options) => {
     if (current.current === next) return;
@@ -142,10 +187,8 @@ export default function App() {
       return;
     }
     history[options?.replace ? 'replaceState' : 'pushState'](state, '', next);
-    current.current = next;
-    routeVisit.current++;
-    setHref(next);
-  }, []);
+    changeView(next, next === '/' ? 'back' : options?.replace ? 'replace' : 'forward');
+  }, [changeView]);
 
   useLayoutEffect(() => {
     const readLocation = () => {
@@ -153,9 +196,7 @@ export default function App() {
       if (location.hash && new URLSearchParams(location.hash.slice(1)).has('run')) {
         history.replaceState(history.state, '', next);
       }
-      if (current.current !== next) routeVisit.current++;
-      current.current = next;
-      setHref(next);
+      if (current.current !== next) changeView(next, next === '/' ? 'back' : 'forward');
     };
     history.scrollRestoration = 'manual';
     readLocation();
@@ -165,13 +206,13 @@ export default function App() {
       window.removeEventListener('popstate', readLocation);
       window.removeEventListener('hashchange', readLocation);
     };
-  }, []);
+  }, [changeView]);
 
   useLayoutEffect(() => {
     const key = auth ?? href;
     const restoring = !auth && workbenchReady && returnPosition.current && focusKey.current === href;
-    document.title = auth === 'required' ? '连接控制台 · AppFoundry' : href === '/' ? '运行工作台 · AppFoundry'
-      : href === newHref ? '新建运行 · AppFoundry' : '运行详情 · AppFoundry';
+    document.title = auth === 'forbidden' ? t('没有访问权限') + ' · AppFoundry' : auth === 'required' ? t('连接控制台 · AppFoundry') : href === '/' ? t('运行工作台 · AppFoundry')
+      : href === newHref ? t('新建运行 · AppFoundry') : t('运行详情 · AppFoundry');
     if (focusKey.current === key && !restoring) return;
     focusKey.current = key;
     const root = main.current;
@@ -188,7 +229,7 @@ export default function App() {
     }
     root?.querySelector<HTMLElement>(auth === 'required' ? '#token' : 'h1')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [href, auth, workbenchReady]);
+  }, [href, auth, workbenchReady, locale]);
 
   useEffect(() => {
     if (href === '/' && listNeedsRefresh && !auth) {
@@ -266,7 +307,7 @@ export default function App() {
         setDraft(initialDraft);
         navigate(destination, { replace: true });
       }
-      if (input.action === 'answer') setAnswerDrafts(previous => {
+      if (input.action === 'answer' || input.action === 'review_requirements') setAnswerDrafts(previous => {
         const next = new Map(previous);
         next.delete(input.runId);
         return next;
@@ -274,7 +315,7 @@ export default function App() {
       const message = input.action === 'retry' && input.continueRepair
         ? '已追加 1 轮修复，修复后会重新验收。' : mutationFeedback[input.action];
       setNotice({ href: destination, message });
-      if (input.action === 'answer' || input.action === 'retry' || input.action === 'cancel') {
+      if (['answer', 'review_requirements', 'review_prototype', 'retry', 'cancel'].includes(input.action)) {
         requestAnimationFrame(() => {
           if (current.current === destination) main.current?.querySelector('h1')?.focus({ preventScroll: true });
         });
@@ -283,17 +324,18 @@ export default function App() {
     } catch (error) {
       if (routeVisit.current !== visit || (error instanceof ControlError && [401, 403].includes(error.status))) return;
       if (error instanceof DOMException && error.name === 'AbortError') return;
-      let message = error instanceof Error ? error.message : '操作未得到确认。';
+      const message = error instanceof Error ? error.message : '操作未得到确认。';
+      let followUp;
       if (error instanceof ControlError && error.uncertain) {
-        message += input.action === 'start'
+        followUp = input.action === 'start'
           ? (stored ? ' 启动结果未知。可以再次提交相同内容，系统会查找这次提交。'
             : ' 启动结果未知。此标签页无法保存恢复记录，请在刷新前重新提交。')
           : ' 操作结果未知。请先查看重新读取的运行状态。';
         if (input.action === 'start') setListNeedsRefresh(true);
       } else if (error instanceof ControlError && error.status === 409) {
-        message += ' 请在刷新后核对最新状态。';
+        followUp = ' 请在刷新后核对最新状态。';
       }
-      setNotice({ href: origin, message, failure: true });
+      setNotice({ href: origin, message, detail: followUp, failure: true });
     } finally {
       pendingWrite.current = null;
       setMutation(undefined);
@@ -302,49 +344,51 @@ export default function App() {
   }
 
   const listFeedback = <ReadNotice error={list.error} readAt={list.readAt}
-    target={href === '/' ? '运行列表' : '阶段目录'} reload={list.refresh} />;
+    target={href === '/' ? t('运行列表') : t('阶段目录')} reload={list.refresh} />;
   const offline = worker?.online === false && <Notice title={assigned && ['queued', 'running'].includes(detail.data!.status)
-    ? '等待原执行器恢复' : assigned ? '此运行的执行器离线' : '执行器离线'} retry={assigned ? detail.refresh : list.refresh}>
-    {assigned && '请在保存此运行工作区的机器上恢复执行器。'}
-    {worker.lastSeen ? <>最近心跳 <Time value={worker.lastSeen} />。恢复执行器后可重新读取。</> : '尚未收到心跳。恢复执行器后可重新读取。'}
+    ? t('等待原执行器恢复') : assigned ? t('此运行的执行器离线') : t('执行器离线')} retry={assigned ? detail.refresh : list.refresh}>
+    {assigned && t('请在保存此运行工作区的机器上恢复执行器。')}{assigned && ' '}
+    {worker.lastSeen ? <>{t("最近心跳 ")}<Time value={worker.lastSeen} />{t("。恢复执行器后可重新读取。")}</> : t('尚未收到心跳。恢复执行器后可重新读取。')}
   </Notice>;
 
   return <Navigation.Provider value={navigate}>
-    <a className="skip-link" href="#main-content">跳到主内容</a>
+    <a className="skip-link" href="#main-content">{t("跳到主内容")}</a>
     <header className="chrome">
       <div className="chrome-inner">
         <RouteLink className="wordmark" href="/"><span className="brand-mark" aria-hidden="true" />AppFoundry</RouteLink>
-        <span className="surface-name">控制台</span>
-        <a className="chrome-library-link" href="/design-library.html">设计库</a>
+        <span className="surface-name">{t("控制台")}</span>
+        <a className="chrome-library-link" href="/design-library.html">{t("设计库")}</a>
+        <LanguageSelect />
         <span className="connection" role="status" data-connection={workerLabel === '执行器在线' ? 'online' : workerLabel === '连接状态未确认' ? 'unknown' : 'offline'}>
-          <Icon name={workerLabel === '执行器在线' ? 'pulse' : workerLabel === '连接状态未确认' ? 'pending' : 'offline'} />{workerLabel}
+          <Icon name={workerLabel === '执行器在线' ? 'pulse' : workerLabel === '连接状态未确认' ? 'pending' : 'offline'} />{t(workerLabel)}
         </span>
       </div>
     </header>
     <main id="main-content" className="canvas" tabIndex={-1} ref={main}>
       <div id="operation-feedback" role="status" aria-atomic="true">
-        {!auth && href !== newHref && action && <Notice title={action.message} tone={action.failure ? 'danger' : 'success'} announce={false} />}
+        {!auth && href !== newHref && action && <Notice title={actionMessage!} tone={action.failure ? 'danger' : 'success'} announce={false} />}
       </div>
-      {!auth && busy === 'another-operation' && <Notice title="正在等待另一项操作完成" tone="neutral" />}
-      {auth === 'required' ? <Connect connect={access => void connect(access)} invalid={!!authError} pending={authPending} message={authError} />
-        : auth === 'forbidden' ? <section className="panel auth-card narrow"><h1 tabIndex={-1}>没有访问权限</h1>
-          <div className="actions"><Button type="button" variant="outline" onClick={() => setAuth(undefined)}>重新读取</Button></div>
+      {!auth && busy === 'another-operation' && <Notice title={t("正在等待另一项操作完成")} tone="neutral" />}
+      {auth === 'required' ? <Connect connect={access => void connect(access)} invalid={!!authError} pending={authPending} message={authError && t(authError)} />
+        : auth === 'forbidden' ? <section className="panel auth-card narrow"><h1 tabIndex={-1}>{t("没有访问权限")}</h1>{authError && <p>{t(authError)}</p>}
+          <div className="actions"><Button type="button" variant="outline" onClick={() => setAuth(undefined)}>{t("重新读取")}</Button></div>
         </section>
           : runId ? <RunDetail key={runId} run={detail.data} snapshot={list.data} hasError={!!detail.error} client={client}
             feedback={<>
               <ReadNotice error={detail.error} readAt={detail.readAt} target="运行详情" reload={detail.refresh} />
               {listFeedback}{offline}
             </>}
+            prototypeDrafts={prototypeDrafts} rememberPrototype={(key, value) => setPrototypeDrafts(previous => new Map(previous).set(key, value))}
             draft={answerDrafts.get(runId)}
             remember={value => setAnswerDrafts(previous => new Map(previous).set(runId, value))}
             mutate={mutate} busy={busy} />
             : href === newHref ? <NewRun snapshot={list.data} feedback={<>{listFeedback}{offline}</>} hasError={!!list.error}
               draft={draft} setDraft={setDraft} onStart={input => void mutate(input)} busy={!!busy} starting={busy === 'start'}
               recovering={recoveredDraft !== initialDraft && draft === recoveredDraft}
-              failure={action?.failure ? action.message : undefined} />
+              failure={action?.failure ? actionMessage : undefined} />
               : <Workbench snapshot={list.data} filters={filters} setFilters={setFilters}
                 feedback={<>{listFeedback}{offline}</>} hasError={!!list.error}
-                newAction={<Button asChild><RouteLink create href={newHref}><Icon name="add" />新建运行</RouteLink></Button>} />}
+                newAction={<Button asChild><RouteLink create href={newHref}><Icon name="add" />{t("新建运行")}</RouteLink></Button>} />}
     </main>
   </Navigation.Provider>;
 }

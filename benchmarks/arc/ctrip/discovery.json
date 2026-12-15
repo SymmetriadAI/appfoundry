@@ -1,0 +1,132 @@
+{
+  "dataProtocol": "242225c41383e9183aa985635b8e815f17f50dc0495da7214619b3bc048e3d03",
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "frozenAt": "2026-12-12T19:55:26.060Z",
+  "runId": "27a7e9a3-5281-43ba-b323-185e41f733fb",
+  "policy": 2,
+  "model": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium"
+  },
+  "idea": "Build an English-language web app like Ctrip Travel for booking flights in China. Let travelers search for flights, choose a fare, book and pay, then come back to manage their trips. This is a local training environment only. Use local sample data, no live airline connections, real messages or real charges.",
+  "rounds": [
+    {
+      "round": 1,
+      "items": [
+        {
+          "id": "trip-types",
+          "question": "Should travelers be able to book both one-way and round-trip flights within China, or should the first release support one-way flights only?",
+          "answer": "One way is the default. Also offer Round trip with Add return and a Return date no earlier than departure, and a Multi-city option. Include domestic and international search. The booking I need to complete is a single selected flight and fare. I don't need a combined multi-leg checkout in this exercise.",
+          "topics": [
+            "航班搜索与选舱"
+          ]
+        },
+        {
+          "id": "booking-access",
+          "question": "When travelers return, should they see their own trips after signing in to a local demo account, or open an individual trip with its booking reference and lead passenger’s surname?",
+          "answer": "Allow signed-out passengers to book and pay as guests. For return visits use local demo accounts. After Log in, My account opens Orders scoped to that account only, including after reload. The sample returning customer is ctrip_user with the demo password Travel1234. No surname lookup.",
+          "topics": [
+            "账号入口",
+            "订单管理"
+          ]
+        },
+        {
+          "id": "payment-failure",
+          "question": "If simulated payment fails, should the traveler retry from checkout with their details preserved and a booking created only after payment succeeds, or should an unpaid booking appear in trip management so they can finish paying later?",
+          "answer": "Create an unpaid order at Submit order, before payment. Offer Pay now with simulated Alipay and keep the same booking pending on failure. Show a decreasing time remaining. Cancel unpaid orders at expiry. Signed-in travelers can return to finish paying from Orders. Never charge or send anything outside the local demo.",
+          "topics": [
+            "下单与支付",
+            "订单管理"
+          ]
+        },
+        {
+          "id": "post-booking-actions",
+          "question": "After payment, should travelers only be able to view their itinerary, or should they also be able to confirm a cancellation and see the retained booking marked Cancelled with a simulated refund status?",
+          "answer": "Only allow cancellation of an unpaid order after confirmation. Keep order must leave it payable. Confirm cancellation must retain it as Closed, without a refund. Paid orders should remain in the itinerary with details and refund and change rules. Separate upcoming trips (Not traveled) from past trips (Pending review). No actual paid-ticket changes or refunds.",
+          "topics": [
+            "订单管理"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "items": [
+        {
+          "id": "decision-0b44dedde7f2f000f97b",
+          "question": "「Expire an unpaid order」已有数据和关联记录如何保留或清理？",
+          "answer": "On expiry, close the unpaid order automatically. Keep its original order number, owner, itinerary, amounts and status history for viewing, end the payment opportunity and release any held availability. Do not delete the customer's reusable information or change other orders. No later payment or reopening.",
+          "topics": [
+            "下单与支付",
+            "订单管理"
+          ]
+        },
+        {
+          "id": "decision-56b7f8f232dff0b7a297",
+          "question": "「Open My account」Should guest orders stay with the original checkout, or should a signed-in customer be able to claim them through a verified handoff?",
+          "answer": "Keep guest orders with the original checkout. Signing in must never attach them to an account. My account shows only that signed-in customer's orders and an empty list for a new customer.",
+          "topics": [
+            "账号入口",
+            "订单管理"
+          ]
+        }
+      ]
+    }
+  ],
+  "topicCount": 4,
+  "formalAttempt": {
+    "status": "failed",
+    "stage": "discovery",
+    "review": [
+      "Authorize payment and cancellation against the same current order state. `prd-28`, `prd-30`, `prd-39`, and `r2-a1-4` require expiry and settlement to take precedence over stale actions. Both payment machines write Paid from `processing` on `approve`, and the cancellation machine writes Closed from `confirmation` on `confirm`, without making the eligibility conditions part of those transitions. A callback from attempt A can arrive while retry B is processing, or a confirmation can arrive after another tab has paid. Make the transition conditions enforce the current owner, order status, deadline, active payment attempt where applicable, and fresh cancellation confirmation.\nPreserve Paid when a duplicate approval arrives after the original deadline. `prd-25`, `prd-28`, and `prd-30` permit expiry only for still-Unpaid orders. Payment exceptions 18 and 9 prescribe Closed for any approval at or after expiry, while the machines forbid Paid from becoming Closed. A duplicate callback after the deadline for an order paid earlier must leave it Paid. Return the actual reconciled status in both payment paths.\nMake expiry effective at the deadline even when the payment page is closed. `r2-a1-1`, `r2-a1-2`, and `prd-28` require automatic closure and release of any held availability, with reconciliation before a later read or payment action. The expected outcome states automatic expiry, but the closed-page exception defers closure and release to the next read or action. If nobody revisits an expired order, that exception permits its hold to remain. Distinguish deadline-triggered expiry from catch-up reconciliation and model the trigger as automatic, with travelers observing the result through authorized reads.\nCarry the validated passenger name into the created order. `prd-20` and `prd-21` require entering and validating the passenger details before creating the booking. `submit-unpaid-order` enumerates the saved booking details but omits the passenger name. The current outcome would allow a synthetic name to pass validation and then be discarded from the booking.\nCover paid guest itinerary details in the original checkout. `r1-a4-4` requires paid itinerary details and refund and change rules, and `r2-a2-1` and `r2-a2-2` keep guest records in their original checkout. The only feature promising the rules is account-only. A guest who pays successfully can see Paid and the far",
+      "book-flight/submit-unpaid-order machine.transitions.10 Unrecognized key: \"guard\""
+    ],
+    "error": "book-flight/pay-from-checkout expected Too big: expected string to have <=1200 characters",
+    "browserScore": null,
+    "observedFeatures": [
+      "set-trip-type",
+      "add-return-date",
+      "set-travel-criteria",
+      "search-sample-flights",
+      "reset-flight-search",
+      "choose-single-fare",
+      "enter-passenger-details",
+      "submit-unpaid-order",
+      "open-checkout-order",
+      "view-payment-deadline",
+      "pay-from-checkout",
+      "expire-unpaid-order",
+      "log-in-demo-customer",
+      "open-account-orders",
+      "view-account-order-history",
+      "resume-payment-from-orders",
+      "cancel-unpaid-order",
+      "view-paid-trip-groups",
+      "view-order-itinerary-details"
+    ]
+  },
+  "recovery": {
+    "data": [
+      {
+        "id": "pay-from-checkout",
+        "before": 1439,
+        "after": 464,
+        "conflict": 1153
+      },
+      {
+        "id": "resume-payment-from-orders",
+        "before": 1286,
+        "after": 359,
+        "conflict": 1105
+      },
+      {
+        "id": "cancel-unpaid-order",
+        "before": 1223,
+        "after": 365,
+        "conflict": 959
+      }
+    ],
+    "actorFailure": "expire-unpaid-order · 权限 未声明 local-order-service",
+    "correctedDraftDigest": "c806ef0a983fee3c621de7a345aa3af00839640d866dae50798101d73db73b16"
+  }
+}

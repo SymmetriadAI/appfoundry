@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340">
+  <defs>
+    <linearGradient id="graphite">
+      <stop stop-color="#383937"/><stop offset=".03" stop-color="#646565"/><stop offset=".08" stop-color="#393938"/>
+      <stop offset=".42" stop-color="#222221"/><stop offset=".49" stop-color="#393936"/><stop offset=".52" stop-color="#62625c"/>
+      <stop offset=".56" stop-color="#212120"/><stop offset=".92" stop-color="#0f1010"/><stop offset=".98" stop-color="#41413f"/><stop offset="1" stop-color="#262723"/>
+    </linearGradient>
+    <linearGradient id="board" x2=".7" y2=".88">
+      <stop stop-color="#888b8d"/><stop offset=".35" stop-color="#494c50"/><stop offset=".7" stop-color="#202224"/><stop offset="1" stop-color="#47494c"/>
+    </linearGradient>
+    <linearGradient id="pool" x2="0" y2="1">
+      <stop stop-color="#ff4d00"/><stop offset=".7" stop-color="#ff7c13"/><stop offset="1" stop-color="#ff4900"/>
+    </linearGradient>
+    <path id="face" d="M229 26Q260 10 291 26L481 124Q514 141 481 158L291 256Q260 272 229 256L39 158Q6 141 39 124Z"/>
+    <path id="body" d="M22.5 141V161Q22.5 170 39 178L229 276Q260 292 291 276L481 178Q497.5 170 497.5 161V141Z"/>
+    <pattern id="pins" width="5" height="12" patternUnits="userSpaceOnUse">
+      <rect width="2.5" height="12" rx="1" fill="#ffad56"/>
+    </pattern>
+    <g id="trace" stroke="#bbb9af" stroke-width="1.1" fill="none">
+      <path d="M-33 28v48l-18 18v13m8-79v48l-17 17v15m52-64v30l19 19v22m-11-71v26l21 21v24M35 36v40l16 16v13M45 36v35l16 16v21"/>
+      <path d="M-23 44v72m6-72v72m26-68v14l24 24v29" stroke="#ff893a" stroke-width="2"/>
+      <circle cy="108" cx="-51" r="3"/><circle cy="108" cx="-60" r="3"/>
+      <path d="M-93 78v30h17V78Z" fill="#1e1f20"/><path d="M-93 84h17m-17 18h17" stroke-width="3"/>
+      <circle cx="95" cy="95" r="10" stroke="#838683" fill="#121314"/>
+      <circle cx="95" cy="95" r="4.5" fill="#bbb9af"/><path d="M92 95h6" stroke="#444"/>
+    </g>
+  </defs>
+  <use href="#face" y="22" fill="#191a1a"/>
+  <use href="#body" fill="url(#graphite)"/>
+  <use href="#face" y="12" fill="none" stroke="#090a0a" stroke-width="2" opacity=".9"/>
+  <use href="#face" y="11" fill="none" stroke="url(#pool)" stroke-width="1.5"/>
+  <use href="#face" fill="url(#board)" stroke="#81817c" stroke-width="2"/>
+  <use href="#face" transform="translate(17 9.2) scale(.935)" stroke="#929292" stroke-width="1.2" fill="none"/>
+  <use href="#face" transform="translate(23.4 12.69) scale(.91)" stroke="#ff7826" stroke-width="1.2" fill="none"/>
+  <g transform="matrix(1 .516 -1 .516 260 141)">
+    <use href="#trace"/><use href="#trace" transform="rotate(90)"/>
+    <use href="#trace" transform="rotate(180)"/><use href="#trace" transform="rotate(270)"/>
+    <rect x="-68" y="-68" width="136" height="136" rx="10" fill="#191c1e" stroke="#777"/>
+    <rect x="-52" y="67" width="104" height="12" fill="url(#pins)"/>
+    <rect x="-52" y="67" width="104" height="12" fill="url(#pins)" transform="rotate(-90)"/>
+    <rect x="-59" y="-59" width="118" height="118" rx="7" fill="url(#graphite)" stroke="#888"/>
+    <rect x="-57" y="-63" width="112" height="112" rx="6" fill="url(#board)" stroke="#999"/>
+    <path d="m-14-25-22 19 22 19m28-38 22 19-22 19M8-33-8 21" fill="none" stroke="#ddd" stroke-width="6"/>
+  </g>
+  <g transform="matrix(1 .516 0 1 48 173)">
+    <rect width="68" height="4" rx="2" fill="#111"/>
+    <rect width="45" height="4" rx="2" fill="#ff7e26"/>
+    <rect width="37" height="1.5" y="1" rx="1" fill="#fff6bd"/>
+  </g>
+</svg>

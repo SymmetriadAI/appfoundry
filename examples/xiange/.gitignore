@@ -1,0 +1,12 @@
+# Exported project and generated builds
+/source/
+/source.zip
+/dist/
+/*.html
+
+# Local replay inputs and reports from the original generation rounds
+/input.json.gz
+/*-verification.json
+/regressions.json
+/check.mjs
+/report.mjs

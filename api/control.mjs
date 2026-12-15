@@ -6,6 +6,7 @@ import {
   presentControlError,
 } from '../lib/control.mjs';
 import { createController } from '../lib/engine.mjs';
+import { safeDiagnostic } from '../lib/codex.mjs';
 import { createStore } from '../lib/store.mjs';
 
 let controller;
@@ -48,7 +49,10 @@ export async function POST(request) {
     const payload = await parseRequest(request);
     controller ??= createController(createStore(), { requiresAuth: true });
     const data = await dispatchControl(controller, payload);
-    const response = JSON.stringify({ ok: true, data });
+    let response = JSON.stringify({ ok: true, data });
+    if (payload.action === 'artifact' && data.encoding === 'utf8' && Buffer.byteLength(response) > 4_300_000) {
+      response = JSON.stringify({ ok: true, data: { ...data, encoding: 'base64', content: Buffer.from(data.content).toString('base64') } });
+    }
     if (Buffer.byteLength(response) > 4_300_000) {
       throw new ControlError(413, '返回内容超过托管控制台上限。');
     }
@@ -57,7 +61,7 @@ export async function POST(request) {
     });
   } catch (error) {
     const { status, body } = presentControlError(error);
-    if (status >= 500) console.error('AppFoundry control request failed:', error.message);
+    if (status >= 500) console.error('AppFoundry control request failed:', safeDiagnostic(error.message));
     return json(body, status);
   }
 }

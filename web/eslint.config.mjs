@@ -12,10 +12,16 @@ export default typescript.config(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['api/control.mjs', 'bin/server.mjs', 'lib/{control,runtime,store}.mjs'],
+    rules: { 'no-unused-vars': ['error', { ignoreRestSiblings: true }] },
+    files: ['{api,bin,lib,test,test-support}/**/*.{mjs,cjs}', 'benchmarks/reuse/*.mjs', 'web/tests/**/*.mjs'],
     extends: [javascript.configs.recommended],
     languageOptions: { globals: globals.node },
   },
+  {
+    files: ['lib/{prototype-readability,stage-prototype,stage-brand-logo,stage-app-icon,motion-audit,landing-eval,web-benchmark-probe}.mjs', 'web/tests/**/*.mjs', 'test/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  { files: ['site/site.js', 'site/direct/page.js'], extends: [javascript.configs.recommended], languageOptions: { globals: globals.browser } },
   {
     files: ['web/src/**/*.{ts,tsx}'],
     extends: [javascript.configs.recommended, ...typescript.configs.recommended, hooks.configs.flat.recommended, a11y.flatConfigs.recommended],

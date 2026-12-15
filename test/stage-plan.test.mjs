@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { appIconAssets, appIconExports, appIconSource } from '../lib/stage-app-icon.mjs';
-import { designFiles, landingCase, landingRoot, selectionPath } from '../lib/landing-pipeline.mjs';
 import { brandLogoPath } from '../lib/stage-brand-logo.mjs';
-import { planPaths, sealStagePlan, validateStagePlan, verifyFreeze } from '../lib/stage-plan.mjs';
+import { caseCheckKinds, planPaths, sealStagePlan, validateStagePlan, verifyFreeze } from '../lib/stage-plan.mjs';
+import { loadChecks } from '../lib/stage-checks.mjs';
+import { contentDigest } from '../lib/assurance.mjs';
 
 const newRun = { id: 'plan-test', protocolVersion: 2, mode: 'new', platforms: ['web'] };
 const criteria = {
@@ -125,6 +127,81 @@ test('phase v2 seals architecture, acceptance, prototypes and task DAG against t
   await assert.rejects(verifyFreeze(cwd, run), /manifest changed/);
 });
 
+test('new landing evidence needs full desktop, tablet and phone captures in both locales', async t => {
+  const { cwd, put, manifest } = await fixture(t);
+  execFileSync('git', ['init', '-q', cwd]);
+  const run = { ...newRun, protocolVersion: 8 };
+  const catalog = JSON.parse(await readFile(join(cwd, '.appfoundry/pages.json'), 'utf8'));
+  Object.assign(catalog.pages[0], { surface: 'landing', layoutArchetype: 'editorial-landing', primaryAction: null,
+    primaryFocalPoint: 'Library title', hierarchy: { p0: ['Title'], p1: [], p2: [] },
+    transitions: [{ pattern: 'none', reason: 'One route' }], sectionChoreography: [{ section: 'hero', pattern: 'none', reason: 'Static' }] });
+  await put('.appfoundry/pages.json', catalog);
+  await put(planPaths.acceptance, { version: 1, cases: [{ ...criteria.cases[1], landing: { pageId: 'library' } }] });
+  await put('package.json', { scripts: { typecheck: 'tsc --noEmit', build: 'next build', browser: 'playwright test', lint: 'eslint .' } });
+  await put('eslint.config.mjs', 'export default [{ rules: { "no-debugger": "error" } }]');
+  manifest.checks.push({ id: 'lint', kind: 'lint', script: 'lint', cwd: '.', ruleFiles: ['eslint.config.mjs'] });
+  const outputs = ['zh', 'en'].flatMap(locale => ['desktop', 'narrow', 'tablet'].map(viewport => ({
+    pageId: 'library', locale, viewport, fullPage: true, path: `test-results/appfoundry/library-${locale}-${viewport}.png`,
+  })));
+  const browser = manifest.checks.find(check => check.kind === 'web-e2e');
+  browser.visualSnapshots = outputs.slice(0, -1);
+  await put('.appfoundry/checks.json', manifest);
+  await assert.rejects(loadChecks(cwd, run), /library \/ en \/ tablet/);
+  browser.visualSnapshots = outputs;
+  outputs[0].fullPage = false;
+  await put('.appfoundry/checks.json', manifest);
+  await assert.rejects(loadChecks(cwd, run), /full landing page/);
+  outputs[0].fullPage = true;
+  await put('.appfoundry/checks.json', manifest);
+  await loadChecks(cwd, run);
+});
+
+test('a product regression can add full-page evidence without replacing a viewport screenshot', async t => {
+  const { cwd, put, manifest } = await fixture(t);
+  execFileSync('git', ['init', '-q', cwd]);
+  const run = { ...newRun, protocolVersion: 12 };
+  const catalog = JSON.parse(await readFile(join(cwd, '.appfoundry/pages.json'), 'utf8'));
+  Object.assign(catalog.pages[0], { surface: 'product', primaryAction: null });
+  await put('.appfoundry/pages.json', catalog);
+  await put('package.json', { scripts: { typecheck: 'tsc --noEmit', build: 'next build', browser: 'playwright test', lint: 'eslint .' } });
+  await put('eslint.config.mjs', 'export default [{ rules: { "no-debugger": "error" } }]');
+  manifest.checks.push({ id: 'lint', kind: 'lint', script: 'lint', cwd: '.', ruleFiles: ['eslint.config.mjs'] });
+  const browser = manifest.checks.find(check => check.kind === 'web-e2e');
+  browser.visualSnapshots = ['zh', 'en'].flatMap(locale => ['desktop', 'narrow'].map(viewport => ({
+    pageId: 'library', locale, viewport, path: `test-results/appfoundry/library-${locale}-${viewport}.png`,
+  })));
+  const first = browser.visualSnapshots[0];
+  const longer = { ...first, fullPage: true, path: 'test-results/appfoundry/library-long.png' };
+  const extra = { ...browser, id: 'extra', visualSnapshots: [longer] };
+  manifest.checks.push(extra);
+  const validate = async () => {
+    await put('.appfoundry/checks.json', manifest);
+    return loadChecks(cwd, run);
+  };
+  await validate();
+  longer.fullPage = false;
+  await assert.rejects(validate(), /duplicate visual snapshot/);
+  longer.fullPage = true;
+  extra.visualSnapshots.push({ ...longer, path: 'test-results/appfoundry/second-long.png' });
+  await assert.rejects(validate(), /duplicate visual snapshot/);
+  extra.visualSnapshots.pop();
+  longer.path = first.path;
+  await assert.rejects(validate(), /duplicate visual snapshot/);
+});
+
+test('backend assertions for page operations still require a matching platform test', () => {
+  const brief = { flows: [{ features: [{ id: 'form', page: {} }, { id: 'store' }] }] };
+  const item = { platform: 'web', kind: 'functional', flowIds: ['save'], layer: 'backend' };
+  assert.deepEqual(caseCheckKinds(brief, { cases: [
+    { ...item, id: 'write-retry', featureIds: ['form', 'store'] },
+    { ...item, id: 'mobile-save', featureIds: ['form'], platform: 'mobile' },
+    { ...item, id: 'persist', featureIds: ['store'] },
+    { ...item, id: 'privacy', kind: 'security', flowIds: [] },
+  ] }), {
+    'write-retry': ['web-e2e'], 'mobile-save': ['native-e2e'], persist: ['web-e2e', 'backend'], privacy: ['backend'],
+  });
+});
+
 test('phase v2 checks case-to-test mapping and requires a functional case per flow', async (t) => {
   const { cwd, put, manifest } = await fixture(t);
   const plan = await sealStagePlan(cwd, newRun);
@@ -198,7 +275,27 @@ test('v4 freezes an explicit landing-only architecture without requiring a produ
   await verifyFreeze(cwd, { ...run, planDigest: plan.digest });
 });
 
-test('v5 requires installable app icon acceptance and freezes icon exports', async (t) => {
+test('contract repair receives acceptance, ownership and duplicate surface errors together', async t => {
+  const { cwd, put } = await fixture(t);
+  const read = async path => JSON.parse(await readFile(join(cwd, path), 'utf8'));
+  const catalog = await read('.appfoundry/pages.json');
+  catalog.pages[0].surface = 'landing';
+  await put('.appfoundry/pages.json', catalog);
+  const entry = { platform: 'web', surface: 'landing', entryFile: 'app/index.jsx' };
+  await put(planPaths.architecture, { ...await read(planPaths.architecture), uiSurfaces: [entry, entry] });
+  await put(planPaths.acceptance, { version: 0 });
+  await put('.appfoundry/implementation.json', { version: 1, frontend: ['app'], backend: ['app/api'] });
+  await assert.rejects(sealStagePlan(cwd, { ...newRun, protocolVersion: 4 }), error => {
+    assert.ok(error instanceof AggregateError);
+    assert.match(error.message, /acceptance.json must have version 1/);
+    assert.match(error.message, /Duplicate UI surface web:landing/);
+    assert.match(error.message, /overlap at app/);
+    return true;
+  });
+  await assert.rejects(read(planPaths.freeze), { code: 'ENOENT' });
+});
+
+test('chosen app icons and logos require acceptance and freeze their exports', async (t) => {
   const { cwd, put } = await fixture(t);
   const iconRun = { ...newRun, protocolVersion: 5 };
   const pagesPath = '.appfoundry/pages.json';
@@ -208,7 +305,7 @@ test('v5 requires installable app icon acceptance and freezes icon exports', asy
   const architecture = JSON.parse(await readFile(join(cwd, planPaths.architecture), 'utf8'));
   architecture.uiSurfaces = [{ platform: 'web', surface: 'landing', entryFile: 'app/page.tsx' }];
   await put(planPaths.architecture, architecture);
-  await assert.rejects(sealStagePlan(cwd, iconRun), /Missing application icon/);
+  await sealStagePlan(cwd, iconRun);
   const indexPath = '.appfoundry/prototype/images.json';
   const index = JSON.parse(await readFile(join(cwd, indexPath), 'utf8'));
   index.appIcon = { runId: iconRun.id, source: appIconSource,
@@ -226,7 +323,7 @@ test('v5 requires installable app icon acceptance and freezes icon exports', asy
   await assert.rejects(verifyFreeze(cwd, approvedIcon), /Frozen specification changed.*favicon-32.png/);
 
   const logoRun = { ...newRun, id: 'logo-test', protocolVersion: 6 };
-  await assert.rejects(sealStagePlan(cwd, logoRun), /Missing brand logo for the new project/);
+  await sealStagePlan(cwd, logoRun);
   index.logo = { runId: logoRun.id, path: brandLogoPath, width: 1024, height: 1024 };
   await put(indexPath, index);
   await assert.rejects(sealStagePlan(cwd, logoRun), /Missing brand logo acceptance on web/);
@@ -304,29 +401,116 @@ test('web-i18n-product', async ({page}) => {
   await verifyFreeze(cwd, { ...run, planDigest }, { checks: true });
 });
 
-test('v8 blocks missing landing visual criteria and freezes the actual research and copy before implementation', async t => {
+test('standard feature plan ties the declared route, states, operation and tests to immutable evidence', async t => {
   const { cwd, put } = await fixture(t);
-  const run = { ...newRun, protocolVersion: 8 };
-  const read = async path => JSON.parse(await readFile(join(cwd, path), 'utf8'));
-  const pages = await read('.appfoundry/pages.json');
-  const page = pages.pages[0];
-  page.surface = 'landing';
+  const brief = JSON.parse(await readFile(join(cwd, '.appfoundry/brief.json')));
+  const feature = {
+    id: 'read-article', kind: 'view', title: 'Read', needs: [1], steps: [1], edges: [1],
+    page: { id: 'library', route: '/', states: ['default', 'empty'] }, expected: 'Article is visible',
+    decisions: { empty: { source: 'confirmed', value: 'Show an empty library' },
+      failure: { source: 'default', value: 'Allow retry' } },
+  };
+  brief.flows[0].features = [feature];
+  brief.version = 2;
+  await put('.appfoundry/brief.json', brief);
+  const plan = structuredClone(criteria);
+  plan.cases[0].featureIds = [feature.id];
+  await put(planPaths.acceptance, plan);
+  await assert.rejects(sealStagePlan(cwd, newRun), /empty/);
+  const pages = JSON.parse(await readFile(join(cwd, '.appfoundry/pages.json')));
+  pages.pages[0].states.push('empty');
   await put('.appfoundry/pages.json', pages);
-  const architecture = await read(planPaths.architecture);
-  architecture.uiSurfaces = [{ platform: 'web', surface: 'landing', entryFile: 'app/page.tsx' }];
-  await put(planPaths.architecture, architecture);
-  await put('.appfoundry/prototype/images.json', { version: 1, images: [], logo: { runId: run.id, path: brandLogoPath, width: 100, height: 100 } });
-  await put(brandLogoPath, 'fixture logo');
-  const cases = [...criteria.cases, ...['brand-logo-web', 'web-i18n-landing'].map(id => ({ ...criteria.cases[1], id }))];
-  await put(planPaths.acceptance, { version: 1, cases });
-  await assert.rejects(sealStagePlan(cwd, run), /Missing landing visual acceptance/);
-  cases.push({ ...criteria.cases[1], id: landingCase(page) });
-  await put(planPaths.acceptance, { version: 1, cases });
-  await assert.rejects(sealStagePlan(cwd, run), /selection.json/);
-  await put(selectionPath, { version: 1, runId: run.id, pages: [page.id], referenceIds: ['linear', 'subframe'] });
-  for (const name of designFiles) await put(landingRoot + '/' + name, 'Accepted material for ' + name);
-  const { digest } = await sealStagePlan(cwd, run);
-  await verifyFreeze(cwd, { ...run, planDigest: digest });
-  await put(landingRoot + '/COPY.md', 'Changed after approval.');
-  await assert.rejects(verifyFreeze(cwd, { ...run, planDigest: digest }), /Frozen specification changed.*COPY.md/);
+  feature.operationId = 'load-article';
+  await put('.appfoundry/brief.json', brief);
+  await assert.rejects(sealStagePlan(cwd, newRun), /load-article/);
+  delete feature.operationId;
+  await put('.appfoundry/brief.json', brief);
+  await put(planPaths.acceptance, criteria);
+  await assert.rejects(sealStagePlan(cwd, newRun), /read-article/);
+  await put(planPaths.acceptance, plan);
+  const approved = await sealStagePlan(cwd, newRun);
+  const run = { ...newRun, planDigest: approved.digest, requirements: approved.requirements };
+  await verifyFreeze(cwd, run, { checks: true });
+  assert.deepEqual(approved.requirements.rows[0].caseIds, ['opens-saved-article']);
+  await put('.appfoundry/requirements.json', '{}');
+  await assert.rejects(verifyFreeze(cwd, run), /changed.*requirements.json/);
+  brief.assurance = { version: 1, links: [
+    { source: 'idea-1', targets: ['read-article.empty'] }, { source: 'prd-1', targets: ['read-article'] },
+  ], rules: [{ feature: 'read-article', entity: 'article', access: { reader: 'allow' }, effects: {},
+    exceptions: [{ edge: 1, expected: 'Show an empty library' }] }] };
+  await put('.appfoundry/brief.json', brief);
+  const materialized = contentDigest({ brief, productMarkdown: '# PRODUCT\n' });
+  const reviewed = { ...newRun, requirementsPolicy: 2, specification: { materialized } };
+  const sealed = await sealStagePlan(cwd, reviewed);
+  assert.equal(sealed.requirements.rows[0].scenarios.length, 2);
+  await put('.appfoundry/PRODUCT.md', '# PRODUCT\nA new requirement.');
+  await assert.rejects(sealStagePlan(cwd, reviewed), /偏离/);
+  await put('.appfoundry/PRODUCT.md', '# PRODUCT\n');
+  feature.decisions.empty.value = 'Redirect to account';
+  await put('.appfoundry/brief.json', brief);
+  await assert.rejects(sealStagePlan(cwd, reviewed), /偏离/);
+});
+
+test('a service-only feature maps to an OpenAPI operation and backend case without a fictional page', async t => {
+  const { cwd, put, manifest } = await fixture(t);
+  const brief = JSON.parse(await readFile(join(cwd, '.appfoundry/brief.json')));
+  brief.version = 2;
+  const feature = {
+    id: 'read-article', kind: 'view', title: 'Read', needs: [1], steps: [1], edges: [1],
+    page: { id: 'library', route: '/', states: ['default'] }, expected: 'Show the article',
+    decisions: { empty: { source: 'confirmed', value: 'Show empty library' },
+      failure: { source: 'default', value: 'Allow retry' } },
+  };
+  brief.flows[0].features = [feature];
+  const background = {
+    id: 'sync-library', title: 'Sync saved articles', kind: 'action', operationId: 'sync',
+    needs: [1], steps: [1], edges: [1], expected: 'Changes are persisted',
+    decisions: { duplicates: { source: 'confirmed', value: 'Merge by ID' }, failure: { source: 'fact', value: 'Keep local copy' } },
+  };
+  brief.flows.push({ ...brief.flows[0], id: 'sync-on-connect', trigger: 'Network recovered', steps: ['Sync pending changes'],
+    edgeCases: ['Another interruption'], success: 'Library updated', features: [background] });
+  const plan = structuredClone(criteria);
+  plan.cases[0].featureIds = [feature.id];
+  plan.cases.push({ ...plan.cases[0], id: 'sync-persists', flowIds: ['sync-on-connect'], featureIds: [background.id],
+    steps: ['Sync pending changes'], expected: 'Changes are persisted' });
+  await put('.appfoundry/brief.json', brief);
+  await put(planPaths.acceptance, plan);
+  await put('.appfoundry/openapi.json', { openapi: '3.1.0', info: { title: 'Sync', version: '1' },
+    paths: { '/sync': { post: { operationId: 'sync', responses: { 200: { description: 'OK' } } } } } });
+  await put('.appfoundry/fixtures.json', { version: 1, operations: { sync: { success: { count: 1 }, errors: {} } } });
+  const approved = await sealStagePlan(cwd, newRun);
+  const run = { ...newRun, planDigest: approved.digest, requirements: approved.requirements };
+  await assert.rejects(verifyFreeze(cwd, run, { checks: true }), /sync-persists/);
+  manifest.checks.push({ id: 'sync', kind: 'backend', cwd: '.', script: 'test', testFiles: ['sync.test.mjs'], caseIds: ['sync-persists'] });
+  await put('.appfoundry/checks.json', manifest);
+  const pkg = JSON.parse(await readFile(join(cwd, 'package.json')));
+  pkg.scripts.test = 'node --test sync.test.mjs';
+  await put('package.json', pkg);
+  await put('sync.test.mjs', `
+    import test from 'node:test';
+    import assert from 'node:assert/strict';
+    import { writeFile, readFile } from 'node:fs/promises';
+    async function sync(request) {
+      if (new URL(request.url).pathname !== '/sync' || request.method !== 'POST') return new Response(null, { status: 404 });
+      const items = await request.json();
+      const unique = new Map(items.map(item => [item.id, item]));
+      await writeFile('saved.json', JSON.stringify([...unique.values()]));
+      return Response.json({ count: unique.size });
+    }
+    test('sync-persists', async () => {
+      const saved = [{ id: 'article' }];
+      const response = await sync(new Request('https://example.test/sync',
+        { method: 'POST', body: JSON.stringify([...saved, ...saved]) }));
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), { count: 1 });
+      assert.deepEqual(JSON.parse(await readFile('saved.json')), saved);
+    });`);
+  await verifyFreeze(cwd, run, { checks: true });
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const result = execFileSync(process.execPath, ['--test', 'sync.test.mjs'], { cwd, env, encoding: 'utf8' });
+  assert.match(result, /sync-persists/);
+  manifest.checks.at(-1).caseIds.push('opens-saved-article');
+  await put('.appfoundry/checks.json', manifest);
+  await assert.rejects(verifyFreeze(cwd, run, { checks: true }), /cannot verify/);
 });

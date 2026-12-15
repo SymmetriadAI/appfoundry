@@ -1,0 +1,3622 @@
+{
+  "version": 1,
+  "benchmarks": [
+    {
+      "id": "zocdoc-care",
+      "title": "Zocdoc",
+      "url": "https://www.zocdoc.com/",
+      "domains": ["healthcare", "medical appointments"],
+      "keywords": ["clinic", "doctor", "healthcare", "就诊", "诊所", "挂号", "medical appointment", "patient booking", "医生预约", "预约挂号", "看诊", "看医生", "medical booking"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["toc"],
+      "styles": ["modern-saas"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Lead with the specialty, location and insurance criteria needed to find a suitable provider.",
+      "visualCraftNotes": "Keep provider identity and appointment details legible together.",
+      "motionNotes": "Keep selected filters stable when results change.",
+      "cases": [
+        {
+          "id": "zocdoc-care-availability",
+          "surface": "product",
+          "capture": {
+            "device": "tablet",
+            "url": "https://apps.apple.com/us/app/zocdoc-find-and-book-doctors/id391062219?platform=ipad",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1535,
+            "height": 2048,
+            "asset": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/71/c9/cd71c935-628c-5701-63bd-7966a58b1241/8eabc1b6-e592-4b20-85ec-47118c1961b0_3.jpg/1536x2048bb.jpg",
+            "zh": "平板端把医生资料和可约日期排在同一张卡片里，黄色时段便于逐行比较。",
+            "en": "The tablet view pairs each provider with a row of available dates. Yellow slots make rows easy to compare.",
+            "sha256": "29f24ee9949d36732e30cdb416400603c061d3c37bfab2bf9f20eccdbcf957e3"
+          },
+          "task": "筛选可预约的医生和时段",
+          "keywords": ["挂号", "门诊预约", "预约时段", "doctor availability", "appointment slots"],
+          "compositionNotes": "把医生、院区和可选时间放在同一行，选定时间后就地核对就诊人和地点。",
+          "visualCraftNotes": "手机按日期分组，每组重复院区名称。用文字区分可约、已满和当天停诊。",
+          "motionNotes": "时段被占用时保留已填信息，在原位置给出最近可选时间。",
+          "avoidWhen": "现场取号若已分配医生，可直接显示报到地点和等待进度。",
+          "reviewCheck": "确认时原时段已满，能否保留就诊信息并直接改选同院区的其他时段？",
+          "sourceUrl": "https://www.zocdoc.com/about/question/how-do-i-make-an-appointment/"
+        },
+        {
+          "id": "zocdoc-care-find-care",
+          "surface": "landing",
+          "capture": {
+            "url": "https://worthaframe.com/framed/zocdoc",
+            "kind": "archive",
+            "date": "2026-08-27",
+            "width": 1200,
+            "height": 551,
+            "zh": "首屏把就诊需求、位置和保险放入同一行，查找按钮沿用品牌黄色。",
+            "en": "The hero combines care type, location and insurance in one bar, with a yellow search action.",
+            "sha256": "5dd9d4bac899dbe5cd36f06e53fa4fc706d355e672c8db86c460c4d9b38fac10"
+          },
+          "task": "按科室和地区查找医生",
+          "keywords": ["查找医生", "找诊所", "find a doctor", "clinic search"],
+          "compositionNotes": "首屏从科室或症状、所在地区开始，允许在查看结果前补充保险条件。",
+          "visualCraftNotes": "输入前给出科室示例。输入后保留字段名，同名城市的建议项带上省州。",
+          "motionNotes": "选择建议后保留原有条件，定位失败时允许直接输入城市。",
+          "avoidWhen": "已有特定医生的转诊流程应直接显示该医生可约时间。",
+          "reviewCheck": "拒绝定位后，能否手动填写城市并保留已选科室？",
+          "sourceUrl": "https://visit.zocdoc.com/"
+        }
+      ]
+    },
+    {
+      "id": "airbnb-stays",
+      "title": "Airbnb",
+      "url": "https://www.airbnb.com/",
+      "domains": ["accommodation", "travel booking"],
+      "keywords": ["hotel", "lodging", "住宿", "酒店", "订房", "hotel booking", "vacation rental", "民宿", "旅宿", "房源", "住宿预订", "travel booking"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial"],
+      "motions": ["fluid-motion"],
+      "compositionNotes": "Group destination, dates and guests before the accommodation results.",
+      "visualCraftNotes": "Use property photography with clear price and location labels.",
+      "motionNotes": "Preserve the selected stay and search criteria between views.",
+      "cases": [
+        {
+          "id": "airbnb-stays-compare",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.airbnb.com/s/Paris--France/homes?adults=2&checkin=2027-03-10&checkout=2027-03-13",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1420,
+            "height": 968,
+            "zh": "巴黎双人三晚的搜索结果。左侧房源卡片与右侧地图上的价格可以相互对照。",
+            "en": "A three-night Paris search for two. Compare prices on the map with the listings beside it.",
+            "sha256": "4bdc60664c0bcac3afc29dea5dd585587ef47d3d9c71590781c39a12f4c352cb"
+          },
+          "task": "带着原有日期和人数比较住宿方案",
+          "keywords": ["酒店预订", "民宿", "房源", "酒店筛选", "hotel booking", "compare stays"],
+          "compositionNotes": "在结果上方汇总目的地、日期和人数，每个房源都把位置与所选日期的总价放在一起。",
+          "visualCraftNotes": "在总价旁标出晚数和费用范围。窄屏切换地图与列表时，用同一名称和价格标识房源。",
+          "motionNotes": "从详情返回时恢复筛选条件、滚动位置和所选房源。",
+          "avoidWhen": "缺少日期时别把每晚起价当作全程总价。",
+          "reviewCheck": "选两人住三晚，打开房源再返回，能否找到原房源并比较三晚总价？",
+          "sourceUrl": "https://www.airbnb.com/help/article/39"
+        },
+        {
+          "id": "airbnb-stays-dates",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.airbnb.com/s/Paris--France/homes?adults=2&checkin=2027-03-10&checkout=2027-03-13",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1420,
+            "height": 968,
+            "zh": "同一次巴黎搜索展开双月日历。起止日期高亮时，原来的列表和地图仍在后面。",
+            "en": "The same Paris search with the two-month picker open. The highlighted range sits over the existing list and map.",
+            "sha256": "c07ab6e5c8911c6fe7105649f2fc4e36f691c9fe2e8ea14f84c5bc05f8aaa06e"
+          },
+          "task": "选择可连续预订的入住区间",
+          "keywords": ["入住日期", "退房日期", "房态日历", "订房日历", "酒店日历", "check-in date", "stay dates", "hotel availability", "booking calendar"],
+          "compositionNotes": "将入住和离店日期放在日历上方，选定区间后显示晚数和可订状态。",
+          "visualCraftNotes": "手机一次显示一个月，用文字标出入住日与退房日，不可订的日期另加删除线和说明。",
+          "motionNotes": "跨月翻页时保留入住日。若中途有一晚不可订，指出哪一晚并让用户重选退房日。",
+          "avoidWhen": "只需选择一个时间点时不必要求填写结束日期。",
+          "reviewCheck": "跨月选房时若中间一晚不可订，日历能否指出具体日期并保留入住日？",
+          "sourceUrl": "https://www.airbnb.com/help/article/479"
+        },
+        {
+          "id": "airbnb-stays-destination",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.airbnb.com.sg/tokyo-japan/stays",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 6708,
+            "zh": "东京目的地页将预订表单叠在城市照片上，向下依次展示当地信息和房源。",
+            "en": "The Tokyo page overlays a booking form on a city photo, then introduces local context and stays.",
+            "sha256": "11b759243de7abc3fb0bd5ef5fb7affc9e67c4373f860f927d21f34ab591b582"
+          },
+          "task": "从推荐目的地发起住宿搜索",
+          "keywords": ["目的地推荐", "住宿搜索", "find a stay", "destination search"],
+          "compositionNotes": "首屏提供目的地入口，日期和人数可以随后补充，推荐地点可直接发起搜索。",
+          "visualCraftNotes": "让实景图对应可选地点，短地名放在图外，避免与复杂背景混在一起。",
+          "motionNotes": "选择地点后显示已选地名并将焦点交给下一项条件。",
+          "avoidWhen": "只经营一家酒店时，直接展示酒店所在地和可订日期。",
+          "reviewCheck": "点选推荐地点后，搜索框里的地名与结果页的目的地是否一致？"
+        }
+      ]
+    },
+    {
+      "id": "ynab-budget",
+      "title": "YNAB",
+      "url": "https://www.ynab.com/",
+      "domains": ["personal finance", "budgeting"],
+      "keywords": ["budgeting", "personal finance", "spending", "个人理财", "记账", "预算管理", "家庭预算", "收支", "开支"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["toc"],
+      "styles": ["modern-saas"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Show the spending decision alongside category balances.",
+      "visualCraftNotes": "Keep amount, currency and category labels readable in dense lists.",
+      "motionNotes": "Use immediate feedback for assigning money.",
+      "cases": [
+        {
+          "id": "ynab-budget-allocate",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.ynab.com/blog/how-to-budget-in-ynab-when-youre-broke",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2048,
+            "height": 1117,
+            "asset": "https://cdn.prod.website-files.com/6410766c6141dc6c15cfe33c/6775f0e39bceb881c59d18f7_64e3c3819cc85a3617c962d3_barelygettingby%2520(1).avif",
+            "zh": "历史预算示例。顶部的待分配金额、逐行分类与右侧目标面板构成三个核对点。",
+            "en": "An earlier budget view connects the amount ready to assign, category rows and a target panel.",
+            "sha256": "654ea7e5ef394cd358f8c4a9e69438fbf96070fb3154f49c3370f6b66e6e99c7"
+          },
+          "task": "在多个支出类别之间分配预算",
+          "keywords": ["预算分配", "分类余额", "allocate budget", "category balance", "分配预算", "budget allocation"],
+          "compositionNotes": "把待分配金额放在类别列表上方，编辑某一笔时同时显示调整后的结余。",
+          "visualCraftNotes": "数字按小数点对齐，币种和正负号始终可见，小屏保留类别和余额两列。",
+          "motionNotes": "改动时一起预览类别余额和待分配金额。取消则同时复原，保存失败时标出尚未生效的金额。",
+          "avoidWhen": "跨币种或跨周期的金额不能在缺少换算说明时直接合计。",
+          "reviewCheck": "给一个类别增加 50 元，待分配金额是否正好减少 50 元，取消后两处能否复原？",
+          "sourceUrl": "https://support.ynab.com/en_us/getting-started-assigning-your-money-in-ynab-SyHCkywTZl"
+        },
+        {
+          "id": "ynab-budget-example",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.ynab.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5393,
+            "zh": "首屏先提出用户对钱的担心，用手机画面引出方法，再用实际案例解释预算。",
+            "en": "The page opens with a money concern and a phone preview, then moves into examples of budgeting.",
+            "sha256": "e25c0b75025899c0efc8b1c8cdc00be30e6c0ab4cf9f1abd7ceb6729be002794"
+          },
+          "task": "用一笔支出解释预算工具的价值",
+          "keywords": ["预算演示", "家庭预算", "budget example", "household budget"],
+          "compositionNotes": "用标为示例的一笔消费讲清计算过程。例如本月餐饮预算 800 元，消费 60 元后剩 740 元。",
+          "visualCraftNotes": "将变化前后的金额放在同一基线上，并在数字旁标清周期。",
+          "motionNotes": "访客可自行切换支出类别，静态状态也展示一组完整计算。",
+          "avoidWhen": "若示例含未入账支出，先说明结余是否已扣除它们，避免示例算式和账户余额不符。",
+          "reviewCheck": "不动手操作，能否用示例中的预算和支出算出页面显示的结余？",
+          "sourceUrl": "https://www.ynab.com/guide/foundations-the-ynab-method"
+        }
+      ]
+    },
+    {
+      "id": "signal-messenger",
+      "title": "Signal",
+      "url": "https://signal.org/",
+      "domains": ["messaging", "private communication"],
+      "keywords": ["messenger", "messaging", "chat", "即时通信", "聊天", "私信", "即时通讯", "会话消息", "群聊", "私聊", "群消息", "对话列表", "group chat", "direct message"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["toc"],
+      "styles": ["minimalism"],
+      "motions": ["snappy-motion"],
+      "compositionNotes": "Anchor a conversation on its recipient, transcript and composer.",
+      "visualCraftNotes": "Inspect the separation between message content and delivery state.",
+      "motionNotes": "Preserve reading position on new messages.",
+      "cases": [
+        {
+          "id": "signal-messenger-conversation",
+          "surface": "product",
+          "capture": {
+            "url": "https://signal.org/download/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 804,
+            "height": 490,
+            "asset": "https://signal.org/assets/images/screenshots/download-desktop-mac.png",
+            "zh": "桌面端会话列表与当前聊天并排，选中行、消息气泡和时间各有不同的视觉层级。",
+            "en": "The desktop view distinguishes the selected chat, message bubbles and timestamps across two panes.",
+            "sha256": "c590347d3384abf07580120c93a533bbab5218c5487439d49c1cd692885bf019"
+          },
+          "task": "在对话中接收新消息并继续读旧消息",
+          "keywords": ["消息列表", "未读消息", "聊天记录", "unread messages", "chat history"],
+          "compositionNotes": "顶部明确对话对象，中间留给消息历史，底部保留输入框和草稿。",
+          "visualCraftNotes": "区分发送中、已发送和失败状态，软键盘展开后仍能看到输入和发送动作。",
+          "motionNotes": "阅读历史时保留当前行并累加未读数。点击未读入口定位到第一条新消息，重发时只更新原消息。",
+          "avoidWhen": "需要逐条核对的审计记录不宜自动滚动到末尾。",
+          "reviewCheck": "向上翻看旧消息时收到两条新消息，原文位置是否保持不变，未读入口是否显示两条？",
+          "sourceUrl": "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read"
+        },
+        {
+          "id": "signal-messenger-messaging-preview",
+          "surface": "landing",
+          "capture": {
+            "url": "https://signal.org/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 4702,
+            "zh": "首屏用两块倾斜的手机屏幕展示沟通场景，下载入口紧跟主张。",
+            "en": "Two angled phone screens illustrate the messaging experience beside the download action.",
+            "sha256": "8f427fb88e5f0f66d456705449349750dddc2734170e562b3db12c141c02fa16"
+          },
+          "task": "用一次收发过程介绍通信应用",
+          "keywords": ["聊天应用下载", "通信应用", "messenger download", "messaging app"],
+          "compositionNotes": "围绕一段明确为示例的短对话，展示输入、发送和收取结果，旁边提供对应平台入口。",
+          "visualCraftNotes": "裁切演示画面时保留发件人、消息正文和送达标记。用虚构姓名，窄屏让消息自然换行。",
+          "motionNotes": "允许逐步查看消息变化，减少动态时直接展示完整对话。",
+          "avoidWhen": "涉及敏感沟通时不要展示真实会话、联系人或未核实的隐私承诺。",
+          "reviewCheck": "开启减弱动态后，能否直接读完示例对话并找到适合当前设备的下载入口？",
+          "sourceUrl": "https://signal.org/download/"
+        }
+      ]
+    },
+    {
+      "id": "salesforce-sales",
+      "title": "Salesforce",
+      "url": "https://www.salesforce.com/sales/",
+      "domains": ["crm", "sales operations"],
+      "keywords": ["crm", "approval", "approvals", "sales pipeline", "审批", "客户管理", "审批队列", "销售线索", "待审批", "发布审批", "审批工作台", "审批流程"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["tob"],
+      "styles": ["data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Use record ownership and decision status to prioritize the next action.",
+      "visualCraftNotes": "Group record evidence near the decision it supports.",
+      "motionNotes": "Make status changes visible while preserving the operator’s place.",
+      "cases": [
+        {
+          "id": "salesforce-sales-triage",
+          "surface": "product",
+          "capture": {
+            "url": "https://trailhead.salesforce.com/content/learn/modules/approval-process-for-public-sector-solutions/manage-approval-requests",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1010,
+            "height": 460,
+            "asset": "https://res.cloudinary.com/hy4kyit2a/f_auto/fl_lossy/q_70/learn/modules/approval-process-for-public-sector-solutions/manage-approval-requests/images/9a7929b421f252abbec65c7eb54d12ab_kix.yupz4xr61dhw.png",
+            "zh": "留意待审批列表的行尾菜单。官方教程用橙框标出了处理入口。",
+            "en": "The tutorial highlights the approval list and its row-level action menu in orange.",
+            "sha256": "363ca974aa123b04f4ac32abdc71779db0981872bf4ed36cbf24a9e9063275c1"
+          },
+          "task": "先定位最需要处理的审批记录",
+          "keywords": ["审批队列", "待审批", "待处理发布", "approval queue", "pending approvals"],
+          "compositionNotes": "按处理状态分组，每行对齐申请事项、负责人和截止时间。将筛选条件紧挨筛选后的记录数。",
+          "visualCraftNotes": "窄屏先显示对象和状态，负责人及期限随行换到第二行。",
+          "motionNotes": "成功后移走已处理项并更新待办数，焦点落在下一条。处理失败时保留原记录和筛选条件。",
+          "avoidWhen": "仅有单条确认任务时不必增加队列导航。",
+          "reviewCheck": "筛选待审批记录并处理其中一条，返回后筛选是否保留，待办数是否只减少一条？",
+          "sourceUrl": "https://help.salesforce.com/s/articleView?id=platform.approvals_homepage.htm&language=en_US&type=5"
+        },
+        {
+          "id": "salesforce-sales-decision",
+          "surface": "product",
+          "capture": {
+            "url": "https://admin.salesforce.com/blog/2024/level-up-your-approvals-with-flows-and-the-custom-error-element-automate-this",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1438,
+            "height": 529,
+            "asset": "https://d3nqfz2gm66yqg.cloudfront.net/images/20240405063852/image-6.png",
+            "zh": "审批详情把提交意见放在记录旁边，批准、拒绝和转交集中在右上方。",
+            "en": "The record sits beside the submitter’s comments, with approval, rejection and reassignment grouped at the top.",
+            "sha256": "3df63b4a55068ae46a97c19fbd63bc3a681ea391c77d0c4a860eb9a24700882f"
+          },
+          "task": "核对证据后批准或退回记录",
+          "keywords": ["批准或退回", "审批详情", "审批日志", "审批决策", "approval decision", "审批证据", "review approval request"],
+          "compositionNotes": "把当前对象、状态和原始证据放在决策附近，退回时就地填写原因，确认步骤重复对象和实际后果。",
+          "visualCraftNotes": "清楚区分批准和退回，手机底部操作区给正文和最后一条证据留出空间。",
+          "motionNotes": "提交期间防止重复操作。失败时保留理由，若他人已处理则显示最新决定和时间，停止重复提交。",
+          "avoidWhen": "只读用户可核对证据和审批历史，隐藏提交动作。",
+          "reviewCheck": "填写退回原因后模拟提交失败，能否核对原记录、保留理由并安全重试？",
+          "sourceUrl": "https://help.salesforce.com/s/articleView?id=approvals_processing_approval_requests_parent.htm&language=en_US&type=5"
+        },
+        {
+          "id": "salesforce-sales-deal-story",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.aliyun.com/product/salesforce",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 6000,
+            "zh": "阿里云上的 Salesforce 中国合作页从产品架构转到行业方案和客户案例，可观察企业采购所需的证据安排。",
+            "en": "The Salesforce partner page on Alibaba Cloud moves from architecture to industry use cases and customer evidence for enterprise buyers.",
+            "sha256": "59b76f3a77e1a24dbcc158c87586c298c6bd065128c82829d06c39924e14514f"
+          },
+          "task": "解释销售团队如何推进一个商机",
+          "keywords": ["销售演示", "商机管理", "sales demo", "deal management"],
+          "compositionNotes": "选一个标明为示例的商机，展示从初次接洽、安排演示到约定跟进日期的过程，再提供预约入口。",
+          "visualCraftNotes": "让客户名、负责人和阶段的相对位置保持一致，示例记录明确标注。",
+          "motionNotes": "切换阶段时只更新进展和下一步，允许访客手动查看前一阶段。",
+          "avoidWhen": "没有可用业务数据时避免编造转化率或客户背书。",
+          "reviewCheck": "在两个销售阶段之间往返，能否认出同一客户并看出下一步发生了什么变化？"
+        }
+      ]
+    },
+    {
+      "id": "day-one-journal",
+      "title": "Day One",
+      "url": "https://dayoneapp.com/",
+      "domains": ["journaling", "personal diary"],
+      "keywords": ["journal", "journaling", "diary", "日记", "手记", "习惯记录", "手账", "手帐", "日常复盘", "habit journal", "习惯打卡", "复盘手账", "habit tracker"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["toc"],
+      "styles": ["minimalism"],
+      "motions": ["soft-spring-motion"],
+      "compositionNotes": "Give writing the largest area and keep date and entry navigation close.",
+      "visualCraftNotes": "Use reading measure and spacing to separate a personal entry from metadata.",
+      "motionNotes": "Keep the cursor and entry context stable during navigation.",
+      "cases": [
+        {
+          "id": "day-one-journal-write",
+          "surface": "product",
+          "capture": {
+            "device": "phone",
+            "url": "https://dayoneapp.com/guides/day-one-ios/journal-themes/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1076,
+            "height": 2201,
+            "asset": "https://i0.wp.com/dayoneapp.com/wp-content/uploads/2026/07/journal-themes-iphone-themed-entry-editor-scaled.png",
+            "zh": "手机编辑器把小字号日期留在顶部，正文和输入光标占据主要空间。",
+            "en": "The phone editor keeps the date small at the top and gives most of the screen to the entry.",
+            "sha256": "7e2e766064c09b013cd6490778498487c1819edcb87b906f06b02c1072ce1623"
+          },
+          "task": "在当日记录中快速写下感受",
+          "keywords": ["今日手账", "写日记", "复盘笔记", "写手账", "journal entry", "daily reflection"],
+          "compositionNotes": "日期、当天条目与书写区相邻，展开记录后把可用空间留给正文和保存反馈。",
+          "visualCraftNotes": "正文和日期分行，长标题允许换行。手机键盘展开时，让光标所在行和保存状态都留在键盘上方。",
+          "motionNotes": "打卡或保存时保持光标和草稿，写入失败时让用户重试。",
+          "avoidWhen": "若主要任务是一键打卡，先显示当天习惯，按需展开长文编辑器。",
+          "reviewCheck": "用手机在段落中间输入时保存失败，草稿、光标和重试入口是否都还在？",
+          "sourceUrl": "https://dayoneapp.com/guides/getting-started-with-day-one/creating-entries/"
+        },
+        {
+          "id": "day-one-journal-review",
+          "surface": "product",
+          "capture": {
+            "device": "phone",
+            "url": "https://dayoneapp.com/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 888,
+            "height": 1796,
+            "asset": "https://i0.wp.com/dayoneapp.com/wp-content/uploads/2024/07/day-one-app-calendar.png",
+            "zh": "手机月历用照片和底色区分有记录的日期，适合观察小格子如何容纳多种线索。",
+            "en": "Photos and tinted cells mark days with entries in a compact monthly calendar.",
+            "sha256": "cc73649719f3f464b478975b04e0a89aba0d163850c14087f9e961ddf7764122"
+          },
+          "task": "回看一周记录并返回今天",
+          "keywords": ["习惯记录", "习惯打卡", "手账回顾", "周节律", "habit tracker", "weekly review"],
+          "compositionNotes": "用一周日期条做索引，所选日期下面显示当日习惯和记录摘要，保留回到今天的入口。",
+          "visualCraftNotes": "用日期、勾选和文字区分已完成、未填写与未来日期，手机单列阅读。",
+          "motionNotes": "切换日期时固定日期条。补记后只改对应日期的完成标记和周进度，返回今天时显示今天的记录。",
+          "avoidWhen": "记录间隔不固定时避免把空白日呈现为失败。",
+          "reviewCheck": "补记昨天的习惯后返回今天，本周计数和两天的完成标记是否一致？",
+          "sourceUrl": "https://dayoneapp.com/guides/tips-and-tutorials/calendar-view-in-day-one/"
+        },
+        {
+          "id": "day-one-journal-preview",
+          "surface": "landing",
+          "capture": {
+            "url": "https://dayoneapp.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7931,
+            "zh": "先展示跨设备日记，再用单个手机画面分别讲解写作、回顾和隐私。",
+            "en": "A cross-device journal preview leads into separate mobile examples for writing, recall and privacy.",
+            "sha256": "f824ba0eb9d63332a7817ecba2db2e73367c2ce6b03c49a473e92ab1041329f6"
+          },
+          "task": "从日历找回第一篇日记",
+          "keywords": ["日记应用介绍", "手账应用介绍", "journal app", "diary app"],
+          "compositionNotes": "先展示一条有日期的示例记录，再让访客看到同一条内容如何从日历中找回。",
+          "visualCraftNotes": "把可读的正文节选放在视觉中心，日期与附图作为辅助线索。",
+          "motionNotes": "读者主动切换书写和回看视图，可随时返回原日期。",
+          "avoidWhen": "避免用私人日记原文、定位或人脸作公开演示。",
+          "reviewCheck": "从示例日记切到日历，再打开该日期，能否凭同一句正文认出原记录？",
+          "sourceUrl": "https://dayoneapp.com/features/"
+        }
+      ]
+    },
+    {
+      "id": "linear-app",
+      "title": "Linear",
+      "url": "https://linear.app/",
+      "domains": ["developer-tools", "issue tracking"],
+      "keywords": ["linear", "developer", "roadmap", "开发者", "研发工作台", "流水线", "项目管理", "issue tracking", "issue tracker", "软件工程", "任务管理", "研发团队", "研发管理", "工程团队", "engineering team", "developer workflow"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "soft-industrial", "minimalism"],
+      "motions": ["functional-motion", "snappy-motion"],
+      "compositionNotes": "Compact headline and single primary CTA above a crisp dark layered product canvas; alternating asymmetrical proof rows with clean 1px hairlines.",
+      "visualCraftNotes": "Restrained low-contrast dark surfaces elevated by hairline top-edge highlights, realistic UI chrome, and zero decorative stock illustrations.",
+      "motionNotes": "Keep the selected issue visible when changing status or opening a command.",
+      "cases": [
+        {
+          "id": "linear-app-workflow-preview",
+          "surface": "landing",
+          "capture": {
+            "url": "https://linear.app/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 8731,
+            "zh": "深色产品画面紧接主标题，后续章节沿着规划、构建与反馈展开。",
+            "en": "The dark workspace follows the headline. Later sections walk through planning, building and feedback.",
+            "sha256": "936f34c620d1e21e0aabd90a61be0da3f0896d15c5d986d9ced53731502c7fdd"
+          },
+          "task": "向研发团队演示一条任务如何完成",
+          "keywords": ["研发流程", "任务演示", "developer workflow", "issue tracking demo"],
+          "compositionNotes": "简短说明适用团队和产品价值，主行动附近展示同一任务从创建、分派到完成的过程。",
+          "visualCraftNotes": "在每一步重复任务编号。裁切手机画面时优先保留负责人、状态和触发变化的按钮。",
+          "motionNotes": "由访客推进步骤，状态变化对应可见操作，首屏保留可直接使用的入口。",
+          "avoidWhen": "需要马上开始处理任务的内部工作台应优先展示真实队列。",
+          "reviewCheck": "在手机上逐步推进演示，能否看清同一任务由谁接手、何时完成？",
+          "sourceUrl": "https://linear.app/learn/managing-unplanned-work"
+        },
+        {
+          "id": "linear-app-issue-list",
+          "surface": "product",
+          "capture": {
+            "url": "https://linear.app/docs/creating-issues",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2200,
+            "height": 1205,
+            "asset": "https://webassets.linear.app/images/ornj730p/production/88dde87f01f1e2291aef98dc32bd916bea2cc3b9-1784x977.png?w=1440&q=95&auto=format&dpr=2",
+            "zh": "暗色列表把编号、优先级和状态放在标题左侧，多选项以细小的勾选框标记。",
+            "en": "Priority, status and identifiers line up before each title in the dark list. Small checkboxes mark selected rows.",
+            "sha256": "6af2d0251d2789d60fc333e99ed8c2ca80acb4475f9c9d46563467f639bf58fb"
+          },
+          "task": "在高密度任务列表里识别优先级",
+          "keywords": ["任务列表", "问题追踪", "任务分派", "工单列表", "issue tracker", "issue list"],
+          "compositionNotes": "按状态或优先级分组，稳定排列编号、标题、负责人和期限，保留当前筛选。",
+          "visualCraftNotes": "优先给标题留宽度，编号和日期对齐，窄屏将负责人移到次行。",
+          "motionNotes": "键盘上下移动只更改当前行，后台刷新时保持选择和滚动位置。",
+          "avoidWhen": "若标题和负责人相同，保留可区分任务的编号。以图片比对为主时换用大图视图。",
+          "reviewCheck": "键盘选中一行后让列表刷新，焦点是否仍落在同一编号的任务上？",
+          "sourceUrl": "https://linear.app/docs/display-options"
+        },
+        {
+          "id": "linear-app-issue-detail",
+          "surface": "product",
+          "capture": {
+            "url": "https://linear.app/changelog/2019-09-23-improved-peek",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1700,
+            "height": 846,
+            "asset": "https://webassets.linear.app/images/ornj730p/production/e3dd9890b2d3245e47679f2231fb9b776f9b4d61-1700x846.jpg?q=95&auto=format&dpr=2",
+            "zh": "2019 年版快速预览在选中行旁展开，保留了列表中相邻任务的位置。",
+            "en": "A 2019 peek preview opens beside the selected row, leaving neighbouring issues in place.",
+            "sha256": "21ca505e2648862d8acca1c4121aab4b75d285eb7688ac26da15c4d983c4b379"
+          },
+          "task": "打开任务详情后继续处理相邻任务",
+          "keywords": ["任务详情", "工单详情", "侧栏详情", "issue detail", "issue detail pane"],
+          "compositionNotes": "桌面让选中行和详情相邻，详情里先给标题和状态，再给描述、责任人和历史。",
+          "visualCraftNotes": "窄屏单独打开详情，在返回入口附近保留任务编号和来源列表名称。",
+          "motionNotes": "关闭详情后将焦点还给原行。若该行已移出待办列表，选中相邻记录。列表清空时回到筛选区。",
+          "avoidWhen": "需要宽幅比较或长时间编辑时，改用独立详情页。",
+          "reviewCheck": "在详情中将当前任务移出队列再关闭，能否直接用键盘处理下一条？",
+          "sourceUrl": "https://linear.app/docs/custom-views"
+        },
+        {
+          "id": "linear-app-command-palette",
+          "surface": "product",
+          "capture": {
+            "url": "https://linear.app/changelog/2019-12-18-new-command-menu",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1244,
+            "height": 882,
+            "asset": "https://webassets.linear.app/images/ornj730p/production/1f63e56c54fbc6f76a636249cabe6df254ddc04e-1244x882.png",
+            "zh": "2019 年的命令菜单将任务上下文、搜索框和快捷键放进同一个浮层。",
+            "en": "The 2019 command menu combines issue context, search and keyboard shortcuts in a single overlay.",
+            "sha256": "3d65655e6d3b81de5a29c208fa555ffacea45b8d5f7ed3ab339babffabd9a658"
+          },
+          "task": "对当前任务执行键盘命令",
+          "keywords": ["命令面板", "命令菜单", "command palette", "command menu"],
+          "compositionNotes": "在查询框附近标明命令作用对象，把适用于当前选择的动作排在前面。",
+          "visualCraftNotes": "动作名称和快捷键分列，给禁用项附上原因，鼠标和触屏也可打开菜单。",
+          "motionNotes": "按 Esc 关闭并还原焦点。筛选时保持选中项可见，若它已不匹配，先更新选中状态再接受回车。",
+          "avoidWhen": "低频关键操作需要可发现的常驻入口，避免只靠快捷键。",
+          "reviewCheck": "从任务行打开命令面板，输入筛选词再按 Esc，焦点是否回到原行且未执行命令？",
+          "sourceUrl": "https://linear.app/docs/creating-issues"
+        }
+      ]
+    },
+    {
+      "id": "vercel-platform",
+      "title": "Vercel",
+      "url": "https://vercel.com/",
+      "domains": ["developer-tools", "infrastructure", "web", "cloud deployment"],
+      "keywords": ["vercel", "deploy", "nextjs", "git", "developer", "部署", "云原生", "开发者", "edge deployment", "持续集成", "持续部署", "ci/cd", "deployments", "部署平台", "cloud deployment"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob"],
+      "styles": ["minimalism", "swiss", "modern-saas"],
+      "motions": ["functional-motion", "staggered-motion"],
+      "compositionNotes": "Architectural grid framing with exposed structural borders, high-contrast display typography, and interactive deployment/preview stage centered below the hero CTA.",
+      "visualCraftNotes": "Monochrome precision punctuated by sparse semantic status accents and geometric vector diagrams instead of noisy photography.",
+      "motionNotes": "Staggered entrance for architectural modules and crisp interactive tab/code state switching.",
+      "cases": [
+        {
+          "id": "vercel-platform-preview-demo",
+          "surface": "landing",
+          "capture": {
+            "url": "https://vercel.com/products/previews",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 3336,
+            "zh": "预览环境页把部署信息嵌进首屏示例，再分栏说明协作和反馈。",
+            "en": "A deployment example anchors the hero, followed by columns about collaboration and feedback.",
+            "sha256": "56be7ee898c99034dfbbfd9363cb95ffc00fd362f4cea1535e238f3664114af3"
+          },
+          "task": "从一次代码提交找到对应的部署预览",
+          "keywords": ["部署预览", "预览链接", "deploy preview", "preview deployment"],
+          "compositionNotes": "将示例提交、构建步骤与预览输出依次连接，启动或部署入口靠近实际产物。",
+          "visualCraftNotes": "用细边线对齐命令和输出，小屏按执行顺序纵向排列并允许复制。",
+          "motionNotes": "在代码和预览间切换时保留分支和提交号。预览需要登录时，在打开前说明访问条件。",
+          "avoidWhen": "缺少真实可执行示例的产品不应展示虚假的成功日志。",
+          "reviewCheck": "切换代码与预览时，能否确认两者都属于同一分支上的同一次提交？",
+          "sourceUrl": "https://vercel.com/docs/deployments/environments"
+        },
+        {
+          "id": "vercel-platform-build-status",
+          "surface": "product",
+          "capture": {
+            "url": "https://vercel.com/docs/deployments/logs",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2376,
+            "height": 806,
+            "asset": "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/deployments/logs/log-link-light.png",
+            "zh": "构建日志用整行底色标出失败原因。时间戳和上方的普通输出仍可用来还原执行顺序。",
+            "en": "The highlighted failure line stands out among timestamped build messages without hiding the preceding output.",
+            "sha256": "dc082a9579207bc93c4ac1d2222c5f83916368d1663e5a74468be8bd71e4a6af"
+          },
+          "task": "定位一次部署的结果和失败原因",
+          "keywords": ["构建日志", "部署状态", "构建失败", "deployment status", "build logs"],
+          "compositionNotes": "把分支、提交、环境和部署状态放在一起，失败时优先显示失败步骤及相关日志。",
+          "visualCraftNotes": "技术标识可复制，日志区域局部滚动，成功或失败同时用文字和图标说明。",
+          "motionNotes": "查看较早日志时暂停自动跟随，提供跳转到最新一行的入口。",
+          "avoidWhen": "面向访客的错误页只展示恢复方式和可供查询的编号，避免公开构建日志。",
+          "reviewCheck": "展开失败步骤并向上读日志时，新增输出会不会把正在看的错误行推走？",
+          "sourceUrl": "https://vercel.com/docs/deployments/logs"
+        }
+      ]
+    },
+    {
+      "id": "stripe-platform",
+      "title": "Stripe",
+      "url": "https://stripe.com/",
+      "domains": ["fintech", "payments", "developer-tools", "online payments"],
+      "keywords": ["stripe", "payment", "billing", "fintech", "checkout", "支付", "账单", "payment api", "payment sdk", "支付接口", "财务账本", "订阅计费", "billing api", "收款", "支付平台", "online payment"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "editorial", "swiss"],
+      "motions": ["fluid-motion", "scroll-motion", "functional-motion"],
+      "compositionNotes": "Editorial split hero pairing clear value proposition with live interactive checkout/API artifacts; sticky visual storytelling paired with concise capability chapters.",
+      "visualCraftNotes": "Luminous atmospheric backdrop anchored strictly behind crisp light UI cards, authentic syntax-highlighted code snippets, and real data figures.",
+      "motionNotes": "Smooth continuous scroll choreography linking narrative paragraphs to synchronized interactive product mockups.",
+      "cases": [
+        {
+          "id": "stripe-platform-integration-demo",
+          "surface": "landing",
+          "capture": {
+            "url": "https://stripe.com/en-sg/checkout",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 9901,
+            "zh": "首屏并排展示商品与结账表单，下方用数字和不同支付界面说明使用效果。",
+            "en": "The hero pairs a product with its checkout form, followed by metrics and payment interface examples.",
+            "sha256": "e7f339e3e583ef5dde1c8dd7ca2ebd740bd404bd6adb0893aa285f01eb3b0440"
+          },
+          "task": "把接入步骤和用户看到的支付结果对应起来",
+          "keywords": ["支付接入", "结账演示", "payment integration", "checkout demo"],
+          "compositionNotes": "让一段最小接入示例与对应结账结果并排，小屏先解释操作再给可读结果。",
+          "visualCraftNotes": "让代码里的金额、币种和结账页的显示值能相互核对。若单位不同，在数字旁说明换算关系。",
+          "motionNotes": "切换接入示例时同步更新结果和文字说明，减少动态时保留静态对照。",
+          "avoidWhen": "公开页面只能展示获准公开的示例和测试数据。",
+          "reviewCheck": "切换接入示例后，代码里的金额与币种能否对应到顾客看到的结账金额？",
+          "sourceUrl": "https://docs.stripe.com/checkout/quickstart"
+        },
+        {
+          "id": "stripe-platform-payment-detail",
+          "surface": "product",
+          "capture": {
+            "url": "https://support.stripe.com/questions/how-to-trace-a-refund-using-reference-numbers",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1600,
+            "height": 1005,
+            "asset": "https://media.stripe.com/b7e8f854d3bcc9fe7999224a325fbdf1b832f8af242ef036277eb86d9c1768d3.png",
+            "zh": "退款参考编号在弹窗中单独展示，背景仍可看到交易金额和处理时间线。",
+            "en": "The refund reference number appears in a dialogue above the original amount and payment timeline.",
+            "sha256": "93331353cea05cbd9ff85e8922df1efa8ac43e920bdc0d6f3066a7865e8ebcaf"
+          },
+          "task": "核对一笔交易的金额、状态与后续处理",
+          "keywords": ["支付明细", "交易详情", "账单核对", "payment details", "transaction history"],
+          "compositionNotes": "将交易编号、金额、币种和当前状态放在一起。按时间排列处理事件，操作入口紧邻当前状态。",
+          "visualCraftNotes": "数字对齐，区分总额、费用和实际到账金额，窄屏保留完整币种。",
+          "motionNotes": "处理期间显示待确认，收到结果后就地更新，失败时保留交易标识。",
+          "avoidWhen": "未收到最终结果前避免显示已成功或引导重复提交。",
+          "reviewCheck": "同时打开两笔金额相同的交易，能否根据交易编号和事件时间区分处理结果？",
+          "sourceUrl": "https://support.stripe.com/questions/view-payment-records-in-the-dashboard?locale=en-GB"
+        }
+      ]
+    },
+    {
+      "id": "cursor-ai-editor",
+      "title": "Cursor",
+      "url": "https://cursor.com/",
+      "domains": ["ai-agent", "developer-tools", "ide", "code editor"],
+      "keywords": ["cursor", "codex", "ide", "diff", "pipeline", "代码", "智能体", "开发工具", "流水线", "ai editor", "code editor", "代码编辑器", "代码助手", "code assistant"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["minimalism", "soft-industrial", "modern-saas"],
+      "motions": ["snappy-motion", "staggered-motion"],
+      "compositionNotes": "Immediate product proof in the first viewport showing real code diff and agent workflow stages directly beneath a tight value statement and primary download/start CTA.",
+      "visualCraftNotes": "Authentic editor typography, realistic diff highlights, and warm/neutral framing that keeps code readable instead of abstract AI orbs.",
+      "motionNotes": "Focused interactive step-through demos illustrating multi-file edits and verification states.",
+      "cases": [
+        {
+          "id": "cursor-ai-editor-code-demo",
+          "surface": "landing",
+          "capture": {
+            "url": "https://cursor.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 8932,
+            "zh": "收录时首屏为 Grok Build 品牌变更提示，向下滚动可见编辑器和代码修改示例。",
+            "en": "The captured hero announces Grok Build. Scroll down for the editor and code change examples.",
+            "sha256": "a0b2213bc14b76c0b2cbd630cddca129bb90034309d90638d6a8fadc1564298c"
+          },
+          "task": "展示开发工具对一段真实代码做了什么",
+          "keywords": ["代码差异", "多文件修改", "代码演示", "code diff", "agent workflow", "multi-file edits"],
+          "compositionNotes": "选一个可复现的小改动，例如修正表单空值提示。依次展示输入、文件差异和验证结果，保留启动入口。",
+          "visualCraftNotes": "用等宽字、行号和增删符号标出差异，窄屏只保留相关上下文并允许查看全部。",
+          "motionNotes": "用可手动推进的分步演示（step-through）展示修改和验证，切换步骤时保持代码可读。",
+          "avoidWhen": "没有可核验的执行记录时，明确标记示例并避免宣称测试已经通过。",
+          "reviewCheck": "暂停在一处代码改动，能否定位文件和行号，并分清已执行与尚未执行的检查？"
+        }
+      ]
+    },
+    {
+      "id": "raycast-launcher",
+      "title": "Raycast",
+      "url": "https://www.raycast.com/",
+      "domains": ["developer-tools", "ai-agent", "command launcher"],
+      "keywords": ["raycast", "launcher", "桌面工具", "启动器", "命令面板", "快捷指令", "command launcher", "mac launcher", "快捷键启动器", "command shortcut"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob", "toc"],
+      "styles": ["soft-industrial", "modern-saas"],
+      "surfaceModifiers": ["glassmorphism"],
+      "motions": ["snappy-motion", "tactile-motion"],
+      "compositionNotes": "Centered floating command-bar centerpiece framed by controlled dark-mode specular rim lighting and compact bento capability modules.",
+      "visualCraftNotes": "Tactile keycaps, translucent layered surfaces with high-contrast foreground text, and crisp app iconography.",
+      "motionNotes": "Crisp tactile press responses and instant keyboard-triggered filter transitions.",
+      "cases": [
+        {
+          "id": "raycast-launcher-preview",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.raycast.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 16065,
+            "zh": "红黑首屏把下载动作放在中心，下一屏用独立浮窗展示搜索和快捷操作。",
+            "en": "A centred download action leads to floating examples of search and shortcuts against a dark background.",
+            "sha256": "bc1d3a365125658e7139d7373a00bd9e972a4b18b0e943d07445170dcaa4a22c"
+          },
+          "task": "让访客理解输入一条命令能完成什么",
+          "keywords": ["启动器演示", "快捷键演示", "launcher demo", "shortcut demo"],
+          "compositionNotes": "用一条具体命令串起查询、选择和结果，例如输入关键词找到计时器，再启动五分钟倒计时。",
+          "visualCraftNotes": "用键帽标出可选快捷键，半透明底上保持结果名称与辅助文字清楚。",
+          "motionNotes": "点击或按键可推进演示，触屏提供具有相同结果的控件。",
+          "avoidWhen": "面向多平台访客时避免把某个平台的组合键作为唯一入口。",
+          "reviewCheck": "只用触屏完成演示，能否从查询一路看到选中的命令和执行结果？",
+          "sourceUrl": "https://manual.raycast.com/quickstart"
+        },
+        {
+          "id": "raycast-launcher-search-actions",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.raycast.com/linear/linear",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2000,
+            "height": 1250,
+            "asset": "https://files.raycast.com/4yl0obaox1yntvafksokrfrmdsk1",
+            "zh": "Linear 扩展把筛选框、任务列表和当前选中项的操作放在一个窗口里。",
+            "en": "The Linear extension keeps the filter, results and actions for the selected issue in one window.",
+            "sha256": "566908a58ded9ee0050d8ba049b38c319bd83509c462c522835c70a0c2fbd6e7"
+          },
+          "task": "从搜索结果快速执行常用动作",
+          "keywords": ["快捷启动", "全局搜索", "搜索命令", "quick launch", "global search"],
+          "compositionNotes": "顶部保留输入，搜索结果按对象类型分组，底部说明当前选项可执行的动作。",
+          "visualCraftNotes": "同名结果显示来源与完整路径。手机允许路径换行，将当前可执行动作放在选中项附近。",
+          "motionNotes": "连续输入只呈现最新查询的结果，清空后恢复最近使用项。",
+          "avoidWhen": "无法撤销或影响多个对象的动作应先明确影响范围。",
+          "reviewCheck": "快速输入两个不同搜索词，先发出的请求较晚返回时，结果是否仍属于第二次搜索？",
+          "sourceUrl": "https://manual.raycast.com/action-panel"
+        }
+      ]
+    },
+    {
+      "id": "supabase-platform",
+      "title": "Supabase",
+      "url": "https://supabase.com/",
+      "domains": ["developer-tools", "database", "backend service"],
+      "keywords": ["supabase", "postgres", "sql", "database", "数据库", "实时数据库", "backend service", "数据库查询", "database query"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "data-dense", "soft-industrial"],
+      "motions": ["functional-motion", "real-time-motion"],
+      "compositionNotes": "Direct value headline with dual primary/secondary engineer actions above modular interactive SQL, table, and auth preview cards.",
+      "visualCraftNotes": "Deep charcoal canvas, signature emerald accent used sparingly for active states and primary CTAs, and clean monospace technical details.",
+      "motionNotes": "Subtle real-time log/status updates and clean card hover border luminance shifts.",
+      "cases": [
+        {
+          "id": "supabase-platform-backend-demo",
+          "surface": "landing",
+          "capture": {
+            "url": "https://supabase.com/database",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 8189,
+            "zh": "数据库表格直接出现在主标题下方，后续用代码和控制台局部画面解释能力。",
+            "en": "A database table sits just below the headline. Code and console details follow further down.",
+            "sha256": "43b276cd5bd86177383ce9eba27ab4910cd970d271380f7c65bea7646bc82a5f"
+          },
+          "task": "展示同一份数据怎样从查询变成应用结果",
+          "keywords": ["数据库演示", "查询示例", "SQL 示例", "database demo", "sql example"],
+          "compositionNotes": "把查询、结果表和应用内对应数据放在连贯的演示里，提供开始使用和阅读文档的入口。",
+          "visualCraftNotes": "用同一个字段名和记录编号连接查询、表格和预览。只高亮当前记录，保留足够相邻行方便比较。",
+          "motionNotes": "切换查询时同步更新表格和预览。请求失败时注明哪些是上次结果，并提供重试。",
+          "avoidWhen": "未连接后端时标明演示数据，避免伪造实时连接。",
+          "reviewCheck": "换一个查询条件，能否从结果表中找到与应用预览相同的那条记录？",
+          "sourceUrl": "https://supabase.com/database"
+        },
+        {
+          "id": "supabase-platform-query-results",
+          "surface": "product",
+          "capture": {
+            "url": "https://supabase.com/changelog/33690-feature-preview-inline-editor",
+            "kind": "frame",
+            "date": "2026-12-13",
+            "width": 1920,
+            "height": 1080,
+            "asset": "https://github.com/user-attachments/assets/5951fbb2-3db7-48e5-b4fa-7c83fbad3d2d",
+            "frameSeconds": 34,
+            "zh": "官方演示把查询编辑器放在关系图旁，右侧的语句和下方结果表可直接对照。",
+            "en": "An inline editor beside the schema diagram pairs the query on the right with its result table below.",
+            "sha256": "0ef39d2bb58846ff011dc8db714d51bfaaede7c009a964ec9adfc9f0e3e8c929"
+          },
+          "task": "在编辑查询时核对结果和错误",
+          "keywords": ["查询结果", "表编辑器", "sql editor", "query results", "table editor", "数据库表编辑", "SQL 查询"],
+          "compositionNotes": "桌面将查询编辑器和结果区上下排列，保留当前数据源和运行入口。",
+          "visualCraftNotes": "固定列标题并把横向滚动限制在表格里。明确区分空字符串、空值和没有匹配记录的情况。",
+          "motionNotes": "运行时区分上次结果和本次请求，报错后定位出错行并保留编辑内容。",
+          "avoidWhen": "面向只需要固定报表的读者时优先给出筛选与摘要。",
+          "reviewCheck": "先执行成功的查询，再运行有错的版本，能否分清上次结果和这次的出错行？",
+          "sourceUrl": "https://supabase.com/features/sql-editor"
+        }
+      ]
+    },
+    {
+      "id": "figma-suite",
+      "title": "Figma",
+      "url": "https://www.figma.com/",
+      "domains": ["design-tools", "design collaboration"],
+      "keywords": ["figma", "canvas", "画布", "设计工具", "交互原型", "设计协作", "design tool", "collaborative design", "原型设计", "design prototype"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob", "toc"],
+      "styles": ["modern-saas", "playful-memphis-whimsical", "neo-brutalism"],
+      "motions": ["spring-motion", "staggered-motion"],
+      "compositionNotes": "Bold expressive headline paired with a live canvas-like visual showcase demonstrating multiplayer cursors, tokens, and responsive frames.",
+      "visualCraftNotes": "Clean neutral stage anchoring vivid geometric brand accents and authentic vector UI artifacts.",
+      "motionNotes": "Lively spring-driven cursor and canvas transitions that stay out of the way during active editing.",
+      "cases": [
+        {
+          "id": "figma-suite-collaboration-story",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.figma.com/design/",
+            "kind": "section",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 3590,
+            "zh": "首屏的启动按钮和大幅画布上下排列，画布里同时出现属性面板与编辑对象。",
+            "en": "The start action sits above a large canvas with the selected object and property panel in context.",
+            "sha256": "64759f46b079df50c2cd6aa135ee20504e4939126a1d6a6129b826e3cc9c41e3"
+          },
+          "task": "说明多人如何共同修改一个设计稿",
+          "keywords": ["协同设计", "设计协作", "multiplayer design", "design collaboration"],
+          "compositionNotes": "围绕同一画布展示一次修改、同伴评论和确认，创作入口靠近结果。",
+          "visualCraftNotes": "在留言和对应对象旁显示同一编号。协作者的操作带上姓名，让访客在关闭彩色游标后也能跟上。",
+          "motionNotes": "逐步展示不同角色的动作，允许暂停并查看最终版本。",
+          "avoidWhen": "单人创作工具无需添加虚构的协作者或游标。",
+          "reviewCheck": "暂停协作演示，能否认出谁在什么对象上留言、谁随后修改了它？",
+          "sourceUrl": "https://www.figma.com/design/"
+        },
+        {
+          "id": "figma-suite-selection",
+          "surface": "product",
+          "capture": {
+            "url": "https://help.figma.com/hc/en-us/articles/26584819173271-Layers-101-Get-started-with-layers",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1112,
+            "height": 748,
+            "asset": "https://help.figma.com/hc/article_attachments/26586147820311",
+            "zh": "画布上的价格文本被选中后，右侧属性面板仍可与原图上下文对照。",
+            "en": "The price is selected on the canvas, with the properties panel beside the original artwork.",
+            "sha256": "3b242e837d0c162813b737bebe3dd076d23fbe593af492ca01ef4b8d5ec7b21b"
+          },
+          "task": "编辑画布选中对象并查看属性",
+          "keywords": ["画布编辑", "图层面板", "属性面板", "canvas editor", "layer panel", "inspector panel"],
+          "compositionNotes": "让图层、画布和当前选区属性互相关联，窄屏把属性收进可关闭的面板。",
+          "visualCraftNotes": "同名对象显示父级路径。用选框标出实际边界，让临时参考线与图稿本身的线条有明显区别。",
+          "motionNotes": "选择对象时更新面板并保持缩放位置，拖动期间避免装饰动画。",
+          "avoidWhen": "属性很少的单对象编辑可直接使用就地控件。",
+          "reviewCheck": "放大画布后切换两个同名图层，选框和属性是否始终对应，缩放比例是否保留？",
+          "sourceUrl": "https://help.figma.com/hc/en-us/articles/360040449873-Select-layers-and-objects"
+        }
+      ]
+    },
+    {
+      "id": "notion-workspace",
+      "title": "Notion",
+      "url": "https://www.notion.so/",
+      "domains": ["document editor", "knowledge base"],
+      "keywords": ["notion", "wiki", "知识库", "团队空间", "团队文档", "team workspace", "团队笔记", "文档编辑器", "notes app", "document editor", "文档归档", "文档管理", "文档编辑", "document management"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["tob", "toc"],
+      "styles": ["warm-minimalism", "minimalism"],
+      "surfaceModifiers": ["paper-e-ink"],
+      "motions": ["functional-motion", "soft-spring-motion"],
+      "compositionNotes": "Generous airy whitespace pairing approachable headline copy with tabbed interactive document/database views.",
+      "visualCraftNotes": "Warm paper-like canvas, consistent monochrome editorial spot illustrations, and calm semantic color tags.",
+      "motionNotes": "Gentle spring tab switches and unobtrusive block insertion/expand choreography.",
+      "cases": [
+        {
+          "id": "notion-workspace-document-views",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.notion.com/product/projects",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 13783,
+            "zh": "项目管理页先展示任务表，再把不同项目视图分散到后续功能段落。",
+            "en": "A task table introduces project management. Additional views appear within individual feature sections.",
+            "sha256": "f24b326ef96c70d3616a70194e7b73f33e56365e5266fb53fce1f5a9c6037f7c"
+          },
+          "task": "展示团队如何用不同视图查看同一项目",
+          "keywords": ["知识库演示", "文档协作", "workspace demo", "knowledge base demo"],
+          "compositionNotes": "用同一任务演示三种视图。文档交代要求，列表核对负责人，日历查看截止日期。",
+          "visualCraftNotes": "让示例标题和关键日期贯穿视图，避免每个选项卡都换一套数据。",
+          "motionNotes": "使用手动切换，保持标题和入口位置稳定，允许反复比较。",
+          "avoidWhen": "没有多种真实视图时只展示现有工作方式。",
+          "reviewCheck": "从列表切到日历，能否在相同日期找到标题一致的同一条任务？",
+          "sourceUrl": "https://www.notion.com/help/views-filters-and-sorts"
+        },
+        {
+          "id": "notion-workspace-block-editor",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.notion.com/help/columns-headings-and-dividers",
+            "kind": "frame",
+            "date": "2026-12-13",
+            "width": 1920,
+            "height": 1200,
+            "asset": "https://videos.ctfassets.net/spoqsaf9291f/48X8fziwxCKbwmbqd2N9lH/4bf95f7292cf65f6dbb6c67890d590a4/add_table_of_contents.mp4",
+            "frameSeconds": 4.4,
+            "zh": "文档标题下方的短目录复用正文小节标题，便于快速跳到相应段落。",
+            "en": "A compact contents block below the title mirrors the document’s section headings.",
+            "sha256": "6c951462bdb19f180d114fef522fb3bd6067568e63093505d0d33a72354d7550"
+          },
+          "task": "编辑长文档并在章节间定位",
+          "keywords": ["块编辑器", "协作文档", "文档大纲", "block editor", "document outline"],
+          "compositionNotes": "将目录和正文并列，当前章节和编辑位置保持可见，手机按需展开目录。",
+          "visualCraftNotes": "用缩进区分标题层级，长标题可以换行。手机目录收起后，避免固定工具条盖住目标标题。",
+          "motionNotes": "插入或折叠段落后保持当前编辑位置，撤销时恢复原选区。",
+          "avoidWhen": "只读文章不需要持续占用空间的编辑控件。",
+          "reviewCheck": "选中一段文字，删除后撤销，原文和选区能否一起恢复到原位置？",
+          "sourceUrl": "https://www.notion.com/help/columns-headings-and-dividers"
+        }
+      ]
+    },
+    {
+      "id": "teenage-engineering",
+      "title": "Teenage Engineering",
+      "url": "https://teenage.engineering/",
+      "domains": ["hardware-industrial", "audio", "audio hardware"],
+      "keywords": ["hardware", "audio", "synth", "硬件", "工业设计", "音频", "audio interface", "音乐设备", "录音设备", "合成器", "synthesizer"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["soft-industrial", "swiss", "bauhaus-geometric"],
+      "motions": ["tactile-motion", "stepped-motion"],
+      "compositionNotes": "Strict Swiss tabular grid presenting full-bleed studio hardware photography beside technical spec micro-typography.",
+      "visualCraftNotes": "Matte anodized metal, precision dial markings, signal orange accents, and studio lighting with crisp cast shadows.",
+      "motionNotes": "Mechanical stepped state indicators and tactile press feedback mirroring physical switches.",
+      "cases": [
+        {
+          "id": "teenage-engineering-control-detail",
+          "surface": "landing",
+          "capture": {
+            "url": "https://teenage.engineering/products/op-1",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1152,
+            "height": 16228,
+            "zh": "整机居中展示后，页面拉近到旋钮和屏幕，靠尺度变化转入功能说明。",
+            "en": "A centred instrument gives way to close-ups of knobs and displays, shifting attention to controls.",
+            "sha256": "d62201223a1c44a225c553b033c9094f6cd55531793210a675a36aa2dbff27ff"
+          },
+          "task": "把硬件的外观细节和使用方法联系起来",
+          "keywords": ["硬件展示", "合成器", "hardware showcase", "physical controls", "synthesizer", "旋钮特写", "旋钮说明"],
+          "compositionNotes": "先给出完整面板，再展示带编号的局部特写，用具体动作说明每个控件会改变什么。",
+          "visualCraftNotes": "保持图中方向和比例参照，窄屏将标注移到图下并按编号对应。",
+          "motionNotes": "选择控件后同步改变局部特写与说明，静态状态也保留标注。",
+          "avoidWhen": "缺乏准确外观或规格资料时避免暗示具体硬件参数。",
+          "reviewCheck": "在窄屏上选择一个旋钮，能否从编号找到对应特写和用途？",
+          "sourceUrl": "https://teenage.engineering/products/op-1"
+        }
+      ]
+    },
+    {
+      "id": "apple-product-story",
+      "title": "Apple Product Pages",
+      "url": "https://www.apple.com/",
+      "domains": ["hardware-industrial", "consumer electronics"],
+      "keywords": ["apple", "hardware", "laptop", "消费电子", "硬件", "smartwatch", "smartphone", "智能手表", "智能手机", "product launch", "硬件发布", "旗舰产品"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["minimalism", "quiet-luxury"],
+      "surfaceModifiers": ["liquid-glass"],
+      "motions": ["scroll-motion", "cinematic-motion"],
+      "compositionNotes": "Single monumental product hero per section with extreme type-scale contrast and generous breathing room between chapters.",
+      "visualCraftNotes": "Controlled studio rim lighting, spotless edge blending into pure light or obsidian backgrounds, and ultra-crisp macro product textures.",
+      "motionNotes": "Scroll-driven depth reveal and smooth chapter handoffs with static high-clarity reduced-motion fallbacks.",
+      "cases": [
+        {
+          "id": "apple-product-story-feature-sequence",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.apple.com/iphone/",
+            "kind": "section",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 6800,
+            "zh": "顶部先给出机型导航，随后通过横向产品卡和局部照片分组展示卖点。",
+            "en": "A model selector leads to horizontal groups of devices and detail photography.",
+            "sha256": "df422c02907298fec99e334e4edbedba846ccfad792275216d934b7e93e837da"
+          },
+          "task": "用一组产品特写说明不同功能的价值",
+          "keywords": ["产品特写", "消费电子", "product launch", "硬件新品发布", "hardware launch", "product close-up"],
+          "compositionNotes": "先给产品全貌，再让每个章节聚焦一个可辨识的功能、局部细节和使用场景。",
+          "visualCraftNotes": "预留标题安全区，针对宽窄构图分别裁切，保留能识别产品的轮廓。",
+          "motionNotes": "允许直接跳到目标章节，减弱动态时使用静态特写和完整说明。",
+          "avoidWhen": "需要比较型号时，把几款产品的相同参数按行对齐，避免让人反复滚动找数值。",
+          "reviewCheck": "减弱动态后直接跳到第二项功能，能否从静态特写中看出对应的部件和用途？",
+          "sourceUrl": "https://www.apple.com/iphone/"
+        }
+      ]
+    },
+    {
+      "id": "vitsoe-editorial",
+      "title": "Vitsœ 606",
+      "url": "https://www.vitsoe.com/us/606",
+      "domains": ["furniture", "modular furniture"],
+      "keywords": ["furniture", "家居", "furniture catalog", "modular shelving", "模块家具", "置物架", "室内设计", "interior design", "组合家具", "modular furniture"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["minimalism", "swiss", "warm-minimalism"],
+      "motions": ["functional-motion", "ambient-motion"],
+      "compositionNotes": "Editorial rhythm balancing real architectural photography with terse captions and unobtrusive planning actions.",
+      "visualCraftNotes": "Natural daylight photography, warm neutral paper tones, and disciplined alignment with zero visual noise.",
+      "motionNotes": "Calm cross-fades and crisp hover clarity that preserve a quiet reading pace.",
+      "cases": [
+        {
+          "id": "vitsoe-editorial-room-planning",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.vitsoe.com/us/606",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1152,
+            "height": 16240,
+            "zh": "房间实景、结构线稿和不同陈设交替出现，便于判断搁架与房间的比例。",
+            "en": "Room photos alternate with structural drawings and furnishing examples to communicate scale.",
+            "sha256": "60cfb7feff3620f99462846932f2291ff74021b436a60e53c0878927f5c925af"
+          },
+          "task": "帮助访客判断家具如何适配自己的空间",
+          "keywords": ["家具尺寸", "空间规划", "模块化家具", "room planning", "shelving system"],
+          "compositionNotes": "将室内实景和对应的尺寸说明放在一起，随后展示不同组合与咨询入口。",
+          "visualCraftNotes": "实景图帮助判断比例，尺寸图标出总宽、高、深及单位。窄屏保留尺寸线两端，图注移到下方。",
+          "motionNotes": "切换组合时保持相近视角，尺寸和图注一起更新。",
+          "avoidWhen": "没有可靠尺寸依据时不能仅凭实景图承诺适配。",
+          "reviewCheck": "从窄柜切换到宽柜，图中组合、标注宽度与计量单位能否一一对应？"
+        }
+      ]
+    },
+    {
+      "id": "aesop-quiet-commerce",
+      "title": "Aesop",
+      "url": "https://www.aesop.com/",
+      "domains": ["skincare", "fragrance"],
+      "keywords": ["skincare", "beauty", "护肤", "香氛", "香水", "美妆", "fragrance", "perfume", "护肤品牌", "skin care"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["quiet-luxury", "editorial", "warm-minimalism"],
+      "motions": ["ambient-motion", "cinematic-motion"],
+      "compositionNotes": "Asymmetric editorial spread pairing tactile still-life photography with refined serif/sans hierarchy and calm conversion drawers.",
+      "visualCraftNotes": "Warm alabaster and earth palette, natural shadow falloff, amber/matte tactile textures, and restrained typographic cadence.",
+      "motionNotes": "Slow poised panel reveals and smooth horizontal shelf scrolling.",
+      "cases": [
+        {
+          "id": "aesop-quiet-commerce-product-selection",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.aesop.com.hk/zh/skin-care/hydrators-and-moisturisers/camellia-nut-facial-hydrating-cream#60-mL",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5114,
+            "zh": "香港站产品页用左右分栏对照包装和购买选项，向下展示质地与用法。",
+            "en": "The Hong Kong page pairs packaging with purchase options before showing texture and application.",
+            "sha256": "421a6b4c6bcdf53ec03029e2cf973b9c38f190eabdcb88b3750f30839030eafb"
+          },
+          "task": "让顾客从使用需求找到合适的护肤产品",
+          "keywords": ["护肤产品", "香氛", "护肤系列", "skincare range", "fragrance collection"],
+          "compositionNotes": "让产品静物、用途和选项相邻，规格、容量与价格紧跟所选款式。",
+          "visualCraftNotes": "用自然光展示质地，中文长品名允许换行，低饱和背景保留文字对比。",
+          "motionNotes": "切换容量时同时更新规格、价格和对应产品图。售罄时标出不可购买的规格，保留其他选项。",
+          "avoidWhen": "大批量采购或配方对比应优先提供统一字段的列表。",
+          "reviewCheck": "切换同一款产品的容量后，商品图、规格文字与价格是否仍对应所选款式？",
+          "sourceUrl": "https://www.aesop.com/skin-care/moisturisers/camellia-nut-facial-hydrating-cream/SK11.html"
+        }
+      ]
+    },
+    {
+      "id": "blue-bottle-craft",
+      "title": "Blue Bottle Coffee",
+      "url": "https://bluebottlecoffee.com/",
+      "domains": ["coffee-food", "coffee subscriptions"],
+      "keywords": ["coffee", "roaster", "pour-over", "cafe", "咖啡", "烘焙", "手冲", "茶饮", "咖啡订阅", "coffee subscription", "food subscription", "食品订阅", "咖啡烘焙", "茶订阅", "tea subscription"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["warm-minimalism", "organic-biophilic", "editorial"],
+      "motions": ["soft-spring-motion", "staggered-motion"],
+      "compositionNotes": "Full-bleed warm lifestyle hero with copy-safe sunlit margin, followed by origin flavor cards and a guided subscription builder.",
+      "visualCraftNotes": "Warm ceramic, linen, roasted bean macro textures, soft morning daylight, and clean appetizing color grading anchored to warm off-white surfaces.",
+      "motionNotes": "Soft-spring step transitions across taste-profile selectors and calm card lift on hover.",
+      "cases": [
+        {
+          "id": "blue-bottle-craft-subscription",
+          "surface": "landing",
+          "capture": {
+            "url": "https://store.bluebottlecoffee.jp/pages/subscription",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5486,
+            "zh": "日本站先以咖啡器具照片定调，再用组合图、配送示意和常见问题解释订阅。",
+            "en": "The Japanese page opens with brewing equipment, then explains subscription options, delivery and common questions.",
+            "sha256": "023804d28f99425de51eec153ec3f909af65908fc1d72d92cb7b108ebfb0af1b"
+          },
+          "task": "让访客按口味和配送周期定制第一盒咖啡",
+          "keywords": ["咖啡订阅", "烘焙程度", "风味选择", "coffee subscription", "roast preference"],
+          "compositionNotes": "从风味和烘焙程度切入，在确认前汇总所选咖啡、每次费用和配送周期。",
+          "visualCraftNotes": "让产地、风味和规格位置一致，手机将当前选择和下一步放在同一屏。",
+          "motionNotes": "更换配送周期时保留烘焙偏好，分别显示每次费用和配送间隔，返回上一步后仍可修改。",
+          "avoidWhen": "一次性购买无需套用订阅步骤，也不能隐藏持续扣费条件。",
+          "reviewCheck": "选浅烘焙、每两周配送，回退再继续，确认页是否保留口味、周期和每次费用？",
+          "sourceUrl": "https://bluebottlecoffee.com/us/eng/subscriptions"
+        }
+      ]
+    },
+    {
+      "id": "duolingo-mobile",
+      "title": "Duolingo",
+      "url": "https://www.duolingo.com/",
+      "domains": ["consumer-app", "language learning", "vocabulary practice"],
+      "keywords": ["language learning", "vocabulary", "lesson streak", "语言学习", "单词练习", "在线学习", "单词学习", "语言课程", "online learning", "语言练习", "language practice"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["toc"],
+      "styles": ["playful-memphis-whimsical", "flat-design"],
+      "surfaceModifiers": ["claymorphism"],
+      "motions": ["spring-motion", "tactile-motion"],
+      "compositionNotes": "Friendly mascot-led hero with single high-contrast chunked CTA, followed by clear benefit splits pairing crisp mobile screens with bold short copy.",
+      "visualCraftNotes": "Unified expressive character/illustration language with bold rounded silhouettes, tactile bottom-border buttons, and clean white negative space.",
+      "motionNotes": "Rewarding spring micro-interactions for streaks, buttons, and completion states.",
+      "cases": [
+        {
+          "id": "duolingo-mobile-first-lesson",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.duolingo.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7641,
+            "zh": "首屏将开始学习与已有账户入口并列放在插画旁，向下按学习目标展开。",
+            "en": "The illustration sits beside separate actions for new and returning learners, followed by learning benefits.",
+            "sha256": "266a79281bff7a55d890c0f97af8fd6c83653db18a01728a6994864c89294b47"
+          },
+          "task": "让学习者选定目标并开始第一节练习",
+          "keywords": ["课程试学", "语言课程", "language course", "语言学习目标", "first language lesson"],
+          "compositionNotes": "把目标选择和试学入口放在一起，用一道示例说明学习过程。",
+          "visualCraftNotes": "用简短的练习示例区分学习目标，卡片整行可点选，选中状态同时显示文字和标记。",
+          "motionNotes": "选中目标后更新下一步说明，减少动态时用选中标记确认。",
+          "avoidWhen": "已经选定课程的回访用户应直接回到学习进度。",
+          "reviewCheck": "换一个学习目标后，能否从下一步说明判断自己会练什么，再开始试学？",
+          "sourceUrl": "https://blog.duolingo.com/duolingo-101-how-to-learn-a-language-on-duolingo/"
+        },
+        {
+          "id": "duolingo-mobile-practice",
+          "surface": "product",
+          "capture": {
+            "device": "phone",
+            "url": "https://blog.duolingo.com/explain-my-answer-now-free/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 379,
+            "height": 816,
+            "asset": "https://storage.ghost.io/c/7a/33/7a33d0f4-927d-4fe8-a6bf-96131b5e76d4/content/images/2025/12/EN_Reverse-Translate.png",
+            "zh": "答错后原题和输入仍可见，底部红色区域给出正确答案和下一步操作。",
+            "en": "The question and response stay visible while a red panel shows the correction and next action.",
+            "sha256": "155cbe763fcca6d9965dc94518910c7361c07378ff7f335b3cbbd5ddc116f300"
+          },
+          "task": "完成一道练习并理解答题结果",
+          "keywords": ["单词练习", "答题反馈", "错题重练", "vocabulary practice", "quiz feedback"],
+          "compositionNotes": "每屏聚焦题目、答案和提交，作答后就地展示解释与重试入口。",
+          "visualCraftNotes": "正确与错误都提供文字和图标，窄屏给输入法和解释留出空间。",
+          "motionNotes": "答错后保留原答案并标出需要修正的部分。由学习者决定何时重试或继续，允许跳过庆祝动画。",
+          "avoidWhen": "高压力测验或频繁重复输入时避免用庆祝动画打断节奏。",
+          "reviewCheck": "故意答错一次，能否对照自己的答案读完解释，再自行决定重试或继续？",
+          "sourceUrl": "https://blog.duolingo.com/guide-to-duolingo-practice-hub/"
+        }
+      ]
+    },
+    {
+      "id": "datadog-analytics-console",
+      "title": "Datadog",
+      "url": "https://www.datadoghq.com/",
+      "domains": ["analytics", "data-monitoring", "monitoring dashboard"],
+      "keywords": ["analytics", "metrics", "telemetry", "monitoring", "dashboard", "funnel", "bi", "observability", "监控", "仪表盘", "数据分析", "埋点", "漏斗", "可观测性", "数据看板", "告警", "埋点分析", "漏斗分析", "关键指标", "metrics dashboard"],
+      "surfaces": ["product", "landing"],
+      "audiences": ["tob"],
+      "styles": ["data-dense", "modern-saas", "swiss"],
+      "motions": ["real-time-motion", "functional-motion"],
+      "compositionNotes": "Structured multi-pane metric workbench with scannable KPI strips, tabular numbers, filter bar, and drill-down inspection drawer.",
+      "visualCraftNotes": "Crisp tabular numerals, semantic chart series colors with high contrast, tight functional borders, and zero decorative clutter.",
+      "motionNotes": "Preserve the selected event and timestamp as live samples arrive.",
+      "cases": [
+        {
+          "id": "datadog-analytics-console-metric-investigation",
+          "surface": "product",
+          "capture": {
+            "url": "https://docs.datadoghq.com/dashboards/widgets/timeseries/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1600,
+            "height": 1066,
+            "asset": "https://docs.dd-static.net/images/dashboards/querying/event_overlay_example.7b8bdf995454a3db2da9bf1d3b2d0e9e.png",
+            "zh": "两张时序图共用时间刻度，红色事件线和异常峰值可以上下对照。",
+            "en": "Two time series share an axis so red event markers can be compared with spikes across charts.",
+            "sha256": "e16a37bb6e6f7a50c9ee0a8970899f223b9ebe3cd3247b312d15cfd5020dcffe"
+          },
+          "task": "从异常指标追查关联事件",
+          "keywords": ["指标下钻", "异常告警", "漏斗分析", "实时监控", "metric drilldown", "funnel analysis", "alert investigation"],
+          "compositionNotes": "统一时间范围和筛选条件，把异常值、趋势和可展开的原始事件依次排布。",
+          "visualCraftNotes": "图表标清单位与时区，缺失数据和零值分开表示。手机在图下显示选中时刻、数值和单位。",
+          "motionNotes": "下钻后保留筛选和选中时刻，实时更新时避免改变读者正在查看的位置。",
+          "avoidWhen": "没有时间序列的单次结果不宜使用趋势图或实时跳动。",
+          "reviewCheck": "从异常点进入原始事件再返回，时间范围、筛选条件与选中时刻是否保留？",
+          "sourceUrl": "https://docs.datadoghq.com/dashboards/widgets/timeseries/"
+        },
+        {
+          "id": "datadog-analytics-console-monitoring-story",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.datadoghq.com/product/infrastructure-monitoring/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7074,
+            "zh": "首屏用基础设施地图说明覆盖面，后文把监控图表与具体故障场景并排。",
+            "en": "An infrastructure map establishes scale. Monitoring charts sit beside individual investigation scenarios below.",
+            "sha256": "35108195ea0139763e0458336ab5c9d841270dc73d2d82525e4f2c99ae5b36e0"
+          },
+          "task": "从一次指标波动追查同期事件",
+          "keywords": ["监控演示", "可观测性", "告警演示", "monitoring demo", "observability platform"],
+          "compositionNotes": "以一个明确标注的异常场景为线索，从趋势图到事件详情，最后提供试用入口。",
+          "visualCraftNotes": "保持不同图表的时间轴一致，用注释点出关键变化，手机单独放大相关区间。",
+          "motionNotes": "让访客查看波动前后，静态图保留时间标记和能核对的事件。单独标记有待验证的推测。",
+          "avoidWhen": "若只能证明事件发生在同一时段，避免把它写成已确认的故障原因。",
+          "reviewCheck": "跳过动画后，能否用时间标记把峰值对应到同一时段的事件，并分清推测和证据？",
+          "sourceUrl": "https://www.datadoghq.com/product/infrastructure-monitoring/"
+        }
+      ]
+    },
+    {
+      "id": "readwise-editorial",
+      "title": "Readwise Reader",
+      "url": "https://readwise.io/read",
+      "domains": ["editorial-media", "publishing", "reading app"],
+      "keywords": ["newsletter", "出版", "长文", "阅读器", "digital publishing", "ebook", "电子书阅读", "长文阅读", "阅读笔记", "文章收藏", "ebook reader", "article reader", "reading app"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["toc", "tob"],
+      "styles": ["editorial", "warm-minimalism"],
+      "surfaceModifiers": ["paper-e-ink"],
+      "motions": ["functional-motion", "fluid-motion"],
+      "compositionNotes": "Keep the source passage and its highlight easy to compare across reading and review views.",
+      "visualCraftNotes": "Warm paper background, ink-dark serif display paired with clean sans controls, and calm highlight accents.",
+      "motionNotes": "Distraction-free pane transitions and smooth highlight/annotation micro-feedback.",
+      "cases": [
+        {
+          "id": "readwise-editorial-reading-preview",
+          "surface": "landing",
+          "capture": {
+            "url": "https://readwise.io/read",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 12148,
+            "zh": "首屏并列展示桌面与手机阅读器，后续分段展示收集、阅读和标注工具。",
+            "en": "Desktop and mobile readers share the first screen. Later sections show collection, reading and highlighting tools.",
+            "sha256": "e182ce064f0332e8be2bc077cce01b0f188d334ce7cd9a2530d3c1249b66dafb"
+          },
+          "task": "说明收藏、阅读和回顾摘录如何衔接",
+          "keywords": ["阅读应用", "稍后阅读", "阅读工具", "read later", "reading app"],
+          "compositionNotes": "从一段可公开使用的正文开始，展示所选摘录如何出现在回顾列表并返回原文。",
+          "visualCraftNotes": "让摘录保留原句、文章标题和来源。缩小设备示意图前，先保证读者仍能辨认同一句话。",
+          "motionNotes": "手动切换阅读和回顾状态，静态版本并排或上下展示两者。",
+          "avoidWhen": "内容没有摘录或回顾功能时只展示真实阅读流程。",
+          "reviewCheck": "在回顾列表选中一条摘录，返回原文时能否立即看到对应段落？"
+        },
+        {
+          "id": "readwise-editorial-annotation",
+          "surface": "product",
+          "capture": {
+            "url": "https://docs.readwise.io/reader/docs/faqs/highlights-tags-notes",
+            "kind": "frame",
+            "date": "2026-12-13",
+            "width": 1140,
+            "height": 558,
+            "asset": "https://docs.readwise.io/images/merge-highlights_web.gif",
+            "frameSeconds": 2.6,
+            "zh": "正文高亮和右侧摘录用相同颜色关联，读者可以同时核对上下文。",
+            "en": "Matching highlights link the passage in the reader to its excerpt in the side panel.",
+            "sha256": "17120e2c57cd311c956848f7d10ff247e6c67095eb615fff4103d8503a1f0d3d"
+          },
+          "task": "在长文中标注并返回原文位置",
+          "keywords": ["阅读标注", "文章高亮", "摘录笔记", "长文阅读", "reading highlights", "article annotation"],
+          "compositionNotes": "让正文成为主要阅读列，选取文字时提供标注工具，关联笔记可按需打开。",
+          "visualCraftNotes": "选区跨行时把工具条放在选区外。标注底色要让正文仍然易读，活动笔记另加边线标识。",
+          "motionNotes": "打开笔记再返回时恢复原段落和选择，保存失败保留本地输入。",
+          "avoidWhen": "短消息或密集数据表不适合直接使用长文阅读版式。",
+          "reviewCheck": "在手机上跨行选择文字并写笔记，收起键盘后能否准确回到原高亮处？",
+          "sourceUrl": "https://docs.readwise.io/reader/docs/faqs/highlights-tags-notes"
+        }
+      ]
+    },
+    {
+      "id": "gumroad-indie",
+      "title": "Gumroad",
+      "url": "https://gumroad.com/",
+      "domains": ["creator-economy", "creator storefront"],
+      "keywords": ["市集", "创作者商店", "数字商品", "indie creator", "digital goods", "创作者平台", "创作者变现", "creator platform"],
+      "surfaces": ["landing", "product"],
+      "audiences": ["toc"],
+      "styles": ["neo-brutalism", "brutalism", "playful-memphis-whimsical"],
+      "motions": ["snappy-motion", "tactile-motion"],
+      "compositionNotes": "High-impact full-bleed color blocks separated by crisp solid ink borders, punchy bold display copy, and direct interactive calculators.",
+      "visualCraftNotes": "Hard offset shadows, high-contrast black outlines, custom spot illustrations, and unapologetic saturated accent surfaces.",
+      "motionNotes": "Crisp offset press shifts (translate x/y) mirroring print stamps and physical stickers.",
+      "cases": [
+        {
+          "id": "gumroad-indie-creator-offer",
+          "surface": "landing",
+          "capture": {
+            "url": "https://ramesquinerie.gumroad.com/l/Solopreneur-Starter-OS",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 2594,
+            "zh": "独立创作者的模板销售页把大幅预览、商品说明和购买选项放在同一条阅读路径上。",
+            "en": "A creator’s template storefront connects a large preview with the product description and purchase options.",
+            "sha256": "d9062dd11d70093c75f08e450aab4e9d0233e9c84541f26043a629b2271edd40"
+          },
+          "task": "预览数字作品并核对购买条件",
+          "keywords": ["数字作品", "创作者商店", "电子书销售", "digital download", "creator storefront"],
+          "compositionNotes": "让可预览的作品片段、作者、价格、授权范围和购买入口处于同一阅读顺序。",
+          "visualCraftNotes": "突出可辨识的封面，使用色块分隔预览与交易条件，长标题完整可读。",
+          "motionNotes": "按下预览后保持购买信息位置稳定，关闭预览后恢复来源焦点。",
+          "avoidWhen": "需要比较大量规格时减少装饰性色块并使用统一字段。",
+          "reviewCheck": "用键盘关闭作品预览，能否接着核对价格和授权范围，且焦点回到预览入口？",
+          "sourceUrl": "https://gumroad.com/help/article/60-adding-a-cover-image"
+        },
+        {
+          "id": "gumroad-indie-publish",
+          "surface": "product",
+          "capture": {
+            "url": "https://gumroad.com/help/article/126-setting-up-versions-on-a-digital-product",
+            "kind": "frame",
+            "date": "2026-12-13",
+            "width": 1497,
+            "height": 695,
+            "asset": "https://d33v4339jhl8k0.cloudfront.net/docs/assets/5c4657ad2c7d3a66e32d763f/images/628c9e1d68d51e779444324c/file-AHYxehhsRb.gif",
+            "frameSeconds": 14.7,
+            "zh": "左侧调整商品版本和附加价格，右侧同步展示面向买家的商品预览。",
+            "en": "Version and price controls sit alongside the buyer-facing product preview.",
+            "sha256": "b4d2169ef211f30c0559e0fd88ea77ce49c3bd1fab05e604728aec9cad29c046"
+          },
+          "task": "发布前核对数字商品的交付内容",
+          "keywords": ["商品上架", "数字商品", "商品发布", "publish product", "digital product"],
+          "compositionNotes": "并列显示编辑表单和买家预览，把文件、价格和授权条件收在发布前的核对区。",
+          "visualCraftNotes": "文件名保留扩展名，区分草稿与在售状态，窄屏可随时切换编辑和预览。",
+          "motionNotes": "替换文件时保留当前在售版本和新文件名。上传失败后显示重试入口，保留已填价格和授权条件。",
+          "avoidWhen": "如果更换文件也会影响既有买家，发布前还要说明谁能下载新版本。",
+          "reviewCheck": "替换交付文件时让上传失败，能否分清已生效文件与待重试文件，并保留价格和授权？",
+          "sourceUrl": "https://gumroad.com/help/article/126-setting-up-versions-on-a-digital-product"
+        }
+      ]
+    },
+    {
+      "id": "poolsuite-radio",
+      "title": "Poolsuite",
+      "url": "https://poolsuite.net/",
+      "domains": ["web radio"],
+      "keywords": ["Poolsuite", "在线电台", "复古桌面"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["skeuomorphism", "retro-futurism-y2k-vaporwave"],
+      "motions": ["tactile-motion"],
+      "compositionNotes": "Keep track, channel and transport in one window. Use the surrounding desktop icons for switching tools.",
+      "visualCraftNotes": "Use distinct raised and pressed edges alongside an explicit playback label.",
+      "motionNotes": "Show the chosen station and buffering state first. Mark it as playing only when audio arrives.",
+      "cases": [
+        {
+          "id": "poolsuite-radio-player",
+          "surface": "product",
+          "capture": {
+            "url": "https://poolsuite.net/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 800,
+            "zh": "粉色桌面上只有一个播放器窗口。影像下方依次显示曲名、停止状态、播放控制和频道，底部保留应用栏。",
+            "en": "A single player floats on a pink desktop. Track, stopped state, transport and channel sit below the video, with an app dock at the bottom.",
+            "sha256": "5e7d7cf8be0b36cd8b9caa6c3686e7fc2dff3b872b8cc278fa4b064981170b12"
+          },
+          "task": "在复古桌面上辨认频道和播放状态",
+          "keywords": ["切换电台", "电台播放器", "radio channel", "internet radio player"],
+          "compositionNotes": "把当前曲目、频道和播放键留在同一个窗口，外围的桌面图标只用于切换工具。",
+          "visualCraftNotes": "让按键边缘呈现按下和弹起的区别，旁边保留明确的文字状态。",
+          "motionNotes": "切台时先更新频道并提示缓冲，收到音频后再显示正在播放。",
+          "avoidWhen": "开车时使用的播放器要放大主要按钮，收起多窗口和细小图标。",
+          "reviewCheck": "关掉影像后，能否分清当前频道、暂停和断线重连？",
+          "sourceUrl": "https://poolsuite.net/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "trello-kanban",
+      "title": "Trello",
+      "url": "https://trello.com/",
+      "domains": ["kanban boards", "task tracking"],
+      "keywords": ["trello", "任务看板", "项目看板", "kanban board"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "flat-design"],
+      "motions": ["tactile-motion", "snappy-motion"],
+      "compositionNotes": "Work moves across named columns on a single board.",
+      "visualCraftNotes": "The lifted card keeps its title and footprint as it crosses a column boundary.",
+      "motionNotes": "Reserve a slot before release so the destination is visible throughout a move.",
+      "cases": [
+        {
+          "id": "trello-kanban-move-card",
+          "surface": "product",
+          "capture": {
+            "url": "https://trello.com/en/guide/trello-101",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1920,
+            "height": 1080,
+            "asset": "https://images.ctfassets.net/rz1oowkt5gyp/2n5X1Myf2Kpp5eQaVmRqr8/8fe3faea8345de8a2e0acca8871b08f1/ch1_03__1_.png",
+            "zh": "待办、进行中和已完成三列同时可见。被拖起的卡片略微倾斜，已完成列里留出一块灰色空位。",
+            "en": "To Do, Doing and Done remain visible. The lifted card tilts slightly above a grey slot in Done.",
+            "sha256": "ac3f65083be64c94e49ed13cd964f741bc1dbcb48a75dbf03bf121b6c78394b8"
+          },
+          "task": "把看板卡片拖到另一列并指定顺序",
+          "keywords": ["看板拖拽", "看板拖放", "跨列移动卡片", "看板卡片排序", "kanban drag and drop", "move a card between lists"],
+          "compositionNotes": "让列标题在拖动时留在视野里。目标列预留与卡片等高的位置，旁边的任务提供排序参照。",
+          "visualCraftNotes": "保留卡片标题和宽度，用阴影区分悬起的卡片与落点。空列也要有可见的投放区域。",
+          "motionNotes": "跨过相邻卡片的中线再让位。取消时恢复原位置，键盘操作可以从菜单指定目标列和顺序。",
+          "avoidWhen": "阶段变更需要填写交接信息时，应先展示交接表单，再确认移动。",
+          "reviewCheck": "把长标题卡片拖到空列后取消，再用键盘移到另一列第二位，能否分别核对原位置和新顺序？",
+          "sourceUrl": "https://trello.com/en/guide/trello-101",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "openstreetmap-directions",
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/",
+      "domains": ["pedestrian routing"],
+      "keywords": ["OpenStreetMap", "pedestrian routing", "步行路线"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Place endpoints and travel mode above the route summary. Keep turn instructions beside the map so the whole route stays in view.",
+      "visualCraftNotes": "Give the route clear contrast against streets. Use turn arrows, step numbers and right-aligned distances to distinguish neighboring segments.",
+      "motionNotes": "Highlight the chosen segment and pan only when it lies outside the viewport. Keep the instruction list at its current position.",
+      "cases": [
+        {
+          "id": "openstreetmap-directions-walking",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=48.85826%2C2.29450%3B48.86061%2C2.33764",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "巴黎步行路线以蓝线连接绿色起点和红色终点。左栏先显示全程 3.8 公里和预计用时，再逐段列出方向与距离。",
+            "en": "A blue walking route connects green and red pins in Paris. The side panel gives the 3.8 km total and duration before listing individual turns and distances.",
+            "sha256": "3e0e2d6486751fbdb51f5a1c393570fbb6f6dabd178d31fc6daa46de99530343"
+          },
+          "task": "对照地图和逐段指引查看步行路线",
+          "keywords": ["步行路线", "步行导航", "逐向导航", "徒步路线规划", "walking directions", "pedestrian routing", "turn-by-turn directions"],
+          "compositionNotes": "起终点和出行方式放在路线摘要上方。让分段指引与地图并排，查看转弯时仍能看到全程走向。",
+          "visualCraftNotes": "路线颜色与道路底图拉开差异。用转向图标、序号和右对齐的距离列区分相邻路段。",
+          "motionNotes": "选择一条指引时强调对应路段，只有超出视野时才平移地图。保留列表的滚动位置。",
+          "avoidWhen": "只需展示门店地址时，用单个地标和外部导航入口即可。",
+          "reviewCheck": "两段连续的无名小路都要右转，能否根据序号和距离在地图上分清两处路口？",
+          "sourceUrl": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=48.85826%2C2.29450%3B48.86061%2C2.33764",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "excalidraw-whiteboard",
+      "title": "Excalidraw",
+      "url": "https://excalidraw.com/",
+      "domains": ["diagram whiteboard"],
+      "keywords": ["Excalidraw", "diagram whiteboard", "流程图白板"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["flat-design"],
+      "motions": ["tactile-motion"],
+      "compositionNotes": "Arrange the start, decision and outcomes in reading order. Keep drawing tools above the canvas and properties for the selected shape in a side panel.",
+      "visualCraftNotes": "Use diamonds for decisions and rectangles for outcomes. Keep selection handles clear of labels and arrowheads.",
+      "motionNotes": "Keep both connectors attached as the decision moves. Let the author adjust individual bends afterward.",
+      "cases": [
+        {
+          "id": "excalidraw-whiteboard-branches",
+          "surface": "product",
+          "capture": {
+            "url": "https://excalidraw.com/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "画布中央选中了写着 Rain? 的菱形，两条箭头分别通向博物馆和徒步方案。左侧显示该图形的样式。",
+            "en": "The selected Rain? diamond branches toward a museum visit and a hike. Its style controls sit on the left.",
+            "sha256": "2a47598e5203c8919a4653aeeb379be32843545141dd692fa1dc293706a05237"
+          },
+          "task": "在白板上画出两条决策分支",
+          "keywords": ["流程图白板", "无限白板", "决策流程图", "白板连线", "flowchart editor", "whiteboard connectors", "决策分支", "画流程图", "on a whiteboard", "decision tree editor"],
+          "compositionNotes": "把起点、判断和结果沿一个方向排开。将形状工具固定在顶部，把当前图形的属性集中到侧栏。",
+          "visualCraftNotes": "用菱形标出判断，用矩形标出结果。让选框和控制点避开文字与箭头尖端。",
+          "motionNotes": "拖动判断节点时让两条连线跟随，松手后仍可单独调整拐点。",
+          "avoidWhen": "如果用户只需按固定顺序勾选步骤，直接列出步骤和完成状态即可。",
+          "reviewCheck": "把判断节点移到两条分支之间后，能否看出每根箭头仍然指向原来的结果？",
+          "sourceUrl": "https://excalidraw.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "wechat-reading",
+      "title": "微信读书",
+      "url": "https://weread.qq.com/",
+      "domains": ["ebook discovery"],
+      "keywords": ["微信读书", "WeRead", "电子书城", "书籍排行"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["minimalism", "editorial"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Separate known-title search from discovery. Preview a few titles in each chart with a link to the full list.",
+      "visualCraftNotes": "Reserve a column for rank and keep author and edition visible when a title wraps.",
+      "motionNotes": "Restore the chart, row and focus when returning from a book page.",
+      "cases": [
+        {
+          "id": "wechat-reading-charts",
+          "surface": "product",
+          "capture": {
+            "url": "https://weread.qq.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 2605,
+            "zh": "宽搜索框下方列出近期热搜和四本推荐书。再往下，多组榜单用名次、封面、作者和推荐值排成紧凑的行。",
+            "en": "A wide search field precedes trending queries and four featured books. Below, chart rows pair ranks and covers with author names and scores.",
+            "sha256": "d2b0716ba073b039c498057f4616693d97c0c87d9ca619da20790c6465c13896"
+          },
+          "task": "在多份书榜之间查找想读的书",
+          "keywords": ["图书榜单", "书榜", "找书", "畅销书榜", "book rankings", "ebook charts"],
+          "compositionNotes": "把明确书名的搜索和没有目标的逛榜分开。各榜先列几本书，再提供完整榜单。",
+          "visualCraftNotes": "为排名留出固定宽度，长书名换行时仍能看到作者和版本。",
+          "motionNotes": "从书籍详情返回时恢复原榜单、行位置和焦点。",
+          "avoidWhen": "按指定书单采购时，应先给出 ISBN 和版次检索。",
+          "reviewCheck": "同一本书的不同译本排在一起时，读者能否在点开前认出要找的版本？",
+          "sourceUrl": "https://weread.qq.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "asana-timeline",
+      "title": "Asana",
+      "url": "https://asana.com/",
+      "domains": ["project scheduling", "gantt charts"],
+      "keywords": ["asana", "项目甘特图", "项目排期", "project timeline", "gantt chart"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "flat-design"],
+      "motions": ["functional-motion", "snappy-motion"],
+      "compositionNotes": "Duration bars and dated milestones share a project timeline.",
+      "visualCraftNotes": "Directional connectors reveal which tasks depend on the same predecessor.",
+      "motionNotes": "Preview the effect of a date change on dependent tasks before committing it.",
+      "cases": [
+        {
+          "id": "asana-timeline-task-dependencies",
+          "surface": "product",
+          "capture": {
+            "url": "https://asana.com/resources/gantt-chart-basics",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1800,
+            "height": 1149,
+            "asset": "https://assets.asana.biz/transform/aa091ca9-b87c-4fb0-96ad-47453f5473df/inline-project-management-gantt-chart-basics-2-2x?io=transform:fill,width:2560&format=webp",
+            "zh": "一条紫色任务条向右分出两支箭头，指向两条并行任务。项目目标和完成日期旁各有一个空心菱形。",
+            "en": "Two arrows branch from one purple bar to parallel tasks. Hollow diamonds mark the dates for defining goals and completing the project.",
+            "sha256": "1c896a9db7ee501f566d41bd6b68ba87259d6e3c99f47d65a5494538284e9adb"
+          },
+          "task": "在甘特图上追踪前置任务和里程碑",
+          "keywords": ["甘特图", "任务依赖", "前置任务", "里程碑排期", "task dependencies", "gantt timeline", "project milestones"],
+          "compositionNotes": "在同一时间轴上对齐工期、依赖关系和截止日。选中一个前置任务，就能沿箭头查到所有直接后续任务。",
+          "visualCraftNotes": "用横条长度表达工期，单日里程碑用带日期的菱形。短任务的名称移到条外，给连线留出空间。",
+          "motionNotes": "拖动结束日期时预览受影响的任务和冲突日期。等待确认后再调整后续排期，并保留时间轴缩放比例。",
+          "avoidWhen": "只有截止日且彼此独立的事项，用按日期排序的列表更容易扫读。",
+          "reviewCheck": "把前置任务延长两天，能否同时指出两项受影响的工作，并在保存前看出哪一项会错过里程碑？",
+          "sourceUrl": "https://asana.com/resources/gantt-chart-basics",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "fontshare-type",
+      "title": "Fontshare",
+      "url": "https://www.fontshare.com/",
+      "domains": ["type specimen"],
+      "keywords": ["Fontshare", "试字工具", "字体预览"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["swiss"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Share the text and size controls across both columns. Keep each family name and weight range by its specimen.",
+      "visualCraftNotes": "Align baselines and leave room for ascenders, descenders and accents.",
+      "motionNotes": "Refresh both specimens while typing and retain text and size when switching to a list.",
+      "cases": [
+        {
+          "id": "fontshare-type-compare",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.fontshare.com/?user-text=Echo%202026",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 800,
+            "zh": "浅黄底的两栏都显示 Echo 2026。上方工具栏保留了输入内容、60px 字号和网格视图。",
+            "en": "Both columns show Echo 2026 against pale yellow. The toolbar retains the sample text, 60px size and grid view.",
+            "sha256": "99ebd5000b8d13c1280ba484812e28756ab1e5d8e058b07f088fe84465dc63bf"
+          },
+          "task": "用同一行文字比较两种字体",
+          "keywords": ["在线试字", "对比字体", "字体对比", "font comparison", "custom sample text"],
+          "compositionNotes": "把试排文字和字号放在两栏上方，字体名与可用字重贴着各自的样张。",
+          "visualCraftNotes": "让基线对齐，预留上伸部、下伸部和带重音字母的空间。",
+          "motionNotes": "输入时同步更新样张，切换列表视图后沿用刚才的文本和字号。",
+          "avoidWhen": "检查正文阅读感时，换成等宽度的长段落，并开放行距调整。",
+          "reviewCheck": "把样文换成含有易混数字的订单号，还能直接看出两套字形的区别吗？",
+          "sourceUrl": "https://www.fontshare.com/?user-text=Echo%202026",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "stellarium-sky",
+      "title": "Stellarium Web",
+      "url": "https://stellarium.com/",
+      "domains": ["interactive star atlas"],
+      "keywords": ["Stellarium Web", "interactive star atlas", "交互星图"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["spatial-ui"],
+      "motions": ["spatial-motion"],
+      "compositionNotes": "Give the sky the whole viewport. Place search, location and time around the edges and use the horizon and compass marks for orientation.",
+      "visualCraftNotes": "Dim the illustrations to preserve differences in star brightness. Place names near their objects without covering bright points.",
+      "motionNotes": "Keep direction and zoom fixed when toggling illustrations. Offer a direct jump to search results to avoid a long animated pan.",
+      "cases": [
+        {
+          "id": "stellarium-sky-constellations",
+          "surface": "product",
+          "capture": {
+            "url": "https://stellarium.com/sky/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "深色天幕上叠着半透明的星座画，星点和天体名称仍清晰可见。底部地平线标出北方，图层按钮沿下沿排列。",
+            "en": "Translucent constellation figures overlay the sky while stars and names remain visible. A north marker sits on the horizon above the row of layer controls.",
+            "sha256": "a3e8014404cf0b8de29d5478f9050510b99e516fa345cdd6a4752893e339f1df"
+          },
+          "task": "借助星座图层辨认夜空中的天体",
+          "keywords": ["交互星图", "观星定位", "星座图层", "天文星图", "interactive sky map", "constellation overlay", "virtual planetarium"],
+          "compositionNotes": "让天空占满视野，把搜索、观测地点和时间放在边缘。用地平线和方位标记帮助用户定位。",
+          "visualCraftNotes": "压低星座插画的亮度，保留星点的明暗差异。名称贴近对应星体，并避开明亮星点。",
+          "motionNotes": "开关星座画时保持当前朝向和视角。搜索跳转提供直接定位选项，减少长距离旋转。",
+          "avoidWhen": "按日期浏览天象预告时，先列出时间和观测方向更方便。",
+          "reviewCheck": "关闭星座画后，能否凭同一颗亮星和北方标记找到刚才的位置？",
+          "sourceUrl": "https://stellarium.com/sky/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "ikea-furniture",
+      "title": "IKEA",
+      "url": "https://www.ikea.com/",
+      "domains": ["furniture shopping"],
+      "keywords": ["IKEA", "furniture shopping", "家具选购"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["swiss"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Expose popular colors above the results and keep size and material filters in the sidebar. Put each comparison box beside its product image.",
+      "visualCraftNotes": "Align product angles and image scales. Give price and model clear priority and identify the active fabric with both a swatch outline and its name.",
+      "motionNotes": "When fabric changes, update only that item’s image, price and stock. Retain the chosen fabric when adding it to comparison.",
+      "cases": [
+        {
+          "id": "ikea-furniture-sofa-comparison",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.ikea.com/us/en/cat/sofas-fu003/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "沙发列表上方横排颜色与数量。左侧可按座位数、尺寸和材质缩小范围，右侧四列商品把图片、价格、色样和比较框放在一起。",
+            "en": "Color filters with counts run above the sofas. Seats, dimensions and materials appear at left, beside four columns of photos, prices, swatches and comparison boxes.",
+            "sha256": "061bd27a797303b5e041de54cfcc044ff501d9cc9e177f090438291de30f77ea"
+          },
+          "task": "按座位数和面料比较沙发款式",
+          "keywords": ["家具选购", "沙发选购", "家居商品列表", "沙发比价", "sofa comparison", "furniture shopping", "furniture catalog", "沙发款式", "compare sofas", "sofa catalog"],
+          "compositionNotes": "把常用颜色提前展示，保留侧栏里的尺寸与材质筛选。每个比较框紧贴对应商品图。",
+          "visualCraftNotes": "统一商品朝向和图片比例，突出价格与型号。当前面料同时用色样边框和名称表示。",
+          "motionNotes": "换面料时只更新这件商品的图片、价格和库存。加入比较后保留已选面料。",
+          "avoidWhen": "需要逐项定制尺寸的家具，先提供配置步骤和实时总价。",
+          "reviewCheck": "给同款沙发换两种面料后，进入比较页还能核对所选面料和对应价格吗？",
+          "sourceUrl": "https://www.ikea.com/us/en/cat/sofas-fu003/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "desmos-graphing",
+      "title": "Desmos",
+      "url": "https://www.desmos.com/",
+      "domains": ["graphing calculator"],
+      "keywords": ["Desmos", "graphing calculator", "函数绘图"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["flat-design"],
+      "motions": ["real-time-motion"],
+      "compositionNotes": "Place a shared parameter before the expressions that use it. Draw the curves on one coordinate plane with enough width to see a full period.",
+      "visualCraftNotes": "Match each equation to its curve and thicken the selected line. Keep the grid lighter than the axes so intersections remain visible.",
+      "motionNotes": "Redraw curves as the slider moves. Keep the axis limits fixed so a change in amplitude stays visible.",
+      "cases": [
+        {
+          "id": "desmos-graphing-parameters",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.desmos.com/calculator",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "左栏展开了参数 a 的设置，下面列出两条三角函数和一条直线。右侧坐标网格中的三种线色与表达式逐一对应。",
+            "en": "Settings for a are open above two trigonometric expressions and a linear equation. Each expression shares a color with its graph on the coordinate grid.",
+            "sha256": "cc7d3c5ae7438981a6f7641a5653781c095c92ec8dfa0a5df73c116fc77eb2c3"
+          },
+          "task": "调整同一参数，比较多条函数曲线",
+          "keywords": ["函数绘图", "绘制函数图像", "三角函数图像", "函数参数滑块", "graphing calculator", "plot equations", "graph trigonometric functions", "函数曲线", "绘制函数", "compare several graphs"],
+          "compositionNotes": "把共享参数放在相关表达式之前，给所有曲线一个共同的坐标系。留出足够宽度观察完整周期。",
+          "visualCraftNotes": "让每行表达式与曲线共用标记，选中时加粗对应线条。网格线比坐标轴淡，交点仍然清楚。",
+          "motionNotes": "拖动滑块时原位更新曲线，保持坐标范围固定，让振幅变化看得出来。",
+          "avoidWhen": "只需求一个确定的数值时，算式和逐步结果更易核对。",
+          "reviewCheck": "把 a 从 3 调到 1 时，能否看出两条波形同时变矮，而直线位置没变？",
+          "sourceUrl": "https://www.desmos.com/calculator",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "github-pull-request",
+      "title": "GitHub",
+      "url": "https://github.com/",
+      "domains": ["code review", "pull requests"],
+      "keywords": ["github pull request", "代码评审", "代码审查", "pull request review"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["data-dense", "minimalism"],
+      "motions": ["functional-motion", "snappy-motion"],
+      "compositionNotes": "Line numbers and comments share the gutter of a unified diff.",
+      "visualCraftNotes": "File paths, paired line numbers and change symbols identify each edit.",
+      "motionNotes": "Keep the selected line in view when expanding a comment thread.",
+      "cases": [
+        {
+          "id": "github-pull-request-line-comment",
+          "surface": "product",
+          "capture": {
+            "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 980,
+            "height": 608,
+            "asset": "https://docs.github.com/assets/cb-44227/images/help/commits/hover-comment-icon.png",
+            "zh": "文件路径下方并排显示新旧行号。红色删除行和绿色新增行都有第 16 行，蓝色评论加号出现在新增行旁。",
+            "en": "Old and new line numbers sit below the file path. Both the deletion and addition are numbered 16, with the blue comment button beside the addition.",
+            "sha256": "2cb90bc7785cc0b5bbd75bbcc2c5fd056834393655933ce2bbd7f3d6edfa31c7"
+          },
+          "task": "在代码差异中定位一行并发起评审评论",
+          "keywords": ["代码行内评论", "代码差异", "逐行审查", "合并请求评审", "inline code comment", "diff viewer", "review a pull request"],
+          "compositionNotes": "让新旧行号各占一列，评论入口贴近目标行。编辑框在该行下方打开，保留文件路径和前后几行代码。",
+          "visualCraftNotes": "用加减号配合底色区分增删。长行换行后只在首行显示行号，缩进与原代码对齐。",
+          "motionNotes": "悬停或键盘聚焦时显示评论入口，展开编辑框时固定目标行。关闭后让焦点回到该行。",
+          "avoidWhen": "只讨论文件整体意图时，把评论放在文件标题旁，避免让读者误以为特指某一行。",
+          "reviewCheck": "新旧版本都有第 16 行时，能否只给新增行写评论，并在折叠讨论后仍然找到同一处修改？",
+          "sourceUrl": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "pudding-essays",
+      "title": "The Pudding",
+      "url": "https://pudding.cool/",
+      "domains": ["visual journalism"],
+      "keywords": ["The Pudding", "数据新闻", "可视化叙事"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "maximalism-collage"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Give every story a distinct cover within a fixed sequence of number, date and title.",
+      "visualCraftNotes": "Choose one recognizable chart or mark for the thumbnail and save small annotations for the article.",
+      "motionNotes": "Report the filtered count and restore the filter and position on return.",
+      "cases": [
+        {
+          "id": "pudding-essays-archive",
+          "surface": "product",
+          "capture": {
+            "url": "https://pudding.cool/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 6786,
+            "zh": "刊头下方有搜索和按媒介划分的入口。三列故事各自使用不同的图表或插画，编号和年月都在封面上方。",
+            "en": "Search and media filters sit below the masthead. Three columns pair distinct illustrations or charts with an issue number and date above each cover.",
+            "sha256": "f609c23dff50f90dda32bd7801513d33a7855ee3adab485dab7fd8091a174893"
+          },
+          "task": "从可视化故事档案里按形式找专题",
+          "keywords": ["可视化故事", "数据故事", "专题索引", "visual essay", "data story archive"],
+          "compositionNotes": "在统一的编号、日期和标题之间给每篇故事留一块自由构图的封面。",
+          "visualCraftNotes": "小图里只保留能说明主题的图形，细小图注放进正文。",
+          "motionNotes": "应用媒介筛选后显示结果数，读完返回时保留筛选和阅读位置。",
+          "avoidWhen": "查找某个精确数字时，优先展示可以按字段检索的数据表。",
+          "reviewCheck": "当图表缩成手机上的小封面，读者还能靠标题和媒介标签选出想看的故事吗？",
+          "sourceUrl": "https://pudding.cool/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "wordpress-gutenberg",
+      "title": "WordPress Gutenberg",
+      "url": "https://wordpress.org/",
+      "domains": ["block editor"],
+      "keywords": ["WordPress Gutenberg", "block editor", "区块编辑器"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["minimalism"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Connect the outline, document and inspector to one selected block. Place frequent actions near the selection and detailed settings in the inspector.",
+      "visualCraftNotes": "Indent nested blocks and show the same heading level in both toolbars and settings. Separate font size from semantic level.",
+      "motionNotes": "Scroll the selected heading into view. After a level change, keep the caret in place and preserve expanded branches.",
+      "cases": [
+        {
+          "id": "wordpress-gutenberg-heading",
+          "surface": "product",
+          "capture": {
+            "url": "https://wordpress.org/gutenberg/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "左侧大纲展开到当前标题。画布上的标题上方出现局部工具条，右栏同时显示标题级别、排版和颜色设置。",
+            "en": "The outline expands to the current heading. Its toolbar sits above the text, while the right panel shows heading level, typography and color.",
+            "sha256": "e05b92d42dd67ced4518bfbede141b7256730a3f1701c48538faaffdbc62c580"
+          },
+          "task": "从文档大纲定位标题并调整层级",
+          "keywords": ["区块编辑器", "区块大纲", "文章区块", "标题层级编辑", "block editor", "document outline", "heading block", "大纲定位标题", "定位标题并调整层级", "标题区块", "heading in the outline"],
+          "compositionNotes": "让大纲、正文和属性栏指向同一区块。把常用命令贴近选区，把细调选项留在侧栏。",
+          "visualCraftNotes": "用缩进表达父子关系，在工具条和属性栏显示相同的标题级别。把字号和语义级别分开。",
+          "motionNotes": "点击深层标题时只滚动到对应区块。修改层级后保留光标和已展开的大纲分支。",
+          "avoidWhen": "短评或一句话简介通常只需要轻量文本框。",
+          "reviewCheck": "文档里有两个同名标题时，从大纲改动第二个标题，能否确认第一个保持原样？",
+          "sourceUrl": "https://wordpress.org/gutenberg/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "intercom-inbox",
+      "title": "Intercom",
+      "url": "https://www.intercom.com/",
+      "domains": ["support inbox", "conversation assignment"],
+      "keywords": ["intercom inbox", "客服收件箱", "客服分派", "support inbox"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["data-dense", "modern-saas"],
+      "motions": ["functional-motion", "real-time-motion"],
+      "compositionNotes": "A team inbox keeps batch actions directly above selected conversations.",
+      "visualCraftNotes": "Selection counts and row checkboxes expose the exact scope of a change.",
+      "motionNotes": "Preserve failed selections after a partial update so operators can retry.",
+      "cases": [
+        {
+          "id": "intercom-inbox-bulk-assign",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.intercom.com/help/en/articles/6274899-get-started-with-intercom-inbox",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2344,
+            "height": 1140,
+            "zh": "二线支持收件箱左侧显示 12 条会话，前三行已勾选。列表上方的 3/12 紧挨着分派、编辑、稍后处理和关闭操作。",
+            "en": "The Tier 2 inbox lists 12 conversations. The first three rows are checked, with 3/12 beside Assign, Edit, Snooze and Close.",
+            "sha256": "52e12ffaf1ec6641bd73c164ef102eae73170cc65659c683a984ffc3a82e5259"
+          },
+          "task": "把选中的客服会话批量分派给同事",
+          "keywords": ["客服批量分派", "批量指派工单", "客服会话分配", "工单分配", "bulk assign tickets", "assign conversations"],
+          "compositionNotes": "团队队列保留在左侧，批量工具栏贴着会话表头。选择负责人时仍显示当前队列、勾选数和总数。",
+          "visualCraftNotes": "把部分选中与全部选中的标记分开。负责人重名时补充团队，分派和关闭按钮留出间隔。",
+          "motionNotes": "分派时锁定选中的会话编号。完成后分别汇报成功和失败数量，只保留失败项供重试。",
+          "avoidWhen": "涉及跨团队权限或特殊接管条件的会话，需要逐条核对接收人。",
+          "reviewCheck": "选中三条后收到新会话，其中一条又被同事接手，提交后能否确认实际转交了哪两条、哪一条需要复核？",
+          "sourceUrl": "https://www.intercom.com/help/en/articles/6274899-get-started-with-intercom-inbox",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "chrome-music-lab",
+      "title": "Chrome Music Lab",
+      "url": "https://musiclab.chromeexperiments.com/",
+      "domains": ["music sequencer"],
+      "keywords": ["Chrome Music Lab", "music sequencer", "网格作曲"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["bauhaus-geometric"],
+      "motions": ["stepped-motion"],
+      "compositionNotes": "Align melody and percussion on the same time columns. Keep playback, instruments and tempo outside the grid for edits during listening.",
+      "visualCraftNotes": "Shade groups of beats lightly. Show pitch by row as well as color, and assign distinct shapes to the two drum sounds.",
+      "motionNotes": "Highlight the current column during playback. Preserve all notes on pause so a single beat can be edited and auditioned.",
+      "cases": [
+        {
+          "id": "chrome-music-lab-song-grid",
+          "surface": "product",
+          "capture": {
+            "url": "https://musiclab.chromeexperiments.com/Song-Maker/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "彩色方格从左到右排出一段旋律。下方两行蓝色三角和圆点标出打击乐，底栏保留试听、音色和速度。",
+            "en": "Colored cells trace a melody from left to right. Blue triangles and dots mark two percussion rows above the playback, instrument and tempo controls.",
+            "sha256": "a6c8f64bd77d2a232ff00bad60332914ba978cabd5cc03f0f78c3570b6f9dc2b"
+          },
+          "task": "在节拍网格中编排旋律和鼓点",
+          "keywords": ["网格作曲", "节拍编曲", "旋律编辑器", "步进音序器", "song maker", "step sequencer", "melody grid", "节拍网格", "旋律和鼓点", "sequence a melody", "drum beats"],
+          "compositionNotes": "让旋律和打击乐共用时间列。把播放、音色和速度放在网格外，方便边听边改。",
+          "visualCraftNotes": "用浅色底纹划分节拍组，让音高同时体现在位置和颜色上。两种鼓点使用不同形状。",
+          "motionNotes": "试听时逐列标出正在播放的拍点。暂停后保留所有音符，让用户改一拍再听。",
+          "avoidWhen": "需要裁剪人声或消除噪声时，波形和时间刻度更便于定位。",
+          "reviewCheck": "只删掉第三拍的鼓点再试听，能否确认同一列的旋律仍在？",
+          "sourceUrl": "https://musiclab.chromeexperiments.com/Song-Maker/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "airtable-records",
+      "title": "Airtable",
+      "url": "https://www.airtable.com/",
+      "domains": ["spreadsheet views", "record grouping"],
+      "keywords": ["airtable", "多维表格", "表格分组", "grouped records"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["data-dense", "modern-saas"],
+      "motions": ["functional-motion", "snappy-motion"],
+      "compositionNotes": "A compact group menu exposes the hierarchy of a table view.",
+      "visualCraftNotes": "Each row pairs a field with its ordering controls and a drag handle.",
+      "motionNotes": "Keep changes to grouping visible in the table and in the trigger label.",
+      "cases": [
+        {
+          "id": "airtable-records-group-levels",
+          "surface": "product",
+          "capture": {
+            "url": "https://support.airtable.com/articles/7361540623-Grouping-records-in-Airtable",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1034,
+            "height": 420,
+            "zh": "工具栏显示已按三个字段分组。浮层依次列出状态、受众和页面类型，每行都有排序选项和拖动手柄。",
+            "en": "The toolbar reports three grouping fields. Status, Audience and Page/App Type each have an order selector and a drag handle.",
+            "sha256": "56c4ff4d38240468b36a16167e22de2b6dfc4d49d73c9ea5a86d6faea7a9a107"
+          },
+          "task": "调整表格中多个分组字段的优先级",
+          "keywords": ["多级分组", "记录分组", "分组顺序", "按字段分组", "group by field", "grouping records", "nested groups"],
+          "compositionNotes": "从表格工具栏展开分组设置。按从外到内的层级一行列出一个字段，字段选择和组内顺序放在同一行。",
+          "visualCraftNotes": "把字段类型图标和名称一起对齐。给拖动手柄与删除按钮留出间隔，收起面板后保留分组层数。",
+          "motionNotes": "重排字段时让表格同步预览新的层级。保持原选中记录可见，撤销时恢复原分组顺序。",
+          "avoidWhen": "如果只需查找一组符合条件的记录，直接筛选即可，分组会增加额外标题。",
+          "reviewCheck": "将受众移到状态之前，再移除页面类型，表格最外层、工具栏计数和原选中记录能否一起核对？",
+          "sourceUrl": "https://support.airtable.com/articles/7361540623-Grouping-records-in-Airtable",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "windy-forecast",
+      "title": "Windy",
+      "url": "https://www.windy.com/",
+      "domains": ["weather map"],
+      "keywords": ["Windy", "weather map", "风场地图"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["spatial-ui"],
+      "motions": ["real-time-motion"],
+      "compositionNotes": "Anchor the reading to its sampled point. Put layers and time on separate edges and keep the model, units and forecast time visible.",
+      "visualCraftNotes": "Use a continuous scale for speed and give the point an exact value and direction. Keep place names legible across the full range of colors.",
+      "motionNotes": "Hold the point fixed while scrubbing time. Label the time being loaded and retain direction markers when particle motion is paused.",
+      "cases": [
+        {
+          "id": "windy-forecast-wind-layer",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.windy.com/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "风场铺满东南亚地图，选点旁显示以节为单位的风速。右侧列出天气图层，底部时间轴和色标分别说明时间与强度。",
+            "en": "A wind layer covers Southeast Asia. A point label gives speed in knots, the right edge lists weather layers, and the timeline and color key sit below.",
+            "sha256": "c74a50a32207761d6306ba664830d68395f4b5914fcfa39d1712d8b82a04e861"
+          },
+          "task": "选定地点，沿时间轴比较预报风速",
+          "keywords": ["风场地图", "天气图层", "气象地图", "逐小时风速", "wind forecast map", "weather layers", "wind speed timeline", "预报风速", "forecast wind speeds"],
+          "compositionNotes": "把地点读数贴近取样点，让图层列表和时间轴分占两条边。模型、单位和预报时刻都要能随时核对。",
+          "visualCraftNotes": "用连续色标表达风速，并在选点处显示具体数值和方向。让地名在各段底色上都清楚。",
+          "motionNotes": "拖动时间轴时固定取样位置。新时次加载期间显示对应时间，暂停粒子动画后保留静态方向标记。",
+          "avoidWhen": "只需比较未来几天的最高温时，每日列表更便于扫读。",
+          "reviewCheck": "暂停风场动画再跳到明早，能否读出同一地点的预报时刻、风速和单位？",
+          "sourceUrl": "https://www.windy.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "vistopia-audio",
+      "title": "看理想",
+      "url": "https://www.vistopia.com.cn/",
+      "domains": ["audio courses"],
+      "keywords": ["看理想", "Vistopia", "音频课程", "知识付费"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Choose a subject before sorting by recency or popularity. Group presenter, subject and access terms for each program.",
+      "visualCraftNotes": "Reserve a row for price and member access so long titles cannot push either out.",
+      "motionNotes": "Keep the sort order while changing subjects and preserve progress for any active preview.",
+      "cases": [
+        {
+          "id": "vistopia-audio-catalog",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.vistopia.com.cn/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 800,
+            "zh": "两幅横向推广图下是分类和排序。四栏节目列表让封面与主讲人、标题、价格和会员权益并排出现。",
+            "en": "Two banners sit above categories and sorting. A four-column catalog pairs covers with presenters, titles, prices and membership labels.",
+            "sha256": "a9707b02f126d3b7b1f221abfff69941980c1c046b48925e530aa998933bc5b1"
+          },
+          "task": "按主题浏览节目并判断会员能否收听",
+          "keywords": ["筛选节目", "课程选购", "会员免费", "audio course catalog", "member access"],
+          "compositionNotes": "先确定主题，再按上新或热门排序。每条节目都把主讲人、内容和收听条件放在一起。",
+          "visualCraftNotes": "用独立一行写清单买价和会员权益，标题变长也不挤掉价格。",
+          "motionNotes": "切换分类时保留当前排序，试听中的内容继续显示进度。",
+          "avoidWhen": "连续学习一门课程时，把上次进度和下一讲放到节目推荐之前。",
+          "reviewCheck": "长标题和会员标记同时出现时，能否区分单买价格、会员免费和仅可试听？",
+          "sourceUrl": "https://www.vistopia.com.cn/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "jira-release",
+      "title": "Jira",
+      "url": "https://www.atlassian.com/software/jira",
+      "domains": ["sprint planning", "release forecasting"],
+      "keywords": ["jira", "版本燃尽图", "release burndown chart", "release forecasting"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["data-dense", "flat-design"],
+      "motions": ["functional-motion", "stepped-motion"],
+      "compositionNotes": "Historical sprint bars and the release forecast share a baseline.",
+      "visualCraftNotes": "A dashed boundary marks where the estimate begins.",
+      "motionNotes": "Keep assumptions visible when the selected release changes.",
+      "cases": [
+        {
+          "id": "jira-release-burndown",
+          "surface": "product",
+          "capture": {
+            "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-release-burndown-report/",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2696,
+            "height": 1414,
+            "asset": "https://images.ctfassets.net/zsv3d0ugroxu/QPS1wXrKzS9HxHiJ3csdl/deac5df9c4d585a40f94a6c164cbb0c4/Screen_Shot_2021-09-06_at_12.14.23_pm.png",
+            "zh": "前三次迭代的柱子记录了剩余故事点从 38 降到 10 的过程。虚线右侧有两根灰色预测柱，旁边列出每次迭代完成 9 点的估算依据。",
+            "en": "The original 38 points fall to 10 over three sprints. Two gray forecast bars follow a dashed line beside an estimate based on nine points per sprint.",
+            "sha256": "d3bffb0b8a87890a573fd48787493ea01335573437bf93515c308c4c44d6ffdf"
+          },
+          "task": "从版本燃尽图判断还需要几个迭代",
+          "keywords": ["燃尽图", "剩余迭代", "迭代剩余工作量", "版本交付预测", "release burndown", "sprint forecast", "story points"],
+          "compositionNotes": "把已完成、剩余和预测工作量放在同一坐标系。预测旁写清取样周期、平均速度和剩余工作量，图上方标出未估算事项的比例。",
+          "visualCraftNotes": "用分界线和浅色柱区分未来区间。柱内直接标注数值，纵轴写明单位，图例靠近对应图形。",
+          "motionNotes": "切换版本时让柱图、预测和未估算比例同步更新。缺少历史数据时说明原因，保留已知工作量。",
+          "avoidWhen": "迭代长度或估算口径经常变动的团队，不宜仅凭平均速度推算交付时间。",
+          "reviewCheck": "剩余 10 点、每次迭代完成 9 点时，能否解释为何预计还需两次迭代，并指出哪些工作尚未纳入估算？",
+          "sourceUrl": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-release-burndown-report/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "photopea-templates",
+      "title": "Photopea",
+      "url": "https://www.photopea.com/",
+      "domains": ["graphic design templates"],
+      "keywords": ["Photopea", "graphic design templates", "设计模板库"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Separate templates, brushes and patterns first, then group templates by use. Place the search field in the results column.",
+      "visualCraftNotes": "Use consistent preview frames and preserve surface texture and shadows. Label material and viewing angle beneath each image to distinguish similar mockups.",
+      "motionNotes": "On closing a preview, restore the category and scroll position so the next mockup is easy to compare.",
+      "cases": [
+        {
+          "id": "photopea-templates-mockups",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.photopea.com/",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "深色模板窗口把资源类型排在顶栏，分类数量列在左侧。三列预览图展示了标志放在纸张、玻璃和墙面上的效果。",
+            "en": "The dark template browser lists asset types across the top and category counts on the left. Three columns preview logos on paper, glass and walls.",
+            "sha256": "e69af2ba48688608c481866f9942386ea224290ce7d9662cadc59091bfc61766"
+          },
+          "task": "按展示材质挑选标志样机",
+          "keywords": ["设计模板库", "样机模板", "平面设计模板", "标志样机", "mockup browser", "logo mockups", "graphic design templates", "logo mockup"],
+          "compositionNotes": "先区分模板、画笔和图案等资源类型，再按用途细分模板。把搜索框和结果放在同一栏。",
+          "visualCraftNotes": "统一预览框尺寸，保留材质纹理和投影。在图下写明材质和视角，方便分辨近似样机。",
+          "motionNotes": "关闭模板预览时回到原来的分类和滚动位置，让用户接着对照下一张。",
+          "avoidWhen": "只需新建指定尺寸的空白画布时，直接提供尺寸和背景设置。",
+          "reviewCheck": "比较两张纸面样机后，能否回到原来的搜索结果并找到刚才看过的那一张？",
+          "sourceUrl": "https://www.photopea.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "goodfood-recipes",
+      "title": "Good Food",
+      "url": "https://www.bbcgoodfood.com/",
+      "domains": ["recipe search"],
+      "keywords": ["Good Food", "recipe search", "食谱筛选"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["editorial"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Put servings, total time and dietary preferences above the list. Keep the dish name, duration and difficulty in consistent positions in every result.",
+      "visualCraftNotes": "Show the full dish name beside its photo. Distinguish review counts from minutes and spell out dietary tags such as vegetarian.",
+      "motionNotes": "Keep the query and dietary preferences when the time limit changes. On an empty result, let the cook relax only the time limit.",
+      "cases": [
+        {
+          "id": "goodfood-recipes-pasta",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.bbcgoodfood.com/search?q=pasta",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "搜索 pasta 后可按份量、总耗时和难度筛选。每行用小图和菜名识别菜品，评分下方列出所需分钟数与饮食标签。",
+            "en": "The pasta search offers serving, total time and difficulty filters. Each row pairs a thumbnail and dish name with ratings, cooking time and dietary labels.",
+            "sha256": "14b4d21c3ac0039f689bf51757f80fdddbf0296b42e03767238af59ef57d3283"
+          },
+          "task": "按做饭时间和饮食偏好筛选菜谱",
+          "keywords": ["食谱筛选", "菜谱搜索", "烹饪时长", "素食菜谱", "recipe finder", "recipe filters", "cooking time filter", "筛选菜谱", "菜谱筛选", "find recipes", "recipe search"],
+          "compositionNotes": "把份数、总耗时和饮食偏好放在列表上方。菜名、所需时间和难度放在每条结果的固定位置。",
+          "visualCraftNotes": "在缩略图旁显示完整菜名，把评分人数和做饭分钟数分开。用文字写明素食等饮食标签。",
+          "motionNotes": "改变时间上限后保留关键词和饮食条件。结果为空时允许单独放宽时间。",
+          "avoidWhen": "用户已经开始烹饪时，优先呈现当前步骤、用量和计时器。",
+          "reviewCheck": "只剩半小时做饭时，能否不打开详情就分辨哪道素食意面能在时限内做好？",
+          "sourceUrl": "https://www.bbcgoodfood.com/search?q=pasta",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "slack-channels",
+      "title": "Slack",
+      "url": "https://slack.com/",
+      "domains": ["team messaging", "agent collaboration"],
+      "keywords": ["slack", "团队频道", "team channels", "channel collaboration"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "flat-design"],
+      "motions": ["real-time-motion", "functional-motion"],
+      "compositionNotes": "Channel messages preserve the conversation around a proposed action.",
+      "visualCraftNotes": "Author names, app labels and linked work distinguish the participants and their contributions.",
+      "motionNotes": "Update the pending action in place when a teammate responds.",
+      "cases": [
+        {
+          "id": "slack-channels-review-agent-work",
+          "surface": "product",
+          "capture": {
+            "url": "https://slack.com/features/channels",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2920,
+            "height": 2000,
+            "asset": "https://d1kmis9bmaw00z.cloudfront.net/assets/af342ced-ae88-4fb5-90af-e368ea736a27/img-code-channels-for-slack.en-GB@2x.jpg",
+            "zh": "频道里，同事先确认按钮文字的色值。带有 APP 标记的助手随后发出修改摘要，附上文档卡片，并询问是否推送变更。",
+            "en": "A teammate chooses the button text color. An agent marked APP reports the change, links a Canvas summary and asks whether to push the pull request.",
+            "sha256": "feec856dd9df31cdfa2488ca868a92ed3e2e8399d72a7adb6f052d9d49363450"
+          },
+          "task": "在团队频道核对助手的修改并确认下一步",
+          "keywords": ["频道协作", "频道机器人", "频道智能体确认", "群聊机器人", "channel bot", "agent in a channel", "agent confirmation"],
+          "compositionNotes": "把成员的决定、助手的结果和待确认动作放在同一段对话里。附件紧跟对应消息，保留回到原讨论的入口。",
+          "visualCraftNotes": "在助手名称旁标明应用身份。分别写明已完成的修改和等待授权的动作，附件标题指出具体对象。",
+          "motionNotes": "有人确认后，在原消息显示确认人和执行状态。其他成员看到同一结果，重复点击不会再次执行。",
+          "avoidWhen": "操作涉及保密数据或个人授权时，让成员在私密视图里确认具体内容。",
+          "reviewCheck": "两名成员先后打开同一条请求，第二个人能否看出谁已确认、哪些内容已执行，并避免重复推送？",
+          "sourceUrl": "https://slack.com/features/channels",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "docusign-envelope",
+      "title": "Docusign",
+      "url": "https://www.docusign.com/",
+      "domains": ["electronic signatures", "document preparation"],
+      "keywords": ["docusign", "电子签署", "电子签名", "e-signature"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["minimalism", "modern-saas"],
+      "motions": ["tactile-motion", "functional-motion"],
+      "compositionNotes": "A compact field palette sits beside the original document.",
+      "visualCraftNotes": "Labels identify signature, date and contact fields without obscuring the page.",
+      "motionNotes": "Preview placement against the document before committing each field.",
+      "cases": [
+        {
+          "id": "docusign-envelope-place-fields",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.docusign.com/learn/how-to-use-docusign",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 1600,
+            "height": 688,
+            "asset": "https://images.ctfassets.net/9pvazpst9iwl/4Q5mgZdwzWnJMIG58e6FvZ/4860133456a8b5275c39733b976a6476/Add_fields_to_your_document_before_sending.png",
+            "zh": "左栏按组列出签名、姓名、日期和复选框等字段。右侧是租赁合同原页，房东、租客和日期的填写横线都清晰可见。",
+            "en": "The left palette groups signatures, names, dates and checkboxes. The lease on the right keeps the landlord, tenant and date lines visible.",
+            "sha256": "b2474725fa34253821c5ec577f20a180656124f57a9090ab1fa5c4469c1c4e3f"
+          },
+          "task": "在合同原页放置签名和日期字段",
+          "keywords": ["签名字段", "签署位置", "合同签署", "电子签章", "signature placement", "signature fields", "prepare for signing"],
+          "compositionNotes": "把常用签署字段集中在文档一侧。放置时保留条款、填写横线和当前签署人，避免在多个页面之间来回比对。",
+          "visualCraftNotes": "图标旁写明字段类型。选框标出实际占用范围，签署人用姓名或角色标识，防止相邻签名栏混淆。",
+          "motionNotes": "移动字段时预览与横线的对齐位置。提供键盘微调和撤销，缩放后保持字段与纸面坐标对应。",
+          "avoidWhen": "只需要确认阅读且无需指定签名位置的流程，可以直接在正文末尾收集确认。",
+          "reviewCheck": "给两位签署人分别放置姓名和日期，放大再缩小后能否逐一核对归属，且没有字段压住条款？",
+          "sourceUrl": "https://www.docusign.com/learn/how-to-use-docusign",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "met-collection",
+      "title": "The Met",
+      "url": "https://www.metmuseum.org/",
+      "domains": ["museum collection search"],
+      "keywords": ["The Met", "museum collection search", "馆藏检索"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["editorial"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Group the search scope, query and exhibition filters above the results. Keep each object as its own record even when titles match.",
+      "visualCraftNotes": "Show the edges of each work and align the captions. Add an accession number or edition to distinguish works with the same title.",
+      "motionNotes": "Update the count without clearing the artist when open-access filtering changes. Return to the same object after a close look.",
+      "cases": [
+        {
+          "id": "met-collection-prints",
+          "surface": "product",
+          "capture": {
+            "url": "https://www.metmuseum.org/art/collection/search?q=Hokusai",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "检索 Hokusai 后，首排并列三件《神奈川冲浪里》。每件作品下方都有题名、作者和年代，上方可筛选在展或开放获取的藏品。",
+            "en": "A search for Hokusai puts three impressions of The Great Wave side by side. Each has a title, artist and date, with filters for objects on view and open-access images above.",
+            "sha256": "96f4cfbd104fcb7f49093aab351ca358a67378c0506d248f94932416c9acc31d"
+          },
+          "task": "按作者检索馆藏并比较同题版画",
+          "keywords": ["馆藏检索", "博物馆藏品", "艺术品检索", "版画比对", "museum collection search", "artwork search", "print impressions", "检索馆藏", "同题版画", "works by an artist", "impressions of a print"],
+          "compositionNotes": "把检索范围、关键词和在展条件放在结果上方。每件藏品独立成项，标题相同也保留各自的记录。",
+          "visualCraftNotes": "完整展示作品边缘，给图注一致的起点。遇到同名藏品时，补充馆藏编号或版本帮助区分。",
+          "motionNotes": "切换开放获取条件后更新结果数并保留作者。查看大图后回到原来的作品。",
+          "avoidWhen": "已知唯一馆藏编号时，直接进入对应记录即可。",
+          "reviewCheck": "三张作品标题近乎相同时，打开第二张再返回，能否辨认刚才查阅的是哪条馆藏记录？",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search?q=Hokusai",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "owid-grapher",
+      "title": "Our World in Data",
+      "url": "https://ourworldindata.org/",
+      "domains": ["regional time series"],
+      "keywords": ["Our World in Data", "regional time series", "跨地区数据对比"],
+      "surfaces": ["product"],
+      "audiences": ["toc"],
+      "styles": ["data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Keep the selected regions, time window and lines together. Place the measure definition and source beside the chart for verification.",
+      "visualCraftNotes": "Label each line at its endpoint and stagger crowded labels. Align values and units in the tooltip and mark missing observations explicitly.",
+      "motionNotes": "Update all region values at the same horizontal position. Preserve the year and existing line colors when the selection changes.",
+      "cases": [
+        {
+          "id": "owid-grapher-regions",
+          "surface": "product",
+          "capture": {
+            "url": "https://ourworldindata.org/grapher/life-expectancy",
+            "kind": "screen",
+            "date": "2026-12-13",
+            "width": 1440,
+            "height": 944,
+            "zh": "预期寿命折线图在曲线末端直接标出地区名。指向某年时，浮层列出同年数值；右侧保留地区选择，底部显示年份范围。",
+            "en": "The life expectancy chart labels regions at the line ends. Hovering a year reveals values for that year. Region selection remains on the right and the year range below.",
+            "sha256": "f3743bda034513e8008a79d8f7f0d48092fe3a92e9a0b8156e3f38f181510ccc"
+          },
+          "task": "对照多个地区在同一年的数值和长期趋势",
+          "keywords": ["跨地区数据对比", "跨国数据对比", "时间序列对比", "多地区趋势", "compare country data", "regional time series", "compare time series", "多个地区在同一年", "多地区对比", "compare regions"],
+          "compositionNotes": "让比较对象、年份范围和折线共享一屏。把指标口径和数据来源留在图旁，方便核实。",
+          "visualCraftNotes": "沿曲线末端直接标注地区，给重叠标签错开位置。浮层按列对齐数值和单位，明确标出缺失年份。",
+          "motionNotes": "沿横轴移动时同时更新各地区读数。增删地区时保留已选年份和其余曲线的颜色。",
+          "avoidWhen": "只需查一个地区某年的精确数字时，带年份筛选的表格更直接。",
+          "reviewCheck": "在某地区缺少记录的年份，能否区分缺失值与零，并读出其他地区那一年的数值？",
+          "sourceUrl": "https://ourworldindata.org/grapher/life-expectancy",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "zapier-workflows",
+      "title": "Zapier",
+      "url": "https://zapier.com/",
+      "domains": ["workflow automation", "branch testing"],
+      "keywords": ["zapier", "自动化编排", "工作流分支", "workflow automation"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "data-dense"],
+      "motions": ["functional-motion", "stepped-motion"],
+      "compositionNotes": "An automation graph stays visible between workflow health and the selected rule.",
+      "visualCraftNotes": "The same step number links a branch to its test record and conditions.",
+      "motionNotes": "Retest a local condition without resetting the graph viewport.",
+      "cases": [
+        {
+          "id": "zapier-workflows-path-test",
+          "surface": "product",
+          "capture": {
+            "url": "https://help.zapier.com/hc/en-us/articles/18164966455053-Visual-editor-now-generally-available",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 3239,
+            "height": 1291,
+            "asset": "https://cdn.zappy.app/8aef95e5667521ad047fa6a7dad58b1a.png",
+            "zh": "中间的邮件流程分为两路。左侧显示流程没有错误，右侧第 6 步却提示这条测试数据不会通过当前分支，并列出未匹配的附件字段。",
+            "en": "An email workflow splits in two. The left panel reports no issues, while step 6 on the right explains that this sample would stop and identifies the unmatched attachment field.",
+            "sha256": "8901fabdb67508906dea46bd65fc954565fe49932e3d878529c8d04a279a0526"
+          },
+          "task": "用一条样本查明自动化分支为何没有触发",
+          "keywords": ["分支条件测试", "工作流分支调试", "自动化规则测试", "自动化条件分支", "test a workflow branch", "Zapier path rules", "retest filter"],
+          "compositionNotes": "流程图居中，选中节点的条件、样本值与测试结果放在同一侧。将整个流程能否运行和当前样本是否命中分别展示。",
+          "visualCraftNotes": "让图中节点和面板标题共用步骤编号。把不匹配的字段值贴近条件，给重新测试和继续配置各自的入口。",
+          "motionNotes": "规则修改后标记旧结果已失效。重测完成时只更新该分支的结果，保留画布位置和当前样本。",
+          "avoidWhen": "一条固定规则就能完成的任务，用表单展示输入和预期输出即可。",
+          "reviewCheck": "分别用带附件和不带附件的邮件测试，能否看出两次走向哪一支，以及哪条判断改变了结果？",
+          "sourceUrl": "https://help.zapier.com/hc/en-us/articles/18164966455053-Visual-editor-now-generally-available",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "zendesk-agent",
+      "title": "Zendesk",
+      "url": "https://www.zendesk.com/",
+      "domains": ["agent assistance", "ticket triage"],
+      "keywords": ["zendesk", "客服助手", "客服工单队列", "agent assist"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "data-dense"],
+      "motions": ["real-time-motion", "functional-motion"],
+      "compositionNotes": "A dedicated agent queue separates suggestions ready for review from ongoing work.",
+      "visualCraftNotes": "Status labels and time badges sit alongside each ticket subject.",
+      "motionNotes": "Refresh a suggestion in its row without disturbing the active ticket.",
+      "cases": [
+        {
+          "id": "zendesk-agent-reply-suggestions",
+          "surface": "product",
+          "capture": {
+            "url": "https://support.zendesk.com/hc/en-us/articles/5064623131418-Using-Agent-Home-to-manage-your-work-efficiently",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2116,
+            "height": 1268,
+            "asset": "https://zen-marketing-documentation.s3.amazonaws.com/docs/en/agent_copilot_agent_home.png",
+            "zh": "左侧选中自动辅助队列。五张工单中，前三张标有蓝色的待核对建议，后两张分别显示正在处理和等待回复。",
+            "en": "Auto assist is selected. Three of the five tickets show blue Review suggestions labels, while the other two say Working on it and Waiting for reply.",
+            "sha256": "c527f3cba1378474cb5034e5d25ed157497f7b05ef2aaa6be395edf11161d600"
+          },
+          "task": "从客服队列找出需要人工核对的回复建议",
+          "keywords": ["工单回复建议", "智能客服建议", "客服回复审核", "工单辅助", "ticket suggestions", "review suggested replies", "auto assist"],
+          "compositionNotes": "在工单主题下并列显示处理状态、建议状态和消息摘要。把待核对建议做成可单独查看的队列。",
+          "visualCraftNotes": "紧靠主题标出剩余时间，逾时显示负值。用明确文字区分建议已生成、正在处理和等待客户回复。",
+          "motionNotes": "新建议就绪时原地更新对应行。查看建议期间如有新来信，提醒客服重新核对上下文再发送。",
+          "avoidWhen": "需要人工直接判断的敏感投诉，应优先显示原始来信和处理记录。",
+          "reviewCheck": "同一队列里有逾时、生成中和待回复工单时，能否优先找到已逾时且已有建议可核对的那一张？",
+          "sourceUrl": "https://support.zendesk.com/hc/en-us/articles/5064623131418-Using-Agent-Home-to-manage-your-work-efficiently",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "hubspot-pipeline",
+      "title": "HubSpot",
+      "url": "https://www.hubspot.com/",
+      "domains": ["pipeline configuration", "conditional forms"],
+      "keywords": ["hubspot", "管道阶段设置", "pipeline configuration", "conditional properties"],
+      "surfaces": ["product"],
+      "audiences": ["tob"],
+      "styles": ["modern-saas", "data-dense"],
+      "motions": ["functional-motion", "snappy-motion"],
+      "compositionNotes": "Rule editing and a live stage preview share the same workspace.",
+      "visualCraftNotes": "Matching field labels connect the required setting to the rendered input.",
+      "motionNotes": "Stage changes should refresh the preview without changing the saved rule.",
+      "cases": [
+        {
+          "id": "hubspot-pipeline-conditional-fields",
+          "surface": "product",
+          "capture": {
+            "url": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+            "kind": "official",
+            "date": "2026-12-13",
+            "width": 2278,
+            "height": 1256,
+            "asset": "https://knowledge.hubspot.com/hubfs/Knowledge_Base_2023-24-25/KB-Object-settings/Pipeline%20settings/set-up-conditional-stage-properties.png",
+            "zh": "左侧选择评审和暂停两个阶段，并将内部入职目标设为必填。右侧预览选中评审阶段，文本框标题旁出现星号。",
+            "en": "Review and On Hold are selected on the left, with Internal onboarding goal marked required. The Review preview shows an asterisk beside that field.",
+            "sha256": "6e33dc334cb56d246e5d312609f421f7de8a8f8be8f581818787bedb6c30aae0"
+          },
+          "task": "按业务阶段设置必填字段并预览表单",
+          "keywords": ["阶段必填字段", "阶段条件必填", "阶段字段联动", "表单条件逻辑", "conditional fields", "required stage properties", "form logic preview"],
+          "compositionNotes": "左侧从触发字段、匹配条件排到受影响的字段，右侧提供独立的阶段选择器，供配置者试填表单。",
+          "visualCraftNotes": "两侧保持字段名称一致。条件值逐个显示为可移除的标签，必填状态在设置和预览里都要看得见。",
+          "motionNotes": "切换预览阶段只刷新受影响的输入项。隐藏字段时同步撤销其校验，保留尚未保存的规则。",
+          "avoidWhen": "所有阶段需要的资料都相同时，直接在字段上标明必填即可。",
+          "reviewCheck": "依次预览评审、暂停和一个无关阶段，空白字段是否只在前两个阶段阻止提交，原规则是否保持不变？",
+          "sourceUrl": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "playdate-handheld",
+      "title": "Playdate",
+      "url": "https://play.date/",
+      "domains": ["handheld console"],
+      "keywords": ["Playdate", "独立掌机", "掌上游戏机"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["playful-memphis-whimsical", "pixel-art-retro-arcade"],
+      "motions": ["scroll-motion", "tactile-motion"],
+      "compositionNotes": "Start with the whole device, show its scale in a hand and link the controls to games before itemizing the offer.",
+      "visualCraftNotes": "Carry the case color across different image scales and preserve crisp edges in monochrome game captures.",
+      "motionNotes": "Place the demo by the relevant control and provide a pause option with a useful still of the gesture.",
+      "cases": [
+        {
+          "id": "playdate-handheld-crank",
+          "surface": "landing",
+          "capture": {
+            "url": "https://play.date/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 15396,
+            "zh": "灰底首屏把黄色掌机放大到接近整屏。黄色段落依次展示拆解图、手持照片、摇柄和黑白游戏画面，紫色区段列出购买选项。",
+            "en": "A yellow console fills the gray opening. Yellow sections show components, hand scale, the crank and monochrome games. Purple panels introduce purchase options.",
+            "sha256": "eb5e592f50a22247b0f3e51d61a7c3397deabad2ff9267242b696e7e228a4731"
+          },
+          "task": "让访客看懂一台掌机的尺寸、摇柄和随附游戏",
+          "keywords": ["掌机介绍", "掌机摇柄", "掌机游戏", "handheld game system", "crank controls"],
+          "compositionNotes": "从完整机身切到真实手持比例，用操作细节衔接游戏示例，再解释购买内容。",
+          "visualCraftNotes": "用同一机身色贯穿不同拍摄尺度，让黑白游戏画面保留像素边缘。",
+          "motionNotes": "把操作演示放在对应控件旁，允许暂停并保留关键手势的静帧。",
+          "avoidWhen": "只为已有用户补购配件时，直接提供接口、型号和兼容清单。",
+          "reviewCheck": "看完手持图和游戏区后，访客能否说出摇柄怎么用，以及哪些游戏包含在售价内？",
+          "sourceUrl": "https://play.date/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "mplus-museum",
+      "title": "M+",
+      "url": "https://www.mplus.org.hk/tc/",
+      "domains": ["contemporary museum", "arts centre"],
+      "keywords": ["M+博物馆", "香港 M+", "当代艺术馆", "M Plus Museum"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["swiss", "maximalism-collage"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Pair today’s opening hours with ticket access. Group exhibitions, one-off events and screenings, showing the location and next date for each.",
+      "visualCraftNotes": "Give both languages one poster and one schedule. Span columns with section headings, align dates and times, and stack translations together on phones.",
+      "motionNotes": "Keep the selected day and event in view when changing language or returning to the list. Opening hours should stay visible when the film is paused.",
+      "cases": [
+        {
+          "id": "mplus-museum-programme",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.mplus.org.hk/tc/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7906,
+            "zh": "首屏将开馆提示和门票放在展厅影像上。往下，橙、粉、蓝三栏依次穿过展览、活动和杂志板块。",
+            "en": "Opening details and ticket access sit over a gallery image. Orange, pink and blue columns continue through exhibitions, events and magazine stories.",
+            "sha256": "fc4e13817e041e1ce00930739ae86270f77f3ded13d12696471cf19b5a395eb1"
+          },
+          "task": "从双语展讯中区分在展项目与即将举办的活动",
+          "keywords": ["美术馆展讯", "艺术馆活动", "双语展讯", "museum programme", "museum events"],
+          "compositionNotes": "把今日开馆时间和门票入口放在一起，按展览、单场活动和放映分组。每项都标出地点及最近可参加的日期。",
+          "visualCraftNotes": "两种语言共用一张海报和一组时间。大标题跨栏，日期与场次保持固定对齐，窄屏让两种语言紧邻排列。",
+          "motionNotes": "切换语言或返回列表时保留选中的日期和条目。首屏影像暂停后仍能查看开馆时间。",
+          "avoidWhen": "遇到闭馆日、场次售罄或另售门票，直接在对应场次说明，避免访客只凭首页的开馆状态判断。",
+          "reviewCheck": "只看展讯中的日期，能否分清哪些展览今天开放，哪些活动还要等到下个月？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "xiaoyuzhou-podcast",
+      "title": "小宇宙",
+      "url": "https://www.xiaoyuzhoufm.com/",
+      "domains": ["podcast app"],
+      "keywords": ["小宇宙", "Xiaoyuzhou", "播客应用"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["playful-memphis-whimsical", "neo-brutalism"],
+      "motions": ["tactile-motion"],
+      "compositionNotes": "Show the listening experience on the devices, keep downloads close by and label host tools separately.",
+      "visualCraftNotes": "Set the line breaks in the short Chinese headline before placing the shapes. Keep button labels horizontal.",
+      "motionNotes": "Outline the entire focused target and keep the host link reachable after opening the download choices.",
+      "cases": [
+        {
+          "id": "xiaoyuzhou-podcast-download",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.xiaoyuzhoufm.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 800,
+            "zh": "两部手机叠在蓝色圆形里，右侧竖排文字和折线箭头指向两枚大小不同的入口。粉色用于下载，白色用于主播后台。",
+            "en": "Two phones overlap inside a blue circle. Vertical type and a bent arrow lead to pink and white starbursts for downloads and the host portal.",
+            "sha256": "26efff41bb56d933285b1433a003c7acb6b6aac07b0af1de235b87e77414c17d"
+          },
+          "task": "在一屏内区分听众下载和主播入口",
+          "keywords": ["播客下载", "主播后台", "播客客户端", "podcast download", "podcaster portal"],
+          "compositionNotes": "用手机界面交代听众能看到什么，下载入口靠近设备，主播工具单独标出。",
+          "visualCraftNotes": "先排好短中文的断行，再放装饰图形。让按钮文字保持水平可读。",
+          "motionNotes": "键盘聚焦时勾出整个按钮轮廓，下载选项展开后仍能返回主播入口。",
+          "avoidWhen": "需要讲清分成、分发或录制流程时，为主播提供单独的介绍页。",
+          "reviewCheck": "去掉箭头和颜色后，新听众与已有账号的主播还能各自找到入口吗？",
+          "sourceUrl": "https://www.xiaoyuzhoufm.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "field-studio",
+      "title": "FIELD",
+      "url": "https://field.io/",
+      "domains": ["creative technology studio"],
+      "keywords": ["FIELD", "数字艺术工作室", "互动装置"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["swiss", "spatial-ui"],
+      "motions": ["cinematic-motion"],
+      "compositionNotes": "Link the opening film to a specific project. Caption thumbnails with client and project for later retrieval.",
+      "visualCraftNotes": "Include people or architecture to establish scale and protect text contrast as the footage changes.",
+      "motionNotes": "Update caption and destination with each scene. Keep a linked poster frame when paused or reduced.",
+      "cases": [
+        {
+          "id": "field-studio-installations",
+          "surface": "landing",
+          "capture": {
+            "url": "https://field.io/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 4515,
+            "zh": "橙色影像左下压着两行白字，右下标明项目。下方三栏图片以不同高度排列，每张下方紧跟客户和作品名。",
+            "en": "Two white lines sit at bottom left of an orange film still, with the project at right. Three uneven columns pair images with clients and project names.",
+            "sha256": "a4b677213fa04d9ef7053b8dafccb18193ae42a5b228f619a50347f0827e9cf1"
+          },
+          "task": "从动态主视觉进入互动装置项目",
+          "keywords": ["空间装置作品", "数字体验作品集", "沉浸空间案例", "interactive installation portfolio", "creative technology projects"],
+          "compositionNotes": "让首屏影像指向具体项目，缩略图下同时写出委托方和项目名，方便按客户回找。",
+          "visualCraftNotes": "用人物或建筑做尺度参照，明暗不断变化的镜头上为标题留稳定的对比区域。",
+          "motionNotes": "换镜头时同步替换项目标签和链接。暂停或减弱动态时保留可点击的代表帧。",
+          "avoidWhen": "依靠环境声或传感器的体验，还要用平面图或短说明交代观众的参与方式。",
+          "reviewCheck": "影像切换的一瞬间点击，打开的是否仍是画面角落标出的项目？",
+          "sourceUrl": "https://field.io/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "nike-sportswear",
+      "title": "Nike Japan",
+      "url": "https://www.nike.com/jp/",
+      "domains": ["sportswear", "footwear"],
+      "keywords": ["Nike", "耐克", "运动服饰", "跑鞋"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "maximalism-collage"],
+      "motions": ["cinematic-motion"],
+      "compositionNotes": "Name the shoe and its sport first. Group collections by uses such as running or everyday wear, linking each full look to individual pieces.",
+      "visualCraftNotes": "Use a dark field to reveal sole construction and consistent angles for color variants. Leave room for both shoes and clothing in outfit photos.",
+      "motionNotes": "Keep shoe position and angle steady as colors change. Restore the selected style when returning to the collection.",
+      "cases": [
+        {
+          "id": "nike-sportswear-collections",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.nike.com/jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 10934,
+            "zh": "黑底跑鞋特写占据首屏。后续按系列交替使用横幅、双人穿搭和三列场景照，页尾有小图鞋款索引。",
+            "en": "A running shoe fills the dark opening image. Collection banners give way to paired looks, three-column scenes and a compact footwear index near the bottom.",
+            "sha256": "c6ad3e2f3326612877320b6acf4d665ff46e7383f0cd7adaf0588f3f9c6c2781"
+          },
+          "task": "从新品主视觉进入不同运动系列和选款页面",
+          "keywords": ["运动鞋上新", "运动品牌官网", "运动穿搭", "sportswear collections", "sneaker launch"],
+          "compositionNotes": "先交代鞋款和运动用途，再按跑步、日常穿搭等场景展开系列。每组都让人能从整套造型进入具体单品。",
+          "visualCraftNotes": "在深色背景上突出鞋底结构，用相似视角串联同系列配色。穿搭照给鞋款和服装轮廓留足空间。",
+          "motionNotes": "切换配色时保持鞋的角度和位置稳定。返回系列后恢复原来选中的款式。",
+          "avoidWhen": "如果用户已经知道货号或尺码，保留直接搜索和筛选的入口，减少逐组浏览海报的成本。",
+          "reviewCheck": "看到一张穿搭照后，能否找到照片中的鞋款和同色商品？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "craft-documents",
+      "title": "Craft",
+      "url": "https://www.craft.do/",
+      "domains": ["document workspace"],
+      "keywords": ["Craft", "文档工作空间", "笔记与待办"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["warm-minimalism", "bento-grid"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Establish the product with an open document. Pair each later section with one audience, a concrete job and the corresponding view.",
+      "visualCraftNotes": "Confine paper textures to the margins. Keep the hierarchy of headings, tasks and calendar entries consistent inside the app.",
+      "motionNotes": "Retain the same example across views so readers can follow a note as it becomes a task.",
+      "cases": [
+        {
+          "id": "craft-documents-workflows",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.craft.do/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 10893,
+            "zh": "撕纸边缘和蓝天衬托首屏文档窗口。人物头像之后，蓝、绿、黄三组界面截图穿插着引语，靠近页底才出现两档价格。",
+            "en": "Torn-paper edges and sky frame the opening document window. Portraits lead to blue, green and yellow interface panels interleaved with quotes, then two prices near the footer.",
+            "sha256": "d9602c79f861d81ac4671a20ce171b541abe2382b692424d34695ed646c6e39e"
+          },
+          "task": "用不同工作场景介绍笔记、任务和文档",
+          "keywords": ["笔记应用官网", "文档协作官网", "文档任务管理", "notes app landing page", "document workspace tour"],
+          "compositionNotes": "用一个打开的文档建立产品印象。后续每段选择一类用户和一件具体工作，再给出相应界面。",
+          "visualCraftNotes": "纸张边缘只留在界面外围，内部标题、待办和日程沿用一致的字号层级。",
+          "motionNotes": "切换场景时保留同一份示例内容，让读者看清一条笔记怎样变成任务。",
+          "avoidWhen": "团队采购还会核对权限和迁移能力，应提供可以直接跳转的独立说明。",
+          "reviewCheck": "从任一场景滑到价格区，访客能否确认刚看到的功能是否在免费方案里？",
+          "sourceUrl": "https://www.craft.do/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "palace-museum",
+      "title": "故宫博物院",
+      "url": "https://www.dpm.org.cn/",
+      "domains": ["heritage museum", "cultural heritage"],
+      "keywords": ["故宫博物院", "故宫官网", "Palace Museum", "文博场馆"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["data-dense", "editorial"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Keep today’s status, last admission and reservations together. Place urgent notices beside the affected service and give collection and research material their own sections.",
+      "visualCraftNotes": "Establish the venue with one panorama. Separate essential services from news with contrasting backgrounds, align dates and label every service icon.",
+      "motionNotes": "Keep booking in view when a notice opens. Update opening, last entry and closing times together when the date changes.",
+      "cases": [
+        {
+          "id": "palace-museum-visit",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.dpm.org.cn/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 2876,
+            "zh": "宫殿全景下方并排展示资讯与今日开馆状态，接着以不同底色组织参观入口、藏品和出版内容。",
+            "en": "A palace panorama leads into news and today’s opening status. Blocks of contrasting color group visitor services, collection images and publications.",
+            "sha256": "4fa6d1ae05714b709ced258c22cc8d2028597bc1188c818344a4b03e30dfb743"
+          },
+          "task": "让准备到馆的游客先查开放时间和预约入口",
+          "keywords": ["故宫参观", "博物馆导览", "博物馆预约", "博物馆开放时间", "museum visiting hours", "museum admission"],
+          "compositionNotes": "把当日状态、停止入馆时间和预约放在同一区域。紧急公告靠近受影响的入口，藏品与学术内容另起层级。",
+          "visualCraftNotes": "用一张建筑全景交代场所，靠深浅底色区分高频服务和资讯列表。日期统一对齐，服务图标配短文字。",
+          "motionNotes": "展开临时公告时保持预约按钮可见。日期更换后同步刷新开放、停止入馆和闭馆时间。",
+          "avoidWhen": "临时闭馆或分区限流时，在受影响区域上方写清时间和替代路线，别让长公告淹没当天安排。",
+          "reviewCheck": "游客傍晚到达，能否区分停止入馆和闭馆时间，并找到当天适用的预约规则？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "flighty-travel",
+      "title": "Flighty",
+      "url": "https://flighty.com/",
+      "domains": ["flight tracker"],
+      "keywords": ["Flighty", "航班追踪", "飞行记录"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["modern-saas", "bento-grid"],
+      "motions": ["real-time-motion"],
+      "compositionNotes": "Sequence examples from a changed flight through notifying others to a post-trip recap.",
+      "visualCraftNotes": "Group the flight number and original and updated times. Repeat the airport when zones change.",
+      "motionNotes": "Show the value of an alert with one timestamped change. Keep both times visible when motion ends.",
+      "cases": [
+        {
+          "id": "flighty-travel-alerts",
+          "surface": "landing",
+          "capture": {
+            "url": "https://flighty.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 14080,
+            "zh": "手持手机两侧排着航班动态。往下的深色区域集中展示延误和提醒，回到白底后再介绍行程分享和旅行回顾。",
+            "en": "Flight updates flank a phone held in a hand. A dark section groups delays and alerts before white sections on trip sharing and travel history.",
+            "sha256": "4d7ac7cc84cd3e0677ec3107d442f8f2b987acfb03abfb7dadacafd6928dab66"
+          },
+          "task": "展示从航班预警到家人接机的使用场景",
+          "keywords": ["航班延误预警", "航班动态", "flight alerts", "flight delay prediction"],
+          "compositionNotes": "按出行顺序组织示例，从航班变化到通知同行人，再到落地后的回顾。",
+          "visualCraftNotes": "把航班号、原定时间和更新时间放在一组，时区变化时重复标出机场。",
+          "motionNotes": "用一条有时间戳的变化说明提醒价值，动效停下后保留新旧时间。",
+          "avoidWhen": "乘客正在处理取消或改签时，应优先提供实际航班状态和可执行的操作。",
+          "reviewCheck": "只看静态通知，接机人能分清原计划、最新预计到达时间和对应机场吗？",
+          "sourceUrl": "https://flighty.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "nendo-studio",
+      "title": "nendo",
+      "url": "https://www.nendo.jp/",
+      "domains": ["industrial design studio", "furniture design"],
+      "keywords": ["nendo", "佐藤大", "工业设计事务所", "产品设计工作室"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["minimalism", "warm-minimalism"],
+      "motions": ["ambient-motion"],
+      "compositionNotes": "Introduce a recent commission first. Build a two-column index with each object’s name, purpose and client, then list clients separately.",
+      "visualCraftNotes": "Use environmental views for vehicles and open backgrounds for smaller objects. Align captions and retain a hand or room detail where scale matters.",
+      "motionNotes": "Change the project label with the hero. Offer an in-use angle on hover and expose the same detail by keyboard and touch.",
+      "cases": [
+        {
+          "id": "nendo-studio-objects",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.nendo.jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5065,
+            "zh": "粉色飞机横幅之后，列车、水壶、家具等作品进入宽松双列网格。页面后段用小标志组成客户索引。",
+            "en": "A pink aircraft banner leads into a spacious two-column grid of trains, a kettle, furniture and other work. A small logo index follows.",
+            "sha256": "251204ec9bff2c87b553f20b23e9e616939270f9a49f4d1ed0a2a98749ad96d3"
+          },
+          "task": "把跨尺度的工业设计作品整理成可浏览的项目目录",
+          "keywords": ["产品设计作品集", "家具设计案例", "工业设计作品集", "industrial design portfolio", "product design studio", "furniture design portfolio"],
+          "compositionNotes": "首图介绍近期委托。按作品组织双列目录，每件配名称、用途和客户，客户索引放到作品之后。",
+          "visualCraftNotes": "大型交通工具用场景照，小型器物用留白轮廓照。统一图注位置，保留手持或空间参照来说明尺寸。",
+          "motionNotes": "切换首图时同步替换项目名。悬停可查看使用角度，键盘和触屏也能打开相同的细节图。",
+          "avoidWhen": "如果访客主要在核对材料、尺寸或量产状态，给项目卡补上这些字段并支持直接检索。",
+          "reviewCheck": "把物件从白底图换到使用场景，访客还能判断它有多大、解决什么问题、由谁委托吗？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "nissin-noodles",
+      "title": "Nissin Cup Noodles",
+      "url": "https://www.nissin.com/jp/product/brands/cupnoodle/",
+      "domains": ["packaged food", "instant noodles"],
+      "keywords": ["Nissin", "日清食品", "合味道", "杯面"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["data-dense", "flat-design"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Establish the range with a recognizable pack, then offer flavor and size filters. Follow the product grid with a separate recipe section.",
+      "visualCraftNotes": "Align packs at a consistent visible height. Keep flavor and weight legible and spell out the differences between similarly colored packs.",
+      "motionNotes": "Update the count and first match together after filtering. Restore the previous position when a filter is cleared.",
+      "cases": [
+        {
+          "id": "nissin-noodles-flavours",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.nissin.com/jp/product/brands/cupnoodle/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 4782,
+            "zh": "杯面包装和汤底组成亮色横幅。深色页面将多种口味排成密集矩阵，下面另列相关内容和食谱。",
+            "en": "Cup packaging and broth share a bright banner. A dense grid of flavors sits on a dark background above related features and recipes.",
+            "sha256": "cf11ba1e7ad423f60e2945998d0cb4f7b0d8412543e0fcd49f9d335352cf9693"
+          },
+          "task": "在同一食品系列里按口味和包装找出具体规格",
+          "keywords": ["方便面口味", "食品包装对比", "杯面口味", "cup noodles", "instant noodle flavors", "packaged food range"],
+          "compositionNotes": "用代表包装确认系列，接着提供口味和规格筛选。把食谱放在产品列表之后，便于区分成品与做法。",
+          "visualCraftNotes": "统一包装图底线和可见高度，保留口味文字与净含量。相近色包装用文字标明差别。",
+          "motionNotes": "筛选后同时更新结果数和首个匹配项。移除条件时回到先前浏览的位置。",
+          "avoidWhen": "当过敏原或配料影响选择时，直接给出对应规格的标签和详情入口，避免仅凭包装颜色推断。",
+          "reviewCheck": "把两种近似口味并排放置，能否只看列表就分辨名称、规格和包装？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "charitywater-campaign",
+      "title": "charity: water",
+      "url": "https://www.charitywater.org/",
+      "domains": ["nonprofit fundraising", "clean water"],
+      "keywords": ["charity: water", "charity water", "净水公益", "饮水援助"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial"],
+      "motions": ["cinematic-motion"],
+      "compositionNotes": "Illustrate the need with one water collection scene. Pair suggested gifts with estimated impact and explain how to follow projects, keeping the donation link nearby.",
+      "visualCraftNotes": "Reserve yellow for giving actions and keep story text narrow. Group amounts with impact units and assumptions in reading order.",
+      "motionNotes": "Offer a still and pause control for background video. Update only the impact explanation when amounts change, keeping frequency and amount visible.",
+      "cases": [
+        {
+          "id": "charitywater-campaign-gift",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.charitywater.org/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 4210,
+            "zh": "黄色提示条和深色礼物画面引出捐款。取水场景之后，页面用金额示例和地图定位图形解释捐助及项目反馈。",
+            "en": "A yellow strip and dark gift imagery introduce the appeal. A water collection scene leads to giving examples and a map pin illustrating project updates.",
+            "sha256": "1e239b25c49a4794c0b83f815a320d353d3d9b1ddd85acb5f2b18bcbc7f1047c"
+          },
+          "task": "让节日捐赠者理解款项用途和后续反馈",
+          "keywords": ["节日募捐", "公益礼物", "净水捐款", "holiday fundraising", "charitable gifts", "clean water donations"],
+          "compositionNotes": "用一个具体的取水场景解释需求，再列出捐助金额对应的估算和项目反馈方式。在说明旁保留捐款入口。",
+          "visualCraftNotes": "把黄色集中在捐款入口，叙述段落缩短行宽。金额、估算单位和适用条件放在同一阅读顺序里。",
+          "motionNotes": "为背景短片提供静帧和暂停。切换捐款额度时只更新相应说明，频率与金额持续可见。",
+          "avoidWhen": "如果善款按项目统筹分配，写清估算口径和反馈范围，避免暗示个人捐款与某位受助者逐一对应。",
+          "reviewCheck": "捐款前能否区分一次性和定期捐赠，并说出之后能收到哪类项目进展？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "teamlab-exhibition",
+      "title": "teamLab Borderless",
+      "url": "https://www.teamlab.art/e/tokyo/",
+      "domains": ["immersive exhibition", "digital art museum"],
+      "keywords": ["teamLab", "无界美术馆", "沉浸式展览", "光影展"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["spatial-ui"],
+      "motions": ["cinematic-motion", "scroll-motion"],
+      "compositionNotes": "Open with a person in the installation for scale. Keep the show name, venue and ticket link in the same view, then pair a wide shot and a detail for each experience.",
+      "visualCraftNotes": "Keep deep shadows around the projections and draw color from the photographs. Give ticket text a solid backing so highlights cannot wash it out.",
+      "motionNotes": "Offer a pause control. With reduced motion, show a still that conveys human scale and keep the work description available.",
+      "cases": [
+        {
+          "id": "teamlab-exhibition-tickets",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.teamlab.art/e/tokyo/",
+            "kind": "section",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7500,
+            "zh": "截取展览页前段。人物剪影出现在彩色投影之间，右上角保留购票，向下是展览介绍和成组的装置照片。",
+            "en": "This opening section frames a visitor between colorful projections, with tickets at the top right. An introduction and groups of installation photographs follow.",
+            "sha256": "551d3e99f08df0b784bd3880a9813f98ca5eec33603e71ef962232bf36ad3834"
+          },
+          "task": "用真实入场视角介绍沉浸式展览并引导购票",
+          "keywords": ["沉浸式艺术展", "光影展购票", "数字艺术展", "immersive art exhibition", "immersive exhibition tickets"],
+          "compositionNotes": "先用含人物的场景交代空间尺度，在同一屏留出展名、场馆和购票位置。下面按体验分组，每组给一张全景和一处细节。",
+          "visualCraftNotes": "保留投影周围的暗部，让图片本身提供颜色。购票文字用独立实底，避免亮斑经过时失去对比。",
+          "motionNotes": "允许暂停影像。减少动态效果时用能看清人物与空间关系的静帧，并保留作品介绍。",
+          "avoidWhen": "光敏提示、年龄限制和无障碍路线要在购票前能读到，关键信息也应有纯文字版本。",
+          "reviewCheck": "停掉视频后，能否看懂展览的空间规模、举办地点和购票方式？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "snowpeak-outdoors",
+      "title": "Snow Peak",
+      "url": "https://www.snowpeak.co.jp/",
+      "domains": ["outdoor retail", "camping"],
+      "keywords": ["Snow Peak", "雪峰露营", "户外品牌", "露营用品"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "warm-minimalism"],
+      "motions": ["staggered-motion"],
+      "compositionNotes": "Follow the featured gear with routes to shopping, stays and repairs. Put notices affecting owners, such as recalls, before seasonal events.",
+      "visualCraftNotes": "Reserve the anniversary numerals and flame graphic for the hero. Switch to short labels on white and photographs of real settings for services.",
+      "motionNotes": "Keep service navigation stationary during campaign changes. Retain the selected region when switching between stores and campsites.",
+      "cases": [
+        {
+          "id": "snowpeak-outdoors-services",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.snowpeak.co.jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7562,
+            "zh": "黑底焚火台周年主视觉后是公告和户外场景拼图，接着出现门店、营地与维修服务分区。",
+            "en": "A black anniversary graphic for the fire pit leads into notices and a patchwork of outdoor scenes. Store, campsite and repair sections follow.",
+            "sha256": "3e79aa7a3805a07956484eb0fe9e18a579b0a55ef64da0ede6f76af05b7f23f2"
+          },
+          "task": "从户外品牌故事分流到装备选购、营地和维修服务",
+          "keywords": ["露营装备", "营地预订", "户外装备维修", "camping equipment", "campsite booking", "outdoor gear repair"],
+          "compositionNotes": "在主推装备下方列出购买、住宿预约和维修入口。把召回等影响老用户的消息放在季节活动之前。",
+          "visualCraftNotes": "周年数字和火焰图形只占据主视觉。进入服务区后切换为白底短标题，搭配能辨认使用环境的照片。",
+          "motionNotes": "切换主推活动时让服务导航停在原位。门店与营地切换后保留地区选择。",
+          "avoidWhen": "装备出现安全公告时，单列受影响型号和处理入口，保证跳过主视觉的用户也能看到。",
+          "reviewCheck": "带着旧装备来找维修的人，能否避开购买流程直接找到服务和适用型号？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "wispr-flow",
+      "title": "Wispr Flow",
+      "url": "https://wisprflow.ai/",
+      "domains": ["voice typing"],
+      "keywords": ["Wispr Flow", "语音听写", "语音转文字"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "warm-minimalism"],
+      "motions": ["kinetic-typography"],
+      "compositionNotes": "Pair one spoken sentence containing a pause with its transcript. Label the alternatives and units in the following comparison.",
+      "visualCraftNotes": "Emphasize the action in italics. Reserve curved type for illustration and set the full transcript horizontally.",
+      "motionNotes": "Offer replay and a finished transcript. Show both the original and edited sentence when motion is reduced.",
+      "cases": [
+        {
+          "id": "wispr-flow-dictation",
+          "surface": "landing",
+          "capture": {
+            "url": "https://wisprflow.ai/",
+            "kind": "section",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 2010,
+            "zh": "首段用弯曲的文字带穿过波形，第二段把两种输入速度并列放在深绿色背景上。截图止于这组对照。",
+            "en": "A curved ribbon of text passes through a waveform. The capture ends with a side-by-side input speed comparison on deep green.",
+            "sha256": "52e7d641909b78062d32d6ac4e317bbebaa5ca19e59e91137a480bcc2460195c"
+          },
+          "task": "用一段口述解释语音输入如何变成文字",
+          "keywords": ["语音输入法", "听写演示", "dictation demo", "speech to text app"],
+          "compositionNotes": "首屏选一句有停顿的口述，配上转写结果。下一段标明比较对象和测量单位。",
+          "visualCraftNotes": "用斜体强调动作词，弯曲的小字只作示意，完整转写另用水平正文展示。",
+          "motionNotes": "让用户重播片段或直接查看完成稿，减弱动态时同时显示原句和整理稿。",
+          "avoidWhen": "对外承诺具体速度提升前，补充采样方式、语言和输入设备。",
+          "reviewCheck": "关闭声音和动画后，读者还能辨认原话中哪些停顿或重复被处理了吗？",
+          "sourceUrl": "https://wisprflow.ai/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "starbucks-seasonal",
+      "title": "Starbucks Japan",
+      "url": "https://www.starbucks.co.jp/",
+      "domains": ["seasonal drinks", "coffee gifts"],
+      "keywords": ["Starbucks", "星巴克", "节日饮品", "咖啡周边"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["bento-grid", "maximalism-collage"],
+      "motions": ["staggered-motion"],
+      "compositionNotes": "Give the signature drink the largest image, with separate secondary slots for gifts and events. Date each release below for returning visitors.",
+      "visualCraftNotes": "Connect the images with one seasonal color. Distinguish the cup, gift box and game by silhouette, keeping each action visible on phones.",
+      "motionNotes": "Reserve image proportions before loading and keep gift and event links usable. Show the visible range while browsing releases horizontally.",
+      "cases": [
+        {
+          "id": "starbucks-seasonal-gifts",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.starbucks.co.jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 3266,
+            "zh": "左侧大图主推红色节日饮品，右侧上下堆叠礼物与互动活动，下方转为带日期的新品和品牌故事。",
+            "en": "A large red holiday drink anchors the left side. Gifts and a promotional activity stack on the right, above dated launches and brand stories.",
+            "sha256": "86db810fb51be3728694edd37e8a85c90d2baf3e7eb68b6cb2fff7afb472627b"
+          },
+          "task": "用同一节日主题区分买饮品、送礼和参加活动",
+          "keywords": ["限定饮品", "节日礼盒", "咖啡礼赠", "seasonal drinks", "holiday coffee gifts", "seasonal coffee menu"],
+          "compositionNotes": "把主推饮品放在最大图幅，礼赠和活动分别占次要位置。下方按上新日期排列商品，方便回访者追踪。",
+          "visualCraftNotes": "以一种季节色串联三张图，借杯身、礼盒和游戏图形区分用途。手机上保留每张图的行动文字。",
+          "motionNotes": "图片加载前预留固定比例，礼品和活动入口保持可操作。横向浏览新品时显示当前范围。",
+          "avoidWhen": "礼盒有配送截止日、活动有参与期限时，各自就近标明，避免共享一条含糊的倒计时。",
+          "reviewCheck": "把三个区块缩到手机宽度，还能一眼区分哪处下单、哪处送礼、哪处参加活动吗？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "schemata-architects",
+      "title": "Schemata Architects",
+      "url": "https://schemata.jp/",
+      "domains": ["architecture practice"],
+      "keywords": ["Schemata Architects", "建筑事务所", "建筑摄影"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["minimalism", "swiss"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Start with selectable contact details, then move from inhabited spaces to material details and exterior views.",
+      "visualCraftNotes": "Crop around structural lines so small screens retain spatial boundaries and scale cues.",
+      "motionNotes": "Return from a project to the same photograph without replaying the whole sequence.",
+      "cases": [
+        {
+          "id": "schemata-architects-portfolio",
+          "surface": "landing",
+          "capture": {
+            "url": "https://schemata.jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 11599,
+            "zh": "首页用大字号排出事务所名称和联系方式，再用大段留白分隔室内、木构节点和建筑外观照片。",
+            "en": "Oversized contact typography spans the opening. Generous white intervals separate interiors, timber joints and exterior photographs.",
+            "sha256": "a061704dcf50afa6c8f933672e198820d1201a620d99be9d9a653897bf8a564d"
+          },
+          "task": "用事务所名片和连续摄影介绍建筑实践",
+          "keywords": ["建筑作品集", "空间设计案例", "architecture portfolio", "architect contact"],
+          "compositionNotes": "先安排容易复制的联络信息，再从有人物的空间照转到材料细节和建筑全景。",
+          "visualCraftNotes": "按建筑线条决定裁剪位置，让小屏照片也保留空间边界和尺度线索。",
+          "motionNotes": "点开图片后支持返回同一张照片，避免重新滚过整组作品。",
+          "avoidWhen": "需要按面积、用途或竣工年份选承包方时，补一份带字段的项目索引。",
+          "reviewCheck": "手机上放大文字后，邮箱还能完整复制，第一张照片还能交代空间尺度吗？",
+          "sourceUrl": "https://schemata.jp/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "panic-publisher",
+      "title": "Panic",
+      "url": "https://www.panic.com/",
+      "domains": ["independent publisher"],
+      "keywords": ["Panic", "独立发行商", "独立软件厂商"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["playful-memphis-whimsical"],
+      "motions": ["tactile-motion"],
+      "compositionNotes": "Feature one current release, then group the catalog by category and close with support and older versions.",
+      "visualCraftNotes": "Normalize the optical size of varied icons and give each group a short heading describing its product type.",
+      "motionNotes": "Reveal names on hover and focus without displacing the rest of the catalog.",
+      "cases": [
+        {
+          "id": "panic-publisher-catalog",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.panic.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 3153,
+            "zh": "深色画面中突出一款作品。白色斜切区域先排三个应用图标，再放游戏标志和一台黄色掌机，底部回到深色支持区。",
+            "en": "A dark scene features one release. An angled white area groups three app icons, game logos and a yellow handheld before a dark support area.",
+            "sha256": "41cc43c2f65f9734537795c89afda0070d7dd36848cf7d5a04a8d243995a8c06"
+          },
+          "task": "让软件、游戏和硬件共用一个发行商首页",
+          "keywords": ["独立游戏发行", "软件产品矩阵", "跨品类产品", "indie game publisher", "app publisher catalog"],
+          "compositionNotes": "为本期主推作品留一块独立空间，再按产品类别分组，支持与旧版本入口放在末尾。",
+          "visualCraftNotes": "用一致的视觉尺寸包容形状不同的图标，每组附上说明产品类型的短标题。",
+          "motionNotes": "鼠标悬停和键盘焦点都能显示产品名称，切走后恢复原来的排列。",
+          "avoidWhen": "产品很多或名称相近时，补充文字索引和按平台筛选。",
+          "reviewCheck": "第一次访问又不认识图标的人，能否直接找到桌面应用和硬件支持？",
+          "sourceUrl": "https://www.panic.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "pentagram-studio",
+      "title": "Pentagram",
+      "url": "https://www.pentagram.com/",
+      "domains": ["branding agency", "visual communication"],
+      "keywords": ["Pentagram", "五角设计", "品牌设计机构", "视觉传达工作室"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["swiss", "editorial"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Open with a project that reveals a design decision. Alternate themed features with single commissions and label thumbnails with client and scope.",
+      "visualCraftNotes": "Fit varied colors and lettering into consistent margins and baselines. Enlarge features and keep individual projects at comparable sizes.",
+      "motionNotes": "Provide manual navigation through each poster sequence and restore its index and page position on return.",
+      "cases": [
+        {
+          "id": "pentagram-studio-stories",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.pentagram.com/",
+            "kind": "section",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7500,
+            "zh": "截取首页前段。大幅品牌图形之后，深底专题与白底项目网格交替出现，部分专题用横向海报组呈现。",
+            "en": "This opening section moves from oversized identity graphics to alternating dark features and white project grids. Poster sequences illustrate selected themes.",
+            "sha256": "539616a8279f6d9ac2a2e5d35e210f5a634b6641a40b63499bbad23c3a9e2a98"
+          },
+          "task": "在品牌设计作品集中同时展示专题和单个项目",
+          "keywords": ["品牌识别案例", "品牌设计作品集", "视觉识别项目", "brand identity portfolio", "graphic design agency", "visual identity case study"],
+          "compositionNotes": "选一个能说明设计决策的代表项目。随后穿插同一问题的专题与独立委托，每个缩略图附客户和工作范围。",
+          "visualCraftNotes": "用固定页边和基线容纳不同品牌的颜色与字形。专题扩大图幅，普通项目保持可比较的尺寸。",
+          "motionNotes": "横向专题支持逐张切换，打开项目再返回时恢复海报序号和页面位置。",
+          "avoidWhen": "客户要求核实团队职责时，先展示项目分工和交付内容，避免只留下视觉署名。",
+          "reviewCheck": "浏览者能否分清专题中的多张海报属于一组，还是来自不同项目，并找到各自的委托方？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "peakdesign-gear",
+      "title": "Peak Design",
+      "url": "https://www.peakdesign.com/global/",
+      "domains": ["camera gear", "travel luggage"],
+      "keywords": ["Peak Design", "摄影包", "旅行箱包", "相机配件"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["bento-grid", "soft-industrial"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Start with a specific travel situation. Follow popular items with categories for carrying, mounting and organizing gear.",
+      "visualCraftNotes": "Align best sellers to one baseline and camera angle. Crop category photos around mounts or openings and retain labels for similar accessories.",
+      "motionNotes": "Reveal an in-use view on hover or keyboard focus and make it accessible by touch. Preserve the category on return.",
+      "cases": [
+        {
+          "id": "peakdesign-gear-browse",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.peakdesign.com/global/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5703,
+            "zh": "首屏左右分列促销信息和箱包实物，畅销品一行排开。往下的方格用实物局部指向不同装备品类。",
+            "en": "A split promotion pairs an offer with luggage. A row of best sellers leads to a grid of equipment categories shown through product details.",
+            "sha256": "aae4026a5cf9b8efccf5f062f13d138053905c58613cf3df848de0429724ee19"
+          },
+          "task": "用用途和实物轮廓帮旅客缩小摄影装备范围",
+          "keywords": ["旅行背包", "相机背带", "摄影装备选购", "camera bags", "travel backpacks", "camera straps"],
+          "compositionNotes": "从一个明确的旅行场景切入，先给出常购单品，再按背负、固定和收纳任务提供品类入口。",
+          "visualCraftNotes": "畅销品统一拍摄角度和基线。品类图可放大连接件或开口结构，保留短名称，方便分辨外观相近的配件。",
+          "motionNotes": "悬停或键盘聚焦时补充使用状态，触屏可直接查看。回到列表后保留上次浏览的品类。",
+          "avoidWhen": "需要特定接口或承重规格的配件，先提供兼容性信息，再推荐组合。",
+          "reviewCheck": "游客只知道自己要把相机固定在背包上，能否找到对应品类并确认兼容性？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "things-personal",
+      "title": "Things",
+      "url": "https://culturedcode.com/things/",
+      "domains": ["personal task manager", "native productivity app"],
+      "keywords": ["Cultured Code", "Things 3", "Things App", "个人任务管理"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["minimalism", "modern-saas"],
+      "motions": ["soft-spring-motion"],
+      "compositionNotes": "Show one task entering today’s plan and where it appears on phone and desktop. Present platform, system requirements and price together.",
+      "visualCraftNotes": "Enlarge task text and check states while minimizing device frames. Align versions and identify the devices covered by each price.",
+      "motionNotes": "Show a brief completed state with undo. When the demo switches devices, keep the same task and date.",
+      "cases": [
+        {
+          "id": "things-personal-devices",
+          "surface": "landing",
+          "capture": {
+            "url": "https://culturedcode.com/things/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 8563,
+            "zh": "图标和视频入口位于浅色首屏中央。下方展示跨设备界面、分平台售价、用户评价和媒体报道。",
+            "en": "An app icon and video link sit at the center of a light hero. Device views, platform prices, user comments and press coverage follow.",
+            "sha256": "41b7116c023a6f9eec8e4fa28705b3d2e8a6ae8fa10b22c9bfbba4e8b81ee5fa"
+          },
+          "task": "让用户从待办任务示例找到适合自己设备的版本",
+          "keywords": ["待办应用官网", "跨设备待办", "个人任务管理软件", "to-do app landing page", "personal task manager", "task app for mac"],
+          "compositionNotes": "先展示一条待办如何进入当天计划，再展示它在手机和电脑上的位置。把平台、系统要求和价格并排说明。",
+          "visualCraftNotes": "放大任务文字和勾选状态，缩小设备外框。各版本沿同一基线排列，价格旁说明购买覆盖的设备。",
+          "motionNotes": "勾选后短暂显示已完成状态并允许撤销。切换设备演示时保留同一条待办和日期。",
+          "avoidWhen": "当不同平台需要分别购买时，在下载前列明覆盖范围，避免把同步能力误读为共享授权。",
+          "reviewCheck": "同时使用手机和电脑的访客能否找到两个版本的要求并算出总价？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "wfp-relief",
+      "title": "World Food Programme",
+      "url": "https://www.wfp.org/",
+      "domains": ["humanitarian aid", "food security"],
+      "keywords": ["世界粮食计划署", "粮食援助", "World Food Programme", "WFP"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "data-dense"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Lead with a story tied to a place and a separate donation link. Follow it with people in need, people reached and funding required.",
+      "visualCraftNotes": "Keep figures with their units and reporting years. Distinguish stories and donation actions by label and color, and pair the map with region names.",
+      "motionNotes": "Allow headlines to pause and hold the current story while it has focus. Update the text summary when a region is selected.",
+      "cases": [
+        {
+          "id": "wfp-relief-impact",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.wfp.org/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5539,
+            "zh": "纪实照片上并列阅读与捐款入口。下方将机构介绍、三组数字、新闻、参与方式和工作地区地图分段呈现。",
+            "en": "A documentary image carries links to read or donate. An introduction, three figures, news, ways to help and a map of operations follow.",
+            "sha256": "6e98b77a7f700bcc54c4bc318ec6fda457b835201e8e92b7e63fad391c2a0ebc"
+          },
+          "task": "把救援报道、项目规模和公众参与方式连起来",
+          "keywords": ["人道救援", "公益项目进展", "粮食救助", "humanitarian relief", "food aid", "aid impact report"],
+          "compositionNotes": "首屏给出一则有明确地区的报道和独立捐款入口，再用需求人数、已援助人数和资金需求说明情况。",
+          "visualCraftNotes": "数字与单位、统计年份紧邻排列。将报道和捐款按钮按文字与颜色区分，地图配地区名称列表。",
+          "motionNotes": "允许暂停头条轮换，聚焦一篇报道时保持标题稳定。选中地区后同步更新文字摘要。",
+          "avoidWhen": "需求和实际援助来自不同年份或地区时，逐项写明范围，避免读者直接相除得出覆盖率。",
+          "reviewCheck": "读者能否指出哪组数是已经援助的人数、哪组是当前需求，并找到相关地区的报道？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "analogue-hardware",
+      "title": "Analogue",
+      "url": "https://www.analogue.co/",
+      "domains": ["retro gaming hardware"],
+      "keywords": ["Analogue", "复古游戏硬件", "游戏机配件"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["quiet-luxury", "soft-industrial"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Lead with the connected setup and list supported models and separately sold parts next to the action.",
+      "visualCraftNotes": "Separate dark cables and ports from the backdrop and label visually similar accessories with model names.",
+      "motionNotes": "Update photography, compatibility and stock together when changing variants.",
+      "cases": [
+        {
+          "id": "analogue-hardware-compatibility",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.analogue.co/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7105,
+            "zh": "首张暗场照片同时出现显示器、主机、线缆和转换器。向下滚动后，按不同产品切换灰白或黑色背景。",
+            "en": "The opening dark photograph includes a display, console, cable and converter. Sections below alternate light gray and black backdrops by product.",
+            "sha256": "2e3da9dd322ca4083f1ce1878c59e79223e640743d62f561818297326564da8e"
+          },
+          "task": "用实物连接图说明转换器适配哪些设备",
+          "keywords": ["复古主机", "转接器兼容", "游戏硬件选购", "retro console accessories", "console adapter"],
+          "compositionNotes": "先展示接通后的完整设备组合，再把适配型号和单独购买的部件列在按钮旁。",
+          "visualCraftNotes": "让黑色线缆和接口从暗背景中分离，给看起来相近的配件补上型号。",
+          "motionNotes": "切换版本时让产品照、兼容说明和库存状态一起更新。",
+          "avoidWhen": "接线步骤较多时，安装说明另用端口编号和逐步示意图。",
+          "reviewCheck": "只看购买区，能否区分盒内配件、演示用设备和需要另购的线材？",
+          "sourceUrl": "https://www.analogue.co/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "louvre-collection",
+      "title": "Musée du Louvre",
+      "url": "https://www.louvre.fr/en",
+      "domains": ["museum collection", "virtual gallery"],
+      "keywords": ["Louvre", "卢浮宫", "艺术馆藏"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["editorial", "quiet-luxury"],
+      "motions": ["scroll-motion"],
+      "compositionNotes": "Place ticketing and visit planning side by side over the venue image. Lead into online features with a single work, then offer routes by collection theme.",
+      "visualCraftNotes": "Change background tone between sections while keeping titles aligned. Preserve the silhouettes of posters, tall paintings and sculptures in their frames.",
+      "motionNotes": "Return visitors to the same artwork after a feature closes. Start films on request and label each poster with its topic and duration.",
+      "cases": [
+        {
+          "id": "louvre-collection-explore",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.louvre.fr/en",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 5788,
+            "zh": "金字塔全景下沿放置预约和参观指南。下方的白底亮点、黑底视频和藏品图组采用不同的图幅。",
+            "en": "Ticketing and visit planning sit along the bottom of a pyramid panorama. A white highlights area, dark video section and collection gallery use different image sizes.",
+            "sha256": "6a44438f2418d4eb3db1d98b9a00ebd084abf928b02014910b167dfdfff055e9"
+          },
+          "task": "在同一首页分清到馆参观和线上欣赏馆藏",
+          "keywords": ["在线观展", "馆藏欣赏", "数字藏品导览", "virtual museum tour", "explore museum collections"],
+          "compositionNotes": "把订票和参观计划并排放在场馆全景内。向下用一件重点作品引出线上专题，再按馆藏主题提供浏览入口。",
+          "visualCraftNotes": "以明暗背景切换阅读情境，沿用统一的标题位置。海报、竖幅绘画和雕塑各自保留主要轮廓。",
+          "motionNotes": "打开线上专题后允许原位返回。视频播放由访客触发，封面标出主题和时长。",
+          "avoidWhen": "实体限时展和长期在线专题共用图片时，明确写出场地、展期或线上观看方式。",
+          "reviewCheck": "不打算到馆的人能否跳过订票直接看作品，到馆者又能否迅速查到开放时间？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "mcdonalds-menu",
+      "title": "McDonald’s Japan",
+      "url": "https://www.mcdonalds.co.jp/",
+      "domains": ["fast food", "restaurant menu"],
+      "keywords": ["McDonald’s", "McDonalds", "麦当劳", "快餐菜单"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["flat-design", "playful-memphis-whimsical"],
+      "motions": ["snappy-motion"],
+      "compositionNotes": "Separate campaigns from the current menu and place serving hours under the menu heading. Show meal names, contents and starting prices before a link to the full menu.",
+      "visualCraftNotes": "Keep food scale and price baselines consistent. Let adjacent posters peek into view and repeat small promotional terms in the product section.",
+      "motionNotes": "Offer pause and manual slide controls. At a serving-time change, explain the update and keep the selected meal visible.",
+      "cases": [
+        {
+          "id": "mcdonalds-menu-dayparts",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.mcdonalds.co.jp/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 6307,
+            "zh": "横向促销海报露出相邻活动的一角，下方按当前时段推荐四款带价格的商品，再往下是公告和服务。",
+            "en": "The promotional banner shows the edges of adjacent offers. Four priced recommendations for the current time of day appear above news and services.",
+            "sha256": "233bb4fd4e1c9e1550525c0ea3bab09e0808a78c14dc8275634e2a0bf696ab90"
+          },
+          "task": "让顾客从限时新品回到当前能点的套餐",
+          "keywords": ["汉堡套餐", "分时段菜单", "快餐推荐", "burger combos", "daypart menu", "fast food menu"],
+          "compositionNotes": "把促销和当前菜单分开，菜单标题下直接写供应时段。先列套餐名、内容和起价，再提供完整菜单。",
+          "visualCraftNotes": "统一餐品比例和价格基线。用边缘露出的海报提示可以翻页，促销图中的小字在商品区再写一次。",
+          "motionNotes": "轮播可手动暂停或前后切换。跨过供应时段时更新菜单并说明变化，保留正在查看的套餐。",
+          "avoidWhen": "门店价格和供应时间差异较大时，先确认门店再给出是否可点的结论。",
+          "reviewCheck": "顾客午后打开早餐海报，能否知道何时还能点到，以及当前有哪些替代套餐？",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "feixen-studio",
+      "title": "Studio Feixen",
+      "url": "https://www.studiofeixen.ch/",
+      "domains": ["graphic studio portfolio"],
+      "keywords": ["Studio Feixen", "平面设计工作室", "瑞士平面设计"],
+      "surfaces": ["landing"],
+      "audiences": ["tob"],
+      "styles": ["maximalism-collage", "swiss"],
+      "motions": ["staggered-motion"],
+      "compositionNotes": "Open with a photograph of physical work, separate tools and shops into a strip and reserve the wall for visual comparison.",
+      "visualCraftNotes": "Keep native poster ratios. Before tightening gutters, check whether spanning images appear joined to neighboring work.",
+      "motionNotes": "Reserve space for late images, update filtered work in reading order and restore the last viewed project.",
+      "cases": [
+        {
+          "id": "feixen-studio-posters",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.studiofeixen.ch/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 4903,
+            "zh": "倾斜拍摄的印刷品下方是一条深色快捷区，后面的四列作品墙把竖幅海报与横向项目交错排布。",
+            "en": "A dark shortcut strip follows a slanted view of printed matter. The four-column works wall interleaves portrait posters and horizontal pieces.",
+            "sha256": "6c26376ee0a2646c4490fdf680360d35a91864afd80d3505050240a1cd2931d1"
+          },
+          "task": "在密集的海报墙中浏览不同幅面的项目",
+          "keywords": ["海报作品集", "平面作品墙", "海报设计案例", "poster archive", "graphic design portfolio"],
+          "compositionNotes": "用一张实拍图交代作品载体，工具和商店另放一行，作品墙留给视觉比较。",
+          "visualCraftNotes": "按原始比例显示海报，缩小列间距前先检查跨栏大图和相邻海报是否被误读为一组。",
+          "motionNotes": "为迟到的图片预留尺寸，筛选后按阅读顺序更新，返回时定位到上次看的项目。",
+          "avoidWhen": "需要解释委托背景和设计过程时，作品墙只承担索引功能，另设案例正文。",
+          "reviewCheck": "改成两列并延迟加载图片时，用户还能追踪刚才看到的那张海报吗？",
+          "sourceUrl": "https://www.studiofeixen.ch/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "cleanshot-capture",
+      "title": "CleanShot X",
+      "url": "https://cleanshot.com/",
+      "domains": ["screen capture software"],
+      "keywords": ["CleanShot X", "截屏软件", "录屏软件"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["modern-saas", "bento-grid"],
+      "motions": ["functional-motion"],
+      "compositionNotes": "Show one complete capture handoff, then group the tools by recording, editing and sharing.",
+      "visualCraftNotes": "Give each inset one focal control. Keep recurring floating toolbars at a consistent scale and orientation.",
+      "motionNotes": "When demonstrating scrolling capture, keep the starting region and long result together and allow a pause on the result.",
+      "cases": [
+        {
+          "id": "cleanshot-capture-workflow",
+          "surface": "landing",
+          "capture": {
+            "url": "https://cleanshot.com/",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 11470,
+            "zh": "标题下把购买和演示并排放置。后面以大小不同的界面图分组介绍录屏、标注、云分享、长截图和文字识别。",
+            "en": "Purchase and demo actions sit under the heading. Groups of interface images introduce recording, markup, cloud sharing, scrolling capture and text recognition.",
+            "sha256": "d985ba0736cb16983e72ee2b31174ce3591fe144a1374740e20030cd502e5fc1"
+          },
+          "task": "让访客按截图、标注和分享流程找到工具",
+          "keywords": ["截图标注", "滚动截屏", "录屏工具", "screen recording tool", "scrolling capture"],
+          "compositionNotes": "先演示一次完整的截图交付，再按录制、修改和分享拆解各步可用的工具。",
+          "visualCraftNotes": "每张小图只放一个操作焦点，重复出现的浮动工具栏保持相同大小和方向。",
+          "motionNotes": "演示滚动截屏时同时保留起始区域与生成的长图，允许停在结果上。",
+          "avoidWhen": "如果用户只需要一次性截图，把启动方式和快捷键放在功能总览之前。",
+          "reviewCheck": "只看静态示例，能否区分截取长网页、录制操作和导出带批注图片的入口？",
+          "sourceUrl": "https://cleanshot.com/",
+          "edition": 2
+        }
+      ]
+    },
+    {
+      "id": "nintendo-console",
+      "title": "Nintendo Switch 2",
+      "url": "https://www.nintendo.com/jp/switch2/index.html",
+      "domains": ["game console", "consumer electronics"],
+      "keywords": ["任天堂", "Nintendo Switch", "掌上游戏机", "游戏主机"],
+      "surfaces": ["landing"],
+      "audiences": ["toc"],
+      "styles": ["flat-design", "playful-memphis-whimsical"],
+      "motions": ["snappy-motion"],
+      "compositionNotes": "Show people playing together, then separate hardware changes, available games and migration steps. Give existing owners a direct compatibility link.",
+      "visualCraftNotes": "Show handheld and tabletop modes together and label the accessories each needs. Use brand color between sections and retain the original palette of each game cover.",
+      "motionNotes": "Let visitors start and pause each feature demo. Preserve the comparison row when changing models and keep differences visible with reduced motion.",
+      "cases": [
+        {
+          "id": "nintendo-console-upgrade",
+          "surface": "landing",
+          "capture": {
+            "url": "https://www.nintendo.com/jp/switch2/index.html",
+            "kind": "full",
+            "date": "2026-12-13",
+            "width": 1280,
+            "height": 7722,
+            "zh": "首屏展示家庭使用场景，红色底板上并排展示掌机、底座和手柄。下方接功能卡、游戏横幅和迁移与兼容性入口。",
+            "en": "A family scene leads into the handheld, dock and controllers on a red field. Feature cards, game banners, migration guidance and compatibility links follow.",
+            "sha256": "f0ef7d787fed6cbf46342ec3f40968442654d546d064461ec5931d1815df1f5b"
+          },
+          "task": "让首次购买和旧机升级的用户分别找到主机信息",
+          "keywords": ["主机换代", "游戏机发布", "游戏主机选购", "game console launch", "console upgrade", "switch 2"],
+          "compositionNotes": "用共同游玩的场景说明体验，再把硬件变化、可玩内容和旧机迁移分开。旧用户可直接进入兼容性说明。",
+          "visualCraftNotes": "把掌机与桌面模式并排展示，为每种模式标明所需配件。用品牌色连接段落，让游戏封面保留自身配色。",
+          "motionNotes": "功能演示可逐项触发和暂停。切换机型时保留对比项，减少动态效果时仍显示差异文字。",
+          "avoidWhen": "旧游戏、存档和配件的兼容范围不一致时，分别列出例外和查询入口。",
+          "reviewCheck": "持有上一代主机的访客能否在购买前确认旧游戏能否运行、存档如何迁移？",
+          "edition": 2
+        }
+      ]
+    }
+  ],
+  "directories": [
+    {
+      "id": "land-book",
+      "name": "Land-book",
+      "url": "https://land-book.com/",
+      "surfaces": ["landing"],
+      "purpose": "Curated public landing page gallery for hero composition, section rhythm, and CTA hierarchy."
+    },
+    {
+      "id": "godly",
+      "name": "Godly",
+      "url": "https://godly.website/",
+      "surfaces": ["landing"],
+      "purpose": "High-craft expressive web design and art-directed hero showcases."
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/",
+      "surfaces": ["landing"],
+      "purpose": "Editorial storytelling, typography scale, and scroll choreography benchmarks."
+    },
+    {
+      "id": "mobbin",
+      "name": "Mobbin",
+      "url": "https://mobbin.com/",
+      "surfaces": ["product"],
+      "purpose": "Real shipping web and mobile product UI flows, navigation, and states."
+    },
+    {
+      "id": "refero",
+      "name": "Refero",
+      "url": "https://refero.design/",
+      "surfaces": ["product", "landing"],
+      "purpose": "Indexed real-world UI screens and marketing page patterns."
+    },
+    {
+      "id": "ui-style-guide",
+      "name": "UI Style Guide",
+      "url": "https://www.uistyleguide.com/",
+      "surfaces": ["product", "landing"],
+      "purpose": "UI style directory and interactive visual style demonstrations."
+    },
+    {
+      "id": "web-aesthetics-field-guide",
+      "name": "A Field Guide to Web Aesthetics",
+      "url": "https://carlomigueldy.github.io/web-aesthetics-field-guide/",
+      "surfaces": ["landing", "product"],
+      "purpose": "Visual aesthetic language examples and typographic pairings."
+    },
+    {
+      "id": "apple-hig",
+      "name": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "surfaces": ["product"],
+      "purpose": "Hierarchy, layout, accessibility, and native interaction fundamentals."
+    },
+    {
+      "id": "material-design-3",
+      "name": "Material Design 3",
+      "url": "https://m3.material.io/",
+      "surfaces": ["product"],
+      "purpose": "Color roles, shape scale, elevation, and motion choreography systems."
+    },
+    {
+      "id": "atlassian-design",
+      "name": "Atlassian Design",
+      "url": "https://atlassian.design/",
+      "surfaces": ["product"],
+      "purpose": "Semantic design tokens, spacing, radius, and B2B interaction patterns."
+    },
+    {
+      "id": "ibm-carbon",
+      "name": "IBM Carbon",
+      "url": "https://carbondesignsystem.com/",
+      "surfaces": ["product"],
+      "purpose": "Enterprise data-dense UI grids and productive vs expressive motion systems."
+    },
+    {
+      "id": "animations-dev",
+      "name": "Animations.dev",
+      "url": "https://animations.dev/",
+      "surfaces": ["product", "landing"],
+      "purpose": "High-craft web motion ergonomics, springs, and interaction polish."
+    },
+    {
+      "id": "motion-examples",
+      "name": "Motion Examples",
+      "url": "https://motion.dev/examples",
+      "surfaces": ["product", "landing"],
+      "purpose": "Interactive layout transitions, gestures, and scroll choreography recipes."
+    }
+  ]
+}

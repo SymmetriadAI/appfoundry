@@ -1,0 +1,802 @@
+{
+  "zocdoc-care-availability": {
+    "task": "Filter doctors by available appointment times",
+    "compositionNotes": "Show each doctor, location and available times in one row. After selection, confirm the patient and location in place.",
+    "visualCraftNotes": "Group times by date on phones and repeat the location for each group. Label open slots, full slots and days the clinic is closed.",
+    "motionNotes": "If a slot fills up, keep the entered details and offer the next available time in place.",
+    "avoidWhen": "For walk-ins already assigned to a doctor, show where to check in and how the queue is moving.",
+    "reviewCheck": "If the slot fills up during confirmation, can you choose another time at the same location without re-entering patient details?"
+  },
+  "zocdoc-care-find-care": {
+    "task": "Find a doctor by specialty and location",
+    "compositionNotes": "Start with a specialty or symptom and location. Let visitors add insurance details before viewing results.",
+    "visualCraftNotes": "Show a sample specialty before typing. Keep labels visible and include the region for cities with the same name.",
+    "motionNotes": "Preserve filters when visitors choose a suggestion. Allow manual city entry if location detection fails.",
+    "avoidWhen": "For referrals to a named doctor, go straight to that doctor’s availability.",
+    "reviewCheck": "After denying location access, can you enter a city without losing the chosen specialty?"
+  },
+  "airbnb-stays-compare": {
+    "task": "Compare stays without losing trip dates or guest counts",
+    "compositionNotes": "Summarize the destination, dates and guests above the results. Pair each location with the total for those dates.",
+    "visualCraftNotes": "Label the number of nights and included fees beside each total. Use the same name and price on the map and in the list.",
+    "motionNotes": "Restore filters, scroll position and the selected property when visitors return from details.",
+    "avoidWhen": "Without dates, label the starting nightly rate clearly and omit the trip total.",
+    "reviewCheck": "For two guests staying three nights, can you return from a listing to the same place in the results and compare three-night totals?"
+  },
+  "airbnb-stays-dates": {
+    "task": "Select a continuous range of available nights",
+    "compositionNotes": "Put check-in and checkout above the calendar. Show the number of nights and availability once both dates are set.",
+    "visualCraftNotes": "On phones, show one month at a time. Label check-in and checkout and give unavailable dates a strikethrough and a text explanation.",
+    "motionNotes": "Keep the check-in date when paging across months. If a night is unavailable, identify it and let guests choose another checkout date.",
+    "avoidWhen": "For a single appointment, skip the end date.",
+    "reviewCheck": "If one night of a stay spanning two months is unavailable, does the calendar identify it and keep the check-in date?"
+  },
+  "airbnb-stays-destination": {
+    "task": "Search for stays in a suggested destination",
+    "compositionNotes": "Lead with a destination search. Let visitors search suggested places directly and add dates and guests later.",
+    "visualCraftNotes": "Pair each destination with a photo of the place. Keep short place names outside busy images.",
+    "motionNotes": "Show the chosen destination and move focus to the next field.",
+    "avoidWhen": "For a single hotel, show its address and available dates directly.",
+    "reviewCheck": "After choosing a suggested destination, do the search field and results name the same place?"
+  },
+  "ynab-budget-allocate": {
+    "task": "Allocate a budget across spending categories",
+    "compositionNotes": "Show unallocated funds above the categories and preview the new balance while editing an amount.",
+    "visualCraftNotes": "Align decimal points and keep currency and signs visible. Retain category and balance columns on phones.",
+    "motionNotes": "Preview the category balance and unassigned amount together. Cancel restores both. Mark any unsaved amounts if saving fails.",
+    "avoidWhen": "Explain conversions before combining figures across currencies or periods.",
+    "reviewCheck": "If you assign 50 more to one category, does the unassigned balance drop by exactly 50 and does Cancel restore both amounts?"
+  },
+  "ynab-budget-example": {
+    "task": "Explain a budgeting tool with one purchase",
+    "compositionNotes": "Label the example clearly. Show a monthly dining budget of 800, a purchase of 60 and a remaining balance of 740 in the same currency.",
+    "visualCraftNotes": "Align the before and after figures on one baseline and label the period beside each amount.",
+    "motionNotes": "Let visitors change categories. Include one complete calculation in the static view.",
+    "avoidWhen": "If purchases are pending, state whether they are included in the balance so readers can verify the calculation.",
+    "reviewCheck": "Before interacting, can you reproduce the displayed balance from the sample budget and spending?"
+  },
+  "signal-messenger-conversation": {
+    "task": "Keep reading earlier messages as new ones arrive",
+    "compositionNotes": "Identify the recipient at the top, give the middle to message history and keep the draft in the composer below.",
+    "visualCraftNotes": "Distinguish sending, sent and failed messages. Keep the composer and send action visible above the keyboard.",
+    "motionNotes": "Keep the current line in view and count incoming messages. The unread shortcut jumps to the first new message. Retry in the original bubble.",
+    "avoidWhen": "Avoid scrolling automatically to the end of logs that require line-by-line review.",
+    "reviewCheck": "When two messages arrive while you read older ones, does the passage stay in place and does the unread indicator show two?"
+  },
+  "signal-messenger-messaging-preview": {
+    "task": "Introduce a messaging app through one exchange",
+    "compositionNotes": "Use a short, labeled sample conversation to show typing, sending and receiving. Place platform links alongside it.",
+    "visualCraftNotes": "Keep the sender, message and delivery indicator in the crop. Use fictional names and let messages wrap on narrow screens.",
+    "motionNotes": "Let visitors step through the exchange. With reduced motion, show the whole conversation immediately.",
+    "avoidWhen": "Keep real messages, contacts and unverified privacy claims out of sensitive demos.",
+    "reviewCheck": "With reduced motion enabled, can you read the whole exchange immediately and find a download for your device?"
+  },
+  "salesforce-sales-triage": {
+    "task": "Find the approval request that needs attention first",
+    "compositionNotes": "Group requests by status. Align the subject, owner and due date in each row. Put the filtered count beside the active filters.",
+    "visualCraftNotes": "On narrow screens, lead with the subject and status. Move the owner and deadline to a second line.",
+    "motionNotes": "On success, remove the resolved item, update the pending count and focus the next row. On failure, retain the request and filters.",
+    "avoidWhen": "Skip queue navigation for a single confirmation.",
+    "reviewCheck": "Filter to pending requests and resolve one. On return, is the filter intact and is the count down by exactly one?"
+  },
+  "salesforce-sales-decision": {
+    "task": "Review evidence before approving or returning a request",
+    "compositionNotes": "Keep the request, status and evidence near the decision. Collect the return reason inline and repeat the subject and consequences at confirmation.",
+    "visualCraftNotes": "Distinguish Approve from Return. On phones, leave room above the action bar for the full text and last piece of evidence.",
+    "motionNotes": "Prevent duplicate submissions. Preserve the reason if saving fails. If a colleague has already acted, show their decision and timestamp and stop retries.",
+    "avoidWhen": "For read-only roles, show the evidence and decision history without submission controls.",
+    "reviewCheck": "If returning a request fails, can you verify the original request and retry with the reason intact?"
+  },
+  "salesforce-sales-deal-story": {
+    "task": "Show how a sales team moves a deal forward",
+    "compositionNotes": "Track one labeled sample deal from first contact to scheduling a demo and setting a follow-up date. Then offer demo booking.",
+    "visualCraftNotes": "Keep the customer, owner and stage in consistent positions. Label sample records.",
+    "motionNotes": "Update only progress and next steps as the stage changes. Let visitors revisit earlier stages.",
+    "avoidWhen": "Never invent conversion rates or endorsements to fill gaps in business data.",
+    "reviewCheck": "Switch between two sales stages. Can you identify the same customer and see what changes about the next step?"
+  },
+  "day-one-journal-write": {
+    "task": "Capture a quick reflection in today’s entry",
+    "compositionNotes": "Keep the date, entry and writing area together. When the entry expands, reserve space for the text and save status.",
+    "visualCraftNotes": "Put the date on its own line and let long titles wrap. Keep the active line and save status above the phone keyboard.",
+    "motionNotes": "Preserve the cursor and draft during check-ins and saves. Allow retries if a save fails.",
+    "avoidWhen": "For a quick check-in, lead with today’s habits and open the full editor only when needed.",
+    "reviewCheck": "If a save fails while typing mid-paragraph on a phone, can you still see your draft, caret and a way to retry?"
+  },
+  "day-one-journal-review": {
+    "task": "Review a week of entries and return to today",
+    "compositionNotes": "Use a week strip to select a date. Show that day’s habits and summary below, with a shortcut back to today.",
+    "visualCraftNotes": "Use dates, checkmarks and labels to distinguish completed, blank and future days. Use one column on phones.",
+    "motionNotes": "Keep the week strip still as dates change. A backdated entry updates that date and the weekly tally. Today restores the current day’s entries.",
+    "avoidWhen": "For irregular schedules, avoid portraying blank days as failures.",
+    "reviewCheck": "After logging yesterday’s habit and returning to today, does the weekly count agree with the marks for both days?"
+  },
+  "day-one-journal-preview": {
+    "task": "Find a first journal entry in the calendar",
+    "compositionNotes": "Show a dated sample entry, then demonstrate finding the same entry in the calendar.",
+    "visualCraftNotes": "Give a legible excerpt the most space. Use the date and images as supporting cues.",
+    "motionNotes": "Let readers switch between writing and review and return to the original date at any time.",
+    "avoidWhen": "Keep personal journal text, locations and faces out of public demos.",
+    "reviewCheck": "Switch from the example entry to the calendar and reopen its date. Can you recognize the same sentence in the entry?"
+  },
+  "linear-app-workflow-preview": {
+    "task": "Show an engineering team how a task gets done",
+    "compositionNotes": "Name the team and explain the benefit briefly. Near the main action, follow one issue from creation through assignment to completion.",
+    "visualCraftNotes": "Repeat the issue ID at every step. In the phone crop, retain the owner, status and control that changed it.",
+    "motionNotes": "Let visitors advance the steps and see each action change the status. Keep the main action available from the start.",
+    "avoidWhen": "For internal tools where people need to start work immediately, lead with the live queue.",
+    "reviewCheck": "Step through the demo on a phone. Can you tell who took the issue and when it was completed?"
+  },
+  "linear-app-issue-list": {
+    "task": "Spot priorities in a dense issue list",
+    "compositionNotes": "Group issues by status or priority. Keep IDs, titles, owners and deadlines in consistent columns and preserve active filters.",
+    "visualCraftNotes": "Give titles the most space, align IDs and dates, and move owners to a second line on narrow screens.",
+    "motionNotes": "Use arrow keys to move the active row. Preserve selection and scroll position during background refreshes.",
+    "avoidWhen": "Keep IDs visible when titles and owners match. For primarily visual comparisons, use larger previews.",
+    "reviewCheck": "Select a row with the keyboard and refresh the list. Does focus stay on the same issue ID?"
+  },
+  "linear-app-issue-detail": {
+    "task": "Review an issue and continue to the next one",
+    "compositionNotes": "On desktop, place details beside the selected row. Lead with title and status, then show the description, owner and history.",
+    "visualCraftNotes": "Open details separately on narrow screens. Keep the issue ID and source list name near the back link.",
+    "motionNotes": "Restore focus to the source row on close. If the issue left the queue, focus a neighbor. If the queue is empty, return to filters.",
+    "avoidWhen": "Use a dedicated detail page for wide comparisons or extended editing.",
+    "reviewCheck": "Move the current issue out of the queue and close its details. Can you continue to the next issue with the keyboard?"
+  },
+  "linear-app-command-palette": {
+    "task": "Run a keyboard command on the selected issue",
+    "compositionNotes": "Identify the command target near the search field. Rank actions for the current selection first.",
+    "visualCraftNotes": "Align action names and shortcuts in columns. Explain disabled items and support opening the menu by mouse or touch.",
+    "motionNotes": "Escape closes the menu and restores focus. Keep the selection visible. If filtering removes it, update the selection before accepting Enter.",
+    "avoidWhen": "Give infrequent but critical actions a visible entry point alongside keyboard shortcuts.",
+    "reviewCheck": "Open the command menu from an issue, type a filter and press Escape. Does focus return to that issue without running a command?"
+  },
+  "vercel-platform-preview-demo": {
+    "task": "Find a deployment preview for a specific commit",
+    "compositionNotes": "Connect a sample commit, build steps and preview in sequence. Place the start or deploy action near the output.",
+    "visualCraftNotes": "Align commands and output with thin rules. On phones, stack them in execution order and support copying.",
+    "motionNotes": "Keep the branch and commit ID in view when switching between code and preview. Indicate any sign-in requirement before opening the preview.",
+    "avoidWhen": "Without a working example, omit success logs that could imply a real run.",
+    "reviewCheck": "When switching between code and preview, can you verify that both refer to the same branch and commit?"
+  },
+  "vercel-platform-build-status": {
+    "task": "Check a deployment and diagnose a failed build",
+    "compositionNotes": "Group the branch, commit, environment and deployment status. On failure, surface the failed step and relevant logs first.",
+    "visualCraftNotes": "Make identifiers easy to copy and let logs scroll independently. Use both text and icons for outcomes.",
+    "motionNotes": "Pause automatic scrolling while someone reads older logs. Offer a shortcut to the latest line.",
+    "avoidWhen": "On public error pages, offer recovery steps and a reference ID. Keep build logs private.",
+    "reviewCheck": "While you inspect an earlier error in a failed build step, does new log output leave that line in view?"
+  },
+  "stripe-platform-integration-demo": {
+    "task": "Connect integration steps to what a customer sees at checkout",
+    "compositionNotes": "Pair a minimal integration example with the resulting checkout. On phones, explain the action first and show a legible result below.",
+    "visualCraftNotes": "Make it possible to reconcile the amount and currency in the code with the checkout display. Explain any unit conversion beside the amount.",
+    "motionNotes": "Update results and explanations with the selected example. Keep a static comparison available with reduced motion.",
+    "avoidWhen": "Use only examples and test data approved for public display.",
+    "reviewCheck": "After switching integration examples, does the checkout total match the amount and currency in the code?"
+  },
+  "stripe-platform-payment-detail": {
+    "task": "Check a payment amount, status and next actions",
+    "compositionNotes": "Group the payment ID, amount, currency and current status. Put actions beside the status and list events in time order.",
+    "visualCraftNotes": "Align figures and distinguish the gross amount, fees and net proceeds. Keep the full currency code visible on phones.",
+    "motionNotes": "Show a pending state until the result arrives. Update in place and retain the transaction ID on failure.",
+    "avoidWhen": "Wait for a final result before showing success or suggesting another submission.",
+    "reviewCheck": "With two payments for the same amount, can you distinguish their outcomes by transaction ID and event time?"
+  },
+  "cursor-ai-editor-code-demo": {
+    "task": "Show how a developer tool changes real code",
+    "compositionNotes": "Choose a small, reproducible change such as fixing the empty-field message in a form. Show the request, file diff and check results alongside the start action.",
+    "visualCraftNotes": "Use monospace type, line numbers and plus and minus signs for changes. On phones, show relevant context with access to the full diff.",
+    "motionNotes": "Let visitors step through edits and checks at their own pace. Keep code legible as steps change.",
+    "avoidWhen": "Without verifiable run history, label examples clearly and avoid claiming that tests passed.",
+    "reviewCheck": "Pause at a change. Can you locate the file and line and distinguish checks that ran from those still pending?"
+  },
+  "raycast-launcher-preview": {
+    "task": "Show what one command can accomplish",
+    "compositionNotes": "Follow one command from search to result. For example, search for the timer, select it and start a five-minute countdown.",
+    "visualCraftNotes": "Show shortcuts as keycaps and keep names and supporting text legible over translucent surfaces.",
+    "motionNotes": "Let clicks or keystrokes advance the demo. Give touch users equivalent controls.",
+    "avoidWhen": "For multiple platforms, provide an alternative to platform-specific shortcuts.",
+    "reviewCheck": "Using touch alone, can you follow the query through the selected command to its result?"
+  },
+  "raycast-launcher-search-actions": {
+    "task": "Run common actions directly from search results",
+    "compositionNotes": "Keep search at the top, group results by type and list actions for the selected item below.",
+    "visualCraftNotes": "Show the source and full path for identically named results. Wrap paths on phones and keep available actions near the selected result.",
+    "motionNotes": "During rapid typing, show only results for the latest query. Restore recent items when the field clears.",
+    "avoidWhen": "Explain the scope of irreversible or bulk actions before execution.",
+    "reviewCheck": "Enter two searches quickly. If the first response arrives last, do the results still match the second query?"
+  },
+  "supabase-platform-backend-demo": {
+    "task": "Follow data from a query to the app interface",
+    "compositionNotes": "Connect a query, results table and corresponding app data in one demo. Provide links to get started and read the docs.",
+    "visualCraftNotes": "Carry the same field name and record ID from query to table to preview. Highlight the active row and leave adjacent rows visible for comparison.",
+    "motionNotes": "Refresh table and preview together. On failure, mark any previous results and offer a retry.",
+    "avoidWhen": "When the backend is offline, label demo data and avoid implying a live connection.",
+    "reviewCheck": "Change the query filter. Can you trace the record shown in the app preview to a row in the results?"
+  },
+  "supabase-platform-query-results": {
+    "task": "Check results and errors while editing a query",
+    "compositionNotes": "On desktop, stack the editor above results. Keep the current data source and Run action visible.",
+    "visualCraftNotes": "Pin column headers and confine horizontal scrolling to the table. Distinguish an empty string, a null value and a query that returned no rows.",
+    "motionNotes": "Distinguish previous results from the running query. On error, locate the affected line and preserve edits.",
+    "avoidWhen": "Lead with filters and summaries for readers who only need a fixed report.",
+    "reviewCheck": "Run a valid query and then a broken one. Can you distinguish the previous results from the line that just failed?"
+  },
+  "figma-suite-collaboration-story": {
+    "task": "Show a team editing a design together",
+    "compositionNotes": "Use one canvas to show an edit, a teammate’s comment and confirmation. Place the creation action near the result.",
+    "visualCraftNotes": "Match a comment to its object with a shared number. Label actions with names so viewers can follow them even when colored cursors are hidden.",
+    "motionNotes": "Show each participant’s actions in turn and let viewers pause to inspect the final version.",
+    "avoidWhen": "Skip invented collaborators and cursors in single-user tools.",
+    "reviewCheck": "Pause the collaboration demo. Can you identify who commented on which object and who edited it next?"
+  },
+  "figma-suite-selection": {
+    "task": "Inspect and edit a selected object on the canvas",
+    "compositionNotes": "Link the layer list, canvas and properties of the selection. On phones, put properties in a dismissible panel.",
+    "visualCraftNotes": "Show the parent path for identical names. Mark object bounds with a selection box and distinguish temporary guides from lines in the artwork.",
+    "motionNotes": "Update properties on selection while preserving zoom and position. Avoid decorative motion during dragging.",
+    "avoidWhen": "Use inline controls when editing a single object with few properties.",
+    "reviewCheck": "Zoom in and switch between two layers with identical names. Do the selection box and properties agree while the zoom stays fixed?"
+  },
+  "notion-workspace-document-views": {
+    "task": "Show a team using different views of one project",
+    "compositionNotes": "Follow one task through three views. Read the requirements in a document, check the owner in a list and locate the due date on a calendar.",
+    "visualCraftNotes": "Keep sample titles and key dates consistent across tabs.",
+    "motionNotes": "Let people switch views repeatedly to compare them. Keep the title and main action in place.",
+    "avoidWhen": "When only one view exists, show the workflow it actually supports.",
+    "reviewCheck": "After switching from list to calendar, can you find the same task by its title and due date?"
+  },
+  "notion-workspace-block-editor": {
+    "task": "Edit a long document and navigate between sections",
+    "compositionNotes": "Place the outline beside the text and keep the current section and editing position visible. Open the outline on demand on phones.",
+    "visualCraftNotes": "Indent nested headings and allow long titles to wrap. When the mobile outline closes, keep the destination heading below any fixed toolbar.",
+    "motionNotes": "Preserve the editing position after inserting or collapsing text. Restore the original selection on undo.",
+    "avoidWhen": "Keep persistent editing controls off read-only articles.",
+    "reviewCheck": "Select a passage, delete it and undo. Do both the text and the selection return to the original position?"
+  },
+  "teenage-engineering-control-detail": {
+    "task": "Connect physical controls to how a device works",
+    "compositionNotes": "Show the entire panel before numbered close-ups. Explain each control through an action and the change it produces.",
+    "visualCraftNotes": "Preserve orientation and scale cues. On narrow screens, number callouts and move the matching labels below the image.",
+    "motionNotes": "Update the close-up and description together on selection. Keep labels visible in the static view.",
+    "avoidWhen": "Avoid suggesting precise hardware details without accurate images or specifications.",
+    "reviewCheck": "Select a dial on a narrow screen. Can you match its number to the close-up and the description of what it controls?"
+  },
+  "apple-product-story-feature-sequence": {
+    "task": "Use close-ups to explain product features",
+    "compositionNotes": "Show the whole product first. Give each chapter one recognizable feature, a close-up and a use case.",
+    "visualCraftNotes": "Leave room for headings. Crop separately for wide and narrow displays while preserving the product’s distinctive outline.",
+    "motionNotes": "Allow direct jumps between chapters. With reduced motion, use static close-ups and complete descriptions.",
+    "avoidWhen": "For model comparisons, align each specification across products so buyers can check values without scrolling back and forth.",
+    "reviewCheck": "With reduced motion, jump straight to the second feature. Does its still image clearly identify the part and what it does?"
+  },
+  "vitsoe-editorial-room-planning": {
+    "task": "Help visitors picture furniture in their space",
+    "compositionNotes": "Pair room photos with measurements, then show alternative configurations and a way to request advice.",
+    "visualCraftNotes": "Use room photos to convey scale. Label overall width, height and depth with units on the diagram. Keep dimension lines intact and move captions below on phones.",
+    "motionNotes": "Keep a similar viewpoint across configurations. Update dimensions and captions together.",
+    "avoidWhen": "Without reliable measurements, avoid promising a fit based on photos alone.",
+    "reviewCheck": "Switch from a narrow to a wide unit. Do the configuration, width and units in the picture and caption agree?"
+  },
+  "aesop-quiet-commerce-product-selection": {
+    "task": "Match skincare products to a customer’s needs",
+    "compositionNotes": "Group product photography, uses and options. Show specifications, volume and price beside the selected variant.",
+    "visualCraftNotes": "Use daylight to show texture. Let long Chinese names wrap and maintain text contrast on muted backgrounds.",
+    "motionNotes": "Update size, price and product photo together. Label sold-out sizes and keep other options available.",
+    "avoidWhen": "For bulk purchasing or formula comparisons, use a list with consistent fields.",
+    "reviewCheck": "Choose a different size of the same product. Do the image, size label and price agree with the selected variant?"
+  },
+  "blue-bottle-craft-subscription": {
+    "task": "Choose flavors and a delivery schedule for a first coffee box",
+    "compositionNotes": "Start with flavor and roast. Summarize the selected coffee, cost per delivery and schedule before confirmation.",
+    "visualCraftNotes": "Keep origin, tasting notes and size in consistent positions. On phones, show the selection and next step together.",
+    "motionNotes": "Keep the chosen roast when delivery frequency changes. Show the per-delivery price and interval separately and allow edits on earlier steps.",
+    "avoidWhen": "Skip subscription steps for one-time purchases. Clearly disclose recurring charges for subscriptions.",
+    "reviewCheck": "Choose a light roast every two weeks. Go back and continue. Does the summary retain the roast, frequency and cost per delivery?"
+  },
+  "duolingo-mobile-first-lesson": {
+    "task": "Help a learner set a goal and start a first lesson",
+    "compositionNotes": "Place goal selection beside the trial lesson. Use one sample question to show how practice works.",
+    "visualCraftNotes": "Distinguish goals with short sample exercises. Let people select the whole row and show the choice with a label and checkmark.",
+    "motionNotes": "Update the next step when a goal is selected. With reduced motion, confirm the choice with a selection mark.",
+    "avoidWhen": "Take returning learners directly to their progress in the chosen course.",
+    "reviewCheck": "After changing goals, can you tell what you will practice before starting the sample lesson?"
+  },
+  "duolingo-mobile-practice": {
+    "task": "Complete an exercise and understand the result",
+    "compositionNotes": "Focus each screen on one question, its answer and submission. Show the explanation and retry action in place.",
+    "visualCraftNotes": "Use text and icons for both correct and incorrect answers. Leave room for the keyboard and explanation on phones.",
+    "motionNotes": "Keep an incorrect answer in view and mark the part to change. Let learners decide when to retry or continue and skip celebrations.",
+    "avoidWhen": "Avoid celebratory interruptions during high-pressure tests or repeated input.",
+    "reviewCheck": "Submit a wrong answer. Can you compare it with the explanation and decide when to retry or continue?"
+  },
+  "datadog-analytics-console-metric-investigation": {
+    "task": "Trace unusual metrics to related events",
+    "compositionNotes": "Use a shared time range and filters. Show the unusual value, trend and expandable source events in sequence.",
+    "visualCraftNotes": "Label units and time zone. Distinguish missing samples from zero. On phones, show the selected time, value and unit below the chart.",
+    "motionNotes": "Keep filters and the selected time when drilling down. Hold the reading position during live updates.",
+    "avoidWhen": "Skip trend charts and live animation for one-off results without a time series.",
+    "reviewCheck": "Open the raw events for an unusual point and return. Are the time range, filters and selected timestamp preserved?"
+  },
+  "datadog-analytics-console-monitoring-story": {
+    "task": "Investigate events around a metric spike",
+    "compositionNotes": "Follow a clearly labeled anomaly from a trend chart to event details. End with a trial action.",
+    "visualCraftNotes": "Align time axes across charts and annotate key changes. Enlarge the relevant interval on phones.",
+    "motionNotes": "Let visitors inspect both sides of the spike. Keep timestamps and observable events in static views. Label unverified explanations as hypotheses.",
+    "avoidWhen": "If the evidence only establishes timing, avoid presenting an event as the confirmed cause.",
+    "reviewCheck": "Skip the animation. Can you match the spike to an event in the same interval and distinguish a hypothesis from evidence?"
+  },
+  "readwise-editorial-reading-preview": {
+    "task": "Connect saving, reading and revisiting highlights",
+    "compositionNotes": "Start with a passage cleared for public use. Show how a highlight appears in the review list and links back to the source.",
+    "visualCraftNotes": "Carry the exact passage, article title and source into the review list. Crop device previews so the same sentence remains legible.",
+    "motionNotes": "Let visitors switch between reading and review. In the static version, place the views side by side or stack them.",
+    "avoidWhen": "If highlights or review are unavailable, show only the actual reading experience.",
+    "reviewCheck": "Choose a highlight in the review list and return to the article. Is the corresponding passage immediately visible?"
+  },
+  "readwise-editorial-annotation": {
+    "task": "Annotate an article and return to the passage",
+    "compositionNotes": "Give the article the main column. Offer tools on text selection and open linked notes on demand.",
+    "visualCraftNotes": "Place the toolbar outside multiline selections. Preserve text contrast on highlights and outline the passage linked to the active note.",
+    "motionNotes": "Restore the passage and selection on return from a note. Keep local edits if saving fails.",
+    "avoidWhen": "Use a layout tailored to short messages or dense tables when long-form reading is secondary.",
+    "reviewCheck": "Select several lines and write a note on a phone. After dismissing the keyboard, can you return to the exact highlight?"
+  },
+  "gumroad-indie-creator-offer": {
+    "task": "Preview a digital work and check its purchase terms",
+    "compositionNotes": "Guide readers from a preview through the creator, price and license terms to the purchase action.",
+    "visualCraftNotes": "Emphasize a recognizable cover, separate the preview and terms with color blocks and show long titles in full.",
+    "motionNotes": "Keep purchase details in place during the preview. Return focus to the trigger when it closes.",
+    "avoidWhen": "For detailed specification comparisons, reduce decorative color blocks and align common fields.",
+    "reviewCheck": "Close the preview by keyboard. Does focus return to the preview control with the price and license terms easy to find?"
+  },
+  "gumroad-indie-publish": {
+    "task": "Check what buyers receive before publishing a digital product",
+    "compositionNotes": "Pair the editing form with a buyer preview. Group files, price and license terms for a final check before publishing.",
+    "visualCraftNotes": "Keep file extensions visible and distinguish drafts from live listings. On phones, support easy switching between editing and preview.",
+    "motionNotes": "When replacing a file, show the current live version and the new filename. If the upload fails, offer retry without losing price or license terms.",
+    "avoidWhen": "If a replacement affects existing buyers, explain who will receive the new version before publishing.",
+    "reviewCheck": "If a replacement upload fails, can you distinguish the live file from the failed replacement while retaining the price and license?"
+  },
+  "poolsuite-radio-player": {
+    "task": "Read the channel and playback state on a retro desktop",
+    "compositionNotes": "Keep track, channel and transport in one window. Use the surrounding desktop icons for switching tools.",
+    "visualCraftNotes": "Use distinct raised and pressed edges alongside an explicit playback label.",
+    "motionNotes": "Show the chosen station and buffering state first. Mark it as playing only when audio arrives.",
+    "avoidWhen": "For in-car use, enlarge the primary controls and remove small icons and extra windows.",
+    "reviewCheck": "With the video hidden, can you identify the channel and distinguish pause from reconnection?"
+  },
+  "trello-kanban-move-card": {
+    "task": "Move a board card to a specific position in another column",
+    "compositionNotes": "Keep column headings in view. Reserve a slot the height of the card so its new neighbors show the intended order.",
+    "visualCraftNotes": "Preserve the title and width of the lifted card. Use shadow to separate it from the slot and show a drop target in empty columns.",
+    "motionNotes": "Move adjacent cards aside once the pointer crosses their midpoint. Restore the original order on cancel and offer a keyboard menu for choosing a column and position.",
+    "avoidWhen": "If a stage change requires handoff details, collect them before confirming the move.",
+    "reviewCheck": "Cancel a drag into an empty column, then use the keyboard to place the same long card second in another column. Can you verify both positions?"
+  },
+  "openstreetmap-directions-walking": {
+    "task": "Match walking directions to a route on the map",
+    "compositionNotes": "Place endpoints and travel mode above the route summary. Keep turn instructions beside the map so the whole route stays in view.",
+    "visualCraftNotes": "Give the route clear contrast against streets. Use turn arrows, step numbers and right-aligned distances to distinguish neighboring segments.",
+    "motionNotes": "Highlight the chosen segment and pan only when it lies outside the viewport. Keep the instruction list at its current position.",
+    "avoidWhen": "A store address needs only a location pin and a link to directions.",
+    "reviewCheck": "When two consecutive right turns lead onto unnamed roads, can you use the step numbers and distances to distinguish the crossings?"
+  },
+  "excalidraw-whiteboard-branches": {
+    "task": "Draw a decision with two branches on a whiteboard",
+    "compositionNotes": "Arrange the start, decision and outcomes in reading order. Keep drawing tools above the canvas and properties for the selected shape in a side panel.",
+    "visualCraftNotes": "Use diamonds for decisions and rectangles for outcomes. Keep selection handles clear of labels and arrowheads.",
+    "motionNotes": "Keep both connectors attached as the decision moves. Let the author adjust individual bends afterward.",
+    "avoidWhen": "For a fixed sequence of steps, a checklist can show progress without a canvas.",
+    "reviewCheck": "After moving the decision between its branches, can you see that each arrow still points to the intended outcome?"
+  },
+  "wechat-reading-charts": {
+    "task": "Browse ranked lists to find a book",
+    "compositionNotes": "Separate known-title search from discovery. Preview a few titles in each chart with a link to the full list.",
+    "visualCraftNotes": "Reserve a column for rank and keep author and edition visible when a title wraps.",
+    "motionNotes": "Restore the chart, row and focus when returning from a book page.",
+    "avoidWhen": "For a prescribed reading list, prioritize ISBN and edition lookup.",
+    "reviewCheck": "When two translations rank together, can readers identify the right edition before opening it?"
+  },
+  "asana-timeline-task-dependencies": {
+    "task": "Trace predecessors and milestones on a Gantt chart",
+    "compositionNotes": "Align duration, dependencies and due dates on one timeline. Selecting a predecessor should reveal each immediate successor along its arrows.",
+    "visualCraftNotes": "Use bar length for duration and dated diamonds for milestones. Set labels outside short bars to leave room for connectors.",
+    "motionNotes": "Preview affected tasks and date conflicts as an end date moves. Wait for confirmation before rescheduling successors and preserve the zoom level.",
+    "avoidWhen": "A date-sorted list is easier to scan when independent items only have due dates.",
+    "reviewCheck": "Extend a predecessor by two days. Can you identify both affected tasks and see which will miss a milestone before saving?"
+  },
+  "fontshare-type-compare": {
+    "task": "Compare two typefaces with the same line of text",
+    "compositionNotes": "Share the text and size controls across both columns. Keep each family name and weight range by its specimen.",
+    "visualCraftNotes": "Align baselines and leave room for ascenders, descenders and accents.",
+    "motionNotes": "Refresh both specimens while typing and retain text and size when switching to a list.",
+    "avoidWhen": "For body text, compare longer passages at the same measure and allow leading adjustments.",
+    "reviewCheck": "Can you still tell the two designs apart with an order number containing similar digits?"
+  },
+  "stellarium-sky-constellations": {
+    "task": "Identify objects in the sky with a constellation overlay",
+    "compositionNotes": "Give the sky the whole viewport. Place search, location and time around the edges and use the horizon and compass marks for orientation.",
+    "visualCraftNotes": "Dim the illustrations to preserve differences in star brightness. Place names near their objects without covering bright points.",
+    "motionNotes": "Keep direction and zoom fixed when toggling illustrations. Offer a direct jump to search results to avoid a long animated pan.",
+    "avoidWhen": "For upcoming events by date, lead with a list of times and viewing directions.",
+    "reviewCheck": "After hiding the figures, can you locate the same part of the sky using a bright star and the north marker?"
+  },
+  "ikea-furniture-sofa-comparison": {
+    "task": "Compare sofas by seating capacity and upholstery",
+    "compositionNotes": "Expose popular colors above the results and keep size and material filters in the sidebar. Put each comparison box beside its product image.",
+    "visualCraftNotes": "Align product angles and image scales. Give price and model clear priority and identify the active fabric with both a swatch outline and its name.",
+    "motionNotes": "When fabric changes, update only that item’s image, price and stock. Retain the chosen fabric when adding it to comparison.",
+    "avoidWhen": "For made-to-measure furniture, lead with a configurator and running total.",
+    "reviewCheck": "After trying two fabrics on the same sofa, can you verify the chosen fabric and its price in the comparison view?"
+  },
+  "desmos-graphing-parameters": {
+    "task": "Compare several graphs as one parameter changes",
+    "compositionNotes": "Place a shared parameter before the expressions that use it. Draw the curves on one coordinate plane with enough width to see a full period.",
+    "visualCraftNotes": "Match each equation to its curve and thicken the selected line. Keep the grid lighter than the axes so intersections remain visible.",
+    "motionNotes": "Redraw curves as the slider moves. Keep the axis limits fixed so a change in amplitude stays visible.",
+    "avoidWhen": "For a single numeric answer, show the calculation and its intermediate values.",
+    "reviewCheck": "When a changes from 3 to 1, can you tell that both waves shrink while the straight line stays in place?"
+  },
+  "github-pull-request-line-comment": {
+    "task": "Start a review comment on a specific line in a code diff",
+    "compositionNotes": "Give each revision its own line-number column and anchor the comment action to the target row. Open the editor underneath with the file path and nearby code visible.",
+    "visualCraftNotes": "Pair change colors with plus and minus signs. Number wrapped lines only once and preserve code indentation.",
+    "motionNotes": "Reveal the comment action on hover or keyboard focus. Hold the target row steady as the editor opens and restore focus there on close.",
+    "avoidWhen": "For feedback about the whole file, place the comment near the file heading so it cannot be mistaken for a line-specific remark.",
+    "reviewCheck": "When both revisions have a line 16, can you comment on the addition alone and find the same edit after collapsing the thread?"
+  },
+  "pudding-essays-archive": {
+    "task": "Find a visual essay by format in a story archive",
+    "compositionNotes": "Give every story a distinct cover within a fixed sequence of number, date and title.",
+    "visualCraftNotes": "Choose one recognizable chart or mark for the thumbnail and save small annotations for the article.",
+    "motionNotes": "Report the filtered count and restore the filter and position on return.",
+    "avoidWhen": "For a specific value, lead with a searchable data table.",
+    "reviewCheck": "At phone thumbnail size, do the title and format still help readers choose an essay?"
+  },
+  "wordpress-gutenberg-heading": {
+    "task": "Find a heading in the outline and change its level",
+    "compositionNotes": "Connect the outline, document and inspector to one selected block. Place frequent actions near the selection and detailed settings in the inspector.",
+    "visualCraftNotes": "Indent nested blocks and show the same heading level in both toolbars and settings. Separate font size from semantic level.",
+    "motionNotes": "Scroll the selected heading into view. After a level change, keep the caret in place and preserve expanded branches.",
+    "avoidWhen": "Comments and one-line descriptions usually need only a simple text field.",
+    "reviewCheck": "If two headings share a name, can you edit the second from the outline and verify that the first remains unchanged?"
+  },
+  "intercom-inbox-bulk-assign": {
+    "task": "Assign a selected batch of support conversations to a teammate",
+    "compositionNotes": "Keep the team queue on the left and batch actions at the table header. Retain the queue name and selected and total counts while choosing an owner.",
+    "visualCraftNotes": "Distinguish partial from full selection. Show a team for people with matching names and separate Assign from Close.",
+    "motionNotes": "Freeze the selected conversation IDs for the operation. Report successes and failures separately and retain failed items for retry.",
+    "avoidWhen": "Review ownership individually when a conversation crosses permission boundaries or has special handoff conditions.",
+    "reviewCheck": "Select three items, let another arrive and have a teammate claim one selection. Can you tell which two transferred and which one needs review?"
+  },
+  "chrome-music-lab-song-grid": {
+    "task": "Sequence a melody and drum beats on a grid",
+    "compositionNotes": "Align melody and percussion on the same time columns. Keep playback, instruments and tempo outside the grid for edits during listening.",
+    "visualCraftNotes": "Shade groups of beats lightly. Show pitch by row as well as color, and assign distinct shapes to the two drum sounds.",
+    "motionNotes": "Highlight the current column during playback. Preserve all notes on pause so a single beat can be edited and auditioned.",
+    "avoidWhen": "For trimming vocals or removing noise, use a waveform with a time ruler.",
+    "reviewCheck": "Can you remove the drum hit on beat three and hear that the melody in that column remains intact?"
+  },
+  "airtable-records-group-levels": {
+    "task": "Reorder the grouping levels of a table",
+    "compositionNotes": "Open grouping from the table toolbar. List one field per row from outermost to innermost and place its sort order alongside it.",
+    "visualCraftNotes": "Align field icons with names. Separate drag handles from delete buttons and keep the number of levels visible when the panel closes.",
+    "motionNotes": "Preview the hierarchy as fields move. Keep the selected record visible and restore the previous order on undo.",
+    "avoidWhen": "When the goal is to find one subset of records, a filter avoids extra group headers.",
+    "reviewCheck": "Move Audience above Status and remove Page/App Type. Can you verify the outer group, toolbar count and selected record together?"
+  },
+  "windy-forecast-wind-layer": {
+    "task": "Compare forecast wind speeds at a selected point over time",
+    "compositionNotes": "Anchor the reading to its sampled point. Put layers and time on separate edges and keep the model, units and forecast time visible.",
+    "visualCraftNotes": "Use a continuous scale for speed and give the point an exact value and direction. Keep place names legible across the full range of colors.",
+    "motionNotes": "Hold the point fixed while scrubbing time. Label the time being loaded and retain direction markers when particle motion is paused.",
+    "avoidWhen": "A daily list is easier to scan when comparing high temperatures for the next few days.",
+    "reviewCheck": "With wind animation paused, can you move to tomorrow morning and read the time, speed and units for the same point?"
+  },
+  "vistopia-audio-catalog": {
+    "task": "Browse programs by subject and check member access",
+    "compositionNotes": "Choose a subject before sorting by recency or popularity. Group presenter, subject and access terms for each program.",
+    "visualCraftNotes": "Reserve a row for price and member access so long titles cannot push either out.",
+    "motionNotes": "Keep the sort order while changing subjects and preserve progress for any active preview.",
+    "avoidWhen": "For returning learners, put progress and the next lesson before discovery.",
+    "reviewCheck": "With a long title, can readers still distinguish a purchase price, member access and a sample?"
+  },
+  "jira-release-burndown": {
+    "task": "Estimate the sprints remaining from a release burndown",
+    "compositionNotes": "Plot completed, remaining and forecast work on a shared scale. State the sample period, pace and remaining work beside the forecast and show the share of unestimated issues above.",
+    "visualCraftNotes": "Mark the forecast with a boundary and lighter bars. Label values directly, name the vertical unit and keep the legend close.",
+    "motionNotes": "Update the chart, forecast and unestimated share together when switching releases. If history is insufficient, explain the gap and retain known totals.",
+    "avoidWhen": "Avoid forecasting delivery from average velocity alone if sprint length or estimation practices vary widely.",
+    "reviewCheck": "With ten points left and nine completed per sprint, can you explain the two-sprint estimate and identify work missing from it?"
+  },
+  "photopea-templates-mockups": {
+    "task": "Choose a logo mockup by surface material",
+    "compositionNotes": "Separate templates, brushes and patterns first, then group templates by use. Place the search field in the results column.",
+    "visualCraftNotes": "Use consistent preview frames and preserve surface texture and shadows. Label material and viewing angle beneath each image to distinguish similar mockups.",
+    "motionNotes": "On closing a preview, restore the category and scroll position so the next mockup is easy to compare.",
+    "avoidWhen": "For a blank canvas at a known size, offer dimensions and background settings directly.",
+    "reviewCheck": "After comparing two paper mockups, can you return to the same results and identify the last one you opened?"
+  },
+  "goodfood-recipes-pasta": {
+    "task": "Find recipes by available time and dietary preference",
+    "compositionNotes": "Put servings, total time and dietary preferences above the list. Keep the dish name, duration and difficulty in consistent positions in every result.",
+    "visualCraftNotes": "Show the full dish name beside its photo. Distinguish review counts from minutes and spell out dietary tags such as vegetarian.",
+    "motionNotes": "Keep the query and dietary preferences when the time limit changes. On an empty result, let the cook relax only the time limit.",
+    "avoidWhen": "Once cooking starts, prioritize the current step, quantities and timer.",
+    "reviewCheck": "With half an hour to cook, can you identify a vegetarian pasta dish within the time limit without opening each recipe?"
+  },
+  "slack-channels-review-agent-work": {
+    "task": "Check an agent’s work and confirm its next step in a team channel",
+    "compositionNotes": "Keep the team decision, agent response and pending action in the same exchange. Attach the result to its message and link back to the discussion.",
+    "visualCraftNotes": "Label the app next to its name. Distinguish completed work from the action awaiting permission and name the affected item in the attachment.",
+    "motionNotes": "After confirmation, show who approved the action and its execution status on the original message. Share that state across clients and ignore duplicate submissions.",
+    "avoidWhen": "Use a private confirmation view when the request contains confidential information or requires personal authorization.",
+    "reviewCheck": "Two teammates open the same request in sequence. Can the second see who confirmed it and what ran, without pushing the change twice?"
+  },
+  "docusign-envelope-place-fields": {
+    "task": "Place signature and date fields on the original agreement",
+    "compositionNotes": "Group common signing fields beside the document. Keep the clause, blank line and active signer visible together during placement.",
+    "visualCraftNotes": "Name each field beside its icon. Outline its footprint and identify the signer by name or role to distinguish adjacent signature areas.",
+    "motionNotes": "Preview alignment with the line as a field moves. Offer keyboard nudging and undo, and anchor fields to page coordinates through zoom changes.",
+    "avoidWhen": "For a simple acknowledgment with no designated signing position, collect confirmation at the end of the text.",
+    "reviewCheck": "Place name and date fields for two signers and zoom in and out. Can you verify ownership and confirm no field covers a clause?"
+  },
+  "met-collection-prints": {
+    "task": "Find works by an artist and compare impressions of a print",
+    "compositionNotes": "Group the search scope, query and exhibition filters above the results. Keep each object as its own record even when titles match.",
+    "visualCraftNotes": "Show the edges of each work and align the captions. Add an accession number or edition to distinguish works with the same title.",
+    "motionNotes": "Update the count without clearing the artist when open-access filtering changes. Return to the same object after a close look.",
+    "avoidWhen": "If the accession number is known, open the matching record directly.",
+    "reviewCheck": "When three prints have nearly identical titles, can you identify the second record again after opening it and returning?"
+  },
+  "owid-grapher-regions": {
+    "task": "Compare regions at one year and across a longer period",
+    "compositionNotes": "Keep the selected regions, time window and lines together. Place the measure definition and source beside the chart for verification.",
+    "visualCraftNotes": "Label each line at its endpoint and stagger crowded labels. Align values and units in the tooltip and mark missing observations explicitly.",
+    "motionNotes": "Update all region values at the same horizontal position. Preserve the year and existing line colors when the selection changes.",
+    "avoidWhen": "For an exact figure in one region and year, offer a table with a year filter.",
+    "reviewCheck": "For a year with a missing observation, can you distinguish it from zero and read the other regions for that same year?"
+  },
+  "zapier-workflows-path-test": {
+    "task": "Use a sample record to diagnose why a workflow branch did not run",
+    "compositionNotes": "Center the graph and put the selected rule, sample value and result together on one side. Show overall workflow health separately from whether this sample matches.",
+    "visualCraftNotes": "Repeat the step number in the graph and panel title. Put mismatched values near their conditions and distinguish retesting from continuing setup.",
+    "motionNotes": "Mark previous results as stale when a rule changes. Refresh only the tested branch and preserve the graph position and sample.",
+    "avoidWhen": "A form showing inputs and expected output is enough for a single fixed rule.",
+    "reviewCheck": "Test an email with an attachment and another without one. Can you identify the path each would take and the condition that changed the outcome?"
+  },
+  "zendesk-agent-reply-suggestions": {
+    "task": "Find suggested replies that need human review in a support queue",
+    "compositionNotes": "Pair the ticket status, suggestion state and message excerpt below the subject. Offer a separate queue for suggestions awaiting review.",
+    "visualCraftNotes": "Place time remaining beside the subject and show overdue time as a negative value. Label ready, in-progress and waiting states in words.",
+    "motionNotes": "Update the row in place when a suggestion is ready. If a new message arrives during review, prompt the agent to check the latest context before sending.",
+    "avoidWhen": "Give original messages and case history priority for sensitive complaints that require direct human judgment.",
+    "reviewCheck": "Among overdue tickets, suggestions in progress and pending replies, can you find the overdue ticket with a suggestion ready to review?"
+  },
+  "hubspot-pipeline-conditional-fields": {
+    "task": "Configure and preview fields required at different pipeline stages",
+    "compositionNotes": "Order the trigger, condition and dependent fields on the left. Provide an independent stage selector on the right to try the form.",
+    "visualCraftNotes": "Use identical field names on both sides. Show condition values as removable labels and expose required status in both settings and preview.",
+    "motionNotes": "Refresh only affected inputs when the preview stage changes. Suspend validation for hidden fields and preserve unsaved rules.",
+    "avoidWhen": "If every stage collects the same information, mark the field as required directly.",
+    "reviewCheck": "Preview Review, On Hold and an unrelated stage. Does a blank field block only the first two while leaving the rule unchanged?"
+  },
+  "playdate-handheld-crank": {
+    "task": "Show the size, crank and included games of a handheld",
+    "compositionNotes": "Start with the whole device, show its scale in a hand and link the controls to games before itemizing the offer.",
+    "visualCraftNotes": "Carry the case color across different image scales and preserve crisp edges in monochrome game captures.",
+    "motionNotes": "Place the demo by the relevant control and provide a pause option with a useful still of the gesture.",
+    "avoidWhen": "For returning owners buying accessories, lead with ports, models and compatibility.",
+    "reviewCheck": "After the hand and game sections, can a visitor explain the crank and identify which games are included?"
+  },
+  "mplus-museum-programme": {
+    "task": "Distinguish current exhibitions from upcoming events in a bilingual programme",
+    "compositionNotes": "Pair today’s opening hours with ticket access. Group exhibitions, one-off events and screenings, showing the location and next date for each.",
+    "visualCraftNotes": "Give both languages one poster and one schedule. Span columns with section headings, align dates and times, and stack translations together on phones.",
+    "motionNotes": "Keep the selected day and event in view when changing language or returning to the list. Opening hours should stay visible when the film is paused.",
+    "avoidWhen": "Flag closures, sold-out sessions and separate admission on the affected listing. Museum opening hours alone can mislead visitors.",
+    "reviewCheck": "Can a visitor use the dates to distinguish exhibitions open today from events starting next month?"
+  },
+  "xiaoyuzhou-podcast-download": {
+    "task": "Separate listener downloads from host access in one screen",
+    "compositionNotes": "Show the listening experience on the devices, keep downloads close by and label host tools separately.",
+    "visualCraftNotes": "Set the line breaks in the short Chinese headline before placing the shapes. Keep button labels horizontal.",
+    "motionNotes": "Outline the entire focused target and keep the host link reachable after opening the download choices.",
+    "avoidWhen": "Give creators a separate page for revenue sharing, distribution and recording workflows.",
+    "reviewCheck": "Without color or arrows, can a new listener and an existing host each identify their way in?"
+  },
+  "field-studio-installations": {
+    "task": "Lead from a moving hero into installation projects",
+    "compositionNotes": "Link the opening film to a specific project. Caption thumbnails with client and project for later retrieval.",
+    "visualCraftNotes": "Include people or architecture to establish scale and protect text contrast as the footage changes.",
+    "motionNotes": "Update caption and destination with each scene. Keep a linked poster frame when paused or reduced.",
+    "avoidWhen": "For sound or sensor installations, add a plan or short note explaining how visitors participate.",
+    "reviewCheck": "During a scene change, does a click still open the project named in the corner?"
+  },
+  "nike-sportswear-collections": {
+    "task": "Explore sportswear collections and shopping options from a launch image",
+    "compositionNotes": "Name the shoe and its sport first. Group collections by uses such as running or everyday wear, linking each full look to individual pieces.",
+    "visualCraftNotes": "Use a dark field to reveal sole construction and consistent angles for color variants. Leave room for both shoes and clothing in outfit photos.",
+    "motionNotes": "Keep shoe position and angle steady as colors change. Restore the selected style when returning to the collection.",
+    "avoidWhen": "Give shoppers who know their model or size direct access to search and filters so they can skip the campaign sequence.",
+    "reviewCheck": "Can someone find the exact shoe and color shown in a styled photograph?"
+  },
+  "craft-documents-workflows": {
+    "task": "Introduce notes, tasks and documents through use cases",
+    "compositionNotes": "Establish the product with an open document. Pair each later section with one audience, a concrete job and the corresponding view.",
+    "visualCraftNotes": "Confine paper textures to the margins. Keep the hierarchy of headings, tasks and calendar entries consistent inside the app.",
+    "motionNotes": "Retain the same example across views so readers can follow a note as it becomes a task.",
+    "avoidWhen": "For team purchasing, provide direct links to access controls and migration details.",
+    "reviewCheck": "From each use case, can visitors reach pricing and tell whether the feature is free?"
+  },
+  "palace-museum-visit": {
+    "task": "Help visitors check opening hours and find reservations before a museum visit",
+    "compositionNotes": "Keep today’s status, last admission and reservations together. Place urgent notices beside the affected service and give collection and research material their own sections.",
+    "visualCraftNotes": "Establish the venue with one panorama. Separate essential services from news with contrasting backgrounds, align dates and label every service icon.",
+    "motionNotes": "Keep booking in view when a notice opens. Update opening, last entry and closing times together when the date changes.",
+    "avoidWhen": "For temporary closures or capacity limits, put the affected times and alternate route above that area’s details. Long notices can bury today’s schedule.",
+    "reviewCheck": "Can a late visitor distinguish last admission from closing time and find the reservation rules for that day?"
+  },
+  "flighty-travel-alerts": {
+    "task": "Connect flight alerts to pickup coordination",
+    "compositionNotes": "Sequence examples from a changed flight through notifying others to a post-trip recap.",
+    "visualCraftNotes": "Group the flight number and original and updated times. Repeat the airport when zones change.",
+    "motionNotes": "Show the value of an alert with one timestamped change. Keep both times visible when motion ends.",
+    "avoidWhen": "For passengers handling a cancellation, put live flight status and rebooking actions first.",
+    "reviewCheck": "From a still notification, can the person meeting the flight distinguish scheduled and estimated arrival times and the airport?"
+  },
+  "nendo-studio-objects": {
+    "task": "Organize industrial design work across very different physical scales",
+    "compositionNotes": "Introduce a recent commission first. Build a two-column index with each object’s name, purpose and client, then list clients separately.",
+    "visualCraftNotes": "Use environmental views for vehicles and open backgrounds for smaller objects. Align captions and retain a hand or room detail where scale matters.",
+    "motionNotes": "Change the project label with the hero. Offer an in-use angle on hover and expose the same detail by keyboard and touch.",
+    "avoidWhen": "For visitors comparing materials, dimensions or production status, put those fields on cards and make them searchable.",
+    "reviewCheck": "Across studio and in-use views, can visitors judge the object’s size, purpose and client?"
+  },
+  "nissin-noodles-flavours": {
+    "task": "Find a flavor and pack size within one food range",
+    "compositionNotes": "Establish the range with a recognizable pack, then offer flavor and size filters. Follow the product grid with a separate recipe section.",
+    "visualCraftNotes": "Align packs at a consistent visible height. Keep flavor and weight legible and spell out the differences between similarly colored packs.",
+    "motionNotes": "Update the count and first match together after filtering. Restore the previous position when a filter is cleared.",
+    "avoidWhen": "When ingredients or allergens affect choice, link each variant to its own label and details. Packaging color alone is ambiguous.",
+    "reviewCheck": "With two similar flavors side by side, can a shopper distinguish names, sizes and packs from the grid alone?"
+  },
+  "charitywater-campaign-gift": {
+    "task": "Show holiday donors where a gift goes and how to follow its impact",
+    "compositionNotes": "Illustrate the need with one water collection scene. Pair suggested gifts with estimated impact and explain how to follow projects, keeping the donation link nearby.",
+    "visualCraftNotes": "Reserve yellow for giving actions and keep story text narrow. Group amounts with impact units and assumptions in reading order.",
+    "motionNotes": "Offer a still and pause control for background video. Update only the impact explanation when amounts change, keeping frequency and amount visible.",
+    "avoidWhen": "For pooled funds, explain the estimate and level of reporting. Avoid implying that each gift is assigned to one person.",
+    "reviewCheck": "Before giving, can someone distinguish one-time and recurring gifts and identify the project updates they will receive?"
+  },
+  "teamlab-exhibition-tickets": {
+    "task": "Show an immersive exhibition at visitor scale and lead into ticket booking",
+    "compositionNotes": "Open with a person in the installation for scale. Keep the show name, venue and ticket link in the same view, then pair a wide shot and a detail for each experience.",
+    "visualCraftNotes": "Keep deep shadows around the projections and draw color from the photographs. Give ticket text a solid backing so highlights cannot wash it out.",
+    "motionNotes": "Offer a pause control. With reduced motion, show a still that conveys human scale and keep the work description available.",
+    "avoidWhen": "Surface light sensitivity warnings, age limits and accessible routes before purchase. Provide essential information in plain text.",
+    "reviewCheck": "With video stopped, can visitors judge the scale of the show, locate the venue and find tickets?"
+  },
+  "snowpeak-outdoors-services": {
+    "task": "Route outdoor visitors to gear, campsites and repairs from one brand story",
+    "compositionNotes": "Follow the featured gear with routes to shopping, stays and repairs. Put notices affecting owners, such as recalls, before seasonal events.",
+    "visualCraftNotes": "Reserve the anniversary numerals and flame graphic for the hero. Switch to short labels on white and photographs of real settings for services.",
+    "motionNotes": "Keep service navigation stationary during campaign changes. Retain the selected region when switching between stores and campsites.",
+    "avoidWhen": "For product notices, list affected models and the response link separately so owners who skip the hero can find them.",
+    "reviewCheck": "Can an owner with older gear find repair options and eligible models without entering the shop?"
+  },
+  "wispr-flow-dictation": {
+    "task": "Demonstrate how dictation turns speech into text",
+    "compositionNotes": "Pair one spoken sentence containing a pause with its transcript. Label the alternatives and units in the following comparison.",
+    "visualCraftNotes": "Emphasize the action in italics. Reserve curved type for illustration and set the full transcript horizontally.",
+    "motionNotes": "Offer replay and a finished transcript. Show both the original and edited sentence when motion is reduced.",
+    "avoidWhen": "Document the sample, language and input hardware before promising a specific speed gain.",
+    "reviewCheck": "With audio and motion off, can readers still see which pauses or repetitions were edited out?"
+  },
+  "starbucks-seasonal-gifts": {
+    "task": "Distinguish drinks, gifts and activities within one holiday campaign",
+    "compositionNotes": "Give the signature drink the largest image, with separate secondary slots for gifts and events. Date each release below for returning visitors.",
+    "visualCraftNotes": "Connect the images with one seasonal color. Distinguish the cup, gift box and game by silhouette, keeping each action visible on phones.",
+    "motionNotes": "Reserve image proportions before loading and keep gift and event links usable. Show the visible range while browsing releases horizontally.",
+    "avoidWhen": "Give gift shipping and event participation their own deadlines. A shared countdown leaves the applicable date unclear.",
+    "reviewCheck": "At phone width, can someone distinguish ordering a drink, sending a gift and joining the event?"
+  },
+  "schemata-architects-portfolio": {
+    "task": "Introduce an architecture practice with contact type and photography",
+    "compositionNotes": "Start with selectable contact details, then move from inhabited spaces to material details and exterior views.",
+    "visualCraftNotes": "Crop around structural lines so small screens retain spatial boundaries and scale cues.",
+    "motionNotes": "Return from a project to the same photograph without replaying the whole sequence.",
+    "avoidWhen": "When procurement depends on area, use or completion year, add a structured project index.",
+    "reviewCheck": "With larger phone text, can a visitor copy the complete email and still judge scale in the first photograph?"
+  },
+  "panic-publisher-catalog": {
+    "task": "Give apps, games and hardware one publisher homepage",
+    "compositionNotes": "Feature one current release, then group the catalog by category and close with support and older versions.",
+    "visualCraftNotes": "Normalize the optical size of varied icons and give each group a short heading describing its product type.",
+    "motionNotes": "Reveal names on hover and focus without displacing the rest of the catalog.",
+    "avoidWhen": "With numerous or similarly named products, add a text index and platform filters.",
+    "reviewCheck": "Can someone unfamiliar with the icons locate desktop apps and hardware support on the first visit?"
+  },
+  "pentagram-studio-stories": {
+    "task": "Combine editorial features and individual identity projects in a portfolio",
+    "compositionNotes": "Open with a project that reveals a design decision. Alternate themed features with single commissions and label thumbnails with client and scope.",
+    "visualCraftNotes": "Fit varied colors and lettering into consistent margins and baselines. Enlarge features and keep individual projects at comparable sizes.",
+    "motionNotes": "Provide manual navigation through each poster sequence and restore its index and page position on return.",
+    "avoidWhen": "When clients need to verify responsibilities, show team credits and deliverables alongside the images.",
+    "reviewCheck": "Can visitors tell whether posters belong to one series or separate commissions and identify the relevant clients?"
+  },
+  "peakdesign-gear-browse": {
+    "task": "Narrow travel and camera gear choices by use and product shape",
+    "compositionNotes": "Start with a specific travel situation. Follow popular items with categories for carrying, mounting and organizing gear.",
+    "visualCraftNotes": "Align best sellers to one baseline and camera angle. Crop category photos around mounts or openings and retain labels for similar accessories.",
+    "motionNotes": "Reveal an in-use view on hover or keyboard focus and make it accessible by touch. Preserve the category on return.",
+    "avoidWhen": "Show compatibility before suggesting bundles for accessories with specific mounts or load limits.",
+    "reviewCheck": "Can someone who wants to attach a camera to a backpack locate the right category and verify compatibility?"
+  },
+  "things-personal-devices": {
+    "task": "Lead from a sample task to the right app version for each device",
+    "compositionNotes": "Show one task entering today’s plan and where it appears on phone and desktop. Present platform, system requirements and price together.",
+    "visualCraftNotes": "Enlarge task text and check states while minimizing device frames. Align versions and identify the devices covered by each price.",
+    "motionNotes": "Show a brief completed state with undo. When the demo switches devices, keep the same task and date.",
+    "avoidWhen": "When platforms require separate purchases, explain license coverage before download. Sync support can be mistaken for a shared license.",
+    "reviewCheck": "Can a visitor using both a phone and a computer find each version’s requirements and calculate the total cost?"
+  },
+  "wfp-relief-impact": {
+    "task": "Connect relief stories, programme reach and ways to help",
+    "compositionNotes": "Lead with a story tied to a place and a separate donation link. Follow it with people in need, people reached and funding required.",
+    "visualCraftNotes": "Keep figures with their units and reporting years. Distinguish stories and donation actions by label and color, and pair the map with region names.",
+    "motionNotes": "Allow headlines to pause and hold the current story while it has focus. Update the text summary when a region is selected.",
+    "avoidWhen": "When need and reach cover different periods or regions, label each scope separately so readers do not infer a coverage rate.",
+    "reviewCheck": "Can readers tell people already reached from current need and locate the corresponding regional story?"
+  },
+  "analogue-hardware-compatibility": {
+    "task": "Show device compatibility through a connected setup",
+    "compositionNotes": "Lead with the connected setup and list supported models and separately sold parts next to the action.",
+    "visualCraftNotes": "Separate dark cables and ports from the backdrop and label visually similar accessories with model names.",
+    "motionNotes": "Update photography, compatibility and stock together when changing variants.",
+    "avoidWhen": "For complex installation, add numbered ports and a separate step-by-step wiring diagram.",
+    "reviewCheck": "Does the purchase area distinguish included parts, demonstration hardware and cables sold separately?"
+  },
+  "louvre-collection-explore": {
+    "task": "Separate planning a visit from exploring museum collections online",
+    "compositionNotes": "Place ticketing and visit planning side by side over the venue image. Lead into online features with a single work, then offer routes by collection theme.",
+    "visualCraftNotes": "Change background tone between sections while keeping titles aligned. Preserve the silhouettes of posters, tall paintings and sculptures in their frames.",
+    "motionNotes": "Return visitors to the same artwork after a feature closes. Start films on request and label each poster with its topic and duration.",
+    "avoidWhen": "When a temporary exhibition and an online feature share an image, label the venue and dates or give viewing instructions.",
+    "reviewCheck": "Can remote visitors explore art without entering ticketing, and can local visitors quickly find opening hours?"
+  },
+  "mcdonalds-menu-dayparts": {
+    "task": "Move from limited-time promotions to meals available right now",
+    "compositionNotes": "Separate campaigns from the current menu and place serving hours under the menu heading. Show meal names, contents and starting prices before a link to the full menu.",
+    "visualCraftNotes": "Keep food scale and price baselines consistent. Let adjacent posters peek into view and repeat small promotional terms in the product section.",
+    "motionNotes": "Offer pause and manual slide controls. At a serving-time change, explain the update and keep the selected meal visible.",
+    "avoidWhen": "If availability and prices vary by store, confirm the location before presenting an item as available.",
+    "reviewCheck": "If someone opens a breakfast offer in the afternoon, can they find its next serving time and available alternatives?"
+  },
+  "feixen-studio-posters": {
+    "task": "Browse mixed-format projects on a dense poster wall",
+    "compositionNotes": "Open with a photograph of physical work, separate tools and shops into a strip and reserve the wall for visual comparison.",
+    "visualCraftNotes": "Keep native poster ratios. Before tightening gutters, check whether spanning images appear joined to neighboring work.",
+    "motionNotes": "Reserve space for late images, update filtered work in reading order and restore the last viewed project.",
+    "avoidWhen": "For briefs and process stories, use the wall as an index with individual case pages.",
+    "reviewCheck": "Can visitors track the same poster while the wall reflows to two columns and images load late?"
+  },
+  "cleanshot-capture-workflow": {
+    "task": "Present a capture tool through recording, markup and sharing",
+    "compositionNotes": "Show one complete capture handoff, then group the tools by recording, editing and sharing.",
+    "visualCraftNotes": "Give each inset one focal control. Keep recurring floating toolbars at a consistent scale and orientation.",
+    "motionNotes": "When demonstrating scrolling capture, keep the starting region and long result together and allow a pause on the result.",
+    "avoidWhen": "For a one-off capture, show launch instructions and shortcuts before the feature tour.",
+    "reviewCheck": "Can stills distinguish the entry points for a long webpage capture, a recording and an annotated export?"
+  },
+  "nintendo-console-upgrade": {
+    "task": "Give first-time buyers and upgrading owners distinct paths through a console launch",
+    "compositionNotes": "Show people playing together, then separate hardware changes, available games and migration steps. Give existing owners a direct compatibility link.",
+    "visualCraftNotes": "Show handheld and tabletop modes together and label the accessories each needs. Use brand color between sections and retain the original palette of each game cover.",
+    "motionNotes": "Let visitors start and pause each feature demo. Preserve the comparison row when changing models and keep differences visible with reduced motion.",
+    "avoidWhen": "Where game, save data and accessory compatibility differ, list exceptions and lookup links for each.",
+    "reviewCheck": "Can an owner check whether existing games run and how to transfer saves before buying?"
+  }
+}

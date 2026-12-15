@@ -1,27 +1,33 @@
 [
   {
     "id": "minimalism",
+    "dimensions": ["composition", "typography"],
+    "signals": ["极简", "极简风", "极简设计", "minimalist", "minimalist design"],
     "number": 1,
     "kind": "ui",
     "category": "functional",
     "name": "Minimalism",
     "zh": "极简主义",
-    "summary": "用留白、排版和少量操作，让主任务一眼可见。",
+    "summary": "让主操作、前提和结果靠在一起，用间距分开低频设置。",
+    "reviewCheck": {
+      "zh": "只看首屏，能否说出下一步、执行条件和可能失去的内容？",
+      "en": "From the first screen, can you name the next action, what it requires and what you might lose?"
+    },
     "aliases": [
       "减法设计",
       "留白",
       "极简界面",
       "less but better"
     ],
-    "intent": "让用户第一次扫视就知道页面能做什么，以及下一步在哪里。让文字、间距和对齐承担信息层级，把装饰预算留给能表达产品身份或帮助判断的细节。",
+    "intent": "先让人知道能做什么、需要准备什么。把输入、操作和结果连起来，删去重复说明，保留出错时能继续操作的线索。",
     "fit": [
       "从单一输入起步的搜索和工具",
       "个人工作区和专注写作",
       "围绕一个行动组织的产品入口"
     ],
     "avoid": [
-      "依赖横向比较的大量数据",
-      "隐藏后会提高操作成本的高频功能"
+      "需要打开隐藏菜单才能比较关键参数或撤销上一步",
+      "省略对象名、单位或后果说明，确认前无法核对影响范围"
     ],
     "guidelines": [
       {
@@ -30,7 +36,7 @@
       },
       {
         "title": "用间距划出结构",
-        "text": "先建立 8、16、24、40 px 的间距层级。组内收紧，组间拉开，待留白仍无法区分关系时再加分隔线。无独立操作的内容可以直接放在页面上。"
+        "text": "缩小组内间距，拉开组间距离。以搜索为例，输入框、范围和提交成组，历史记录另起一组。缩小预览后仍分不清时再加分隔线。"
       },
       {
         "title": "控制文字与颜色层级",
@@ -78,7 +84,10 @@
       "muted": "#555A51",
       "accent": "#27644B",
       "secondary": "#DDE8E0",
-      "motif": "集中于单一行动的大面积留白与清晰文字层级"
+      "motif": "集中于单一行动的大面积留白与清晰文字层级",
+      "onBg": "#1B1C19",
+      "onSurface": "#1B1C19",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -92,7 +101,7 @@
         "weight": "400"
       },
       "rules": [
-        "从同一字族的标题、正文和辅助信息三层开始。中文正文行高取 1.6–1.7，英文取 1.5–1.6。",
+        "从同一字族的标题、正文和辅助信息三层开始。可用中文行高 1.6、英文 1.5 试排，结合真实段落和字体调整。",
         "中英混排保留句式大小写与正常字距。长标题在语义边界换行，主操作的文字保持完整。"
       ],
       "landing": {
@@ -107,16 +116,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "snappy-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        6,
+        12
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#FAFAF7",
+          "surface": "#FFFFFF",
+          "accent": "#27644B",
+          "onBg": "#1B1C19",
+          "onSurface": "#1B1C19",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#12181D",
+          "surface": "#141D20",
+          "accent": "#689281",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#1B1C19"
+        }
+      }
     }
   },
   {
     "id": "swiss",
+    "dimensions": ["typography", "composition"],
+    "signals": ["瑞士风", "瑞士排版", "瑞士网格", "国际主义排版", "swiss style", "swiss grid", "swiss typography"],
     "number": 2,
     "kind": "ui",
     "category": "functional",
     "name": "Swiss / International Typographic Style",
     "zh": "瑞士国际主义",
-    "summary": "通过共享网格、无衬线排版和非对称构图建立秩序。",
+    "summary": "让标题、日期和图片共用对齐线，用跨栏和留白突出重点。",
+    "reviewCheck": {
+      "zh": "把标题换成长一倍的译文，日期和图注还对得上各自的内容吗？",
+      "en": "Double the headline length. Do dates and captions still line up with the right items?"
+    },
     "aliases": [
       "瑞士风格",
       "国际主义排版",
@@ -132,13 +187,13 @@
       "强调信息清晰的专业服务"
     ],
     "avoid": [
-      "内容可变性高却只能靠绝对定位维持的排版",
+      "靠固定坐标拼版，标题一换语言就压住日期或图注",
       "完全以自由拼贴和手写质感为主要表达的页面"
     ],
     "guidelines": [
       {
         "title": "建立可跨页复用的网格",
-        "text": "先按内容划分 4 至 12 列并明确栏沟和页面边距，给标题、正文、题注和媒体指定起止列。窄屏减少列数，并保留相同的信息关系。"
+        "text": "把最长的标题、日期和题注排在一起，以能读清的列宽反推栏数和栏沟。手机上可将日期移到标题下方，保持同组左边线。"
       },
       {
         "title": "沿共享边线做非对称",
@@ -190,7 +245,10 @@
       "muted": "#55524D",
       "accent": "#BC2B26",
       "secondary": "#E1DDD0",
-      "motif": "在明确的列网格上对齐的无衬线标题、题注与红色几何形"
+      "motif": "在明确的列网格上对齐的无衬线标题、题注与红色几何形",
+      "onBg": "#1A1B17",
+      "onSurface": "#1A1B17",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -219,16 +277,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "functional-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        2,
+        4
+      ],
+      "borderTreatment": "ruled",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.33,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#F5F2EB",
+          "surface": "#FFFDF8",
+          "accent": "#BC2B26",
+          "onBg": "#1A1B17",
+          "onSurface": "#1A1B17",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#1B141B",
+          "surface": "#26161B",
+          "accent": "#D06B67",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#1A1B17"
+        }
+      }
     }
   },
   {
     "id": "flat-design",
+    "dimensions": ["surface", "color"],
+    "signals": ["扁平风", "扁平设计", "扁平化", "flat design"],
     "number": 3,
     "kind": "ui",
     "category": "functional",
     "name": "Flat Design / Flat 2.0",
     "zh": "扁平化设计",
-    "summary": "以平面色块和简洁图形组织信息，留足控件的可点击线索。",
+    "summary": "用色面分组，用轮廓、动词和下划线区分按钮、链接与标签。",
+    "reviewCheck": {
+      "zh": "在没有悬停效果的触屏上，能分清静态标签、链接和按钮吗？",
+      "en": "On a touchscreen, can you tell labels, links and buttons apart before tapping?"
+    },
     "aliases": [
       "扁平 2.0",
       "Flat 2.0",
@@ -236,20 +340,20 @@
       "纯色表面",
       "几何图标"
     ],
-    "intent": "扁平化减少材质与装饰，把识读建立在形状、对比和相邻关系上。Flat 2.0 在这个基础上用少量边界、层次和状态变化，让用户能分清内容与控件。",
+    "intent": "用户看到纯色图形时，要能分辨它是状态、操作还是普通信息。以形状、边界和文字区分角色，给操作留出按下和键盘聚焦时的反馈。",
     "fit": [
       "跨设备的任务型网页",
       "公共服务与后台表单",
       "以图标和色块组织的移动界面"
     ],
     "avoid": [
-      "只靠颜色微差区分按钮与静态文字的页面",
+      "必须悬停或猜颜色才能区分操作与静态标签",
       "需要通过物理隐喻教用户操作的模拟器"
     ],
     "guidelines": [
       {
         "title": "用角色定义色面",
-        "text": "将背景、内容区、主行动和状态色定义为不同语义令牌。列表尤应依靠对齐和行间距分组，再用低调细线补足。"
+        "text": "区分背景、内容、主操作和状态。表格可先用对齐与行间距分组，用细线补足边界。按钮需要有明显可辨的轮廓。"
       },
       {
         "title": "给主按钮实体轮廓",
@@ -301,7 +405,10 @@
       "muted": "#425269",
       "accent": "#1453C3",
       "secondary": "#C8D8F1",
-      "motif": "高对比纯色块与简单几何图标组成的路线选择器"
+      "motif": "高对比纯色块与简单几何图标组成的路线选择器",
+      "onBg": "#19212B",
+      "onSurface": "#19212B",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -315,7 +422,7 @@
         "weight": "400"
       },
       "rules": [
-        "正文用常规字重，按钮和输入控件的文字标签用 500–600。在实色背景上逐状态核对对比度。",
+        "正文和按钮分别试排。按钮可从中等字重开始，若字体只有一个字重，用边界与留白突出动作。逐状态核对实色底上的对比度。",
         "标题和主操作保持不同层级。图标旁保留动作词，用真实长标签检查窄屏换行与控件高度。"
       ],
       "landing": {
@@ -330,16 +437,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "snappy-motion",
+        "functional-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "snappy-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        2,
+        6,
+        12
+      ],
+      "borderTreatment": "color-block",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#EAEFF4",
+          "surface": "#FFFFFF",
+          "accent": "#1453C3",
+          "onBg": "#19212B",
+          "onSurface": "#19212B",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#111724",
+          "surface": "#111B2E",
+          "accent": "#5A87D5",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#19212B"
+        }
+      }
     }
   },
   {
     "id": "modern-saas",
+    "dimensions": ["hierarchy", "composition"],
+    "signals": ["现代 SaaS", "SaaS 风格", "SaaS 风", "modern saas", "saas aesthetic"],
     "number": 4,
     "kind": "ui",
     "category": "functional",
     "name": "Modern SaaS / Product UI",
     "zh": "现代产品界面",
-    "summary": "用稳定的工作区结构、语义令牌和成套状态支撑日常操作。",
+    "summary": "让导航、筛选和对象操作位置稳定，在列表与详情间保留工作进度。",
+    "reviewCheck": {
+      "zh": "筛选列表、打开详情再返回，筛选条件和刚处理的那一行还在吗？",
+      "en": "Filter the list, open an item and go back. Are the filters and the row you left still in view?"
+    },
     "aliases": [
       "SaaS 界面",
       "工作台",
@@ -355,8 +508,8 @@
       "有持续迭代和多主题需求的产品"
     ],
     "avoid": [
-      "视觉自身承载叙事的品牌活动首屏",
-      "尚未定义用户任务便直接套用通用工作台模板"
+      "一次性任务要经过侧栏、概览和多级菜单才能开始",
+      "只需讲清一项服务的公开介绍页，却放了完整后台导航"
     ],
     "guidelines": [
       {
@@ -377,7 +530,7 @@
       },
       {
         "title": "保证同类交互一致",
-        "text": "统一按钮文案、表单标签、弹窗焦点回收与保存反馈。支持有意义的快捷键，同时用菜单、按钮和提示提供显式入口。"
+        "text": "先筛选再打开一条记录。保存后返回原列表，恢复筛选、滚动位置和焦点。如果记录已移出筛选范围，说明原因并把焦点放到相邻条目。"
       }
     ],
     "examples": [
@@ -413,7 +566,10 @@
       "muted": "#54546C",
       "accent": "#5143AA",
       "secondary": "#E5E0FE",
-      "motif": "带持久侧栏、细分隔线和可预测导航的项目工作台"
+      "motif": "对齐的中文项目列表、可扫读的状态与同屏主从详情，顶端保留一个创建入口",
+      "onBg": "#202037",
+      "onSurface": "#202037",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -448,16 +604,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "snappy-motion",
+        "soft-spring-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "snappy-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        4,
+        8,
+        12
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "overlay-only",
+      "typeScaleRatio": 1.2,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#F1F2F7",
+          "surface": "#FFFFFF",
+          "accent": "#5143AA",
+          "onBg": "#202037",
+          "onSurface": "#202037",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#151623",
+          "surface": "#19192B",
+          "accent": "#857BC4",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "bento-grid",
+    "dimensions": ["composition", "hierarchy"],
+    "signals": ["便当盒", "便当网格", "bento"],
     "number": 5,
     "kind": "ui",
     "category": "functional",
     "name": "Bento Grid",
     "zh": "便当盒布局",
-    "summary": "用同一网格上的大小模块，安排一眼可比较的功能或内容。",
+    "summary": "把可独立阅读的内容放进同一网格，用模块面积表示主次。",
+    "reviewCheck": {
+      "zh": "把多列模块收成一列，最重要的信息还排在前面，焦点顺序也一致吗？",
+      "en": "Collapse the grid to one column. Does the main item come first, with focus following the reading order?"
+    },
     "aliases": [
       "Bento",
       "便当网格",
@@ -472,7 +674,7 @@
       "概览中存在轻重差异的监控模块"
     ],
     "avoid": [
-      "必须严格按步骤阅读的流程",
+      "顺序不可颠倒的操作步骤被拆成并列卡片",
       "需要同尺寸行列来比较数据的列表"
     ],
     "guidelines": [
@@ -490,7 +692,7 @@
       },
       {
         "title": "安排不同类型的信息",
-        "text": "为短数据、文案和图片分别指定布局比例，控制裁切范围并预留长文本空间。图文混排时让模块承担相似的信息负荷。"
+        "text": "给数据块预留最长读数和单位，给图片区标出不可裁掉的主体。换成两行标题后重新排布，避免固定行高截掉文字或链接。"
       },
       {
         "title": "明确可交互范围",
@@ -526,6 +728,11 @@
         "title": "Save Design · Bento Grid 案例目录",
         "url": "https://save.design/elements/bento-grid",
         "note": "收录 MAD 和 OEM 的实际网页区块，便于对照页面局部与模块关系。"
+      },
+      {
+        "title": "Save Design · OEM 首页存档",
+        "url": "https://save.design/element/1dba0ee4-8ae2-4475-9f19-7b9690a07d3b",
+        "note": "对照这一版的模块大小和卡片边界。若官网已换版，可用此存档定位不对称网格。"
       }
     ],
     "visual": {
@@ -535,7 +742,10 @@
       "muted": "#654E43",
       "accent": "#A92F18",
       "secondary": "#EFD0AE",
-      "motif": "一个跨两行的主模块与四个信息模块沿统一栏沟排列"
+      "motif": "一个跨两行的主模块与四个信息模块沿统一栏沟排列",
+      "onBg": "#302019",
+      "onSurface": "#302019",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -564,16 +774,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "layout-pattern",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "spatial-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "spatial-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        6,
+        12,
+        20
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "overlay-only",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#F5EDE3",
+          "surface": "#FFFAF0",
+          "accent": "#A92F18",
+          "onBg": "#302019",
+          "onSurface": "#302019",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#1A151A",
+          "surface": "#23161A",
+          "accent": "#C36D5D",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "editorial",
+    "dimensions": ["typography", "composition"],
+    "signals": ["编辑风", "编辑式", "杂志风", "杂志式", "editorial style", "magazine layout", "magazine design"],
     "number": 6,
     "kind": "ui",
     "category": "functional",
     "name": "Editorial / Magazine Design",
     "zh": "编辑式设计",
-    "summary": "借助刊头、主图、栏宽和字号组织读者的注意力与阅读节奏。",
+    "summary": "通过主图、标题、题注和正文列宽，衔接快速浏览与深入阅读。",
+    "reviewCheck": {
+      "zh": "在手机上放大正文，能将每条图注和引文对应到正确的图片或段落吗？",
+      "en": "Enlarge the text on a phone. Can you still match each caption and quote to its image or paragraph?"
+    },
     "aliases": [
       "杂志式设计",
       "编辑排版",
@@ -590,8 +846,8 @@
       "经常更新的内容首页"
     ],
     "avoid": [
-      "短时间内必须完成的重复操作",
-      "用夸张起伏的排版打断参数比较"
+      "读者需要逐行对照参数，图片和大标题却不断打断视线",
+      "列表频繁更新，标题换行会把正在点击的项目挤出原位"
     ],
     "guidelines": [
       {
@@ -600,7 +856,7 @@
       },
       {
         "title": "建立可长读的正文",
-        "text": "英文正文可先以约 60–75 个字符长作为试排起点，按中文和其他文字系统的字形宽度与实际行高调整。用内容列和题注列承载不同阅读节奏。"
+        "text": "取一篇带引文、题注和长链接的文章试排。先确定正文能轻松从行尾回到下一行开头的宽度，再决定是否把题注放到侧栏。"
       },
       {
         "title": "让图像参与讲述",
@@ -648,7 +904,10 @@
       "muted": "#61554C",
       "accent": "#953527",
       "secondary": "#DDD1B5",
-      "motif": "以大号衬线刊头、规则线和主次图文栏构成的编辑版面"
+      "motif": "以大号衬线刊头、规则线和主次图文栏构成的编辑版面",
+      "onBg": "#252018",
+      "onSurface": "#252018",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -669,7 +928,7 @@
         "weight": "400"
       },
       "rules": [
-        "衬线字负责文章标题和长文，英文启用光学尺寸自动匹配。英文正文可从每行 55–70 个字符起调，中文从约 26–36 字起调。",
+        "可先用衬线字试排文章标题和长文。英文每行约 55–70 个字符、中文约 26–36 字可作起点，再按设备、字体和阅读距离调整。",
         "图注、署名和日期沿用同一套较小的无衬线层级。优先保留图注的意义和对比度，避免通过极薄字重降级。"
       ],
       "landing": {
@@ -685,16 +944,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "cinematic-motion",
+        "kinetic-typography"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        2,
+        6
+      ],
+      "borderTreatment": "ruled",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.414,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#EFE9DF",
+          "surface": "#FFFDF7",
+          "accent": "#953527",
+          "onBg": "#252018",
+          "onSurface": "#252018",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#19151B",
+          "surface": "#21171C",
+          "accent": "#B57268",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "data-dense",
+    "dimensions": ["density", "hierarchy"],
+    "signals": ["数据密集", "高密度", "信息密集", "dense layout", "dense data", "command center"],
     "number": 7,
     "kind": "ui",
     "category": "functional",
     "name": "Data-Dense / Command Center",
     "zh": "数据密集型界面",
-    "summary": "以表格、趋势与状态聚合高密度信息，支持快速比较和下钻。",
+    "summary": "让数值、单位和时间沿列对齐，方便比较异常并追查原始记录。",
+    "reviewCheck": {
+      "zh": "把零值、缺失值和过期值放到相邻三行，能看出区别并查到更新时间吗？",
+      "en": "Place zero, missing and stale readings in adjacent rows. Can you tell them apart and find the update time?"
+    },
     "aliases": [
       "数据密集",
       "命令中心",
@@ -711,7 +1016,7 @@
       "需要从聚合追溯到原始事件的分析界面"
     ],
     "avoid": [
-      "只有少量一次性信息的新手流程",
+      "不同时间窗口或计量单位的数值并排呈现却未注明差异",
       "数据来源与告警口径尚未统一的状态总览"
     ],
     "guidelines": [
@@ -725,7 +1030,7 @@
       },
       {
         "title": "区分异常与数据缺失",
-        "text": "给正常、警告、严重、过期、缺失分别定义文字与视觉符号。零值、未采集、失败和暂不可用保留独立语义。"
+        "text": "在同一张表里分别放入零、未采集、采集失败和已过期的读数。保留零值和单位，其他情况给出状态文字、最后更新时间或重试入口。"
       },
       {
         "title": "保证图表具有可读口径",
@@ -769,7 +1074,10 @@
       "muted": "#A8BBCD",
       "accent": "#5FE6AD",
       "secondary": "#314254",
-      "motif": "深色工作台中并排的四个指标、对齐的数值列及带符号的状态行"
+      "motif": "深色工作台中并排的四个指标、对齐的数值列及带符号的状态行",
+      "onBg": "#F1F5F9",
+      "onSurface": "#F1F5F9",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -804,16 +1112,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "real-time-motion"
+      ],
+      "landing": [
+        "real-time-motion",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        2,
+        4,
+        8
+      ],
+      "borderTreatment": "ruled",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.16,
+      "density": "compact",
+      "themes": {
+        "dark": {
+          "bg": "#101823",
+          "surface": "#182432",
+          "accent": "#5FE6AD",
+          "onBg": "#F1F5F9",
+          "onSurface": "#F1F5F9",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#F5FEFA",
+          "surface": "#F9FEFC",
+          "accent": "#42A179",
+          "onBg": "#121218",
+          "onSurface": "#121218",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "warm-minimalism",
+    "dimensions": ["mood", "color"],
+    "signals": ["暖极简", "温暖极简", "暖色极简", "圆角极简", "soft minimalism"],
     "number": 8,
     "kind": "ui",
     "category": "functional",
     "name": "Warm Minimalism / Rounded Minimalism",
     "zh": "温暖圆润极简",
-    "summary": "用暖色、圆润几何与留白营造亲和感，保留清晰操作线索。",
+    "summary": "用暖色纸面、柔和轮廓和平实文案减轻初次操作的压力。",
+    "reviewCheck": {
+      "zh": "在暖色表单里触发一次保存失败，哪一项要改、怎样重试都清楚吗？",
+      "en": "Trigger a failed save on the warm-toned form. Can you spot the field to fix and the way to retry?"
+    },
     "aliases": [
       "暖极简",
       "圆角极简",
@@ -829,7 +1183,7 @@
       "轻量个人协作与效率工具"
     ],
     "avoid": [
-      "需要表达紧急程度的高风险工作台大面积使用柔和状态色",
+      "浅色标签和柔和提示使急需处理的错误不易发现",
       "同一页面所有边界都用胶囊外形"
     ],
     "guidelines": [
@@ -839,7 +1193,7 @@
       },
       {
         "title": "用圆角表示组件尺度",
-        "text": "按输入框、卡片、重点插图区域建立三档圆角。容器间保留同向的边缘关系，胶囊形适合短标签和特别强调的操作。"
+        "text": "用小圆角区分输入框和外层容器。胶囊形可留给可切换的短标签，静态分类若容易被误点就改用普通文字。"
       },
       {
         "title": "把亲和感放进内容",
@@ -881,7 +1235,10 @@
       "muted": "#695747",
       "accent": "#874536",
       "secondary": "#EAD1B5",
-      "motif": "暖白底、陶土色主动作和不同大小的圆润模块"
+      "motif": "暖白底、陶土色主动作和不同大小的圆润模块",
+      "onBg": "#31291F",
+      "onSurface": "#31291F",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -912,16 +1269,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "soft-spring-motion",
+        "functional-motion"
+      ],
+      "landing": [
+        "ambient-motion",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        6,
+        12,
+        20
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "soft-contact",
+      "typeScaleRatio": 1.25,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#F6EBE0",
+          "surface": "#FFF9F0",
+          "accent": "#874536",
+          "onBg": "#31291F",
+          "onSurface": "#31291F",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#18161C",
+          "surface": "#1F191D",
+          "accent": "#AB7D72",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "glassmorphism",
+    "dimensions": ["surface"],
+    "signals": ["毛玻璃", "磨砂玻璃", "玻璃感", "frosted glass"],
     "number": 9,
     "kind": "ui",
     "category": "surface",
     "name": "Glassmorphism",
     "zh": "玻璃拟态",
-    "summary": "以半透明、背景模糊和边缘高光提示浮层及底层上下文。",
+    "summary": "用磨砂浮层隔开菜单与背景，同时保留底层位置线索。",
+    "reviewCheck": {
+      "zh": "让浮层依次盖住亮图、暗图和密集纹理，标签与焦点环始终清楚吗？",
+      "en": "Move the overlay across bright, dark and busy images. Do labels and focus rings stay legible?"
+    },
     "aliases": [
       "磨砂玻璃",
       "毛玻璃",
@@ -937,7 +1340,7 @@
       "需要独立前景的空间界面"
     ],
     "avoid": [
-      "正文要覆盖随机照片或视频的长篇页面",
+      "长文跨在持续变化的照片或视频上，最亮处难以读清",
       "已经叠加多层阴影、模糊和动画的操作台"
     ],
     "guidelines": [
@@ -946,7 +1349,7 @@
         "text": "选择有明确层级职责的一个表面使用玻璃，底层内容保持实色或可预测的渐变。正文、表格和多层弹窗优先保有不透明底。"
       },
       {
-        "title": "从浅色遮罩建立边界",
+        "title": "从遮罩和边界开始",
         "text": "组合有色半透明底、背景模糊和轻边线。先在实际素材上调节不透明度，再决定模糊半径，保留足够的背景轮廓作为上下文。"
       },
       {
@@ -970,10 +1373,10 @@
         "scope": "可交互示范"
       },
       {
-        "title": "OEM · New Drugstore",
-        "url": "https://oem.care/",
-        "observe": "查看首页不等大的内容模块，寻找落在产品照片前方的半透明卡片。比较有玻璃感的浮层与清晰的实色区域。",
-        "scope": "局部运用"
+        "title": "MDN · backdrop-filter",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+        "observe": "在可编辑示例中对照模糊前后的背景细节，再把前景底色改成不透明。观察何时还能辨别底层图像，何时只剩实色。",
+        "scope": "属性演示"
       }
     ],
     "sources": [
@@ -985,12 +1388,7 @@
       {
         "title": "MDN · backdrop-filter",
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
-        "note": "说明透明度前提、实现方式、背景根节点与兼容性。"
-      },
-      {
-        "title": "Save Design · OEM 首页局部",
-        "url": "https://save.design/element/1dba0ee4-8ae2-4475-9f19-7b9690a07d3b",
-        "note": "保存 OEM 主页区块画面，定位玻璃卡片在不对称布局里的位置。"
+        "note": "核对背景滤镜的作用范围、透明度条件及浏览器支持情况。"
       }
     ],
     "visual": {
@@ -1000,7 +1398,10 @@
       "muted": "#3E4C6A",
       "accent": "#5940B8",
       "secondary": "#E7B8E7",
-      "motif": "覆盖蓝紫色图形背景的半透明磨砂浮层，具有清晰边框"
+      "motif": "覆盖蓝紫色图形背景的半透明磨砂浮层，具有清晰边框",
+      "onBg": "#18213D",
+      "onSurface": "#18213D",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1029,16 +1430,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "fluid-motion"
+      ],
+      "landing": [
+        "fluid-motion",
+        "ambient-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        8,
+        16,
+        24
+      ],
+      "borderTreatment": "translucent-highlight",
+      "shadowStrategy": "soft-contact",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#BBC9F5",
+          "surface": "#EEF2FF",
+          "accent": "#5940B8",
+          "onBg": "#18213D",
+          "onSurface": "#18213D",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#151623",
+          "surface": "#1A182D",
+          "accent": "#8B79CD",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "liquid-glass",
+    "dimensions": ["surface"],
+    "signals": ["流体玻璃", "液态玻璃"],
     "number": 10,
     "kind": "ui",
     "category": "surface",
     "name": "Liquid Glass",
     "zh": "液态玻璃",
-    "summary": "以折射、高光和随背景变化的材质突出浮动控制层。",
+    "summary": "让浮动控件的边缘随背景和触控改变折射，保持标签与点击位置稳定。",
+    "reviewCheck": {
+      "zh": "开合浮动控件时，折射是否只影响边缘，图标始终对准点击区？",
+      "en": "As the control opens and closes, does refraction stay at the edges with the icon centered on its target?"
+    },
     "aliases": [
       "苹果液态玻璃",
       "折射",
@@ -1054,8 +1501,8 @@
       "需要短时间使用的媒体控制或浮动导航"
     ],
     "avoid": [
-      "在任意浏览器都必须一致渲染的任务核心内容",
-      "内容密度高且背景持续变化的表格区域"
+      "要隔着折射层精读表格、地图标注或图表刻度",
+      "目标设备无法稳定渲染，普通实色控件也无法代替"
     ],
     "guidelines": [
       {
@@ -1068,7 +1515,7 @@
       },
       {
         "title": "在网页分别实现景深和折射",
-        "text": "先做半透明遮罩和高光边缘，必要时加 SVG 位移或 WebGL 实验来近似曲面折射。网页仿制先测试各目标浏览器，提供可阅读的磨砂或实色回退。"
+        "text": "网页先完成可读的平面控件。若要尝试折射，把位移留给背景层，比较开关特效前后的图标位置、滚动流畅度和触控命中。保留磨砂或实色版本。"
       },
       {
         "title": "验证极端亮度与降级设置",
@@ -1112,7 +1559,10 @@
       "muted": "#34516A",
       "accent": "#155DB1",
       "secondary": "#E6BCF4",
-      "motif": "蓝色图形上悬浮的通透胶囊工具栏，沿弧面组织暗部与高光"
+      "motif": "蓝色图形上悬浮的通透胶囊工具栏，沿弧面组织暗部与高光",
+      "onBg": "#142B40",
+      "onSurface": "#142B40",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1141,16 +1591,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "spatial-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "fluid-motion",
+        "spatial-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        12,
+        24,
+        48
+      ],
+      "borderTreatment": "translucent-highlight",
+      "shadowStrategy": "rim-light",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#B5D5F4",
+          "surface": "#EEF8FF",
+          "accent": "#155DB1",
+          "onBg": "#142B40",
+          "onSurface": "#142B40",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#111723",
+          "surface": "#111C2C",
+          "accent": "#5B8EC8",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "neumorphism",
+    "dimensions": ["surface"],
+    "signals": ["软拟态", "soft ui"],
     "number": 11,
     "kind": "ui",
     "category": "surface",
     "name": "Neumorphism / Soft UI",
     "zh": "新拟态",
-    "summary": "让组件仿佛从同色底面凸起或凹入，以微弱光影表达触感。",
+    "summary": "以同色表面的成对明暗阴影提示凸起与压入，再用标记说明选中状态。",
+    "reviewCheck": {
+      "zh": "关掉阴影，能否分辨哪些控件可按、哪个已选中、焦点在哪里？",
+      "en": "Remove the shadows. Can you tell what you can press, what is selected and which control has focus?"
+    },
     "aliases": [
       "Soft UI",
       "新形态主义",
@@ -1166,8 +1662,8 @@
       "能独立保持高可读性的装饰组件"
     ],
     "avoid": [
-      "必须一眼比较很多控件状态的密集表单",
-      "纯靠微弱凸凹来提示操作或选中"
+      "需要同时分辨一整排开关，选中与未选中只差一道阴影",
+      "强光下仍需分清相邻操作，浅色控件与底板几乎融为一体"
     ],
     "guidelines": [
       {
@@ -1187,7 +1683,7 @@
         "text": "先选一个音量旋钮、短开关或状态牌验证触感。输入、长文、危险操作用稳定的边界和表面，复杂焦点与禁用状态分开处理。"
       },
       {
-        "title": "给高清和暗色各一套配方",
+        "title": "核对不同亮度下的凸凹",
         "text": "用 CSS 自定义属性维护阴影颜色、模糊和位移。检查视网膜级屏幕、低亮度设备与暗色主题，逐个测试凸起与凹陷。"
       }
     ],
@@ -1224,7 +1720,10 @@
       "muted": "#42596B",
       "accent": "#145F75",
       "secondary": "#F6FAFE",
-      "motif": "同色背景上由一亮一暗两道阴影形成的凸起与凹陷按钮"
+      "motif": "同色背景上由一亮一暗两道阴影形成的凸起与凹陷按钮",
+      "onBg": "#253E50",
+      "onSurface": "#253E50",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1255,16 +1754,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "tactile-motion",
+        "soft-spring-motion"
+      ],
+      "landing": [
+        "soft-spring-motion",
+        "tactile-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        8,
+        16,
+        28
+      ],
+      "borderTreatment": "control-outline",
+      "shadowStrategy": "paired-relief",
+      "typeScaleRatio": 1.2,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#E3E9EF",
+          "surface": "#E3E9EF",
+          "accent": "#145F75",
+          "onBg": "#253E50",
+          "onSurface": "#253E50",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#11181F",
+          "surface": "#111C25",
+          "accent": "#5A8F9E",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "claymorphism",
+    "dimensions": ["surface", "imagery"],
+    "signals": ["粘土拟态", "黏土风", "粘土风", "clay style"],
     "number": 12,
     "kind": "ui",
     "category": "surface",
     "name": "Claymorphism",
     "zh": "黏土拟态",
-    "summary": "用厚实圆角、内高光与柔软投影塑造充气黏土般的体积。",
+    "summary": "用饱满轮廓、内高光和软投影，让角色或徽章显出柔软的体积。",
+    "reviewCheck": {
+      "zh": "把立体徽章放到小屏上，高光是否避开文字，投影是否避开相邻按钮？",
+      "en": "On a small screen, do badge highlights clear the text and shadows clear nearby buttons?"
+    },
     "aliases": [
       "粘土拟态",
       "黏土风格",
@@ -1280,7 +1825,7 @@
       "为重点操作提供局部体积感"
     ],
     "avoid": [
-      "表格、密集导航和警告消息全面立体化",
+      "把成就徽章的高光和厚重投影套到每个表格单元或警告上",
       "连续使用多块高饱和圆面抢夺阅读注意力"
     ],
     "guidelines": [
@@ -1293,7 +1838,7 @@
         "text": "以浅侧内高光、深侧内阴影和轻柔外投影构成体积。多个对象共享光向，并让投影与对象到背景的距离一致。"
       },
       {
-        "title": "保有清楚的文字贴面",
+        "title": "让文字避开高光",
         "text": "让文字停在颜色平稳的正面，避免跨在高光与深色渐变上。大小和对比度分别检查图标、短标签和正文。"
       },
       {
@@ -1338,7 +1883,10 @@
       "muted": "#68475E",
       "accent": "#8A348D",
       "secondary": "#E4C3F6",
-      "motif": "粉彩圆块带有内侧高光和柔软落影，呈现圆润的黏土体积"
+      "motif": "粉彩圆块带有内侧高光和柔软落影，呈现圆润的黏土体积",
+      "onBg": "#402942",
+      "onSurface": "#402942",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1374,16 +1922,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "spring-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "spring-motion",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        12,
+        24,
+        40
+      ],
+      "borderTreatment": "color-block",
+      "shadowStrategy": "inner-highlight",
+      "typeScaleRatio": 1.25,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#F6E7F5",
+          "surface": "#FFE2D9",
+          "accent": "#8A348D",
+          "onBg": "#402942",
+          "onSurface": "#402942",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#181521",
+          "surface": "#201728",
+          "accent": "#AD71AF",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "skeuomorphism",
+    "dimensions": ["surface", "imagery"],
+    "signals": ["拟物", "skeuomorphic"],
     "number": 13,
     "kind": "ui",
     "category": "surface",
     "name": "Skeuomorphism / Tactile UI",
     "zh": "拟物化",
-    "summary": "借用实体物件的形状与操作逻辑，让数字控件更容易理解。",
+    "summary": "让旋钮、推杆和按键按熟悉的实体工具方式响应，预告操作结果。",
+    "reviewCheck": {
+      "zh": "先预测旋钮的增大方向，再试拖动和方向键，两种结果都符合预期吗？",
+      "en": "Predict which way the dial increases, then try dragging and arrow keys. Do both match your prediction?"
+    },
     "aliases": [
       "拟物设计",
       "触感界面",
@@ -1399,7 +1993,7 @@
       "物理操控方式能降低学习成本的教学"
     ],
     "avoid": [
-      "实体隐喻对目标人群陌生的任务",
+      "用户不熟悉原型设备，必须先学会它的操作才会使用页面",
       "必须快速完成而模拟动作反而变慢的流程"
     ],
     "guidelines": [
@@ -1409,7 +2003,7 @@
       },
       {
         "title": "先保证控件行为",
-        "text": "按键、开关和旋钮分别用适合的原生语义或可访问模式。给连续控制配可见当前值、标准键盘增减和必要的数字输入。"
+        "text": "给旋钮标出当前值、单位和两端刻度。若精准输入比连续拖动更重要，提供可直接编辑的数值，并让键盘增减与拖动共用范围和步长。"
       },
       {
         "title": "统一材质与光照",
@@ -1457,7 +2051,10 @@
       "muted": "#C6CBBD",
       "accent": "#F4BB64",
       "secondary": "#5A655C",
-      "motif": "包含金属旋钮、按键和分段读数窗的音频面板"
+      "motif": "包含金属旋钮、按键和分段读数窗的音频面板",
+      "onBg": "#FAF3DF",
+      "onSurface": "#FAF3DF",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -1492,16 +2089,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "tactile-motion",
+        "functional-motion"
+      ],
+      "landing": [
+        "tactile-motion",
+        "spatial-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        3,
+        8,
+        14
+      ],
+      "borderTreatment": "control-outline",
+      "shadowStrategy": "paired-relief",
+      "typeScaleRatio": 1.2,
+      "density": "compact",
+      "themes": {
+        "dark": {
+          "bg": "#242B2C",
+          "surface": "#303939",
+          "accent": "#F4BB64",
+          "onBg": "#FAF3DF",
+          "onSurface": "#FAF3DF",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#FEFBF6",
+          "surface": "#FFFCF9",
+          "accent": "#AB8346",
+          "onBg": "#121218",
+          "onSurface": "#121218",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "paper-e-ink",
+    "dimensions": ["surface", "typography"],
+    "signals": ["纸感", "纸质感", "墨水屏", "电子墨水", "e ink", "paper texture"],
     "number": 14,
     "kind": "ui",
     "category": "surface",
     "name": "Paper / E-Ink / Analog UI",
     "zh": "纸张与模拟质感",
-    "summary": "用哑光纸色、安静的图文层次和微弱颗粒营造纸面阅读感。",
+    "summary": "用纸色、页边距和灰阶标记分开正文与批注，让底纹可以移除。",
+    "reviewCheck": {
+      "zh": "把阅读页转为灰阶并去掉底纹，正文、批注和选区还能分辨吗？",
+      "en": "View the page in grayscale without the texture. Can you distinguish text, annotations and selections?"
+    },
     "aliases": [
       "纸张 UI",
       "E Ink",
@@ -1518,8 +2161,8 @@
       "适配电子墨水、灰阶显示和打印的内容"
     ],
     "avoid": [
-      "颜色承担唯一状态识别的可视化",
-      "需要全屏高帧率拖动或动态刷新频繁的设备"
+      "批注类别、选中内容和未读标记只能靠颜色识别",
+      "需要连续拖动或快速刷新的页面沿用电子墨水的分页节奏"
     ],
     "guidelines": [
       {
@@ -1531,7 +2174,7 @@
         "text": "约束正文列宽，保留页边距与舒适行距，使用适合目标语言的文字。题注、脚注和批注靠近来源，在窄屏时顺随正文。"
       },
       {
-        "title": "兼顾刻度与灰阶",
+        "title": "核对灰阶下的标记",
         "text": "用文字、划线、方块和图标呈现标记及批注层级。实际在灰阶设备和打印样张上检查细线粗细、浅色表格和焦点对比。"
       },
       {
@@ -1540,7 +2183,7 @@
       },
       {
         "title": "准备去纹理版本",
-        "text": "纹理作为可移除的背景，并支持打印、简化对比和静态设备视图。若资源负担过大，用实色和规则线表达纸面即可。"
+        "text": "把纹理做成可移除的背景。关闭背景图后检查正文、脚注和批注的层级，打印时保留指向原文的编号或连接线。"
       }
     ],
     "examples": [
@@ -1576,7 +2219,10 @@
       "muted": "#67594B",
       "accent": "#754430",
       "secondary": "#DCC8A5",
-      "motif": "暖色题页上的衬线刊头、细分隔线与线刻效果插画"
+      "motif": "暖色题页上的衬线刊头、细分隔线与线刻效果插画",
+      "onBg": "#322A20",
+      "onSurface": "#322A20",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1613,16 +2259,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "cinematic-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        2,
+        6
+      ],
+      "borderTreatment": "ruled",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.33,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#E9DFC9",
+          "surface": "#FBF5E7",
+          "accent": "#754430",
+          "onBg": "#322A20",
+          "onSurface": "#322A20",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#17161B",
+          "surface": "#1D191D",
+          "accent": "#9E7C6E",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "spatial-ui",
+    "dimensions": ["composition", "surface"],
+    "signals": ["空间界面", "空间层次", "分层界面", "layered ui"],
     "number": 15,
     "kind": "ui",
     "category": "surface",
     "name": "Spatial / Layered UI",
     "zh": "空间层次设计",
-    "summary": "用深度、遮挡和前景控制层表达空间关系，让用户保持位置感。",
+    "summary": "借遮挡与前后层次区分场景、选中对象和工具，保留原位置线索。",
+    "reviewCheck": {
+      "zh": "选中场景里的对象后打开再关闭面板，能找到原对象和刚才的视点吗？",
+      "en": "Select an object, open its panel and close it. Can you find the object again from the same viewpoint?"
+    },
     "aliases": [
       "空间界面",
       "分层界面",
@@ -1639,7 +2331,7 @@
       "对象存在真实空间关系的探索体验"
     ],
     "avoid": [
-      "借大幅视差掩盖信息层级模糊的页面",
+      "前景面板遮住正在操作的对象，关闭后也找不回原位置",
       "只需完成短表单却需要加载三维场景的任务"
     ],
     "guidelines": [
@@ -1657,7 +2349,7 @@
       },
       {
         "title": "把视觉叠层接回焦点顺序",
-        "text": "模态打开后正确切换焦点，关闭后回到触发入口。叠层遮住底层控件时，键盘也应到达当前可操作层，给 3D 场景提供文本或列表替代。"
+        "text": "打开模态面板时把焦点移入面板，关闭时回到触发对象。非模态工具栏需保留返回场景的入口。给无法操作三维视图的用户提供等效对象列表。"
       },
       {
         "title": "按设备提供静态退路",
@@ -1691,7 +2383,10 @@
       "muted": "#B7CBDA",
       "accent": "#7CE0DE",
       "secondary": "#334A67",
-      "motif": "独立面板与错开叠放的空间对象在不同深度呈现"
+      "motif": "独立面板与错开叠放的空间对象在不同深度呈现",
+      "onBg": "#F1F6FD",
+      "onSurface": "#F1F6FD",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -1726,16 +2421,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "surface-modifier",
+    "recommendedMotion": {
+      "product": [
+        "spatial-motion",
+        "functional-motion"
+      ],
+      "landing": [
+        "spatial-motion",
+        "cinematic-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        4,
+        12,
+        24
+      ],
+      "borderTreatment": "depth-outline",
+      "shadowStrategy": "layered",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "dark": {
+          "bg": "#121D2B",
+          "surface": "#1F3044",
+          "accent": "#7CE0DE",
+          "onBg": "#F1F6FD",
+          "onSurface": "#F1F6FD",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#F7FDFD",
+          "surface": "#FAFEFE",
+          "accent": "#579D9B",
+          "onBg": "#121218",
+          "onSurface": "#121218",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "brutalism",
+    "dimensions": ["typography", "composition"],
+    "signals": ["粗野风", "粗野主义", "brutalist"],
     "number": 16,
     "kind": "ui",
     "category": "expressive",
     "name": "Brutalism",
     "zh": "粗野主义",
-    "summary": "用显露的网页结构、直接排版和强烈对比传达原始感。",
+    "summary": "用原生链接、粗分隔和鲜明字级让目录或节目单的结构直接可见。",
+    "reviewCheck": {
+      "zh": "在窄屏节目单里，能从醒目的标题直接找到对应的日期、地点和入口吗？",
+      "en": "On a narrow event listing, can you trace a bold title to its date, venue and link?"
+    },
     "aliases": [
       "Web Brutalism",
       "Raw Web",
@@ -1750,8 +2491,8 @@
       "创作者作品集、实验性品牌页面"
     ],
     "avoid": [
-      "需要统一预期和低学习成本的长流程服务",
-      "以破坏导航和文字可读性制造冲突感"
+      "标题错位造成日期、链接与条目的归属不清",
+      "长流程服务中，每一步的返回和继续都在不同位置"
     ],
     "guidelines": [
       {
@@ -1772,7 +2513,7 @@
       },
       {
         "title": "验收真实路径",
-        "text": "让测试者在移动端直接找到日期、地点或联系入口。若需要解释排列规则才能走完，减少断裂点并让关键入口回到惯常位置。"
+        "text": "拿两条同日不同场地的活动试排，分别在手机上查找时间、地点与购票入口。标签有歧义时，把日期和操作放回所属活动下。"
       }
     ],
     "examples": [
@@ -1808,7 +2549,10 @@
       "muted": "#4C4B44",
       "accent": "#2525B3",
       "secondary": "#DCD8CA",
-      "motif": "演出索引以超大紧排标题、粗分隔线和下划线链接呈现"
+      "motif": "演出索引以超大紧排标题、粗分隔线和下划线链接呈现",
+      "onBg": "#171714",
+      "onSurface": "#171714",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -1837,16 +2581,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "snappy-motion",
+        "stepped-motion"
+      ],
+      "landing": [
+        "kinetic-typography",
+        "stepped-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        0,
+        0
+      ],
+      "borderTreatment": "heavy-outline",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.414,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#F3F2EC",
+          "surface": "#FFFFFF",
+          "accent": "#2525B3",
+          "onBg": "#171714",
+          "onSurface": "#171714",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#121423",
+          "surface": "#13152C",
+          "accent": "#6666CA",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        }
+      }
     }
   },
   {
     "id": "neo-brutalism",
+    "dimensions": ["surface", "color"],
+    "signals": ["新粗野风", "新粗野主义", "neobrutalism", "neubrutalism"],
     "number": 17,
     "kind": "ui",
     "category": "expressive",
     "name": "Neo-Brutalism",
     "zh": "新粗野主义",
-    "summary": "把粗描边、硬偏移阴影和高饱和色放进清晰可用的产品结构。",
+    "summary": "把粗描边和硬阴影留给能按下的控件，用实色色块区分主次。",
+    "reviewCheck": {
+      "zh": "按下带硬阴影的按钮，表面能贴近阴影落点，同时保持焦点框和点击区不动吗？",
+      "en": "Press the button. Does its face move into the hard shadow while the focus ring and hit area stay fixed?"
+    },
     "aliases": [
       "Neobrutalism",
       "Neubrutalism",
@@ -1861,7 +2651,7 @@
       "需要鲜明品牌记忆点的注册和发布页"
     ],
     "avoid": [
-      "在高密度工作台的每个单元格叠加硬阴影",
+      "静态标签与主按钮都有同样的硬阴影，容易被误认成可点击",
       "主要任务需要安静且严格的视觉编码时使用全彩边框"
     ],
     "guidelines": [
@@ -1871,7 +2661,7 @@
       },
       {
         "title": "用饱和色区分主次",
-        "text": "设一到两个品牌色暖冷交替，主按钮用稳定填充，支持文本用深色。错误、成功等语义色另行设定并同时提供文字或图标。"
+        "text": "从主按钮的实色色块开始，让普通标签、次要动作和提示拥有不同外形。错误与成功另给出文字或图标，保留足够的前景对比。"
       },
       {
         "title": "落实按压反馈",
@@ -1919,7 +2709,10 @@
       "muted": "#45404A",
       "accent": "#FF87C3",
       "secondary": "#B6F17D",
-      "motif": "粉色和亮黄绿色块上的粗黑描边、无模糊偏移阴影与按压按钮"
+      "motif": "粉色和亮黄绿色块上的粗黑描边、无模糊偏移阴影与按压按钮",
+      "onBg": "#19191D",
+      "onSurface": "#19191D",
+      "onAccent": "#19191D"
     },
     "typography": {
       "heading": {
@@ -1948,16 +2741,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "tactile-motion",
+        "stepped-motion"
+      ],
+      "landing": [
+        "stepped-motion",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        2,
+        6
+      ],
+      "borderTreatment": "heavy-outline",
+      "shadowStrategy": "hard-offset",
+      "typeScaleRatio": 1.33,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#FFF5D9",
+          "surface": "#FFFDF4",
+          "accent": "#FF87C3",
+          "onBg": "#19191D",
+          "onSurface": "#19191D",
+          "onAccent": "#19191D"
+        },
+        "dark": {
+          "bg": "#1F1A24",
+          "surface": "#2E212E",
+          "accent": "#FFABD5",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#19191D"
+        }
+      }
     }
   },
   {
     "id": "bauhaus-geometric",
+    "dimensions": ["composition", "color"],
+    "signals": ["包豪斯", "bauhaus"],
     "number": 18,
     "kind": "ui",
     "category": "expressive",
     "name": "Bauhaus / Geometric",
     "zh": "包豪斯与几何主义",
-    "summary": "用网格、基础几何和有限配色把信息关系直接画出来。",
+    "summary": "把类别、进度或图像边界映射到可重复的几何形状和有限色盘。",
+    "reviewCheck": {
+      "zh": "遮住颜色，只看形状和标签，能说出每种几何图形代表哪个类别吗？",
+      "en": "Remove color. Can you map each geometric shape to a category using its form and label?"
+    },
     "aliases": [
       "Bauhaus Typography",
       "Geometric Design",
@@ -1972,7 +2811,7 @@
       "有清晰模块的创意工具、研究索引和品牌展示"
     ],
     "avoid": [
-      "信息关系尚未确定就先画满圆和三角",
+      "同一形状在相邻内容里既代表分类又代表进度，容易混淆",
       "需要长篇阅读的正文采用过度几何化字形"
     ],
     "guidelines": [
@@ -1982,7 +2821,7 @@
       },
       {
         "title": "让几何形状有工作",
-        "text": "用圆、矩形或三角表达分类、进度或图像裁切，统一母形尺寸的倍数关系。使用参与导航的形状时添加标签，避免仅凭图形辨义。"
+        "text": "例如用圆标出展品类别，矩形框定作品。让同一形状跨页表达同一含义，参与导航的图形同时配文字标签。"
       },
       {
         "title": "有限配色分区",
@@ -2030,7 +2869,10 @@
       "muted": "#4B432F",
       "accent": "#BD2C1D",
       "secondary": "#F2BC37",
-      "motif": "米白版面中的红圆、蓝色半圆截面、黄三角与非对称无衬线版式"
+      "motif": "米白版面中的红圆、蓝色半圆截面、黄三角与非对称无衬线版式",
+      "onBg": "#171815",
+      "onSurface": "#171815",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -2059,16 +2901,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "stepped-motion"
+      ],
+      "landing": [
+        "staggered-motion",
+        "stepped-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        0,
+        4
+      ],
+      "borderTreatment": "color-block",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.414,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#F4E9D2",
+          "surface": "#FCF7E9",
+          "accent": "#BD2C1D",
+          "onBg": "#171815",
+          "onSurface": "#171815",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#1B141A",
+          "surface": "#26161A",
+          "accent": "#D16B61",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#171815"
+        }
+      }
     }
   },
   {
     "id": "organic-biophilic",
+    "dimensions": ["imagery", "mood"],
+    "signals": ["亲生物设计", "自然主义", "有机风格", "biophilic"],
     "number": 19,
     "kind": "ui",
     "category": "expressive",
     "name": "Organic / Biophilic Design",
     "zh": "有机与自然主义",
-    "summary": "以自然素材、地景色彩和有机轮廓表达人与环境的联系。",
+    "summary": "从具体产地和材料提取颜色、纹理与轮廓，让图像说明来源。",
+    "reviewCheck": {
+      "zh": "能从照片和说明中指出具体产地或原料，并在手机裁图里认出它吗？",
+      "en": "Can you identify a place or material from the photo and caption and still recognize it in the mobile crop?"
+    },
     "aliases": [
       "Organic UI",
       "Biophilic",
@@ -2084,8 +2972,8 @@
       "希望建立安静阅读节奏的健康服务公开页和个人工具"
     ],
     "avoid": [
-      "需要高密度即时比较的操作界面大面积铺设纹理",
-      "用自然意象暗示页面本身具备未经验证的健康功效"
+      "通用自然风景让人误解产品的产地、原料或实际功效",
+      "给连续录入用的表单铺满纹理，连输入边界都难辨认"
     ],
     "guidelines": [
       {
@@ -2106,7 +2994,7 @@
       },
       {
         "title": "验证产地和操作并存",
-        "text": "在手机上确认用户能直达类别与购买入口，图片的原料与产地信息有文字可查。保持正文先进 DOM，视觉遮罩裁切不影响阅读。"
+        "text": "核对照片、原料名称和产地说明是否一致。试着裁掉左右各一部分影像，确保手机上仍能看到关键特征，并能直达类别与购买入口。"
       }
     ],
     "examples": [
@@ -2147,7 +3035,10 @@
       "muted": "#485748",
       "accent": "#456B4D",
       "secondary": "#CDA66B",
-      "motif": "暖白版面上的植物叶形、天然色与独立的文字区域"
+      "motif": "暖白版面上的植物叶形、天然色与独立的文字区域",
+      "onBg": "#24382E",
+      "onSurface": "#24382E",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -2183,16 +3074,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "fluid-motion",
+        "soft-spring-motion"
+      ],
+      "landing": [
+        "fluid-motion",
+        "ambient-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        8,
+        18,
+        32
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "soft-contact",
+      "typeScaleRatio": 1.25,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#F2ECD9",
+          "surface": "#FCF8EB",
+          "accent": "#456B4D",
+          "onBg": "#24382E",
+          "onSurface": "#24382E",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#14181D",
+          "surface": "#171E20",
+          "accent": "#7D9782",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "playful-memphis-whimsical",
+    "dimensions": ["mood", "color"],
+    "signals": ["孟菲斯", "童趣风", "memphis", "playful ui", "whimsical"],
     "number": 20,
     "kind": "ui",
     "category": "expressive",
     "name": "Playful / Memphis / Whimsical",
     "zh": "趣味与孟菲斯风格",
-    "summary": "用几何图案、明快色彩和角色反馈调节任务的情绪与节奏。",
+    "summary": "用几何图案和角色反应陪伴练习与成就，把操作结果另写清楚。",
+    "reviewCheck": {
+      "zh": "连做几次练习再答错一次，角色反应符合结果，重试入口也容易找吗？",
+      "en": "Try a few exercises, then make a mistake. Does the character reflect the outcome and leave retry easy to find?"
+    },
     "aliases": [
       "Memphis Design",
       "Whimsical Design",
@@ -2208,13 +3145,13 @@
       "引导、成就、欢迎和轻量品牌叙事"
     ],
     "avoid": [
-      "警告、付款确认、错误恢复等高代价操作中加入抢眼玩笑",
+      "角色在失败、扣款或确认删除时仍做庆祝动作",
       "用角色或动画承担唯一的状态说明"
     ],
     "guidelines": [
       {
         "title": "先设形状语法",
-        "text": "选择两至三种几何母形，规定重复、变形、描边和交叠方式。用相同的曲率或角度让贴纸、插画和按钮看起来同属一个系统。"
+        "text": "从少量可重复的形状开始。例如让波点出现在完成反馈里，用折线标出新章节。把操作和警告的外形留给真实控件。"
       },
       {
         "title": "把强色放在视觉焦点",
@@ -2266,7 +3203,10 @@
       "muted": "#4E405F",
       "accent": "#FC6293",
       "secondary": "#53C8A1",
-      "motif": "有波点、折线贴纸和多彩几何角色的创意课程页，主要动作单独高亮"
+      "motif": "有波点、折线贴纸和多彩几何角色的创意课程页，主要动作单独高亮",
+      "onBg": "#241A3B",
+      "onSurface": "#241A3B",
+      "onAccent": "#241A3B"
     },
     "typography": {
       "heading": {
@@ -2301,16 +3241,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "spring-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "spring-motion",
+        "kinetic-typography"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        4,
+        12,
+        24
+      ],
+      "borderTreatment": "heavy-outline",
+      "shadowStrategy": "hard-offset",
+      "typeScaleRatio": 1.33,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#FFEEB5",
+          "surface": "#FFFBF0",
+          "accent": "#FC6293",
+          "onBg": "#241A3B",
+          "onSurface": "#241A3B",
+          "onAccent": "#241A3B"
+        },
+        "dark": {
+          "bg": "#1F1821",
+          "surface": "#2D1C29",
+          "accent": "#FD91B3",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#241A3B"
+        }
+      }
     }
   },
   {
     "id": "maximalism-collage",
+    "dimensions": ["composition", "imagery"],
+    "signals": ["极繁", "拼贴", "层叠剪贴", "maximalist", "maximalism", "collage"],
     "number": 21,
     "kind": "ui",
     "category": "expressive",
     "name": "Maximalism / Collage",
     "zh": "极繁与拼贴",
-    "summary": "让多种媒介、纹理和大胆排版层叠形成统一的叙事情境。",
+    "summary": "让摄影、手绘和标题围绕同一主体叠放，给正文和链接留出清晰区域。",
+    "reviewCheck": {
+      "zh": "把拼贴放大到 200%，标题还读得全，贴纸也没挡住主链接吗？",
+      "en": "Zoom the collage to 200%. Can you read the full title and activate the main link through the layers?"
+    },
     "aliases": [
       "Maximalism",
       "Collage",
@@ -2325,17 +3311,17 @@
       "允许用户探索内容的专题首页或限时合作页"
     ],
     "avoid": [
-      "用户需要秒级比较的交易与监控界面",
+      "用户需要快速比较多条记录，叠放素材会遮挡数值或操作",
       "素材来源与授权不清的公众产品"
     ],
     "guidelines": [
       {
         "title": "给每屏一个主角",
-        "text": "先选主图或 主标题，再用次级场景图、手绘、纹理围绕它叠放。以亮度、尺度或对比区分真实层级，并在章节间留明显停顿。"
+        "text": "先选主图或主标题，再围绕它叠放手绘、照片和纹理。缩成缩略图检查视线先落在哪里，若装饰先于主体被看见，降低它的对比或面积。"
       },
       {
-        "title": "建有规则的素材库",
-        "text": "优先选二至三类媒介与一两款字体；为剪裁、边缘、颗粒和转角建立复用规则。用重复的色彩线索或网格基准连接不同材料。"
+        "title": "让不同素材彼此呼应",
+        "text": "给照片、手绘和印刷字选一个共同特征，例如相同的裁边、纸纹或强调色。裁切只作用于素材层，保持核心文字和链接完整。"
       },
       {
         "title": "可见层跟随阅读层",
@@ -2388,7 +3374,10 @@
       "muted": "#554756",
       "accent": "#E8422F",
       "secondary": "#EFD74B",
-      "motif": "重叠色纸、斜纹与粗体标题组成的印刷市集海报"
+      "motif": "重叠色纸、斜纹与粗体标题组成的印刷市集海报",
+      "onBg": "#FFFFFF",
+      "onSurface": "#211D20",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -2417,16 +3406,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "snappy-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "kinetic-typography",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        4,
+        12
+      ],
+      "borderTreatment": "layered-edge",
+      "shadowStrategy": "hard-offset",
+      "typeScaleRatio": 1.414,
+      "density": "spacious",
+      "themes": {
+        "dark": {
+          "bg": "#242025",
+          "surface": "#FEF1D8",
+          "accent": "#E8422F",
+          "onBg": "#FFFFFF",
+          "onSurface": "#211D20",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#FEF4F3",
+          "surface": "#FEF7F7",
+          "accent": "#A22E21",
+          "onBg": "#211D20",
+          "onSurface": "#211D20",
+          "onAccent": "#FFFFFF"
+        }
+      }
     }
   },
   {
     "id": "retro-futurism-y2k-vaporwave",
+    "dimensions": ["color", "imagery"],
+    "signals": ["复古未来", "千禧风", "蒸汽波", "vaporwave", "y2k", "retro futurism"],
     "number": 22,
     "kind": "ui",
     "category": "expressive",
     "name": "Retro-Futurism / Y2K / Vaporwave",
     "zh": "复古未来主义",
-    "summary": "用早期数字媒介与材质符号构建怀旧的未来想象。",
+    "summary": "借旧桌面窗口、镀铬标题或蒸汽波色彩重现一个年代的数字想象。",
+    "reviewCheck": {
+      "zh": "把复古窗口缩到手机宽度，仍能找到关闭按钮并用键盘退出吗？",
+      "en": "Shrink the retro window to phone width. Can you find the close control and dismiss it by keyboard?"
+    },
     "aliases": [
       "Retro-Futurism",
       "Y2K",
@@ -2443,7 +3478,7 @@
       "面向创意受众的播放器、专题展示和品牌首屏"
     ],
     "avoid": [
-      "用早期网页的技术限制或低对比文字削弱现代可用性",
+      "拟真的系统弹窗让人误以为页面正在要求设备授权",
       "将多个年代的符号平均铺满整个长期工作流"
     ],
     "guidelines": [
@@ -2457,7 +3492,7 @@
       },
       {
         "title": "给复古窗口现代能力",
-        "text": "在宽屏安排可聚焦的窗口组，移动端重排成可纵向阅读的面板。窗口类区域始终提供键盘操作与明显退出方式，避免模拟系统对话框造成误解。"
+        "text": "在宽屏安排可聚焦的窗口组，移动端重排成能纵向阅读的面板。为关闭和返回提供可操作的入口，页面自制对话框要能与设备授权提示区分。"
       },
       {
         "title": "限制频闪与自动音频",
@@ -2501,7 +3536,10 @@
       "muted": "#5B426A",
       "accent": "#EE7AD5",
       "secondary": "#81DBEA",
-      "motif": "旧系统窗口、镀铬质感按钮和紫色椭圆波纹"
+      "motif": "旧系统窗口、镀铬质感按钮和紫色椭圆波纹",
+      "onBg": "#FFFFFF",
+      "onSurface": "#221B36",
+      "onAccent": "#221B36"
     },
     "typography": {
       "heading": {
@@ -2541,16 +3579,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "stepped-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "glitch-motion",
+        "stepped-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        3,
+        8
+      ],
+      "borderTreatment": "beveled-outline",
+      "shadowStrategy": "rim-light",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "dark": {
+          "bg": "#181735",
+          "surface": "#F3E7FF",
+          "accent": "#EE7AD5",
+          "onBg": "#FFFFFF",
+          "onSurface": "#221B36",
+          "onAccent": "#221B36"
+        },
+        "light": {
+          "bg": "#FEF7FC",
+          "surface": "#FEFAFD",
+          "accent": "#A75595",
+          "onBg": "#221B36",
+          "onSurface": "#221B36",
+          "onAccent": "#FFFFFF"
+        }
+      }
     }
   },
   {
     "id": "cyberpunk-terminal-hud",
+    "dimensions": ["color", "typography"],
+    "signals": ["赛博朋克", "终端风", "暗色终端", "cyberpunk", "terminal ui", "hud"],
     "number": 23,
     "kind": "ui",
     "category": "expressive",
     "name": "Cyberpunk / Terminal / HUD",
     "zh": "赛博朋克与终端风格",
-    "summary": "借由终端排版、网格和稀疏霓虹强调技术状态与控制边界。",
+    "summary": "沿列组织命令与日志，把霓虹高亮留给少量关键状态。",
+    "reviewCheck": {
+      "zh": "关闭霓虹和扫描线再追加日志，能保住阅读位置并辨认最新错误吗？",
+      "en": "Turn off glow and scan lines, then append log entries. Can you keep your place and identify the latest error?"
+    },
     "aliases": [
       "Cyberpunk",
       "Terminal UI",
@@ -2561,13 +3645,13 @@
       "扫描线",
       "等宽"
     ],
-    "intent": "以仪表、日志和系统操作的语法表达精确、反应迅速的技术体验。赛博朋克是叙事美学，终端和 HUD 则提供真实的信息组织方式；可以根据产品任务选择其中的构件。",
+    "intent": "先确定读者要找的是一条异常日志、一个运行状态，还是一段产品演示。等宽列和固定标识适合检索，霓虹、网格和角标则可用于强化场景气氛。",
     "fit": [
       "开发工具、运行日志、模拟遥测、游戏界面",
       "需要传达技术世界观的体验和产品介绍"
     ],
     "avoid": [
-      "用过密扫描线和亮边框覆盖复杂内容",
+      "扫描线、发光和持续闪烁盖住关键信息，尤其是错误行",
       "让绿色、红色或闪烁成为系统状态的唯一线索"
     ],
     "guidelines": [
@@ -2625,7 +3709,10 @@
       "muted": "#A2B8C5",
       "accent": "#65EBD1",
       "secondary": "#F4D454",
-      "motif": "墨蓝终端中的等宽遥测日志、青色状态文字和雷达网格"
+      "motif": "墨蓝终端中的等宽遥测日志、青色状态文字和雷达网格",
+      "onBg": "#DFEDF2",
+      "onSurface": "#DFEDF2",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -2661,16 +3748,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "real-time-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "glitch-motion",
+        "spatial-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        2,
+        6
+      ],
+      "borderTreatment": "control-outline",
+      "shadowStrategy": "rim-light",
+      "typeScaleRatio": 1.2,
+      "density": "compact",
+      "themes": {
+        "dark": {
+          "bg": "#0A1320",
+          "surface": "#101F2B",
+          "accent": "#65EBD1",
+          "onBg": "#DFEDF2",
+          "onSurface": "#DFEDF2",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#F6FEFC",
+          "surface": "#F9FEFD",
+          "accent": "#47A492",
+          "onBg": "#121218",
+          "onSurface": "#121218",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "pixel-art-retro-arcade",
+    "dimensions": ["imagery", "typography"],
+    "signals": ["像素风", "像素画", "像素艺术", "像素手账", "像素手帐", "像素日记", "像素插画", "复古像素", "复古街机", "pixel art", "pixel journal", "pixel ui", "retro arcade", "8 bit"],
     "number": 24,
     "kind": "ui",
     "category": "expressive",
     "name": "Pixel Art / Retro Arcade",
     "zh": "像素与复古街机",
-    "summary": "用整倍数像素网格、有限色盘和记分板唤起街机质感。",
+    "summary": "用整倍数缩放的像素插画和有限色盘表现状态，长文保留清晰字形。",
+    "reviewCheck": {
+      "zh": "在两种屏幕宽度下，像素图轮廓是否清楚，长段中文是否仍便于阅读？",
+      "en": "At two screen widths, do pixel graphics keep crisp edges while longer text remains easy to read?"
+    },
     "aliases": [
       "8-bit",
       "Pixel UI",
@@ -2684,10 +3817,10 @@
     "intent": "将低分辨率时代的约束变成辨识度。稳定的像素单位、清晰轮廓和简洁分数反馈使用户迅速读懂画面，也让短流程拥有街机式的节奏。",
     "fit": [
       "小游戏、挑战、项目实验和轻量排行榜",
-      "可用像素插画表达状态或成就的活动页面"
+      "以像素插画记录进度、心情或成就的手账与习惯工具"
     ],
     "avoid": [
-      "把高密度后台或长篇正文全部换成位图字体",
+      "长篇正文、复杂汉字或密集数据全用位图字显示",
       "模糊缩放关键像素图标或将全部信息绘入画布"
     ],
     "guidelines": [
@@ -2701,7 +3834,7 @@
       },
       {
         "title": "分开展示字和阅读字",
-        "text": "像素字用于标题、分数与短状态；说明、表单、错误与键盘提示使用相同尺度下更易读的字体。分数用等宽数码并带单位。"
+        "text": "例如手账可只让心情图标、日期章和连续记录天数采用像素风。正文、输入光标、日期选择器和错误提示按阅读与编辑需求排版。"
       },
       {
         "title": "统一操作反馈",
@@ -2745,7 +3878,10 @@
       "muted": "#CCCBDE",
       "accent": "#F8D55D",
       "secondary": "#79C9A0",
-      "motif": "深蓝街机面板上的像素精灵、整格边缘、分数与琥珀色按钮"
+      "motif": "深蓝街机面板上的像素精灵、整格边缘、分数与琥珀色按钮",
+      "onBg": "#F8F4DD",
+      "onSurface": "#F8F4DD",
+      "onAccent": "#121218"
     },
     "typography": {
       "heading": {
@@ -2759,7 +3895,7 @@
         "weight": "400–500"
       },
       "rules": [
-        "像素标题用短字串，中文版选择简体中文字形，检查繁难字和缺字回退。两款每行分别排版时，从 24 CSS px 试起，匹配两者的原始像素网格。",
+        "像素字先试短标题和读数。分别用复杂汉字、标点和英文数字检查缺字与回退。按字形的原始网格选择放大倍率，窄屏优先允许换行。",
         "长段说明、表单与重要反馈沿用正文文字体系。像素标题保持正常字形，避免额外描边、合成粗体和非整数缩放。"
       ],
       "landing": {
@@ -2779,16 +3915,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "stepped-motion",
+        "tactile-motion"
+      ],
+      "landing": [
+        "stepped-motion",
+        "spring-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        0,
+        0
+      ],
+      "borderTreatment": "pixel-outline",
+      "shadowStrategy": "hard-offset",
+      "typeScaleRatio": 1.33,
+      "density": "comfortable",
+      "themes": {
+        "dark": {
+          "bg": "#252643",
+          "surface": "#313456",
+          "accent": "#F8D55D",
+          "onBg": "#F8F4DD",
+          "onSurface": "#F8F4DD",
+          "onAccent": "#121218"
+        },
+        "light": {
+          "bg": "#FFFCF5",
+          "surface": "#FFFDF9",
+          "accent": "#AE9541",
+          "onBg": "#121218",
+          "onSurface": "#121218",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "quiet-luxury",
+    "dimensions": ["mood", "typography"],
+    "signals": ["静奢", "低调奢华", "understated luxury"],
     "number": 25,
     "kind": "ui",
     "category": "expressive",
     "name": "Quiet Luxury",
     "zh": "静奢主义",
-    "summary": "用克制的排版、空间和能看清工艺的影像体现品质。",
+    "summary": "用全貌与材质特写呈现工艺，让规格、价格和购买入口容易找到。",
+    "reviewCheck": {
+      "zh": "从全景切到特写，能看出具体材质或工艺，并就近找到规格和价格吗？",
+      "en": "Switch from a full view to a close-up. Can you identify a material or technique and find specs and price nearby?"
+    },
     "aliases": [
       "Understated Luxury",
       "Quiet Luxury",
@@ -2803,8 +3985,8 @@
       "有一手材质影像与作品细节的目录和品牌页"
     ],
     "avoid": [
-      "品牌正在早期测试且缺少可证明质感的一手内容",
-      "用细浅字、隐藏导航或巨大的无用留白制造距离感"
+      "缺乏实物细节，主要靠细浅的小字和空白制造品质感",
+      "手机上要长按、悬停或打开隐藏菜单才能看到库存和规格"
     ],
     "guidelines": [
       {
@@ -2824,8 +4006,8 @@
         "text": "预设主要摄影比例，并为手机提供独立剪裁。给作品图写清楚与选择有关的物件、材质或角度。同步核对慢网和图片缺失时的商品识别。"
       },
       {
-        "title": "用具体内容支撑高级感",
-        "text": "把工艺、尺度、材料、交付等可确认信息写入详情。用轻微层次变化过渡，少用长淡入、剪辑抢镜和依赖悬停才能见到的规格。"
+        "title": "让特写回答买家问题",
+        "text": "给每张近景配上能由实物或资料核实的说明，例如缝线走向、表面纹理或连接方式。反复出现同一角度时，换一张有尺度参照的全貌。"
       }
     ],
     "examples": [
@@ -2861,7 +4043,10 @@
       "muted": "#5D554C",
       "accent": "#5C4639",
       "secondary": "#C8B6A5",
-      "motif": "低饱和的展品页，使用细致版式、米白留白和强调材料触感的图像区域"
+      "motif": "低饱和的展品页，使用细致版式、米白留白和强调材料触感的图像区域",
+      "onBg": "#252321",
+      "onSurface": "#252321",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -2890,16 +4075,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "functional-motion",
+        "soft-spring-motion"
+      ],
+      "landing": [
+        "cinematic-motion",
+        "ambient-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        0,
+        3,
+        8
+      ],
+      "borderTreatment": "hairline",
+      "shadowStrategy": "none",
+      "typeScaleRatio": 1.414,
+      "density": "spacious",
+      "themes": {
+        "light": {
+          "bg": "#EEE9E1",
+          "surface": "#FAF7F1",
+          "accent": "#5C4639",
+          "onBg": "#252321",
+          "onSurface": "#252321",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#16161C",
+          "surface": "#1A191E",
+          "accent": "#8D7E74",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "soft-industrial",
+    "dimensions": ["surface", "typography"],
+    "signals": ["柔性工业", "圆润工业", "精密仪器风", "instrument ui"],
     "number": 26,
     "kind": "ui",
     "category": "expressive",
     "name": "Soft Industrial",
     "zh": "柔性工业主义",
-    "summary": "把仪器的精确、功能标签和触感转译为友好的数字控件。",
+    "summary": "用仪器式分区与功能标签对应通道、读数和操作，圆角仅辅助分组。",
+    "reviewCheck": {
+      "zh": "切换设备或模式后，能一眼对应通道、读数、单位和生效中的设置吗？",
+      "en": "Switch device or mode. Can you match each channel to its reading, unit and active setting?"
+    },
     "aliases": [
       "Soft Industrial Design",
       "Instrument UI",
@@ -2909,13 +4140,13 @@
       "仪表",
       "功能标签"
     ],
-    "intent": "把硬件仪器的精确、诚实标记和分组结构带进数字产品，再以偏柔和的几何和可感的反馈减轻操作门槛。AppFoundry 将这组特征命名为柔性工业主义，实作可以从具体产品的控制面板、产品网页和工业设计原则借鉴。",
+    "intent": "借鉴仪器面板的分区方式，把设备、模式、读数和可调参数放在一起。AppFoundry 用「柔性工业主义」描述这组做法。普通控件配准确的标记，也能表达同样的精确感。",
     "fit": [
       "设备控制、自动化、AI Agent 工具和创意硬件网站",
       "状态、工作模式与操作需要一眼分开的工具"
     ],
     "avoid": [
-      "关键状态缺少文字，仅依赖微小灯点或隐喻图形",
+      "只有细小指示灯，无法区分设备待命、断开和发生故障",
       "用伪旋钮替代键盘、屏幕阅读器和触屏都能使用的原生控件"
     ],
     "guidelines": [
@@ -2973,7 +4204,10 @@
       "muted": "#495853",
       "accent": "#A94420",
       "secondary": "#A9BEAE",
-      "motif": "暖色器材目录结合小圆角、材料与尺寸标注、金属旋钮和颜色指示"
+      "motif": "暖色器材目录结合小圆角、材料与尺寸标注、金属旋钮和颜色指示",
+      "onBg": "#222B29",
+      "onSurface": "#222B29",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3009,16 +4243,62 @@
           "weight": "400"
         }
       }
+    },
+    "role": "primary-style",
+    "recommendedMotion": {
+      "product": [
+        "tactile-motion",
+        "snappy-motion"
+      ],
+      "landing": [
+        "snappy-motion",
+        "staggered-motion"
+      ]
+    },
+    "grammar": {
+      "radiusScale": [
+        2,
+        6,
+        10
+      ],
+      "borderTreatment": "control-outline",
+      "shadowStrategy": "soft-contact",
+      "typeScaleRatio": 1.25,
+      "density": "comfortable",
+      "themes": {
+        "light": {
+          "bg": "#DDE0DC",
+          "surface": "#F3F4F0",
+          "accent": "#A94420",
+          "onBg": "#222B29",
+          "onSurface": "#222B29",
+          "onAccent": "#FFFFFF"
+        },
+        "dark": {
+          "bg": "#1A161A",
+          "surface": "#23191B",
+          "accent": "#C37C63",
+          "onBg": "#FFFFFF",
+          "onSurface": "#FFFFFF",
+          "onAccent": "#121218"
+        }
+      }
     }
   },
   {
     "id": "functional-motion",
+    "dimensions": ["feedback"],
+    "signals": ["功能动效", "微交互", "subtle animation", "microinteractions"],
     "number": 1,
     "kind": "motion",
     "category": "interaction",
     "name": "Minimal / Functional Motion",
     "zh": "极简功能动效",
-    "summary": "用短促淡入与小幅位移交代状态和层级。",
+    "summary": "让展开内容紧随触发位置出现，用短过渡说明哪一项改变了。",
+    "reviewCheck": {
+      "zh": "用键盘快速展开再收起，箭头、内容可见性和焦点与最终状态一致吗？",
+      "en": "Open and close the section quickly by keyboard. Do the arrow, visible content and focus agree?"
+    },
     "aliases": [
       "微交互",
       "productive motion",
@@ -3032,7 +4312,7 @@
       "低优先级的状态反馈"
     ],
     "avoid": [
-      "需要表现手势惯性或对象去向的拖拽",
+      "拖动后需要追踪物体的落点，单纯淡入会丢失方向",
       "每次数据刷新都在移动整块界面"
     ],
     "guidelines": [
@@ -3050,21 +4330,21 @@
       },
       {
         "title": "保留状态和焦点",
-        "text": "淡入结束前后都应能正确按 Tab。关闭时将焦点还给触发器，减少动态效果时用瞬时状态或短淡入保留状态提示。"
+        "text": "开合期间检查 Tab 顺序。关闭菜单时把焦点还给触发器，折叠内容前先确认焦点不在即将隐藏的区域。减弱动态时立即显示最终状态。"
       }
     ],
     "examples": [
       {
-        "title": "IBM Carbon · Accordion",
+        "title": "IBM Carbon v10 · Accordion",
         "url": "https://v10.carbondesignsystem.com/components/accordion/code/",
-        "observe": "在 React 实时演示点开标题，观察箭头方向与其下方内容一起变化，其他标题保持稳定。",
-        "scope": "官方演示"
+        "observe": "在 React 演示中展开第一项，观察箭头、标题和正文的对应关系。再收起，检查焦点是否留在刚操作的标题上。",
+        "scope": "历史版本演示"
       },
       {
-        "title": "Cora · 计费周期切换",
-        "url": "https://cora.computer/",
-        "observe": "滚到 Pick a plan，在 Yearly 和 Monthly 间切换。观察选中标记的移动与金额的短淡入。",
-        "scope": "品牌官网"
+        "title": "Base UI · Tabs",
+        "url": "https://base-ui.com/react/components/tabs",
+        "observe": "切换 Overview、Projects 与 Account，对照选中标记和相应面板。用方向键重复切换，核对焦点与实际选中项。",
+        "scope": "官方演示"
       }
     ],
     "sources": [
@@ -3091,7 +4371,10 @@
         "筛选关闭",
         "面板出现",
         "选中状态可见"
-      ]
+      ],
+      "onBg": "#1a2b26",
+      "onSurface": "#1a2b26",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3112,12 +4395,18 @@
   },
   {
     "id": "snappy-motion",
+    "dimensions": ["feedback", "timing"],
+    "signals": ["敏捷动效", "快速反馈", "crisp motion"],
     "number": 2,
     "kind": "motion",
     "category": "interaction",
     "name": "Snappy Motion",
     "zh": "敏捷动效",
-    "summary": "按下即反馈，以迅速启动和利落停稳强化响应。",
+    "summary": "输入后立即响应，允许下个动作中断过渡，异步结果单独反馈。",
+    "reviewCheck": {
+      "zh": "趁浮层仍在展开时按 Esc，能立即关闭并保持关闭吗？",
+      "en": "Press Escape while the panel opens. Does it close immediately and stay closed?"
+    },
     "aliases": [
       "迅速响应",
       "crisp motion",
@@ -3131,13 +4420,13 @@
       "鼠标、触屏和键盘都要求快速响应的控件"
     ],
     "avoid": [
-      "交互结果未经确认却提前显示成功",
+      "提前显示成功，随后又因请求失败而撤回",
       "复杂场景跳转中用户仍需追踪远距离对象"
     ],
     "guidelines": [
       {
         "title": "拆开按压和结果",
-        "text": "按下先给即时反馈，抬起完成正常触发。异步提交时先显示处理中，成功后的通知由真实结果驱动。"
+        "text": "按下先改变控件外观，沿用原生按钮的激活时机。提交后先显示处理中，等服务返回再显示成功或失败，迅速连按时核对提交次数。"
       },
       {
         "title": "前段完成大部分位移",
@@ -3190,7 +4479,10 @@
         "列表视图",
         "选中线快速移动",
         "网格视图更新"
-      ]
+      ],
+      "onBg": "#252851",
+      "onSurface": "#252851",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3211,12 +4503,18 @@
   },
   {
     "id": "spring-motion",
+    "dimensions": ["physics"],
+    "signals": ["弹簧动效", "物理回弹", "spring physics", "spring animation"],
     "number": 3,
     "kind": "motion",
     "category": "interaction",
     "name": "Spring / Physics Motion",
     "zh": "弹簧物理动效",
-    "summary": "延续手势速度与方向，让对象自然回弹或吸附。",
+    "summary": "让抽屉或卡片按松手速度和方向吸附，途中可以重新抓住。",
+    "reviewCheck": {
+      "zh": "慢拖和快甩后，在回弹途中重新抓住对象，它能从手下的位置接着移动吗？",
+      "en": "Try a slow drag and a flick. If you grab the object mid-bounce, does it follow from that exact position?"
+    },
     "aliases": [
       "弹簧",
       "惯性",
@@ -3231,7 +4529,7 @@
       "惯性画布和手势回弹"
     ],
     "avoid": [
-      "点击后只切换文字或颜色的高频控件",
+      "只需更新文字或颜色的常用控件，没有需要追踪的落点",
       "界面必须在严格一致的时刻结束的编排"
     ],
     "guidelines": [
@@ -3245,7 +4543,7 @@
       },
       {
         "title": "重抓保持当前位置",
-        "text": "用户在回弹中重新抓取对象时，立即接管当前位置。在触屏验证慢拖、快甩、越界、取消，以及垂直滚动误触。"
+        "text": "回弹中重新抓取时，停止原动画并以画面里的当前位置作为拖动起点。用相同的拖动距离分别慢放和快甩，对照最终停靠位置。"
       },
       {
         "title": "提供拖拽以外的操作",
@@ -3290,7 +4588,10 @@
         "对象开始移动",
         "越过目标点",
         "回到吸附点"
-      ]
+      ],
+      "onBg": "#392642",
+      "onSurface": "#392642",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3312,12 +4613,18 @@
   },
   {
     "id": "tactile-motion",
+    "dimensions": ["feedback", "physics"],
+    "signals": ["按压反馈", "触感反馈", "press feedback"],
     "number": 4,
     "kind": "motion",
     "category": "interaction",
     "name": "Tactile / Physical Motion",
     "zh": "触感动效",
-    "summary": "通过按压下沉、阴影压缩和释放恢复呈现接触感。",
+    "summary": "按下时缩短阴影并降低按钮表面，松手恢复，选中另有标记。",
+    "reviewCheck": {
+      "zh": "按住按钮、拖出再松手，按压外观能复原且动作没有误触发吗？",
+      "en": "Press the button, drag away and release. Does the button spring back without firing the action?"
+    },
     "aliases": [
       "按压",
       "press feedback",
@@ -3331,13 +4638,13 @@
       "需要即时记录输入的触屏控件"
     ],
     "avoid": [
-      "文本输入区或小字号链接做整体缩放",
+      "缩放小链接或输入区导致指针下的目标偏移",
       "对破坏性操作仅用压下表示确认"
     ],
     "guidelines": [
       {
         "title": "让光影与位移对应",
-        "text": "让按钮表面沿阴影方向移动 1–3 px，同时等量缩短阴影。软表面可以轻微缩放，保住边缘和文字的对比度。"
+        "text": "按压时把按钮表面朝投影方向轻移，缩短投影以保持底边稳定。对没有明显阴影的表面，可试用边缘明暗变化，避免小字号标签缩放后模糊。"
       },
       {
         "title": "区分瞬时与持续状态",
@@ -3390,7 +4697,10 @@
         "按钮抬起",
         "按下压短阴影",
         "释放后恢复"
-      ]
+      ],
+      "onBg": "#292115",
+      "onSurface": "#292115",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3417,12 +4727,18 @@
   },
   {
     "id": "fluid-motion",
+    "dimensions": ["physics"],
+    "signals": ["流体动效", "形变动效", "morphing"],
     "number": 5,
     "kind": "motion",
     "category": "ambient",
     "name": "Fluid / Morphing Motion",
     "zh": "流体形变动效",
-    "summary": "通过轮廓的连续变化，把一种状态自然接到另一种。",
+    "summary": "让轮廓随输入连续变化，保留能一直认出原对象的特征。",
+    "reviewCheck": {
+      "zh": "逐帧看形变中段，能认出同一主体，轮廓也没有翻面或打结吗？",
+      "en": "Step through the middle of the morph. Is the object recognizable, with no flipped or tangled edges?"
+    },
     "aliases": [
       "形状插值",
       "SVG path morph",
@@ -3436,13 +4752,13 @@
       "产品介绍的低频过渡"
     ],
     "avoid": [
-      "关键正文、表单或点击区域变形",
+      "形变会拉伸正文或改变实际点击区域",
       "大量独立路径持续高频插值"
     ],
     "guidelines": [
       {
         "title": "先画关键姿态",
-        "text": "画出起始、形变最明显时和结束时的轮廓，保持重心或识别特征稳定。路径插值先核对闭合、点序和形状对应，对应错位会让边缘翻转。"
+        "text": "画出起点、中段和终点三种轮廓，标出应保持可辨的特征。检查路径起点、绕行方向和闭合方式，逐帧找出交叉或翻面的线段。"
       },
       {
         "title": "把形变绑定到意义",
@@ -3495,7 +4811,10 @@
         "保持初始轮廓",
         "轮廓连续拉伸",
         "缓慢收敛成形"
-      ]
+      ],
+      "onBg": "#202b53",
+      "onSurface": "#202b53",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3516,12 +4835,18 @@
   },
   {
     "id": "ambient-motion",
+    "dimensions": ["mood", "timing"],
+    "signals": ["呼吸动效", "呼吸灯", "ambient loop"],
     "number": 6,
     "kind": "motion",
     "category": "ambient",
     "name": "Ambient / Breathing Motion",
     "zh": "环境呼吸动效",
-    "summary": "用弱幅、慢速循环维持氛围或提示节拍。",
+    "summary": "用缓慢循环提示待命或节拍，暂停后仍能看懂当前阶段。",
+    "reviewCheck": {
+      "zh": "暂停循环再切回页面，计时、阶段文字和画面是否仍与暂停状态一致？",
+      "en": "Pause the loop and return to the page. Do time, phase label and image still reflect the paused state?"
+    },
     "aliases": [
       "呼吸",
       "ambient loop",
@@ -3535,7 +4860,7 @@
       "伴随型代理的待命表现"
     ],
     "avoid": [
-      "模仿加载以掩盖没有进展的任务",
+      "无限循环让人误以为暂停或停滞的任务仍在推进",
       "密集工作台边缘的持续高对比运动"
     ],
     "guidelines": [
@@ -3553,7 +4878,7 @@
       },
       {
         "title": "按可见性调度",
-        "text": "切到后台或组件离屏时暂停绘制。根据真实时间重算应显示的相位，并依照产品定义决定计时器是否继续。"
+        "text": "离开视口时暂停不必要的绘制。返回时让仍在计时的任务按实际时间恢复阶段，用户主动暂停的任务保持暂停，避免把错过的循环一次补播。"
       }
     ],
     "examples": [
@@ -3594,7 +4919,10 @@
         "吸气时扩张",
         "顶部短暂停留",
         "呼气时回落"
-      ]
+      ],
+      "onBg": "#273a28",
+      "onSurface": "#273a28",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3622,12 +4950,18 @@
   },
   {
     "id": "soft-spring-motion",
+    "dimensions": ["physics", "mood"],
+    "signals": ["柔和回弹", "柔和弹性", "gentle spring"],
     "number": 7,
     "kind": "motion",
     "category": "ambient",
     "name": "Soft Spring / Organic Motion",
     "zh": "柔和弹性动效",
-    "summary": "以很小的过冲和自然收敛柔化短距离状态切换。",
+    "summary": "先让选择生效，再用短促轻柔的回弹提示滑块到位。",
+    "reviewCheck": {
+      "zh": "连续切换三次，滑块是否轻轻停在最后所选一侧，标签也没有晃动？",
+      "en": "Toggle three times. Does the thumb settle gently on the final side while the label stays still?"
+    },
     "aliases": [
       "柔和回弹",
       "gentle spring",
@@ -3641,7 +4975,7 @@
       "个人工具的轻量浮层"
     ],
     "avoid": [
-      "需要强调手势速度的长距离抛掷",
+      "拖动距离和释放速度决定落点，需要全程跟随手势",
       "抖动会妨碍阅读或连续编辑的文本区域"
     ],
     "guidelines": [
@@ -3659,7 +4993,7 @@
       },
       {
         "title": "用稳态表达选中",
-        "text": "选中最终靠位置、颜色或标签读出。减少动态效果时直接切换到目标位置，必要时仅淡入状态颜色。"
+        "text": "用最终位置、标签和可访问状态说明选择。连点反转时只让指示器改变方向，文字和外框保持稳定。减弱动态时立即切换到目标位置。"
       }
     ],
     "examples": [
@@ -3700,7 +5034,10 @@
         "关态停住",
         "滑块轻轻越过",
         "新状态收敛"
-      ]
+      ],
+      "onBg": "#3a2928",
+      "onSurface": "#3a2928",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3722,12 +5059,18 @@
   },
   {
     "id": "staggered-motion",
+    "dimensions": ["timing"],
+    "signals": ["错峰入场", "交错动效", "staggered entrance"],
     "number": 8,
     "kind": "motion",
     "category": "storytelling",
     "name": "Staggered / Choreographed Motion",
     "zh": "交错编排动效",
-    "summary": "按信息优先级组织一组元素的出场节奏。",
+    "summary": "按阅读顺序分组出现，操作从一开始就可用，长列表免排队。",
+    "reviewCheck": {
+      "zh": "入场刚开始就按 Tab，能否立即看到焦点并操作排在后面的按钮？",
+      "en": "Press Tab as the sequence starts. Can you see focus and use a later button right away?"
+    },
     "aliases": [
       "错峰入场",
       "stagger",
@@ -3741,8 +5084,8 @@
       "引导流程分组"
     ],
     "avoid": [
-      "长列表逐条排队入场",
-      "回到已读区或过滤结果时反复强制播放"
+      "长列表每次筛选都重新逐行播放，末行需要等待",
+      "菜单入口已获得键盘焦点，按钮却还没有显现"
     ],
     "guidelines": [
       {
@@ -3751,7 +5094,7 @@
       },
       {
         "title": "按组而非逐项",
-        "text": "从约 25–60 ms 的组间节拍起试，把 3–5 组内容的总出场控制在约 400–600 ms 内。需要更多项目时合并或封顶延迟。"
+        "text": "先把标题与说明分成两组，比较同时出现和短暂错开的阅读效果。项目增加时合并其余组，避免最后一个操作的等待时间随条目数增长。"
       },
       {
         "title": "入口和出口分别处理",
@@ -3800,7 +5143,10 @@
         "第一组先显现",
         "第二组跟进",
         "三组全部就位"
-      ]
+      ],
+      "onBg": "#202c46",
+      "onSurface": "#202c46",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -3821,12 +5167,18 @@
   },
   {
     "id": "cinematic-motion",
+    "dimensions": ["mood", "timing"],
+    "signals": ["电影感动效", "镜头推进", "cinematic transition"],
     "number": 9,
     "kind": "motion",
     "category": "storytelling",
     "name": "Cinematic Motion",
     "zh": "电影感动效",
-    "summary": "用景别、镜头和转场组织产品或故事的揭示顺序。",
+    "summary": "用全景交代位置、特写说明结构，允许跳过镜头仍读到要点。",
+    "reviewCheck": {
+      "zh": "跳过镜头推进后，能从静帧和说明中认出特写部件在整体中的位置吗？",
+      "en": "Skip the camera move. Can you locate the featured part in the whole product using the stills and captions?"
+    },
     "aliases": [
       "景别",
       "镜头推进",
@@ -3841,7 +5193,7 @@
       "通过空间视角解释结构的互动故事"
     ],
     "avoid": [
-      "频繁切换的业务详情页",
+      "用户反复切换详情时，每次都要等镜头推进才看到内容",
       "运动本身会遮挡价格、说明或重要操作"
     ],
     "guidelines": [
@@ -3855,7 +5207,7 @@
       },
       {
         "title": "由用户控制播放",
-        "text": "提供启动、暂停、跳过或回到前一段。减少动态效果时使用镜头关键帧、说明和轻量淡入保留故事顺序。"
+        "text": "让用户随时暂停、跳过或回到上一段。减弱动态时使用关键帧和说明保留观看顺序，给细节图补充它在产品全貌中的位置。"
       },
       {
         "title": "优先交付首帧",
@@ -3900,7 +5252,10 @@
         "局部镜头",
         "构图逐渐展开",
         "全景停稳并呈现标题"
-      ]
+      ],
+      "onBg": "#f4f2e9",
+      "onSurface": "#f4f2e9",
+      "onAccent": "#1a2136"
     },
     "typography": {
       "heading": {
@@ -3927,12 +5282,18 @@
   },
   {
     "id": "scroll-motion",
+    "dimensions": ["trigger", "timing"],
+    "signals": ["滚动叙事", "滚动驱动", "视差", "scrollytelling", "parallax"],
     "number": 10,
     "kind": "motion",
     "category": "storytelling",
     "name": "Scroll-driven / Parallax Motion",
     "zh": "滚动叙事动效",
-    "summary": "将视觉进度交给滚动，以章节或视差揭示关系。",
+    "summary": "让滚动带动图解、注释或场景变化，读者可快进和回看。",
+    "reviewCheck": {
+      "zh": "从章节链接直接进入，再向上快速滚动，图解与当前段落能重新对齐吗？",
+      "en": "Jump to a section link and scroll up quickly. Does the graphic match the paragraph now in view?"
+    },
     "aliases": [
       "视差",
       "scrollytelling",
@@ -3947,13 +5308,13 @@
       "有前后景层次的品牌体验"
     ],
     "avoid": [
-      "劫持原生滚动速度、方向或键盘",
+      "为看下一段文字必须按预设速度滚完一段动画",
       "短而频繁的导航中使用大幅视差"
     ],
     "guidelines": [
       {
         "title": "先选择连续或章节",
-        "text": "根据注释或筛选条件离散更新时用步进触发，形状过渡或对照拖动则映射进度。每步可独立得到完整状态，便于快速滑动和反向返回。"
+        "text": "需要逐步读懂注释时按章节切换，需要观察连续变化时按滚动距离更新。每个章节可独立还原完整画面，确保从中间链接进入时也能读懂。"
       },
       {
         "title": "保留原生滚动",
@@ -4006,7 +5367,10 @@
         "进入叙事区",
         "前后景分速移动",
         "进度抵达末段"
-      ]
+      ],
+      "onBg": "#323229",
+      "onSurface": "#323229",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -4034,12 +5398,18 @@
   },
   {
     "id": "kinetic-typography",
+    "dimensions": ["typography", "timing"],
+    "signals": ["动态排版", "动态文字", "kinetic type"],
     "number": 11,
     "kind": "motion",
     "category": "storytelling",
     "name": "Kinetic Typography",
     "zh": "动态字体",
-    "summary": "让文字的出现、位移或字轴变化承担叙事节拍。",
+    "summary": "让短标题按词组出现或改变字重，用停顿留出完整阅读时间。",
+    "reviewCheck": {
+      "zh": "换成长译文再关闭动效，标题是否完整可读，读屏也只朗读一次？",
+      "en": "Use a longer translation and turn off motion. Is the whole headline visible and announced once?"
+    },
     "aliases": [
       "动态排版",
       "variable font",
@@ -4053,16 +5423,16 @@
       "短标语、作品标题和导览重点"
     ],
     "avoid": [
-      "正文、价格、错误提示或其他需持续辨认的内容",
+      "价格、错误提示或步骤说明等需要随时读全的文字",
       "多段长标题同时逐字符播放"
     ],
     "guidelines": [
       {
-        "title": "明确表演单位",
+        "title": "选择有意义的分段",
         "text": "先决定按段落、词、行或字素编排。中文、多语文本和组合字符应按正确语义断开，必要时用 Intl.Segmenter。"
       },
       {
-        "title": "先看清再表演",
+        "title": "预留完整阅读时间",
         "text": "短标题可从 250–500 ms 的一次性位移或遮罩揭示起试，完成后保持稳态。字宽变化预留空间，测试行宽与断行。"
       },
       {
@@ -4112,7 +5482,10 @@
         "原始字形",
         "拉伸并拉开字距",
         "整词清晰停稳"
-      ]
+      ],
+      "onBg": "#362535",
+      "onSurface": "#362535",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -4133,12 +5506,18 @@
   },
   {
     "id": "real-time-motion",
+    "dimensions": ["trigger", "feedback"],
+    "signals": ["实时图表", "实时数据动效", "live charts"],
     "number": 12,
     "kind": "motion",
     "category": "technical",
     "name": "Data-driven / Real-time Motion",
     "zh": "实时数据动效",
-    "summary": "把真实数据状态、更新节奏和变化方向变成清晰反馈。",
+    "summary": "让变化跟随真实读数，保留对象位置和更新时间，标明数据延迟。",
+    "reviewCheck": {
+      "zh": "暂停数据源后，最后一次真实更新时间还在吗，过期数据能被识别吗？",
+      "en": "Pause the feed. Can you see the time of the last real update and tell that the data is stale?"
+    },
     "aliases": [
       "流式数据",
       "实时图表",
@@ -4153,7 +5532,7 @@
       "有稳定基线的时序数据"
     ],
     "avoid": [
-      "把模拟帧或预测值显示成实时观测",
+      "插值和预测被当作刚刚收到的真实读数",
       "高频变化时让整张表重排、闪烁或反复播报"
     ],
     "guidelines": [
@@ -4163,7 +5542,7 @@
       },
       {
         "title": "稳定参照和对象身份",
-        "text": "保持一致的轴和刻度，更新按稳定键匹配。局部高亮值变化，表格尽量避免因实时排序移走焦点行。"
+        "text": "按稳定标识匹配前后记录，保留同一时间窗口与刻度。用户选中某行后先就地更新读数，可提供重新排序入口，避免焦点跟随排名来回跳。"
       },
       {
         "title": "为数据和渲染分别限频",
@@ -4212,7 +5591,10 @@
         "建立当前基线",
         "加入新观测",
         "数值与图形对齐"
-      ]
+      ],
+      "onBg": "#22323d",
+      "onSurface": "#22323d",
+      "onAccent": "#FFFFFF"
     },
     "typography": {
       "heading": {
@@ -4239,12 +5621,18 @@
   },
   {
     "id": "stepped-motion",
+    "dimensions": ["timing"],
+    "signals": ["像素动效", "阶跃动效", "steps easing"],
     "number": 13,
     "kind": "motion",
     "category": "technical",
     "name": "Retro / Pixel / Stepped Motion",
     "zh": "复古阶跃动效",
-    "summary": "使用离散帧、像素网格和跳变节奏呈现街机或机械感。",
+    "summary": "用离散帧表现像素角色或机械跳档，操作反馈仍即时更新。",
+    "reviewCheck": {
+      "zh": "逐帧检查循环首尾，每一格都完整显示，切回首帧时节拍也连贯吗？",
+      "en": "Step across the loop boundary. Is each frame intact and the return to the first frame on beat?"
+    },
     "aliases": [
       "像素动效",
       "sprite",
@@ -4259,7 +5647,7 @@
       "复古品牌图形或可控的装饰"
     ],
     "avoid": [
-      "需要连续精度的滑杆和运动轨迹",
+      "需要连续定位的滑杆或精细校准轨迹",
       "把跳帧用于全部文字或关键闪烁反馈"
     ],
     "guidelines": [
@@ -4277,7 +5665,7 @@
       },
       {
         "title": "防止硬切变成闪光",
-        "text": "高对比大面积画面不反复亮灭。减少动态效果时保留关键姿势并减少帧数、振动和自动循环。"
+        "text": "比较首尾帧的亮度和覆盖面积，尤其注意循环接缝。避免反复的大面积明暗跳变，减弱动态时停止自动循环，用单帧和读数表示结果。"
       }
     ],
     "examples": [
@@ -4318,7 +5706,10 @@
         "起始格",
         "跳到第二格",
         "第三格定住"
-      ]
+      ],
+      "onBg": "#f7f2de",
+      "onSurface": "#f7f2de",
+      "onAccent": "#24273b"
     },
     "typography": {
       "heading": {
@@ -4339,12 +5730,18 @@
   },
   {
     "id": "glitch-motion",
+    "dimensions": ["imagery", "timing"],
+    "signals": ["故障动效", "信号干扰效果", "glitch effect"],
     "number": 14,
     "kind": "motion",
     "category": "technical",
     "name": "Glitch / Signal Motion",
     "zh": "故障与信号动效",
-    "summary": "用短暂错位、扫描线和色差表现一次信号事件。",
+    "summary": "让装饰层短暂错位或分色，真实状态和操作始终清楚。",
+    "reviewCheck": {
+      "zh": "连续触发几次后，装饰错位能及时消退，真实故障提示仍能读清吗？",
+      "en": "Trigger the effect repeatedly. Does the distortion clear promptly while actual error messages stay readable?"
+    },
     "aliases": [
       "数码故障",
       "RGB split",
@@ -4359,8 +5756,8 @@
       "游戏场景中的信号叙事"
     ],
     "avoid": [
-      "全屏、高亮或高饱和红色反复闪烁",
-      "用乱码、抖动或颜色独自表达真实故障和可操作状态"
+      "用户可能把装饰效果误认为断线、数据损坏或真实告警",
+      "全屏、高亮或高饱和红色反复闪烁"
     ],
     "guidelines": [
       {
@@ -4369,14 +5766,14 @@
       },
       {
         "title": "把故障控制为一次事件",
-        "text": "单次可从 100–240 ms 非闪光的色差或裁切试起。用户频繁滚动和连续点击时合并或节流触发。"
+        "text": "让局部图形短暂错位后复原，不改变整屏亮度。连续输入时跳过尚未结束的装饰，实际错误信息另用稳定的文字说明。"
       },
       {
         "title": "单独校验闪光风险",
         "text": "优先避开闪光。发生明显亮暗跃迁时需核对 WCAG 所述频率、面积、亮度和红色闪光阈值。"
       },
       {
-        "title": "提供扎实的静态状态",
+        "title": "静态时保留真实状态",
         "text": "减少动态效果时只保留静态分色纹理或完全移除装饰。真实信号异常另有文字提示，焦点和控件可操作性保持稳定。"
       }
     ],
@@ -4384,7 +5781,7 @@
       {
         "title": "MP13 · Cyberpunk 模式",
         "url": "https://mp13.eu/",
-        "observe": "在页顶选择黄色的 Try Cyberpunk Mode。观察短暂的启动动画、标题字符错位重组，以及内容恢复稳定后的样子。",
+        "observe": "若页顶提供 Try Cyberpunk Mode，可观察模式切换时标题与装饰层的变化。入口缺失或偏好静态时，查看作者制作记录中的前后对照。",
         "scope": "真实网站"
       }
     ],
@@ -4392,17 +5789,12 @@
       {
         "title": "MP13 · Cyberpunk mode 制作记录",
         "url": "https://mp13.eu/blog/cyberpunk-mode/",
-        "note": "作者记录了轮播跳切、短时间 RGB 分色，以及移除高开销效果的实作。"
+        "note": "作者用截图和制作过程展示主题切换、标题字符重组和 HUD 的处理，可在首页入口变化时对照。"
       },
       {
         "title": "W3C · Three Flashes or Below Threshold",
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
         "note": "校验闪光频率和阈值，覆盖较大区域以及红色闪光风险。"
-      },
-      {
-        "title": "MP13 · Cyberpunk mode 设计记录",
-        "url": "https://mp13.eu/blog/cyberpunk-mode/",
-        "note": "作者记录了启动动画、字符重组与 HUD 的实现，以及设计如何沿用原页面布局。"
       }
     ],
     "visual": {
@@ -4417,7 +5809,10 @@
         "信号画面稳定",
         "局部色差错位",
         "画面重归清晰"
-      ]
+      ],
+      "onBg": "#f1f4f7",
+      "onSurface": "#f1f4f7",
+      "onAccent": "#202637"
     },
     "typography": {
       "heading": {
@@ -4444,12 +5839,18 @@
   },
   {
     "id": "spatial-motion",
+    "dimensions": ["composition", "physics"],
+    "signals": ["空间动效", "三维动效", "3d motion", "spatial animation"],
     "number": 15,
     "kind": "motion",
     "category": "technical",
     "name": "Spatial / 3D Motion",
     "zh": "空间与三维动效",
-    "summary": "用透视、旋转和深度运动讲清对象的空间关系。",
+    "summary": "通过旋转和缩放展现物体结构，保留固定参照和复位入口。",
+    "reviewCheck": {
+      "zh": "旋转并放大对象后按复位，原视角、缩放比例和标注位置都能还原吗？",
+      "en": "Rotate and zoom the object, then reset. Do the viewpoint, scale and labels return to their original positions?"
+    },
     "aliases": [
       "三维",
       "空间交互",
@@ -4465,13 +5866,13 @@
       "以三维场景本身作为内容的作品"
     ],
     "avoid": [
-      "在每个卡片和按钮上增加无意义倾斜",
-      "强迫用户绕场景寻找核心信息或操作"
+      "重要规格或操作只藏在必须旋转才能看到的背面",
+      "自动旋转不能暂停，无法固定角度对照两个细节"
     ],
     "guidelines": [
       {
         "title": "建立相机与参照规则",
-        "text": "设定合理的默认视角、旋转枢轴、缩放上下限和复位目标。保留地平线、网格或其他固定参照，减少无目的镜头移动。"
+        "text": "确定旋转中心和复位视角。选一处看得见的特征作为参照，旋转半圈、放大再复位，核对标注、尺度和物体朝向是否一起还原。"
       },
       {
         "title": "让运动贴合控制",
@@ -4524,7 +5925,10 @@
         "初始叠层视图",
         "旋转并拉开深度",
         "新视角下停稳"
-      ]
+      ],
+      "onBg": "#eef1f8",
+      "onSurface": "#eef1f8",
+      "onAccent": "#20283a"
     },
     "typography": {
       "heading": {

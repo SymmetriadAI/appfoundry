@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "functions": {
+    "api/control.mjs": { "includeFiles": "docs/design-guidelines/style-library/images/*.webp" }
+  },
   "outputDirectory": "dist/web",
   "buildCommand": "npm run build",
   "headers": [

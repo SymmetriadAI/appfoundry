@@ -1,0 +1,21 @@
+{
+  "REQ-1.1": ["set-trip-type", "默认打开 Flights，未逐项规定未登录首页入口"],
+  "REQ-1.2": ["log-in-demo-customer", "仅提供密码登录，未约定短信模式切换"],
+  "REQ-1.3": ["log-in-demo-customer", "约定了用户名密码和失败提示，未覆盖邮箱、手机号、协议"],
+  "REQ-2.1": ["set-trip-type", "明确约定单程、往返和多程模式"],
+  "REQ-2.2": ["set-travel-criteria", "填写出发到达城市，未要求互换、热门或拼音选择"],
+  "REQ-2.3": ["add-return-date", "set-travel-criteria", "约定了返程日期边界，未约定低价日历"],
+  "REQ-2.4": ["search-sample-flights", "view-flight-matches", "包含有结果和无结果，未指定题库航班和同城规则"],
+  "REQ-2.11": ["choose-single-fare", "展示票价和规则，未明确展开与收起"],
+  "REQ-2.12": ["choose-single-fare", "选择航班和舱位，未约定具体航班号或价格"],
+  "REQ-2.14": ["reset-flight-search", "search-sample-flights", "空结果后允许重置或修改搜索条件"],
+  "REQ-3.4": ["enter-passenger-details", "仅约定填写姓名，未要求新增乘机人弹窗"],
+  "REQ-3.8": ["submit-unpaid-order", "open-checkout-order", "提交后创建待付款订单，乘机人和联系信息要求不同"],
+  "REQ-3.9": ["start-checkout-payment", "pay-from-checkout", "明确约定模拟支付宝支付和状态变更"],
+  "REQ-4.1": ["open-account-orders", "从账号打开本人订单"],
+  "REQ-4.2": ["view-account-order-history", "view-paid-trip-groups", "分组展示已付款行程，未逐项约定状态筛选"],
+  "REQ-4.4": ["view-payment-deadline", "view-order-itinerary-details", "查看订单详情、倒计时和退改规则"],
+  "REQ-4.5": ["open-cancellation-dialog", "cancel-unpaid-order", "确认取消待付款订单并保留为已关闭"],
+  "REQ-4.6": ["keep-unpaid-order", "放弃取消仍可支付"],
+  "REQ-4.7": ["open-account-orders", "本人订单隔离，游客订单不移入账号"]
+}

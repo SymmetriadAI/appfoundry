@@ -1,0 +1,12 @@
+{
+  "name": "appfoundry-collaboration-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test collaboration.test.mjs"
+  },
+  "dependencies": {
+    "yjs": "13.6.33"
+  }
+}

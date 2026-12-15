@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340">
+  <defs>
+    <linearGradient id="aluminium">
+      <stop stop-color="#b7b6b6"/><stop offset=".026" stop-color="#ececea"/><stop offset=".06" stop-color="#d8d7d4"/>
+      <stop offset=".397" stop-color="#bebdbb"/><stop offset=".476" stop-color="#e5e4e2"/>
+      <stop offset=".505" stop-color="#f6f5f2"/><stop offset=".563" stop-color="#aeadac"/>
+      <stop offset=".92" stop-color="#969593"/><stop offset=".975" stop-color="#c6c5c5"/><stop offset="1" stop-color="#a5a4a2"/>
+    </linearGradient>
+    <linearGradient id="satin" x2=".71" y2=".8">
+      <stop stop-color="#eeece7"/><stop offset=".4" stop-color="#fff"/><stop offset=".7" stop-color="#d6d6d3"/><stop offset="1" stop-color="#f9f9f7"/>
+    </linearGradient>
+    <linearGradient id="socket" x2="0" y2="1">
+      <stop stop-color="#353534"/><stop offset=".4" stop-color="#121311"/><stop offset=".88" stop-color="#30312f"/><stop offset="1" stop-color="#8b8b86"/>
+    </linearGradient>
+    <path id="face" d="M229 26Q260 10 291 26L481 124Q514 141 481 158L291 256Q260 272 229 256L39 158Q6 141 39 124Z"/>
+    <path id="foot" d="M22.5 141V184Q22.5 194 39 202L229 300Q260 316 291 300L481 202Q497.5 194 497.5 184V141Z"/>
+    <g id="bolt"><circle r="8" fill="#757672"/><circle r="6.8" cy="1" fill="url(#satin)"/><path d="M-3 1H3M0-2v6" stroke="#50504e" stroke-width="1.5"/></g>
+    <pattern id="vent" width="7" height="24" patternUnits="userSpaceOnUse">
+      <rect width="3.8" y="2" height="22" rx="2" fill="#f3f4f1"/><rect width="3.8" height="22" rx="2" fill="url(#socket)"/>
+    </pattern>
+    <pattern id="contacts" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle r="1.8" cx="3.5" cy="3.5" fill="#9a948f"/>
+    </pattern>
+  </defs>
+  <use href="#face" transform="translate(17 66) scale(.935)" fill="#282827"/>
+  <use href="#face" transform="translate(10 57) scale(.96)" fill="#464644"/>
+  <use href="#face" y="45" fill="#aeadac"/>
+  <use href="#foot" fill="url(#aluminium)"/>
+  <use href="#face" y="5" stroke="white" stroke-width="1.5" fill="none"/>
+  <use href="#face" fill="url(#satin)" stroke="#fff" stroke-width="2"/>
+  <g transform="matrix(1 .516 -1 .516 260 141)">
+    <rect x="-103" y="-103" width="206" height="206" rx="19" stroke="#a09d95" fill="url(#contacts)"/>
+    <rect x="-113" y="-113" width="226" height="226" rx="22" stroke="#c3c3c2" fill="none"/>
+    <use href="#bolt" x="114" y="0"/><use href="#bolt" x="-114" y="0"/>
+    <use href="#bolt" x="0" y="114"/><use href="#bolt" x="0" y="-114"/>
+    <use href="#bolt" x="106" y="106"/><use href="#bolt" x="-106" y="-106"/>
+    <use href="#bolt" x="-106" y="106"/><use href="#bolt" x="106" y="-106"/>
+  </g>
+  <g transform="matrix(1 .516 0 1 64 194)">
+    <rect width="48" height="15" rx="7.5" fill="url(#socket)" stroke="#fafaf8"/><rect x="8" y="6" width="32" height="3" rx="1.5" fill="#646461"/>
+    <circle r="6" cx="76" cy="8" stroke="#f9f8f6" fill="#383834"/>
+    <rect x="127" y="5" width="31" height="6" rx="3" fill="#aeaaa8" stroke="white"/>
+    <rect x="128" y="5.3" width="29" height="4.7" rx="2.4" fill="#ff5300"/>
+  </g>
+  <g transform="matrix(1 -.516 0 1 309 261)">
+    <rect width="105" height="24" fill="url(#vent)"/>
+    <path d="M132 2v20m6-20v20m6-20v20" stroke="#d8d7d2" stroke-width="2"/>
+  </g>
+</svg>

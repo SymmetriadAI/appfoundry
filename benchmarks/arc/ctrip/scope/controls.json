@@ -1,0 +1,178 @@
+{
+  "track": "controls-on-previous-candidate",
+  "candidate": "3eeaa570dedad3eea0844d236c475866155d6f3bc1ca74622472453ba114bbaa",
+  "observedRoute": "/flights",
+  "draftChecks": [
+    {
+      "id": "control-flight-home-1",
+      "feature": "flight-home",
+      "actor": "guest-traveler",
+      "route": "/",
+      "pageId": "flight-home",
+      "expect": "unique-visible-enabled",
+      "state": "signed-out",
+      "role": "link",
+      "name": "Log in",
+      "within": {
+        "role": "navigation",
+        "name": "Main navigation"
+      },
+      "companion": true,
+      "passed": false,
+      "error": "control-flight-home-1 wrong entry route"
+    },
+    {
+      "id": "control-flight-home-2",
+      "feature": "flight-home",
+      "actor": "guest-traveler",
+      "route": "/",
+      "pageId": "flight-home",
+      "expect": "unique-visible-enabled",
+      "state": "signed-out",
+      "role": "link",
+      "name": "Register",
+      "within": {
+        "role": "navigation",
+        "name": "Main navigation"
+      },
+      "companion": true,
+      "passed": false,
+      "error": "control-flight-home-2 wrong entry route"
+    },
+    {
+      "id": "control-select-origin-1",
+      "feature": "select-origin",
+      "actor": "guest-traveler",
+      "route": "/",
+      "pageId": "flight-home",
+      "expect": "unique-visible-enabled",
+      "state": "default",
+      "role": "combobox",
+      "name": "Origin",
+      "within": {
+        "role": "form",
+        "name": "Flight search"
+      },
+      "companion": true,
+      "passed": false,
+      "error": "control-select-origin-1 wrong entry route"
+    },
+    {
+      "id": "control-select-destination-1",
+      "feature": "select-destination",
+      "actor": "guest-traveler",
+      "route": "/",
+      "pageId": "flight-home",
+      "expect": "unique-visible-enabled",
+      "state": "default",
+      "role": "combobox",
+      "name": "Destination",
+      "within": {
+        "role": "form",
+        "name": "Flight search"
+      },
+      "companion": true,
+      "passed": false,
+      "error": "control-select-destination-1 wrong entry route"
+    },
+    {
+      "id": "entry-search-flights",
+      "feature": "search-flights",
+      "actor": "guest-traveler",
+      "route": "/",
+      "pageId": "flight-home",
+      "expect": "unique-visible-enabled",
+      "state": "default",
+      "role": "button",
+      "name": "Search flights",
+      "within": {
+        "role": "form",
+        "name": "Flight search"
+      },
+      "passed": false,
+      "error": "entry-search-flights wrong entry route"
+    }
+  ],
+  "results": [
+    {
+      "id": "control-signed-out-home-1",
+      "feature": "signed-out-home",
+      "actor": "guest",
+      "route": "/flights",
+      "pageId": "home",
+      "expect": "unique-visible-enabled",
+      "role": "link",
+      "name": "Log in",
+      "within": {
+        "role": "navigation"
+      },
+      "state": "ready",
+      "companion": true,
+      "passed": false,
+      "error": "control-signed-out-home-1 expected one link “Log in”, found 0"
+    },
+    {
+      "id": "control-signed-out-home-2",
+      "feature": "signed-out-home",
+      "actor": "guest",
+      "route": "/flights",
+      "pageId": "home",
+      "expect": "unique-visible-enabled",
+      "role": "link",
+      "name": "Register",
+      "within": {
+        "role": "navigation"
+      },
+      "state": "ready",
+      "companion": true,
+      "passed": false,
+      "error": "control-signed-out-home-2 expected one link “Register”, found 0"
+    },
+    {
+      "id": "control-signed-out-home-3",
+      "feature": "signed-out-home",
+      "actor": "guest",
+      "route": "/flights",
+      "pageId": "home",
+      "expect": "unique-visible-enabled",
+      "role": "combobox",
+      "name": "Origin",
+      "state": "ready",
+      "companion": true,
+      "passed": false,
+      "error": "control-signed-out-home-3 expected one combobox “Origin”, found 0"
+    },
+    {
+      "id": "control-signed-out-home-4",
+      "feature": "signed-out-home",
+      "actor": "guest",
+      "route": "/flights",
+      "pageId": "home",
+      "expect": "unique-visible-enabled",
+      "role": "combobox",
+      "name": "Destination",
+      "state": "ready",
+      "companion": true,
+      "passed": false,
+      "error": "control-signed-out-home-4 expected one combobox “Destination”, found 0"
+    },
+    {
+      "id": "control-signed-out-home-5",
+      "feature": "signed-out-home",
+      "actor": "guest",
+      "route": "/flights",
+      "pageId": "home",
+      "expect": "unique-visible-enabled",
+      "role": "button",
+      "name": "Search flights",
+      "state": "ready",
+      "companion": true,
+      "passed": true
+    }
+  ],
+  "observed": {
+    "unscopedLogin": 1,
+    "from": 1,
+    "to": 1
+  }
+}

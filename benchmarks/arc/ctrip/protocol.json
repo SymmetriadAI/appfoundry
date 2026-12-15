@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "task": "ctrip",
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "expected": {
+    "groups": 9,
+    "leaves": 97,
+    "scenarios": 152
+  },
+  "gitObjects": {
+    "arc-bench/ctrip/requirements/requirements.yaml": "d9683137d3c88eaa99a679374aeee35773d25130",
+    "arc-bench/ctrip/tests": "b3a2ed251e3e10dbf86fea8654f3dc2d8bdb2af5",
+    "playwright.config.cjs": "39ec4537d54cde41856fc2d8f108dfd57570c108",
+    "package-lock.json": "f767c8df4e81f4a5f8c5c3aa606c69d061868e92"
+  },
+  "workflow": "direct",
+  "idea": "Build an English-language web app like Ctrip Travel for booking flights in China. Let travelers search for flights, choose a fare, book and pay, then come back to manage their trips. This is a local training environment only. Use local sample data, no live airline connections, real messages or real charges.",
+  "model": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium"
+  },
+  "clarification": "Supply only the initial idea to discovery. The evaluator plays the traveler and answers the actual questions from the frozen requirements. Never pass the answer tree, visual references, test files or evaluation feedback to the generator. Log each question and answer. Measure topics explicitly asked about separately from topics present in the final PRD. Do not give implementation credit for either.",
+  "topics": [
+    "账号入口",
+    "航班搜索与选舱",
+    "下单与支付",
+    "订单管理",
+    "常用预订资料",
+    "个人设置",
+    "航班动态",
+    "报销凭证",
+    "机场交通"
+  ],
+  "scoring": "Evaluate the first runnable candidate with unchanged upstream Chromium tests, one worker, zero retries and a 10 second per-test timeout. Count all 152 scenarios. A leaf passes only if every scenario under it passes. Record failed, timed out and unrun separately. A missing candidate is a pipeline failure, no site score. Any assisted recovery is a separate track. Do not pass raw failure logs back to a blind candidate."
+}

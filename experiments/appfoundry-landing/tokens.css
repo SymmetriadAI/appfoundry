@@ -1,0 +1,99 @@
+/* AppFoundry Obsidian Soft-Industrial Token Source
+ * Synced 1:1 with .appfoundry/design-tokens.json (Protocol v8 · dark)
+ */
+:root {
+  color-scheme: dark;
+
+  /* Required v8 core semantic palette */
+  --color-background: #0C0F12;
+  --color-surface: #14191E;
+  --color-surface-subtle: #1C232A;
+  --color-surface-raised: #192027;
+  --color-text: #F4F2ED;
+  --color-text-muted: #A5B0BA;
+  --color-border: #28323C;
+  --color-border-bright: #3B4957;
+  --color-border-control: #62717F;
+  --color-accent: #E86D38;
+  --color-accent-hover: #F5824F;
+  --color-accent-pressed: #D15A26;
+  --color-on-accent: #120B08;
+  --color-focus: #78B7FF;
+
+  /* Semantic status pairs (WCAG AA >= 7.2:1) */
+  --color-success-text: #6FE3AD;
+  --color-success-bg: #122C22;
+  --color-warning-text: #F5C469;
+  --color-warning-bg: #2E2311;
+  --color-danger-text: #FF8A8E;
+  --color-danger-bg: #33171A;
+
+  /* Atmospheric optical accents */
+  --glow-ember: rgba(232, 109, 56, 0.22);
+  --glow-ember-soft: rgba(232, 109, 56, 0.09);
+  --glow-emerald: rgba(111, 227, 173, 0.14);
+  --hairline-specular: rgba(244, 242, 237, 0.14);
+  --hairline-grid: rgba(244, 242, 237, 0.035);
+  --surface-glass: rgba(12, 15, 18, 0.78);
+  --shadow-chassis: 0 28px 80px rgba(0, 0, 0, 0.56);
+  --shadow-ember: 0 10px 30px rgba(232, 109, 56, 0.24);
+  --vignette-media: rgba(12, 15, 18, 0.42);
+
+  /* Typography */
+  --font-body: "IBM Plex Sans SC", "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-hero: "Space Grotesk", "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-caption: 0.8125rem;
+  --text-body: 1rem;
+  --text-section: 2.25rem;
+  --text-heading: 4rem;
+
+  --leading-caption: 1.45;
+  --leading-body: 1.65;
+  --leading-section: 1.18;
+  --leading-heading: 1.12;
+  --measure: 60ch;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4.5rem;
+  --space-12: 7rem;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --motion-fast: 100ms;
+  --motion-normal: 180ms;
+  --motion-panel: 260ms;
+  --motion-narrative: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0.4, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layout */
+  --container-max: 78rem;
+  --gutter: clamp(1rem, 3.8vw, 3rem);
+}
+
+:root:lang(zh),
+:root:lang(zh-CN) {
+  --font-body: "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --leading-body: 1.72;
+}
+
+:root:lang(en) {
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --leading-body: 1.6;
+}

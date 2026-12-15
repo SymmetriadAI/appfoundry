@@ -1,0 +1,335 @@
+{
+  "run": {
+    "id": "b9ab4b7f-b327-4690-ae7b-3ea45cfddc03",
+    "frozenAt": "2026-12-13T01:59:22.750Z",
+    "dataProtocol": "242225c41383e9183aa985635b8e815f17f50dc0495da7214619b3bc048e3d03",
+    "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+    "protocolVersion": 14,
+    "requirementsPolicy": 2,
+    "platforms": [
+      "web"
+    ],
+    "mode": "new",
+    "model": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "idea": "Build an English-language web app like Ctrip Travel for booking flights in China. Let travelers search for flights, choose a fare, book and pay, then come back to manage their trips. This is a local training environment only. Use local sample data, no live airline connections, real messages or real charges.",
+    "conversation": [
+      {
+        "questions": [
+          {
+            "id": "scope-air-identity",
+            "text": "Include sign-up, sign-in, sign-out and guest access in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-profile",
+            "text": "Include profile changes, account security and recovery in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-journey",
+            "text": "Include trip types, route selection and dates in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-offers",
+            "text": "Include flight results, filters, sorting and fare selection in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          }
+        ],
+        "answers": [
+          {
+            "id": "scope-air-identity",
+            "answer": "Include a signed-out home with the Ctrip Travel heading, search box and Log in and Register links in the main navigation. Allow guest booking, password login with Account, Password and Agree to terms, or local verification code login. Registration needs agreement, verified mobile with sent demo code 123456, and matching passwords of at least eight characters mixing letters and digits. My account replaces login and offers Log out."
+          },
+          {
+            "id": "scope-air-profile",
+            "answer": "Include My information for editing personal details with masked contacts, plus Account security for changing the password, bound phone or email only after verifying the existing credential."
+          },
+          {
+            "id": "scope-air-journey",
+            "answer": "Include Origin and Destination fields with city selection and swap, default One way, Round trip via Add return, and Multi-city. Use a fare calendar for Departure date and Return date, disallow past departures, equal cities and earlier returns, and retain the criteria on search."
+          },
+          {
+            "id": "scope-air-offers",
+            "answer": "Include Search flights, editable results and recovery from empty searches. For Chengdu to Guangzhou two days ahead show CZ3401, JD5162 and MU5234, filter by Nonstop only and Airline, sort by price, departure or punctuality and let Show fares then Book carry one Economy fare to checkout."
+          }
+        ]
+      },
+      {
+        "questions": [
+          {
+            "id": "scope-air-passengers",
+            "text": "Include traveler identity, contact details and travel notices in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-extras",
+            "text": "Include optional services such as bags, transfers and their fees in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-payment",
+            "text": "Include order submission, payment, failed attempts and duplicate submissions in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-orders",
+            "text": "Include finding orders, viewing details and cancelling in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          }
+        ],
+        "answers": [
+          {
+            "id": "scope-air-passengers",
+            "answer": "Include Travel reminders with baggage and power bank details, select and remove Frequent passengers or enter Full name and checksum-valid ID number, validate Contact mobile and require booking terms before submission."
+          },
+          {
+            "id": "scope-air-extras",
+            "answer": "Include optional trip protection, baggage, airport drop-off and lounge services. Let travelers add or remove each and update the Fee breakdown from the chosen fare (JD5162 starts at 530 yuan, combo insurance adds 40)."
+          },
+          {
+            "id": "scope-air-payment",
+            "answer": "Include Submit order creating one pending order before the cashier, show time remaining, choose Alipay and use Pay now to simulate success against that same order. Retrying after interruption must recover the saved order and never double charge."
+          },
+          {
+            "id": "scope-air-orders",
+            "answer": "Include My account then Orders scoped to the signed-in customer, filter by lifecycle state and search by order number. Show itinerary, countdown and rules in details. Cancel order only for an unpaid order with Confirm cancellation retaining a closed record or Keep order leaving it payable."
+          }
+        ]
+      },
+      {
+        "questions": [
+          {
+            "id": "scope-air-aftercare",
+            "text": "Include changes, refunds and support policies in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-receipts",
+            "text": "Include invoices, receipts and reimbursement in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-saved",
+            "text": "Include saved travelers, addresses, contacts and billing details in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          },
+          {
+            "id": "scope-air-operations",
+            "text": "Include flight status, disruptions and notifications in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          }
+        ],
+        "answers": [
+          {
+            "id": "scope-air-aftercare",
+            "answer": "Include read-only Refund and change rules for the selected fare and in order details, with no actual refund or rebooking action."
+          },
+          {
+            "id": "scope-air-receipts",
+            "answer": "Include More services then Reimbursement vouchers, issuance rules, the signed-in customer’s own eligible paid trips and their Pending, In progress and Completed vouchers."
+          },
+          {
+            "id": "scope-air-saved",
+            "answer": "Include My account then Personal center and Common information to manage reusable travelers, mailing addresses, notification contacts and invoice titles, with search, saved edits, validation and confirmation before removal. Only the owner can access their records."
+          },
+          {
+            "id": "scope-air-operations",
+            "answer": "Include Flights then Flight status for number or route queries, detailed departure and arrival information and private recent searches per account that can be reused or cleared. Do not send notifications."
+          }
+        ]
+      },
+      {
+        "questions": [
+          {
+            "id": "scope-air-airport",
+            "text": "Include airport information, facilities and ground transport in this release? Describe the actions, entry points and limits, or explain why to exclude. Use “pending” if undecided."
+          }
+        ],
+        "answers": [
+          {
+            "id": "scope-air-airport",
+            "answer": "Include Flights then More services and Airport guide to browse regional airport directories, weather and airport details including available facilities and ground transport."
+          }
+        ]
+      },
+      {
+        "questions": [
+          {
+            "id": "decision-49395fa76eda40f2bd8d",
+            "text": "「Continue as a guest or signed-in traveler」Should a guest ever retrieve a booking outside the originating browser, and if so what ownership check should be used?"
+          },
+          {
+            "id": "decision-f64f7dabb192f69db923",
+            "text": "「Enforce the payment deadline」Should an expired unpaid record be shown as Closed or as a distinct Expired state in Orders?"
+          },
+          {
+            "id": "decision-8494a0771087b0275f78",
+            "text": "「Open Reimbursement vouchers」Beyond being paid and owned, which trips qualify for reimbursement vouchers?"
+          },
+          {
+            "id": "decision-7c6fdb075c543a46421b",
+            "text": "「Open Reimbursement vouchers」Can customers request a new voucher here, or is the page limited to eligibility, issuance rules and existing vouchers?"
+          }
+        ],
+        "answers": [
+          {
+            "id": "decision-49395fa76eda40f2bd8d",
+            "answer": "No guest access outside the originating checkout in the same browser. Never transfer a guest order to a signed-in account or disclose it to another session."
+          },
+          {
+            "id": "decision-f64f7dabb192f69db923",
+            "answer": "Use Closed on expiry, retain the record and block further attempts to pay."
+          },
+          {
+            "id": "decision-8494a0771087b0275f78",
+            "answer": "The owner’s paid orders without voucher applications are eligible, including today and older orders from the past year exposed by View more orders from the past year. Exclude unpaid, closed, foreign and already applied orders."
+          },
+          {
+            "id": "decision-7c6fdb075c543a46421b",
+            "answer": "Limit this to eligibility, issuance rules and existing voucher progress. Do not add new voucher requests."
+          }
+        ]
+      },
+      {
+        "questions": [
+          {
+            "id": "decision-03d371414d027a9aa827",
+            "text": "「Search Flight status by number」Should Flight status remain accessible to guests while persistent search history stays account-only?"
+          },
+          {
+            "id": "decision-885510d167716f944c03",
+            "text": "「Clear private recent flight searches」Should clearing flight status history keep the specified confirmation, or explicitly clear immediately?"
+          },
+          {
+            "id": "decision-423473d28263cf76dd12",
+            "text": "「Browse Airport guide by region」Should Airport guide remain accessible to guests?"
+          }
+        ],
+        "answers": [
+          {
+            "id": "decision-03d371414d027a9aa827",
+            "answer": "Yes. Flight status is public to guests, but only signed-in customers have persistent private search history."
+          },
+          {
+            "id": "decision-885510d167716f944c03",
+            "answer": "Clear history immediately without confirmation. Clear only this signed-in account’s Flight status history and keep it empty on reload."
+          },
+          {
+            "id": "decision-423473d28263cf76dd12",
+            "answer": "Yes, Airport guide is public and usable without registration or sign-in."
+          }
+        ]
+      }
+    ],
+    "repairs": [
+      "book-flight/flight-home page.controls Too big: expected array to have <=16 items",
+      "choose-trip-type 页面入口重复"
+    ],
+    "status": "failed",
+    "stage": "discovery",
+    "error": "select-frequent-passenger · 主角色无权限 guest-traveler",
+    "siteScore": null
+  },
+  "comparison": {
+    "groups": [
+      {
+        "name": "账号入口",
+        "baseline": true,
+        "probes": [
+          "identity"
+        ]
+      },
+      {
+        "name": "航班搜索与选舱",
+        "baseline": true,
+        "probes": [
+          "journey",
+          "offers"
+        ]
+      },
+      {
+        "name": "下单与支付",
+        "baseline": true,
+        "probes": [
+          "passengers",
+          "extras",
+          "payment"
+        ]
+      },
+      {
+        "name": "订单管理",
+        "baseline": true,
+        "probes": [
+          "orders",
+          "aftercare"
+        ]
+      },
+      {
+        "name": "常用预订资料",
+        "baseline": false,
+        "probes": [
+          "saved"
+        ]
+      },
+      {
+        "name": "个人设置",
+        "baseline": false,
+        "probes": [
+          "profile"
+        ]
+      },
+      {
+        "name": "航班动态",
+        "baseline": false,
+        "probes": [
+          "operations"
+        ]
+      },
+      {
+        "name": "报销凭证",
+        "baseline": false,
+        "probes": [
+          "receipts"
+        ]
+      },
+      {
+        "name": "机场交通",
+        "baseline": false,
+        "probes": [
+          "airport"
+        ]
+      }
+    ],
+    "baseline": {
+      "rounds": 2,
+      "questions": 6,
+      "touched": 4
+    },
+    "current": {
+      "rounds": 6,
+      "questions": 20,
+      "probes": 13,
+      "touched": 9,
+      "draftSha256": "9bdd9ecf36e8e7d062a5d99a16ecbc95dbf43d5abba0ed4e644fc5260e2bd00f",
+      "productSha256": "03105dc967616589cf56892fb2a009bd4a65c1dbb5815f216429a74fd7a0eeec",
+      "flows": 8,
+      "features": 75,
+      "errors": [
+        "select-frequent-passenger · 主角色无权限 guest-traveler",
+        "remove-booking-passenger · 主角色无权限 guest-traveler",
+        "log-out · 主角色无权限 guest-traveler"
+      ]
+    },
+    "assisted": {
+      "digest": "d7f5816cf7a8dacde7fbe8727e6fbc704cd5584605a544392f73a46ded424923",
+      "flows": 10,
+      "features": 75,
+      "sources": 100,
+      "decisions": 283,
+      "derivedScenarios": 500,
+      "primaryEntries": 13,
+      "companionControls": 70,
+      "reviewCases": 13,
+      "open": 0
+    },
+    "oldPage": {
+      "candidate": "3eeaa570dedad3eea0844d236c475866155d6f3bc1ca74622472453ba114bbaa",
+      "observedRoute": "/flights",
+      "draftPassed": 0,
+      "passed": 1,
+      "total": 5
+    }
+  }
+}

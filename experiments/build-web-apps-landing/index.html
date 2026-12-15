@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="在 Codex 中确认需求。AppFoundry 生成 Web 和原生移动应用，执行端到端验收，并保留页面原型、验收报告和交付提交。">
+  <title>AppFoundry · 先定验收，再生成应用</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="./" aria-label="AppFoundry 主页"><span class="mark" aria-hidden="true"></span>AppFoundry</a>
+      <nav aria-label="站内导航">
+        <a href="#workflow">工作流程</a>
+        <a href="#evidence">交付产物</a>
+        <a href="#start">本机安装</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="frame hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading"><span>先定验收，</span><span>再生成应用。</span></h1>
+        <p>在 Codex 中确认需求。AppFoundry 负责设计、实现和验收，适用于新建 Web 或原生移动应用，也能从已有 Git 仓库继续开发。</p>
+        <a class="primary" href="#start">查看安装步骤 <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <img class="hero-image" src="./assets/foundry-720.webp"
+        srcset="./assets/foundry-720.webp 720w, ./assets/foundry-1327.webp 1327w"
+        sizes="(max-width: 26rem) calc(100vw - 2.5rem), (max-width: 50rem) 90.4vw, (max-width: 94rem) 47vw, 701px"
+        width="720" height="643" alt="" fetchpriority="high">
+    </section>
+
+    <section class="workflow" id="workflow" aria-labelledby="workflow-heading">
+      <div class="frame section">
+        <h2 id="workflow-heading">应用是怎样交付的</h2>
+        <ol class="workflow-steps" role="list">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>固定规格</h3>
+            <p>确认范围，生成原型、接口和验收用例，再冻结规格。</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>并行实现</h3>
+            <p>前后端从同一 Git 检查点分开实现，再合并联调。</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>验收交付</h3>
+            <p>工作器跑端到端测试，独立审查核对断言。修复阻断项并复验，验收通过才交付。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="frame section evidence" id="evidence" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">交付证据</h2>
+      <dl class="artifacts">
+        <div>
+          <dt>页面原型</dt>
+          <dd>查看逐页原型截图，核对布局、状态和响应式表现。</dd>
+          <dd class="artifact-file"><code>prototype/</code></dd>
+        </div>
+        <div>
+          <dt>验收报告</dt>
+          <dd>看实际执行的命令、退出结果和独立审查指出的问题。</dd>
+          <dd class="artifact-file"><code>verification.json</code></dd>
+        </div>
+        <div>
+          <dt>Git 提交</dt>
+          <dd>检出交付版本，获取源码、测试与部署说明。</dd>
+          <dd class="artifact-file"><code>Git SHA</code></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="setup" id="start" aria-labelledby="start-heading">
+      <div class="frame setup-intro">
+        <h2 id="start-heading">在本机开始</h2>
+        <p>需要 Node.js 22.13+、Git 和已登录的 Codex CLI。先<a href="https://github.com/SymmetriadAI/appfoundry">克隆源码仓库</a>。</p>
+        <p>原生端 E2E 需要设备或模拟器。</p>
+      </div>
+      <div class="setup-band">
+        <div class="frame setup-steps">
+          <section aria-labelledby="console-heading">
+            <h3 id="console-heading">启动工作台</h3>
+            <div class="terminal">
+              <div class="terminal-actions" hidden>
+                <button type="button" data-copy="console-command" aria-label="复制启动工作台命令">复制命令</button>
+              </div>
+              <pre aria-label="启动工作台的命令"><code id="console-command">npm ci --ignore-scripts
+npm run browser:install
+APPFOUNDRY_CODEX_NETWORK=1 \
+  npm start</code></pre>
+            </div>
+            <p>在执行器所在的电脑<a href="http://127.0.0.1:3847/">打开本机工作台</a>，发起新建或增量运行。</p>
+          </section>
+          <section aria-labelledby="mcp-heading">
+            <h3 id="mcp-heading">从 Codex 聊天发起</h3>
+            <div class="terminal">
+              <div class="terminal-actions" hidden>
+                <button type="button" data-copy="mcp-command" aria-label="复制注册 MCP 命令">复制命令</button>
+              </div>
+              <pre aria-label="注册 MCP 的命令"><code id="mcp-command">codex mcp add appfoundry \
+  --env \
+  APPFOUNDRY_CODEX_NETWORK=1 \
+  -- "$(command -v node)" \
+  "$PWD/bin/mcp.mjs"</code></pre>
+            </div>
+            <p>在仓库根目录注册后打开新的 Codex 聊天。确认规格后用 <code>appfoundry_start_from_spec</code> 发起运行。</p>
+          </section>
+        </div>
+      </div>
+      <p id="copy-status" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <strong>AppFoundry</strong>
+    <a href="./LICENSE">Apache-2.0 许可证</a>
+  </footer>
+</body>
+</html>

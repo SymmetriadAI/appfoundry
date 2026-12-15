@@ -1,0 +1,1424 @@
+{
+  "version": 1,
+  "sources": {
+    "workbench-search": {
+      "app": "AppFoundry",
+      "file": "web/tests/design-library.browser.mjs",
+      "basis": "设计库能按页面类型和关键词组合筛选，打开具体案例后可从链接恢复检索上下文。"
+    },
+    "drive-search": {
+      "app": "Google Drive",
+      "url": "https://support.google.com/drive/answer/2375114?hl=en",
+      "basis": "可以组合文件类型、所有者和文字等条件查找文件。"
+    },
+    "storefront-filters": {
+      "app": "Shopify",
+      "url": "https://help.shopify.com/en/manual/online-store/themes/customizing-themes/common-customizations/storefront-filters",
+      "basis": "店面可按商品规格属性和可用性缩小结果。"
+    },
+    "maps-lists": {
+      "app": "Google Maps",
+      "url": "https://support.google.com/maps/answer/7280933?hl=en",
+      "basis": "地点可保存进列表，用户能管理各个列表中的条目。"
+    },
+    "jira-saved": {
+      "app": "Jira",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/manage-filters/",
+      "basis": "筛选器可收藏、复用，并分别设置查看者和编辑者。"
+    },
+    "watch-history": {
+      "app": "YouTube",
+      "url": "https://support.google.com/youtube/answer/95725",
+      "basis": "观看记录可暂停、恢复和删除，暂停期间观看的内容不应计入观看历史。"
+    },
+    "album-link": {
+      "app": "Google Photos",
+      "url": "https://support.google.com/photos/answer/9789702?hl=en",
+      "basis": "移除成员后，仍开启链接分享时持有链接的人可以重新加入。"
+    },
+    "calendar-zone": {
+      "app": "Google Calendar",
+      "url": "https://support.google.com/calendar/answer/37064?hl=en",
+      "basis": "事件可使用指定时区，参与人在各自的当地时间查看。"
+    },
+    "calendar-series": {
+      "app": "Google Calendar",
+      "url": "https://support.google.com/calendar/answer/37115?hl=en",
+      "basis": "周期活动支持针对单次或系列进行变更。"
+    },
+    "calendar-room": {
+      "app": "Google Calendar",
+      "url": "https://support.google.com/calendar/answer/16107253?hl=en",
+      "basis": "资源可因时段冲突拒绝预订，重复活动也可能遇到冲突。"
+    },
+    "calendar-cancel": {
+      "app": "Google Calendar",
+      "url": "https://support.google.com/calendar/answer/10737245?hl=en",
+      "basis": "取消预约会影响日历事件，时段可重新出现在预约页面。"
+    },
+    "maps-routes": {
+      "app": "Google Maps",
+      "url": "https://developers.google.com/maps/documentation/routes/specify_location",
+      "basis": "路线的起终点可以用地点标识、地址或坐标指定。"
+    },
+    "maps-share": {
+      "app": "Google Maps",
+      "url": "https://support.google.com/maps/answer/15437054?hl=en",
+      "basis": "实时位置可分享给特定人员，也能单独停止分享。"
+    },
+    "local-delivery": {
+      "app": "Shopify",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/local-delivery",
+      "basis": "本地配送取决于地址范围和单个配送地点是否能供应整笔订单。"
+    },
+    "postgres-copy": {
+      "app": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/sql-copy.html",
+      "basis": "CSV 支持引号、嵌入的换行及区分空字符串与空值的格式约定。"
+    },
+    "crm-import": {
+      "app": "HubSpot",
+      "url": "https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors",
+      "basis": "导入可用唯一标识匹配已有记录，错误行可修正后重试。"
+    },
+    "contacts-export": {
+      "app": "Google Contacts",
+      "url": "https://support.google.com/contacts/answer/7199294?hl=en",
+      "basis": "可选择部分联系人或全部联系人并导出 CSV。"
+    },
+    "org-invite": {
+      "app": "AppFoundry",
+      "file": "lib/kits/v1/organization.mjs",
+      "basis": "组件根据本次邀请状态、组织、已验证邮箱和有效时间决定接受结果。"
+    },
+    "notion-offline": {
+      "app": "Notion",
+      "url": "https://www.notion.com/help/use-pages-offline",
+      "basis": "可离线编辑已下载的页面，重新联网后同步。"
+    },
+    "notion-access": {
+      "app": "Notion",
+      "url": "https://www.notion.com/help/sharing-and-permissions",
+      "basis": "页面可按个人或群组授权，多条授权并存时用户拥有其中最宽的权限。"
+    },
+    "figma-sync": {
+      "app": "Figma",
+      "url": "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/",
+      "basis": "协作按对象属性处理冲突，需考虑断线后的编辑、删除和多人撤销。"
+    },
+    "yjs-updates": {
+      "app": "Yjs",
+      "url": "https://docs.yjs.dev/api/document-updates",
+      "basis": "更新可重复应用、乱序到达，完整接收后副本收敛。"
+    },
+    "yjs-undo": {
+      "app": "Yjs",
+      "url": "https://docs.yjs.dev/api/undo-manager",
+      "basis": "按事务来源跟踪可撤销的本地变更。"
+    },
+    "discord-message": {
+      "app": "Discord",
+      "url": "https://docs.discord.com/developers/resources/message",
+      "basis": "发送可按作者和短期标识去重，回复时可单独控制是否提及原作者。"
+    },
+    "discord-notices": {
+      "app": "Discord",
+      "url": "https://support.discord.com/hc/en-us/articles/215253258-Notifications-Settings-101",
+      "basis": "频道可覆盖服务器通知设置，也可抑制角色和全体提及。"
+    },
+    "github-pending": {
+      "app": "GitHub",
+      "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
+      "basis": "评审提交前，待发表的行评论只对评审人可见。"
+    },
+    "github-resolution": {
+      "app": "GitHub",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "basis": "受保护分支可要求解决所有讨论，或要求由最近一次推送者之外的人批准最新修改。"
+    },
+    "shopify-lines": {
+      "app": "Shopify",
+      "url": "https://shopify.dev/docs/api/ajax/reference/cart",
+      "basis": "同一规格可因行属性或折扣拆成多行。购物车行标识可能变化，加购超库存也可能部分写入。"
+    },
+    "shopify-cancel": {
+      "app": "Shopify",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+      "basis": "取消订单时可以选择退款时间和是否回补库存。"
+    },
+    "shopify-refund": {
+      "app": "Shopify",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+      "basis": "支持部分退款，退款操作可选择是否把对应商品补回库存。"
+    },
+    "workbench-review": {
+      "app": "AppFoundry",
+      "file": "web/tests/real-control.browser.mjs",
+      "basis": "提交评审时发生版本冲突，刷新后能核对其他人的意见并保留本地草稿。"
+    },
+    "mastodon-post": {
+      "app": "Mastodon",
+      "url": "https://docs.joinmastodon.org/methods/statuses/",
+      "basis": "发布动态支持幂等键，用来避免重复提交。"
+    },
+    "mastodon-media": {
+      "app": "Mastodon",
+      "url": "https://docs.joinmastodon.org/methods/media/",
+      "basis": "媒体可先返回预览地址，原文件仍可能正在处理或处理失败。"
+    },
+    "reddit-lock": {
+      "app": "Reddit",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/15484642147988-Post-Actions-Lock-NSFW-and-Spoiler",
+      "basis": "锁帖会阻止普通成员新增评论，原评论仍可编辑或删除。"
+    },
+    "wp-schedule": {
+      "app": "WordPress.com",
+      "url": "https://wordpress.com/support/schedule-a-post-or-page/",
+      "basis": "定时发布前可转回草稿，保留内容并取消原计划。"
+    },
+    "wp-revisions": {
+      "app": "WordPress.com",
+      "url": "https://wordpress.com/support/page-post-revisions/",
+      "basis": "文章可比较修订历史并恢复先前版本。"
+    },
+    "slack-commit": {
+      "app": "Slack",
+      "url": "https://docs.slack.dev/reference/methods/files.completeUploadExternal/",
+      "basis": "上传文件后须完成独立的提交步骤，未提交的文件和元数据会被丢弃。"
+    },
+    "drive-resume": {
+      "app": "Google Drive",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-uploads",
+      "basis": "断线后查询服务端实际接收的字节范围，从已确认位置续传。"
+    },
+    "drive-trash": {
+      "app": "Google Drive",
+      "url": "https://support.google.com/drive/answer/1716222?hl=en",
+      "basis": "可在回收站找到并恢复被删除的文件。"
+    },
+    "drive-share": {
+      "app": "Google Drive",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-sharing",
+      "basis": "撤销父级共享只移除继承的权限，单独授予子文件的权限仍然存在。"
+    },
+    "drive-download": {
+      "app": "Google Drive",
+      "url": "https://support.google.com/drive/answer/7166529?hl=en",
+      "basis": "文件所有者可以限制下载、打印和复制。"
+    },
+    "onedrive-upload": {
+      "app": "OneDrive",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession?view=graph-rest-1.0",
+      "basis": "上传会话在最后一段提交时仍可能遇到名称冲突或额度不足。"
+    },
+    "onedrive-preview": {
+      "app": "OneDrive",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-preview?view=graph-rest-1.0",
+      "basis": "嵌入式文件预览可以使用临时有效的地址。"
+    },
+    "box-versions": {
+      "app": "Box",
+      "url": "https://support.box.com/hc/en-us/articles/360043697054-Accessing-Version-History",
+      "basis": "可以预览历史版本。被删除的版本需要恢复后才能再次读取。"
+    },
+    "dropbox-fallback": {
+      "app": "Dropbox",
+      "url": "https://help.dropbox.com/view-edit/file-preview-errors",
+      "basis": "加密或不支持的文件可能无法在线预览，保有下载权限时可下载后打开。"
+    },
+    "workbench": {
+      "app": "AppFoundry",
+      "file": "web/tests/artifact-entitlement.browser.mjs",
+      "basis": "同一产物的访问被拒绝后，待处理的预览不能再次显示内容，其他产物仍能独立使用。"
+    }
+  },
+  "modules": {
+    "post": ["社区post", "社区 post", "社区帖子", "发帖", "帖子", "贴文", "图文发布", "发布动态", "发布文章", "文章发布", "发布图文", "定时发布", "community post", "community posts", "forum post", "publish a post", "create a post", "post editor", "scheduled posts", "blog post", "社区发文", "发布帖子", "锁帖", "定时发帖", "定时帖", "forum posts", "scheduled post", "schedule post", "publish posts"],
+    "file-upload": ["文件上传", "上传文件", "上传图片", "图片上传", "上传私密图片", "上传附件", "附件上传", "分片上传", "断点续传", "file upload", "upload files", "upload file", "upload a file", "upload images", "multipart upload", "resumable upload", "断线续传", "取消上传", "暂存上传", "文件分片", "file uploads", "chunked upload", "resume upload", "staged upload", "cancel upload"],
+    "file-management": ["文件管理", "管理文件", "文件上传和管理", "文件上传与管理", "删除文件", "文件删除", "文件回收站", "共享文件夹", "文件版本", "版本管理", "file management", "manage files", "delete files", "shared folder", "file versions", "file trash", "文件共享", "文件夹共享", "文件恢复", "恢复文件", "文件上传及管理", "file sharing", "restore files", "manage uploaded files"],
+    "file-preview": ["文件预览", "预览文件", "附件预览", "预览附件", "文档预览", "在线预览", "预览文档", "预览图片", "图片预览", "缩略图", "预览链接", "预览历史版本", "file preview", "preview a file", "preview files", "attachment preview", "document preview", "image preview", "thumbnail", "文件在线查看", "临时预览", "只读预览", "预览历史文件", "file previews", "preview only", "preview file", "version preview"],
+    "document": ["协作文档", "文档协作", "文档协同", "协同文档", "共享文档", "多人编辑文档", "多人协作编辑", "协作编辑", "协同编辑", "文档离线编辑", "离线编辑文档", "文档权限", "collaborative document", "collaborative documents", "document collaboration", "collaborative editing", "shared document", "offline document"],
+    "canvas": ["协作画布", "画布协作", "多人画布", "协同画布", "在线白板", "共享白板", "协作白板", "多人白板", "协同白板", "设计协作", "多人设计", "多人协作画布", "Figma 多人协作", "Figma 的多人协作", "collaborative canvas", "shared canvas", "collaborative whiteboard", "shared whiteboard", "multiplayer canvas"],
+    "messaging": ["即时消息", "即时通讯", "即时通信", "私信", "群聊", "聊天室", "聊天消息", "频道消息", "消息发送", "发送消息", "消息重试", "消息回复", "消息与通知", "instant messaging", "direct messages", "group chat", "chat messages", "send a message", "channel messages"],
+    "notifications": ["通知设置", "消息通知", "频道通知", "通知偏好", "消息与通知", "通知覆盖", "通知静音", "消息和通知", "提及通知", "群聊通知", "免打扰", "notification settings", "notification preferences", "channel notifications", "mention notifications", "mute channel"],
+    "review": ["代码评审", "代码审查", "合并请求", "评审意见", "评审草稿", "多人评审", "评审冲突", "评审流程", "协同评审", "评审评论", "评论与审批", "拉取请求", "pull request", "pull requests", "code review", "review comments", "review drafts"],
+    "cart": ["购物车", "加入购物袋", "加购", "购物袋", "shopping cart", "shopping basket", "add to cart", "cart items", "cart line"],
+    "order": ["取消订单", "订单取消", "订单退款", "订单退货", "部分退款", "部分退货", "订单管理", "购物车与订单", "购物车和订单", "退款入库", "退款回补", "cancel order", "cancel an order", "order cancellation", "order refund", "partial refund", "order management"],
+    "search-filter": ["搜索筛选", "搜索与筛选", "搜索和筛选", "检索筛选", "站内搜索", "全文搜索", "关键词搜索", "关键词筛选", "搜索结果", "组合筛选", "搜索文件", "文件搜索", "商品筛选", "商品搜索", "多条件搜索", "多条件筛选", "搜索过滤", "search filters", "search and filter", "faceted search", "search results", "product filters", "product search", "file search"],
+    "favorites-history": ["收藏", "收藏夹", "历史记录", "观看历史", "观看记录", "浏览历史", "最近浏览", "访问历史", "收藏与历史", "已保存的筛选", "保存筛选", "保存的筛选", "书签", "favorites", "favourites", "bookmarks", "saved items", "saved searches", "saved filters", "watch history", "viewing history", "browsing history"],
+    "invite-share": ["邀请与分享", "邀请和分享", "邀请成员", "成员邀请", "团队邀请", "组织邀请", "邀请链接", "邀请加入", "分享链接", "链接分享", "共享链接", "链接共享", "分享相册", "共享相册", "相册分享", "分享权限", "invite members", "team invitations", "team invites", "invite link", "share link", "link sharing", "shared album", "album sharing"],
+    "booking-calendar": ["预约与日历", "预约和日历", "日历预约", "预约日历", "预约时段", "时段预约", "取消预约", "预约取消", "预约管理", "预约改期", "日程管理", "周期日程", "重复日程", "重复事件", "周期会议", "周期性会议", "会议室", "日历同步", "日历事件", "跨时区", "recurring event", "recurring events", "recurring meetings", "meeting room", "room booking", "appointment booking", "appointment scheduling", "cancel appointment", "calendar booking"],
+    "maps-location": ["地图与位置", "地图和位置", "地图选点", "地图定位", "地图导航", "路线规划", "路径规划", "导航路线", "切换目的地", "实时位置", "位置分享", "共享位置", "位置共享", "配送范围", "配送半径", "本地配送", "同城配送", "route planning", "map directions", "map pin", "live location", "location sharing", "local delivery", "delivery radius"],
+    "import-export": ["导入导出", "导入与导出", "导入和导出", "批量导入", "批量导出", "csv 导入", "csv导入", "导入csv", "导入 csv", "导出csv", "导出 csv", "csv 导出", "csv导出", "数据导入", "数据导出", "导入客户", "联系人导出", "导出联系人", "导出选中", "导出通讯录", "import and export", "csv import", "csv export", "import csv", "export csv", "bulk import", "contact export", "export contacts"]
+  },
+  "flows": [
+    {
+      "id": "post-retry",
+      "module": "post",
+      "sources": ["mastodon-post", "person"],
+      "title": "图文帖发布成功后丢失回执",
+      "when": "同一作者在幂等期内用相同内容和请求键重试。用获准读者的视角核对发布结果。",
+      "steps": [
+        ["author", "publish-post", "用唯一标记发布一篇图文帖"],
+        ["transport", "lose-publish-reply", "确认已写入，客户端未收到结果"],
+        ["author", "retry-post", "重发原请求，从详情和读者信息流交叉核对"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "posts": 1,
+        "reader-entries": 1,
+        "same-id": true,
+        "body-intact": true
+      }
+    },
+    {
+      "id": "post-lock-reply",
+      "module": "post",
+      "sources": ["reddit-lock"],
+      "title": "撰写新回复时帖子被锁定",
+      "when": "普通成员无管理特权。锁帖限制新评论，原讨论仍可阅读。",
+      "steps": [
+        ["reader", "open-reply", "打开回复框并保留原有评论作为对照"],
+        ["moderator", "lock-thread", "另一会话锁定讨论"],
+        ["reader", "submit-reply", "从旧页面提交回复，重新读取线程和通知"]
+      ],
+      "outcome": "reject",
+      "facts": {
+        "new-comments": 0,
+        "previous-visible": true,
+        "new-notices": 0
+      },
+      "signals": ["评论", "回复", "锁帖", "锁定讨论", "comment", "comments", "replies", "lock thread"]
+    },
+    {
+      "id": "post-cancel-schedule",
+      "module": "post",
+      "sources": ["wp-schedule"],
+      "title": "定时帖转回草稿后原任务触发",
+      "when": "从定时发布转为草稿应撤销计划。使用受控时间并保留一篇同期正常发布的文章作对照。",
+      "steps": [
+        ["author", "schedule-post", "预约发布并记录内容摘要"],
+        ["author", "return-to-draft", "转回草稿且确认保存"],
+        ["clock", "run-due-jobs", "越过预定时间并完成到期队列"],
+        ["reader", "inspect-scheduled-post", "核对公开列表、作者草稿和对照文章"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "public-entries": 0,
+        "draft-intact": true,
+        "control-published": true
+      },
+      "signals": ["定时发布", "定时发帖", "定时帖", "预约发布", "schedule post", "scheduled posts", "scheduled publishing"]
+    },
+    {
+      "id": "post-pending-attachment",
+      "module": "post",
+      "sources": ["mastodon-media"],
+      "title": "缩略图已生成但原附件处理失败",
+      "when": "产品承诺正文和附件一起发布。上传中可以看到缩略图，原附件处理失败后仍保留编辑内容。",
+      "steps": [
+        ["author", "compose-with-media", "输入正文并附加媒体"],
+        ["processor", "thumbnail-ready", "只完成缩略图，原附件仍在处理"],
+        ["processor", "fail-original", "使原附件处理明确失败"],
+        ["author", "submit-with-failed-media", "提交并从公开列表和编辑器核对结果"]
+      ],
+      "outcome": "reject",
+      "facts": {
+        "published": false,
+        "draft-intact": true,
+        "broken-attachments": 0
+      },
+      "signals": ["附件", "配图", "图文", "媒体", "视频", "attachment", "attachments", "media post", "media processing"]
+    },
+    {
+      "id": "post-restore-revision",
+      "module": "post",
+      "sources": ["wp-revisions"],
+      "title": "恢复文章旧修订时保留后续版本",
+      "when": "版本历史可恢复，恢复只改变当前内容，不移除恢复前的版本。",
+      "steps": [
+        ["author", "publish-v1", "发布带有唯一标记的初版"],
+        ["editor", "save-v2", "修改标题和正文并保存第二版"],
+        ["editor", "restore-post-v1", "恢复初版，在新会话重读当前内容和历史列表"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "current": "v1",
+        "v2-retained": true,
+        "same-post": true
+      },
+      "signals": ["修订", "版本历史", "历史版本", "恢复版本", "revision", "revisions", "version history"],
+      "effects": {
+        "post": "write"
+      }
+    },
+    {
+      "id": "upload-retry",
+      "module": "file-upload",
+      "sources": ["team", "person"],
+      "title": "上传成功后重试原请求",
+      "when": "上传内容相同，且在同一用户和请求键的有效期内。核对业务对象和文件标识。",
+      "steps": [
+        ["owner", "publish", "上传唯一文件并等待存储完成"],
+        ["transport", "drop-response", "在客户端取得结果前丢弃响应"],
+        ["owner", "retry-same-id", "用原请求键重试，核对对象数及其标识"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "files": 1,
+        "same-id": true
+      }
+    },
+    {
+      "id": "upload-key-conflict",
+      "module": "file-upload",
+      "sources": ["team", "person"],
+      "title": "同一上传请求键被用于不同内容",
+      "when": "同一请求键只允许重试原内容。两份文件名相同但字节不同。",
+      "steps": [
+        ["owner", "commit-original", "提交文件甲，记录 ID 与内容摘要"],
+        ["owner", "choose-alternate", "选择同名但内容不同的文件乙"],
+        ["owner", "reuse-upload-key", "用甲的请求键上传乙，重读原件并统计对象"]
+      ],
+      "outcome": "reject",
+      "facts": {
+        "files": 1,
+        "original-intact": true
+      },
+      "signals": ["幂等", "重复上传", "重复提交", "冲突", "idempotency", "idempotent", "duplicate uploads"]
+    },
+    {
+      "id": "upload-resume",
+      "module": "file-upload",
+      "sources": ["drive-resume"],
+      "title": "分片写入后应答丢失再续传",
+      "when": "支持断点续传，客户端仅收到前一段回执，服务端实际比客户端多接收一段。",
+      "steps": [
+        ["owner", "start-chunks", "按内容不同的三段上传首段"],
+        ["transport", "drop-second-ack", "第二段已持久化后中断回执"],
+        ["owner", "resume-upload", "重新协商偏移并完成上传，核对首个续传偏移与完整文件摘要"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "offset-correct": true,
+        "digest-matches": true,
+        "files": 1
+      },
+      "signals": ["断点续传", "分片上传", "断线续传", "resumable upload", "resume upload", "chunked upload", "multipart upload"],
+      "effects": {
+        "file": "write"
+      }
+    },
+    {
+      "id": "upload-final-name-conflict",
+      "module": "file-upload",
+      "sources": ["onedrive-upload"],
+      "title": "提交最后一段前同名文件已被占用",
+      "when": "当前策略禁止自动覆盖和自动改名。创建上传会话时目标名仍空闲。",
+      "steps": [
+        ["owner", "stage-upload", "发起上传但保留最后一段"],
+        ["colleague", "occupy-name", "另一用户抢先创建同名文件并记录摘要"],
+        ["owner", "commit-last-chunk", "提交最后一段，重新读取目标名和原内容"]
+      ],
+      "outcome": "reject",
+      "facts": {
+        "existing-intact": true,
+        "visible-files": 1
+      },
+      "signals": ["重名", "同名", "覆盖冲突", "name conflict", "same name", "filename conflict"]
+    },
+    {
+      "id": "upload-abandoned",
+      "module": "file-upload",
+      "sources": ["slack-commit"],
+      "title": "字节已上传但未完成发布",
+      "when": "上传和发布分两步，未确认的临时对象过期后会清理。",
+      "steps": [
+        ["member", "stage-private-file", "上传字节并确认存储端已接收"],
+        ["member", "abandon-before-commit", "关闭编辑器，不确认共享"],
+        ["clock", "expire-staged-files", "越过保留期并运行清理"],
+        ["peer", "read-channel", "从目标频道检查附件和暂存文件清理状态"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "shared-files": 0,
+        "temporary-objects": 0
+      },
+      "signals": ["暂存", "两阶段上传", "分步上传", "取消上传", "上传取消", "staged upload", "cancel upload", "two phase upload"]
+    },
+    {
+      "id": "deleted-file-links",
+      "module": "file-management",
+      "sources": ["team", "person"],
+      "title": "删除后用旧链接同时访问原件和缩略图",
+      "when": "产品在确认删除时立即停止读取，检查新的请求，排除已保存的本地副本。",
+      "steps": [
+        ["owner", "publish", "上传并发布资源"],
+        ["owner", "save-links", "确认详情、原件和缩略图都可读并保存链接"],
+        ["owner", "remove-photo", "删除资源并等待完成"],
+        ["owner", "reopen", "绕开页面缓存重新请求三个入口"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "bytes": 0,
+        "preview-bytes": 0,
+        "metadata": false
+      }
+    },
+    {
+      "id": "folder-access-revoked",
+      "module": "file-management",
+      "sources": ["drive-share"],
+      "title": "撤销文件夹共享时保留子文件独立授权",
+      "when": "文件甲只继承父级权限，乙在继承之外有相同用户的独立授权。",
+      "steps": [
+        ["owner", "share-folder", "把含甲乙的文件夹共享给读者"],
+        ["owner", "grant-direct-access", "单独授权乙，确认读者可读两份文件"],
+        ["owner", "revoke-parent", "撤销父级共享"],
+        ["reader", "read-two-files", "在同一读者会话重开两个旧地址"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "inherited-readable": false,
+        "direct-readable": true
+      },
+      "signals": ["共享文件夹", "文件夹共享", "继承权限", "文件共享", "共享文件", "共享权限", "share folder", "shared folder", "inherited permissions", "file sharing"]
+    },
+    {
+      "id": "trash-name-reuse",
+      "module": "file-management",
+      "sources": ["drive-trash"],
+      "title": "回收站恢复时原位置已有同名文件",
+      "when": "恢复策略允许保留同名对象且不会覆盖新内容。核对两个文件的稳定 ID 和摘要。",
+      "steps": [
+        ["owner", "trash-original", "把甲移入回收站并记录 ID"],
+        ["owner", "replace-name", "在同目录新建同名文件乙"],
+        ["owner", "restore-original", "按原 ID 恢复甲并核对两份内容"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "restored-intact": true,
+        "replacement-intact": true,
+        "distinct-ids": 2
+      },
+      "signals": ["回收站", "恢复文件", "文件恢复", "trash", "restore files", "restore file"],
+      "effects": {
+        "file": "write"
+      }
+    },
+    {
+      "id": "deleted-version",
+      "module": "file-management",
+      "sources": ["box-versions"],
+      "title": "删除旧版本时保留当前文件",
+      "when": "支持逐版本删除。旧版本可保留在历史列表中，内容在恢复前不可读取。",
+      "steps": [
+        ["editor", "save-two-versions", "保存内容不同的两版并取得各自的链接"],
+        ["editor", "delete-prior-version", "只删除上一版本"],
+        ["reader", "read-version-pair", "分别尝试下载旧版和当前版本"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "prior-readable": false,
+        "current-intact": true
+      },
+      "signals": ["版本管理", "历史版本", "版本历史", "删除版本", "文件版本", "version history", "file versions", "delete version"]
+    },
+    {
+      "id": "preview-late-denial",
+      "module": "file-preview",
+      "sources": ["workbench"],
+      "title": "预览返回前同一文件被拒绝访问",
+      "when": "下载返回的是资源访问权失效，不能将仅禁止下载的策略视为整份文件被撤权。",
+      "steps": [
+        ["reader", "hold-preview", "打开甲的预览并延迟结果"],
+        ["owner", "revoke-resource", "甲的另一读取入口明确返回已撤权"],
+        ["transport", "release-old-preview", "放行旧响应，核对甲的显示和乙的可用性"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "stale-content": false,
+        "other-file-available": true
+      }
+    },
+    {
+      "id": "preview-version-race",
+      "module": "file-preview",
+      "sources": ["box-versions"],
+      "title": "不同版本的预览响应逆序到达",
+      "when": "同一预览面板可切换多个版本，面板应只呈现最后一次选择的内容。",
+      "steps": [
+        ["reader", "request-old-preview", "打开包含独有标记的旧版，延缓响应"],
+        ["reader", "select-new-preview", "选择新版并等待新版已渲染"],
+        ["transport", "release-old-preview", "最后返回旧版，检查实际显示内容和版本标签"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "displayed": "v2",
+        "version-label": "v2",
+        "v1-visible": false
+      },
+      "signals": ["历史版本", "文件版本", "版本预览", "预览历史版本", "切换版本", "多版本", "version history", "version preview", "previous version", "file versions"]
+    },
+    {
+      "id": "preview-fallback",
+      "module": "file-preview",
+      "sources": ["dropbox-fallback"],
+      "title": "切换到无法预览的文件时仍能下载原件",
+      "when": "允许下载原件，但在线查看器不支持当前格式。预览组件可能还留有前一个文件的内容。",
+      "steps": [
+        ["reader", "render-control", "成功预览可读的文件甲"],
+        ["reader", "open-unsupported", "切换到不支持预览但允许下载的乙"],
+        ["reader", "download-original", "核对旧内容已清除、提示明确并比对下载字节"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "stale-content": false,
+        "unsupported-shown": true,
+        "download-matches": true
+      },
+      "signals": ["允许下载", "下载原件", "下载原文件", "回退下载", "下载兜底", "download original", "allow download", "download fallback"],
+      "exclude": ["不允许下载", "不可下载", "禁止下载", "仅预览", "只允许预览", "preview only", "no download"]
+    },
+    {
+      "id": "preview-only",
+      "module": "file-preview",
+      "sources": ["drive-download"],
+      "title": "撤销下载权后保留查看权",
+      "when": "普通查看者仍可在线预览。下载限制只适用于产品指定的原件下载入口。",
+      "steps": [
+        ["reader", "confirm-full-access", "确认在线预览和下载均可用"],
+        ["owner", "disable-download", "只关闭查看者的下载能力"],
+        ["reader", "retry-download", "旧会话重新下载并重新打开在线预览"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "download-bytes": 0,
+        "preview-visible": true
+      },
+      "signals": ["禁止下载", "不可下载", "禁用下载", "只读预览", "仅预览", "下载权限", "只允许预览", "限制下载", "不允许下载", "preview only", "disable download", "prevent downloading", "no download"]
+    },
+    {
+      "id": "preview-expiry",
+      "module": "file-preview",
+      "sources": ["onedrive-preview"],
+      "title": "临时预览过期后按最新权限重新获取",
+      "when": "产品使用短期预览链接。新链接只发给当前仍有权限的用户。",
+      "steps": [
+        ["reader", "issue-two-previews", "为甲乙两份可读文件取得临时地址"],
+        ["owner", "revoke-one", "收回对甲的读取权，保留乙"],
+        ["clock", "expire-previews", "使两个旧地址同时过期"],
+        ["reader", "refresh-previews", "确认旧链接失效并分别申请新预览"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "expired-readable": 0,
+        "revoked-renewed": false,
+        "control-renewed": true
+      },
+      "signals": ["签名链接", "临时链接", "临时预览", "预览链接", "链接过期", "过期时间", "signed url", "signed link", "temporary preview", "preview link"]
+    },
+    {
+      "id": "doc-offline-blocks",
+      "module": "document",
+      "sources": ["notion-offline", "yjs-updates"],
+      "title": "断网后分别编辑两个内容块",
+      "when": "同一文档允许并行编辑。不同块的修改应合并，重复同步不能重复插入文字。",
+      "steps": [
+        ["editors", "split-document", "从同一版文档打开两个副本，暂停同步"],
+        ["author", "edit-first-block", "甲在第一块追加唯一文本"],
+        ["peer", "edit-second-block", "乙在第二块追加不同文本"],
+        ["transport", "sync-edits", "交换两份更新并重放其中一份"],
+        ["reader", "inspect-blocks", "比较两端内容和重新加载的文档，核对追加次数"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "converged": true,
+        "first-copies": 1,
+        "second-copies": 1,
+        "base-intact": true
+      }
+    },
+    {
+      "id": "doc-comment-downgrade",
+      "module": "document",
+      "sources": ["notion-access"],
+      "title": "编辑者被降为评论者后保存旧草稿",
+      "when": "成员没有其他编辑授权，降级即时生效。允许评论，禁止写入正文。",
+      "steps": [
+        ["author", "prepare-unsaved-change", "在旧会话修改正文但暂不提交"],
+        ["owner", "switch-to-comment", "把该用户权限从编辑改成评论"],
+        ["author", "comment-after-change", "以同一身份发表一条可识别的评论"],
+        ["author", "save-old-draft", "尝试保存旧正文，从另一个会话重读正文和评论"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "body-intact": true,
+        "new-revisions": 0,
+        "new-comments": 1
+      },
+      "signals": ["评论权限", "只能评论", "可评论", "降级", "文档权限", "只可评论", "comment only", "can comment", "downgrade"]
+    },
+    {
+      "id": "doc-access-union",
+      "module": "document",
+      "sources": ["notion-access"],
+      "title": "移除组授权后保留直接授予的阅读权",
+      "when": "个人为只读，群组授予编辑权，最终权限取所有有效授权的并集。",
+      "steps": [
+        ["owner", "grant-personal-read", "给成员单独授予只读权限"],
+        ["owner", "grant-group-edit", "给成员所在组授予编辑权，确认成员可修改正文"],
+        ["owner", "remove-group-grant", "仅撤销该群组的编辑授权"],
+        ["member", "edit-via-bookmark", "在旧链接中再次编辑，检查原文及当前阅读权限"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "readable": true,
+        "extra-writes": 0,
+        "prior-change-kept": true
+      },
+      "signals": ["群组权限", "组权限", "群组授权", "权限叠加", "团队授权", "group permissions", "group access", "group grants"]
+    },
+    {
+      "id": "canvas-split-edits",
+      "module": "canvas",
+      "sources": ["figma-sync", "yjs-updates"],
+      "title": "两人同时改变同一对象的不同属性",
+      "when": "同一图层的位置和填充颜色可独立合并。重连时按对象标识核对。",
+      "steps": [
+        ["editors", "split-canvas", "两端打开一个有位置和填充色的图层后断开同步"],
+        ["author", "move-shape", "甲只改变位置"],
+        ["peer", "recolor-shape", "乙只改变填充色"],
+        ["transport", "sync-edits", "交换两份更新并重放其中一份"],
+        ["reader", "inspect-shape", "重载后核对两端的位置、填充色与对象数"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "converged": true,
+        "moved": true,
+        "recolored": true,
+        "shapes": 1
+      }
+    },
+    {
+      "id": "canvas-atomic-conflict",
+      "module": "canvas",
+      "sources": ["figma-sync", "yjs-updates"],
+      "title": "两人并发修改同一复合属性",
+      "when": "填充配置按整体更新。产品承诺最终采用一个完整提交，不预设哪一方胜出。",
+      "steps": [
+        ["editors", "split-canvas", "从同一图层建立两个暂时不通信的副本"],
+        ["author", "set-warm-fill", "甲提交红色与低透明度的填充配置"],
+        ["peer", "set-cool-fill", "乙提交蓝色与高透明度的填充配置"],
+        ["transport", "sync-edits", "交换两份更新并重放其中一份"],
+        ["reader", "inspect-fill", "核对两端选中相同的完整配置，排除属性拼接"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "converged": true,
+        "one-whole-value": true,
+        "shapes": 1
+      },
+      "signals": ["冲突", "同一属性", "同时改色", "并发编辑", "同一图层", "same property", "concurrent edits", "conflict resolution"]
+    },
+    {
+      "id": "canvas-local-undo",
+      "module": "canvas",
+      "sources": ["figma-sync", "yjs-undo"],
+      "title": "撤销自己的移动时保留他人的改色",
+      "when": "撤销只跟踪当前用户的操作。两人对同一对象修改不同属性。",
+      "steps": [
+        ["editors", "split-canvas", "两端打开同一图层，甲开始记录本地撤销历史"],
+        ["author", "move-shape", "甲改变位置"],
+        ["peer", "recolor-shape", "乙改变填充色"],
+        ["transport", "sync-edits", "交换并重放更新，确认移动和改色均生效"],
+        ["author", "undo-own-move", "甲撤销一次并同步撤销操作"],
+        ["reader", "inspect-undo", "重新打开画布，核对两端位置和填充色"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "converged": true,
+        "position-restored": true,
+        "recolored": true,
+        "shapes": 1
+      },
+      "signals": ["撤销", "回退操作", "撤回操作", "undo", "local history"]
+    },
+    {
+      "id": "canvas-delete-late-edit",
+      "module": "canvas",
+      "sources": ["figma-sync", "yjs-updates"],
+      "title": "离线改色遇到另一端删除图层",
+      "when": "按稳定对象 ID 编辑，删除优先于该对象的迟到属性变更。新建同名对象有独立 ID。",
+      "steps": [
+        ["editors", "split-canvas", "两端打开同一图层并暂停同步"],
+        ["author", "replace-shape", "甲删除原图层并新建同名图层"],
+        ["peer", "recolor-shape", "乙在离线副本修改旧图层填充色"],
+        ["transport", "sync-edits", "重连后交换更新并重复投递"],
+        ["reader", "inspect-replacement", "按 ID 复查原图层和同名新图层"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "converged": true,
+        "deleted-visible": false,
+        "replacement-intact": true,
+        "shapes": 1
+      },
+      "signals": ["离线", "断网", "重连", "删除图层", "删除对象", "offline", "reconnect", "delete layer", "delete object"]
+    },
+    {
+      "id": "message-sender-retry",
+      "module": "messaging",
+      "sources": ["discord-message"],
+      "title": "两名发送者碰巧使用相同的请求标识",
+      "when": "开启短期去重并按发送者隔离。同一会话内两个成员分别发送不同内容。",
+      "steps": [
+        ["sender", "send-once", "甲用标识 K 发送消息并在服务端确认提交"],
+        ["transport", "lose-message-ack", "丢弃甲收到的回执"],
+        ["peer", "send-same-nonce", "乙用相同标识 K 发送不同消息"],
+        ["sender", "repeat-message", "甲重试原请求，从接收者视角核对作者、内容和消息 ID"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "sender-copies": 1,
+        "peer-copies": 1,
+        "same-id": true,
+        "different-authors": true
+      }
+    },
+    {
+      "id": "reply-without-ping",
+      "module": "messaging",
+      "sources": ["discord-message"],
+      "title": "静默回复仍保留对原消息的引用",
+      "when": "接收方只接收提及通知。两条回复均不在正文中提及用户，仅切换回复时是否提醒原作者。",
+      "steps": [
+        ["author", "create-parent", "发送被回复的消息并清空待通知记录"],
+        ["reader", "send-notifying-reply", "发送启用提醒的对照回复"],
+        ["reader", "send-silent-reply", "再发送一条关闭提醒的回复"],
+        ["author", "inspect-reply-targets", "等待通知处理完成，按消息 ID 核对引用和提醒"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "linked-replies": 2,
+        "silent-notices": 0,
+        "control-notices": 1
+      },
+      "signals": ["静默回复", "回复提醒", "消息回复", "回复通知", "回复不提醒", "silent reply", "reply notification", "reply mention"]
+    },
+    {
+      "id": "notice-channel-override",
+      "module": "notifications",
+      "sources": ["discord-notices"],
+      "title": "单个频道的通知规则覆盖全局偏好",
+      "when": "全局只提醒提及，频道甲改为提醒所有消息，乙沿用全局偏好。",
+      "steps": [
+        ["reader", "set-global-mentions", "把全局偏好设为仅提及"],
+        ["reader", "override-one-channel", "仅把甲设为通知全部消息"],
+        ["sender", "post-notice-controls", "向双频道分别发普通消息，再在乙直接提及读者"],
+        ["reader", "inspect-channel-notices", "等待队列清空，按频道和消息 ID 统计站内通知"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "override-ordinary": 1,
+        "default-ordinary": 0,
+        "default-mention": 1
+      },
+      "signals": ["消息与通知", "消息和通知", "频道", "群聊", "分组通知", "单独设置", "覆盖全局", "channel", "channels", "group chat", "notification overrides"]
+    },
+    {
+      "id": "notice-mention-filter",
+      "module": "notifications",
+      "sources": ["discord-notices"],
+      "title": "关闭群体提醒后仍收到个人提及",
+      "when": "用户抑制全体和角色提及，但允许直接提及。三个事件都在同一个可见频道中。",
+      "steps": [
+        ["reader", "suppress-group-mentions", "关闭全体和角色提醒，保留个人提醒"],
+        ["sender", "send-group-mentions", "分别发全体提及和成员所属角色提及"],
+        ["sender", "send-direct-mention", "发一条只提及该成员的消息"],
+        ["reader", "inspect-mention-notices", "等待队列排空，比较消息历史和通知记录"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "messages-visible": 3,
+        "group-notices": 0,
+        "direct-notices": 1
+      },
+      "signals": ["全体", "所有人", "角色提及", "提及通知", "个人提及", "群体提醒", "@everyone", "role mentions", "direct mentions", "mention notifications"]
+    },
+    {
+      "id": "review-pending",
+      "module": "review",
+      "sources": ["github-pending"],
+      "title": "提交批量评审时只公开最后保存的意见",
+      "when": "评审采用先暂存、后批量提交的方式。草稿仅自己可见。",
+      "steps": [
+        ["reviewer", "draft-two-comments", "在两处分别保存有唯一标记的评语草稿"],
+        ["author", "inspect-before-submit", "作者另开会话检查评论列表和通知"],
+        ["reviewer", "revise-pending-review", "修改第一条草稿并删除第二条后提交评审"],
+        ["author", "inspect-after-submit", "按评论标识核对历史版本、已删除内容和可见意见"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "visible-before": 0,
+        "notices-before": 0,
+        "final-visible": 1,
+        "obsolete-visible": 0
+      },
+      "signals": ["评审草稿", "代码评审", "代码审查", "code review", "pull request", "pull requests", "批量评审", "评审评论", "行评论", "评论与审批", "待提交评论", "pending review", "pending comments", "review drafts", "review comments"]
+    },
+    {
+      "id": "review-open-thread",
+      "module": "review",
+      "sources": ["github-resolution"],
+      "title": "批准已齐但仍有一条讨论未解决",
+      "when": "启用了所有讨论必须解决的要求。审批人数和其他条件均已满足。",
+      "steps": [
+        ["reviewer", "open-two-threads", "留下两个独立讨论并完成所需批准"],
+        ["author", "resolve-first-thread", "只标记第一条为已解决"],
+        ["operator", "attempt-early-merge", "尝试合并，记录该版本是否生效"],
+        ["author", "resolve-last-thread", "处理最后一条讨论，不改变受审内容"],
+        ["operator", "complete-after-resolution", "再次合并，核对实际生效次数"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "early-merges": 0,
+        "final-merges": 1,
+        "unresolved": 0
+      },
+      "signals": ["解决讨论", "未解决", "解决评论", "讨论解决", "解决所有讨论", "合并门禁", "conversation resolution", "resolve comments", "unresolved threads"],
+      "effects": {
+        "revision": "write"
+      }
+    },
+    {
+      "id": "review-independent-push",
+      "module": "review",
+      "sources": ["github-resolution"],
+      "title": "最后一次推送者不能为自己的改动做独立批准",
+      "when": "必须由最近推送者之外的有权评审人认可最新变更。推送者并非原作者。",
+      "steps": [
+        ["author", "open-change", "作者发起变更"],
+        ["reviewer", "push-fix", "评审人直接追加实质修订并取得新版本号"],
+        ["reviewer", "approve-own-push", "由该评审人尝试满足独立批准条件并检查能否合并"],
+        ["peer", "approve-same-version", "另一位有权限的人批准相同版本"],
+        ["operator", "inspect-eligibility", "重新读取两个时点的合并资格与版本"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "eligible-before": false,
+        "eligible-after": true,
+        "same-revision": true
+      },
+      "signals": ["独立审批", "独立批准", "最后推送", "最后一次推送", "禁止自审", "independent approval", "last push", "most recent push"]
+    },
+    {
+      "id": "review-draft-conflict",
+      "module": "review",
+      "sources": ["workbench-review"],
+      "title": "他人抢先保存时保留自己的评审草稿",
+      "when": "版本冲突要求人工确认，刷新时能对照最新评审和未提交的本地备注。",
+      "steps": [
+        ["reviewer", "draft-opinion", "在原版本上撰写未提交的备注"],
+        ["peer", "save-other-opinion", "另一会话保存内容不同的备注并递增版本"],
+        ["reviewer", "submit-stale-opinion", "从旧页面提交决定，记录版本冲突"],
+        ["reviewer", "reload-with-draft", "载入最新结果，检查对方的备注和自己的草稿"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "conflict": true,
+        "peer-note-visible": true,
+        "draft-intact": true
+      },
+      "signals": ["评审冲突", "多人评审", "协同评审", "版本冲突", "并发评审", "review conflict", "concurrent reviews"]
+    },
+    {
+      "id": "cart-stale-line",
+      "module": "cart",
+      "sources": ["shopify-lines"],
+      "title": "另一端删除前一项后从旧购物车修改数量",
+      "when": "可跨会话同步的购物车，按稳定行标识更新，保留项未发生重定价。旧页面也应改中原来的商品。",
+      "steps": [
+        ["shopper", "save-cart-lines", "同时打开含甲乙丙三行的购物车，记录行标识和数量"],
+        ["peer", "remove-first-line", "同一账号的另一端删除第一行甲"],
+        ["shopper", "change-middle-line", "在旧页面把乙的数量改成三件"],
+        ["shopper", "inspect-cart-lines", "重新打开购物车，按行标识核对三个商品及总额"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "removed-present": false,
+        "target-quantity": 3,
+        "neighbor-intact": true,
+        "total-correct": true
+      }
+    },
+    {
+      "id": "cart-split-lines",
+      "module": "cart",
+      "sources": ["shopify-lines"],
+      "title": "同款商品使用不同定制内容时只删除指定行",
+      "when": "同一规格能按定制属性拆行，删除操作必须绑定选定的购物车行。",
+      "steps": [
+        ["shopper", "add-custom-a", "加入两件刻字甲的同一规格商品"],
+        ["shopper", "add-custom-b", "再加入一件刻字乙的同规格商品并确认分成两行"],
+        ["shopper", "remove-custom-b", "只删除刻字乙的购物车行"],
+        ["shopper", "read-custom-lines", "刷新后核对剩余行的属性、件数和总价"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "remaining-lines": 1,
+        "remaining-quantity": 2,
+        "customization-intact": true,
+        "total-correct": true
+      },
+      "signals": ["定制", "刻字", "行属性", "同款", "同一规格", "分行", "个性化", "line item properties", "customization", "same variant", "personalization"]
+    },
+    {
+      "id": "cart-stock-clamp",
+      "module": "cart",
+      "sources": ["shopify-lines"],
+      "title": "超库存加购提示错误但部分数量已写入",
+      "when": "产品允许按剩余库存部分加购。可售两件，用户请求三件。客户端需按服务端实际数量恢复。",
+      "steps": [
+        ["merchant", "limit-stock", "设置库存为二，禁止超卖并确认购物车为空"],
+        ["shopper", "add-too-many", "请求加购三件，记录库存不足反馈"],
+        ["shopper", "refresh-after-limit", "重新获取购物车，再次尝试增加一件"],
+        ["shopper", "read-limited-cart", "重新核对页面、持久化数量和总价"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "shortage-shown": true,
+        "stored-quantity": 2,
+        "visible-quantity": 2,
+        "total-correct": true
+      },
+      "signals": ["部分加购", "按库存", "库存上限", "最大可购", "超库存", "partial add", "available stock", "maximum available"],
+      "exclude": ["禁止部分加购", "整单拒绝", "all or nothing"]
+    },
+    {
+      "id": "order-cancel-replay",
+      "module": "order",
+      "sources": ["shopify-cancel"],
+      "title": "取消订单成功后重试时只回补一次库存",
+      "when": "已支付未履约的两件商品，取消选择立即全额退款且回补库存。重试属于同一次请求。",
+      "steps": [
+        ["shopper", "place-paid-order", "购买两件，记录扣减后的库存和实际支付金额"],
+        ["merchant", "cancel-with-restock", "取消并选择立即退款、回补库存，完成处理后丢弃响应"],
+        ["merchant", "repeat-cancellation", "使用同一操作标识重试并处理完异步任务"],
+        ["operator", "audit-canceled-order", "核对净退款、库存增量和待履约数量"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "refund-count": 1,
+        "refunded-in-full": true,
+        "restock-delta": 2,
+        "fulfillable": 0
+      },
+      "signals": ["订单取消", "取消订单", "取消并退款", "cancel order", "cancel an order", "order cancellation"],
+      "exclude": ["不回补库存", "不退款", "不退库存", "不入库", "without restock"]
+    },
+    {
+      "id": "order-partial-refund",
+      "module": "order",
+      "sources": ["shopify-refund"],
+      "title": "部分退款未选择入库时保留库存与剩余可退金额",
+      "when": "两件等价商品，无折扣和运费。首次只退一件且不入库，再从旧窗口尝试按原金额全退。",
+      "steps": [
+        ["shopper", "pay-two-items", "支付两件商品，记录已付总额及扣减后的库存"],
+        ["merchant", "open-refund-form", "两个窗口同时打开初始退款信息"],
+        ["merchant", "refund-without-restock", "在甲窗口退一件并关闭入库，等待结算"],
+        ["merchant", "submit-stale-full-refund", "乙窗口仍按原总额提交，检查最终金额、库存及剩余可退额度"]
+      ],
+      "outcome": "reject",
+      "facts": {
+        "refunded-units": 1,
+        "refundable-units": 1,
+        "restock-delta": 0,
+        "refund-count": 1
+      },
+      "signals": ["部分退款", "部分退货", "多次退款", "partial refund", "partial refunds"],
+      "exclude": ["强制入库", "必须入库", "always restock"]
+    },
+    {
+      "id": "search-restore-context",
+      "module": "search-filter",
+      "sources": ["workbench-search", "drive-search"],
+      "title": "从详情链接恢复查询与筛选交集",
+      "when": "支持用链接恢复检索上下文。数据中有仅满足关键词或仅满足筛选条件的干扰项。",
+      "steps": [
+        ["reader", "combine-query-filter", "先输入关键词再选筛选条件，按独立数据源确定应命中的 ID 集合"],
+        ["reader", "open-matching-detail", "进入一个命中项，记录该条目的 ID 和详情地址"],
+        ["reader", "reload-search-detail", "重新打开该地址，核对详情、已选条件及背后列表的全部 ID"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "query-restored": true,
+        "filter-restored": true,
+        "same-detail": true,
+        "exact-results": true
+      },
+      "signals": ["筛选", "过滤", "详情链接", "检索上下文", "恢复查询", "search filters", "search and filter", "faceted search", "product filters", "deep link"]
+    },
+    {
+      "id": "search-after-revoke",
+      "module": "search-filter",
+      "market": "tob",
+      "sources": ["drive-search", "drive-share"],
+      "title": "共享内容撤权后再次搜索",
+      "when": "索引可能延迟更新。搜索结果及分类计数都须依据查询时的权限。",
+      "steps": [
+        ["member", "search-two-projects", "在两个项目中匹配同一关键词，记录唯一受限结果和对照结果"],
+        ["admin", "revoke-project-read", "只撤销其中一个项目的访问权，保留原页面"],
+        ["member", "repeat-cached-search", "用原会话重搜，核对命中项、预览摘要和分类计数"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "restricted-hits": 0,
+        "restricted-snippets": 0,
+        "facet-leaks": 0,
+        "control-visible": true
+      },
+      "signals": ["权限", "项目", "共享", "工作区", "租户", "文件搜索", "搜索文件", "权限过滤", "access control", "workspace", "file search", "tenant"]
+    },
+    {
+      "id": "search-variant-intersection",
+      "module": "search-filter",
+      "market": "toc",
+      "sources": ["storefront-filters"],
+      "title": "多条件商品筛选不能拼接不同规格",
+      "when": "仅返回同一个可售规格同时满足颜色和尺码的商品。",
+      "steps": [
+        ["merchant", "seed-split-variants", "甲只有红小号和蓝大号，乙另有红大号，均可售"],
+        ["shopper", "filter-red", "先选红色，确认两个商品都出现"],
+        ["shopper", "filter-large", "再选大号，核对结果集合、数量和落到的实际规格"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "split-product-visible": false,
+        "whole-match-visible": true,
+        "matching-variant": true,
+        "hit-count": 1
+      },
+      "signals": ["商品", "规格", "尺码", "颜色筛选", "product filters", "product search", "variants"]
+    },
+    {
+      "id": "save-two-lists",
+      "module": "favorites-history",
+      "sources": ["maps-lists"],
+      "title": "从一个收藏夹移除后另一个仍保留",
+      "when": "同一对象可同时属于多个独立列表，操作只移除其中一条关联。",
+      "steps": [
+        ["owner", "save-to-two-lists", "将同一条目加入两个列表，另放一个不同条目作为对照"],
+        ["owner", "remove-first-membership", "从第一个列表移除目标，再刷新两个列表"],
+        ["owner", "read-saved-memberships", "按稳定 ID 比较两份列表和条目本身"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "first-copies": 0,
+        "second-copies": 1,
+        "control-kept": true,
+        "item-readable": true
+      },
+      "signals": ["收藏夹", "收藏列表", "多个列表", "多列表", "收藏与历史", "分组收藏", "saved lists", "favorites", "favourites", "bookmarks"]
+    },
+    {
+      "id": "saved-filter-downgrade",
+      "module": "favorites-history",
+      "market": "tob",
+      "sources": ["jira-saved"],
+      "title": "已收藏的团队筛选器被降为只读",
+      "when": "收藏是个人快捷入口。修改共享筛选器仍要求当前的编辑权。",
+      "steps": [
+        ["member", "star-shared-filter", "收藏有编辑权的团队筛选器并打开编辑页"],
+        ["owner", "reduce-filter-access", "改为只读，另行修改筛选条件并保存"],
+        ["member", "save-stale-filter", "在旧页保存自己的条件，从收藏入口重读原筛选器"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "owner-query-kept": true,
+        "extra-writes": 0,
+        "favorite-readable": true
+      },
+      "signals": ["团队", "筛选", "共享视图", "工作区", "saved filters", "saved searches", "shared view"]
+    },
+    {
+      "id": "history-pause-sync",
+      "module": "favorites-history",
+      "market": "toc",
+      "sources": ["watch-history"],
+      "title": "暂停记录期间的事件不得在恢复后补写",
+      "when": "历史记录支持停用和恢复，迟到事件按事件发生时的记录策略处理。",
+      "steps": [
+        ["viewer", "record-before-pause", "正常浏览甲并确认已记录"],
+        ["viewer", "pause-and-view", "暂停记录，浏览乙并保留一份延迟的同步事件"],
+        ["viewer", "resume-and-view", "恢复记录并浏览丙，等待丙入库"],
+        ["transport", "deliver-paused-event", "放行乙的延迟事件并在另一端重读历史"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "before-copies": 1,
+        "paused-copies": 0,
+        "after-copies": 1
+      },
+      "signals": ["暂停", "隐私模式", "关闭历史", "不记录", "观看历史", "观看记录", "watch history", "pause history", "private mode"]
+    },
+    {
+      "id": "share-link-restricted",
+      "module": "invite-share",
+      "sources": ["drive-share"],
+      "title": "关闭公开链接后独立授权仍有效",
+      "when": "同时存在公开链接和实名直接授权，关闭链接访问不会移除直接授权。",
+      "steps": [
+        ["owner", "share-link-and-direct", "分享同一对象的链接，单独授权乙，确认甲乙都能打开"],
+        ["owner", "restrict-link", "关闭公开链接，不改乙的直接权限"],
+        ["readers", "reopen-shared-link", "在甲乙隔离会话用旧地址重新请求，核对内容和元数据"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "link-only-readable": false,
+        "link-only-metadata": false,
+        "direct-readable": true
+      },
+      "signals": ["链接分享", "链接共享", "分享链接", "共享链接", "分享权限", "邀请与分享", "share link", "link sharing"]
+    },
+    {
+      "id": "invite-reissued",
+      "module": "invite-share",
+      "market": "tob",
+      "sources": ["github-seats", "org-invite"],
+      "title": "撤销高权限邀请后改发低权限邀请",
+      "when": "同组织和邮箱可重新邀请。旧链接不得复活或消耗新邀请。",
+      "steps": [
+        ["admin", "send-admin-invite", "为目标邮箱创建管理员邀请并保存旧链接"],
+        ["admin", "replace-with-reader-invite", "撤销原邀请，给同一邮箱发只读邀请"],
+        ["member", "accept-stale-invite", "用已验证邮箱尝试旧邀请，记录新邀请状态和成员数"],
+        ["member", "accept-current-invite", "再接受有效的新邀请，核对角色及实际成员数量"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "old-accepted": false,
+        "members-before": 0,
+        "new-pending": true,
+        "members-after": 1,
+        "role": "reader"
+      },
+      "signals": ["邀请", "invite link", "team invites", "invite members", "team invitations"],
+      "effects": {
+        "membership": "write"
+      }
+    },
+    {
+      "id": "album-rejoin-link",
+      "module": "invite-share",
+      "market": "toc",
+      "sources": ["album-link"],
+      "title": "移除共享相册成员后关闭重新加入入口",
+      "when": "持有有效链接可重新加入。移除成员和停用分享链接是两个独立操作。",
+      "steps": [
+        ["owner", "remove-album-member", "移除一位成员但保持相册链接有效"],
+        ["guest", "rejoin-open-album", "通过旧链接重新加入，确认能访问内容"],
+        ["owner", "close-album-link", "再移除该成员，同时关闭链接分享"],
+        ["guest", "reuse-closed-album-link", "从原链接尝试加入并重读相册和成员状态"]
+      ],
+      "outcome": "deny",
+      "facts": {
+        "rejoined-while-open": true,
+        "rejoined-after-close": false,
+        "media-readable": false
+      },
+      "signals": ["相册", "shared album", "album sharing"]
+    },
+    {
+      "id": "calendar-zone-series",
+      "module": "booking-calendar",
+      "sources": ["calendar-zone", "calendar-series"],
+      "title": "跨夏令时只调整一次周期日程",
+      "when": "按所在地墙上时间重复，每周当地九点。修改单次例外不能影响后续日程。",
+      "steps": [
+        ["organizer", "create-zoned-series", "在 America/New_York 建立 2026 年 3 月 2 日起每周一九点的三次日程"],
+        ["organizer", "move-middle-instance", "只把 3 月 9 日场次改为当地十点"],
+        ["attendee", "read-zoned-series", "从 UTC 视图重读三次时间，并核对原时区的第三场时间"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "instances": 3,
+        "first-utc-hour": 14,
+        "middle-utc-hour": 14,
+        "last-utc-hour": 13,
+        "last-local-hour": 9
+      },
+      "signals": ["跨时区", "夏令时", "周期", "重复", "recurring event", "recurring events", "recurring meetings", "time zone", "daylight saving"]
+    },
+    {
+      "id": "room-slot-race",
+      "module": "booking-calendar",
+      "market": "tob",
+      "sources": ["calendar-room"],
+      "title": "两场会议同时争用同一会议室",
+      "when": "会议室为独占资源。两人读取空闲后同时提交，另有紧邻时段可正常预订。",
+      "steps": [
+        ["organizers", "read-same-room", "两个组织者同时读到同一会议室在目标时段空闲"],
+        ["organizers", "reserve-at-barrier", "同时提交两个不同的会议，等待资源响应"],
+        ["organizer", "book-next-slot", "再预订恰好从目标结束时间开始的会议"],
+        ["admin", "read-room-calendar", "从资源日历核对占用，并比对两位组织者的回执"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "confirmed": 1,
+        "declined": 1,
+        "room-entries": 1,
+        "adjacent-booked": true
+      },
+      "signals": ["会议室", "独占资源", "资源预订", "会议场地", "meeting room", "room booking"]
+    },
+    {
+      "id": "booking-old-cancel",
+      "module": "booking-calendar",
+      "market": "toc",
+      "sources": ["calendar-cancel"],
+      "title": "预约释放后旧取消请求不能取消下一位",
+      "when": "一个时段容量为一。取消后允许再次预约，同一取消请求可以因网络问题重试。",
+      "steps": [
+        ["first", "book-and-cancel", "甲预约后取消并保留取消请求，确认时段释放"],
+        ["second", "rebook-released-slot", "乙预约同一时段，记录新的预约 ID"],
+        ["first", "repeat-old-cancel", "重放甲的原取消请求并等待通知处理完成"],
+        ["second", "read-replacement-booking", "核对乙的预约、剩余名额和多发的取消通知"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "second-active": true,
+        "free-slots": 0,
+        "duplicate-notices": 0,
+        "first-active": false
+      },
+      "signals": ["取消", "释放", "预约时段", "预约日历", "日历预约", "时段预约", "appointment booking", "cancel appointment", "calendar booking"]
+    },
+    {
+      "id": "map-late-route",
+      "module": "maps-location",
+      "sources": ["maps-routes"],
+      "title": "切换目的地后旧路线最后返回",
+      "when": "路线请求允许并发，用户最后一次选择的地点决定路线和到达时间。",
+      "steps": [
+        ["traveler", "hold-first-route", "固定起点，选择甲并暂缓该路线响应"],
+        ["traveler", "select-second-place", "改选名称相近但 ID 不同的乙，等待乙路线可见"],
+        ["transport", "release-first-route", "放行甲的旧响应，核对终点标识、路线末点和预计耗时"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "destination-current": true,
+        "route-current": true,
+        "duration-current": true,
+        "old-route-visible": false
+      },
+      "signals": ["路线", "导航", "路径规划", "目的地", "route planning", "map directions"]
+    },
+    {
+      "id": "delivery-single-origin",
+      "module": "maps-location",
+      "market": "tob",
+      "sources": ["local-delivery"],
+      "title": "配送范围和足量库存必须由同一门店满足",
+      "when": "按单一门店整单配送，不能拼接不同门店的范围和库存。",
+      "steps": [
+        ["merchant", "split-fulfillment", "近店可送但缺货，远店有货但地址在其配送范围外"],
+        ["shopper", "quote-split-order", "请求配送报价，确认跨店条件未拼接"],
+        ["merchant", "restock-near-store", "只为近店补足库存，不改地址或配送范围"],
+        ["shopper", "quote-from-one-store", "重新报价，核对实际履约门店与候选数量"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "eligible-before": 0,
+        "eligible-after": 1,
+        "near-store-selected": true
+      },
+      "signals": ["本地配送", "配送范围", "配送半径", "同城配送", "local delivery", "delivery radius"]
+    },
+    {
+      "id": "location-stop-one",
+      "module": "maps-location",
+      "market": "toc",
+      "sources": ["maps-share"],
+      "title": "停止向一人分享位置时另一人仍能收到更新",
+      "when": "允许分别控制接收者。只判断停止后新产生的位置，不要求删除此前保存的快照。",
+      "steps": [
+        ["owner", "share-location-pair", "把当前位置分享给甲乙，在两个会话确认初始点"],
+        ["owner", "stop-sharing-first", "只停止向甲分享，等待变更生效"],
+        ["owner", "send-fresh-location", "移动到带唯一时间戳的新位置，等待乙接收"],
+        ["readers", "reconnect-location", "两端重连并核对新位置和历史增量"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "first-new-points": 0,
+        "second-current": true,
+        "first-reconnected-access": false
+      },
+      "signals": ["实时位置", "共享位置", "位置共享", "位置分享", "live location", "location sharing"]
+    },
+    {
+      "id": "csv-roundtrip",
+      "module": "import-export",
+      "sources": ["postgres-copy"],
+      "title": "含换行、引号和前导零的数据往返不丢失",
+      "when": "支持同一数据集的 CSV 导入与导出，并区分空字符串和空值。文本标识必须保持原样。",
+      "steps": [
+        ["operator", "seed-special-rows", "准备文本编号 001 与 1、含逗号和双引号的多行中文、空字符串及空值"],
+        ["operator", "export-csv-bytes", "导出为 CSV，保留实际文件字节"],
+        ["operator", "import-clean-target", "把同一文件导入空目标并等待事务完成"],
+        ["operator", "compare-roundtrip", "按文本编号逐行读回，独立核对内容与空值语义"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "rows": 2,
+        "ids-preserved": true,
+        "multiline-intact": true,
+        "null-distinct": true
+      },
+      "signals": ["导入导出", "导入和导出", "导入与导出", "往返", "import and export", "round trip", "roundtrip"]
+    },
+    {
+      "id": "import-tenant-retry",
+      "module": "import-export",
+      "market": "tob",
+      "sources": ["crm-import"],
+      "title": "修正失败行后重传整批不得重复或串租户",
+      "when": "导入按租户内外部编号更新，支持部分成功。另一租户允许有相同外部编号。",
+      "steps": [
+        ["admin", "seed-tenant-pair", "在甲乙租户建立相同外部编号的不同客户"],
+        ["operator", "import-partial-batch", "甲导入一条更新、一条新增和一条无效行，记录成功项 ID"],
+        ["operator", "retry-corrected-batch", "仅修正错误行后重传整批"],
+        ["admin", "audit-import-scopes", "切换租户核对记录数、主键稳定性、失败行和乙数据"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "first-errors": 1,
+        "tenant-rows": 3,
+        "stable-ids": true,
+        "corrected-once": true,
+        "other-intact": true
+      },
+      "signals": ["批量导入", "导入客户", "外部编号", "租户", "部分成功", "失败行", "bulk import", "external id", "partial import"]
+    },
+    {
+      "id": "export-selected-contacts",
+      "module": "import-export",
+      "market": "toc",
+      "sources": ["contacts-export"],
+      "title": "跨分组选择联系人后只导出选中项",
+      "when": "允许跨分组保留勾选，按联系人标识去重。存在同名未选联系人。",
+      "steps": [
+        ["owner", "select-first-contact", "在分组甲勾选一位同时属于乙组的联系人"],
+        ["owner", "extend-selection", "切换乙组，保留原选择，另选一位并留下同名未选对照"],
+        ["owner", "export-selected-only", "仅导出选中项，用独立读取器按邮箱和编号核对文件"]
+      ],
+      "outcome": "accept",
+      "facts": {
+        "exported": 2,
+        "duplicates": 0,
+        "unselected": 0,
+        "first-retained": true
+      },
+      "signals": ["联系人", "通讯录", "导出选中", "选择导出", "contact export", "export contacts"]
+    }
+  ]
+}

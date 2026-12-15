@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN" data-locale-entry="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0F12">
+  <meta name="description" content="将规格驱动开发、独立 Git 工作树并行实现、锁定命令验收与只读 Codex 审查融于同一条流水线。支持新建 Web 与原生移动应用，也支持已有仓库增量开发。">
+  <title>AppFoundry · 先冻结规格，再铸造可验收的应用</title>
+  <link rel="icon" type="image/png" href="./assets/brand-logo.png">
+  <link rel="alternate" hreflang="zh-CN" href="./">
+  <link rel="alternate" hreflang="en" href="./en/">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipLink">跳到主要内容</a>
+
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="./" data-i18n-aria="a11y.brandLabel" aria-label="AppFoundry 主页">
+        <img src="./assets/brand-logo.png" width="28" height="28" alt="">
+        <span>AppFoundry</span>
+      </a>
+      <nav class="site-nav" data-i18n-aria="a11y.navLabel" aria-label="站内导航">
+        <a href="#simulator" data-i18n="nav.simulator">交互演示</a>
+        <a href="#architecture" data-i18n="nav.architecture">工程架构</a>
+        <a href="#evidence" data-i18n="nav.evidence">交付证据</a>
+        <a href="#start" data-i18n="nav.start">本机启动</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="a11y.langSwitchLabel" aria-label="切换语言">
+        <a href="./" lang="zh-CN" data-locale-link="zh-CN" aria-current="page" aria-pressed="true">中文</a>
+        <a href="./en/" lang="en" data-locale-link="en" aria-pressed="false">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="hero-header">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">PROTOCOL V8 · SPEC-DRIVEN CODEX PIPELINE</span>
+          </div>
+          <h1 id="hero-heading">
+            <span data-i18n="hero.headingLine1">先冻结规格，</span><br>
+            <span class="hero-line-accent" data-i18n="hero.headingLine2">再铸造可验收的应用。</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">在 Codex 聊天或本机工作台确认需求。AppFoundry 冻结设计、原型与接口，在独立 Git 工作树并行实现，并经锁定端到端测试与独立只读审查通过后才交付提交。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#start" data-primary-action>
+              <span data-i18n="hero.primaryCta">查看本机启动</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn-quiet" href="#simulator" data-i18n="hero.secondaryCta">体验流水线演练</a>
+          </div>
+        </div>
+
+        <figure class="hero-stage surface-lit">
+          <div class="hero-media">
+            <img class="depth-artwork" src="./assets/hero-foundry.webp" width="1280" height="720" fetchpriority="high" alt="四座精密机加工钛金属与烟熏玻璃单块沿熔铜光轴整齐排列，末端单块亮起翠绿光学检定灯，象征 AppFoundry 的四道工程闸门">
+          </div>
+          <dl class="hero-telemetry">
+            <div class="telemetry-cell">
+              <dt data-i18n="hero.stat1Label">目标平台</dt>
+              <dd data-i18n="hero.stat1Value">Web · iOS / Android</dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt data-i18n="hero.stat2Label">运行模式</dt>
+              <dd data-i18n="hero.stat2Value">新建 · 已有仓库增量</dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt data-i18n="hero.stat3Label">默认模型</dt>
+              <dd class="mono" data-i18n="hero.stat3Value">GPT-6.2 Sol / xhigh</dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt data-i18n="hero.stat4Label">视觉与语言</dt>
+              <dd data-i18n="hero.stat4Value">41 项设计库 · zh-CN / en</dd>
+            </div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="simulator" aria-labelledby="simulator-heading">
+      <div class="frame">
+        <div class="sim-header-row section-header reveal-group">
+          <div class="sim-header-copy">
+            <div class="section-eyebrow" data-i18n="simulator.eyebrow">01 / LIVE PIPELINE SIMULATOR</div>
+            <h2 id="simulator-heading" data-i18n="simulator.heading">亲眼看一条运行如何穿过四道闸门</h2>
+            <p data-i18n="simulator.lead">点击任意阶段或回放完整流转，查看 AppFoundry 如何在写下第一行应用代码前锁死规格，并在验收失败时守住测试防线。</p>
+          </div>
+          <button class="replay-btn" id="replay-run" type="button" hidden data-playing="false" data-i18n="simulator.replayBtn">播放完整流转</button>
+        </div>
+
+        <div class="simulator-chassis surface-lit reveal-group">
+          <div class="sim-topbar">
+            <span class="sim-chassis-id" data-i18n="simulator.chassisTitle">APPFOUNDRY RUNNER / 11-STAGE HARNESS</span>
+            <span class="sim-badge" id="sim-badge" data-tone="warning">GATE 03 · AUDIT LOOP</span>
+          </div>
+
+          <div class="sim-conduit-wrap" aria-hidden="true">
+            <svg class="conduit-svg" viewBox="0 0 840 44" fill="none">
+              <defs>
+                <linearGradient id="conduit-grad" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E86D38"/>
+                  <stop offset="70%" stop-color="#F5C469"/>
+                  <stop offset="100%" stop-color="#6FE3AD"/>
+                </linearGradient>
+                <clipPath id="conduit-clip">
+                  <rect id="conduit-progress" x="50" y="16" width="530" height="12" rx="6"/>
+                </clipPath>
+              </defs>
+              <line class="conduit-rail" x1="100" y1="22" x2="740" y2="22" stroke-width="2"/>
+              <line x1="100" y1="22" x2="740" y2="22" stroke="url(#conduit-grad)" stroke-width="3" clip-path="url(#conduit-clip)"/>
+              <line class="conduit-pulse" x1="100" y1="22" x2="740" y2="22" stroke-width="3" stroke-linecap="round" clip-path="url(#conduit-clip)"/>
+              <circle class="conduit-node" data-svg-node="spec" data-state="done" cx="100" cy="22" r="9"/>
+              <circle class="conduit-node" data-svg-node="parallel" data-state="done" cx="313" cy="22" r="9"/>
+              <circle class="conduit-node" data-svg-node="verify" data-state="active" cx="527" cy="22" r="9"/>
+              <circle class="conduit-node" data-svg-node="delivery" data-state="pending" cx="740" cy="22" r="9"/>
+            </svg>
+          </div>
+
+          <div class="sim-tabs" role="group" data-i18n-aria="a11y.simulatorTabs" aria-label="选择要检视的流水线闸门">
+            <button class="gate-btn" type="button" data-gate-btn="spec" data-state="done" aria-pressed="false" data-i18n="simulator.gate1Tab">01 冻结规格</button>
+            <button class="gate-btn" type="button" data-gate-btn="parallel" data-state="done" aria-pressed="false" data-i18n="simulator.gate2Tab">02 并行工作树</button>
+            <button class="gate-btn" type="button" data-gate-btn="verify" data-state="active" aria-pressed="true" data-i18n="simulator.gate3Tab">03 审查与修复</button>
+            <button class="gate-btn" type="button" data-gate-btn="delivery" data-state="pending" aria-pressed="false" data-i18n="simulator.gate4Tab">04 交付提交</button>
+          </div>
+
+          <div class="sim-workspace" id="sim-detail-panel">
+            <div class="sim-copy">
+              <h3 id="sim-title">锁定依赖执行命令 + 独立只读 Codex 审查</h3>
+              <p id="sim-summary">工作器以 --ignore-scripts 锁定安装并跑完 lint、构建与真实 E2E；全部通过后，独立的只读审查员对照冻结用例与实拍截图核验，发现阻断项则定向修复并复验。</p>
+              <div class="sim-guardrail" id="sim-guardrail">修复阶段禁止删改既有测试断言、静默跳过检查或篡改 lint 规则文件。</div>
+            </div>
+            <div class="sim-terminal">
+              <div class="sim-terminal-head">
+                <span id="sim-file-label">.appfoundry/verification.json</span>
+                <span class="sim-mode-label mono" id="sim-mode-label">READ-ONLY AUDIT</span>
+              </div>
+              <pre><code id="sim-log">✓ npm ci --ignore-scripts · lint (0 warnings) · typecheck · build
+✓ web-e2e        Playwright Chromium (zh-CN + en · 1440 / 390px)
+! reviewer       [READ-ONLY] flagged narrow-viewport clipping in checkout
+↻ debug          scoped fix applied · frozen specs &amp; tests untouched
+✓ re-verify      all checks + independent read-only sign-off PASSED</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+      <div class="frame">
+        <div class="section-header reveal-group">
+          <div class="section-eyebrow" data-i18n="architecture.eyebrow">02 / ENGINEERED DEPTH</div>
+          <h2 id="architecture-heading" data-i18n="architecture.heading">为真实仓库与长期迭代而锻造</h2>
+          <p data-i18n="architecture.lead">不只是首版生成漂亮——每一项设计决策、并行边界和验证规则，都为真实团队的持续维护而生。</p>
+        </div>
+
+        <div class="story-bands">
+          <article class="story-band reveal-group">
+            <figure class="story-media surface-lit">
+              <div class="story-media-crop">
+                <img class="depth-artwork" src="./assets/parallel-worktrees.webp" width="1280" height="720" decoding="sync" alt="单个机加工钛金属块分叉为两条平行导轨并载着烟熏玻璃棱块向前汇合，象征同一起点的前后端并行 Git 工作树">
+              </div>
+            </figure>
+            <div class="story-copy">
+              <div class="story-tag" data-i18n="architecture.band1Tag">PARALLEL WORKTREES · INCREMENTAL GIT</div>
+              <h3 data-i18n="architecture.band1Title">新建与已有仓库增量，共用同一套精密轨道</h3>
+              <p data-i18n="architecture.band1Body">新项目优先采用 Next.js / React / TypeScript、Expo / React Native 与 Supabase。增量模式直接传入本机已有 Git 仓库路径与基线提交，流水线读取 AGENTS.md、既有设计令牌、接口与测试，只改动受影响流程并输出干净独立的交付仓库。</p>
+              <div class="chip-row">
+                <span class="spec-chip" data-i18n="architecture.band1Chip1">repoPath + expectedBaseCommit</span>
+                <span class="spec-chip" data-i18n="architecture.band1Chip2">disjoint frontend ∥ backend</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-band story-band--reverse reveal-group">
+            <figure class="story-media surface-lit">
+              <div class="story-media-crop">
+                <img class="depth-artwork" src="./assets/verify-gate.webp" width="1280" height="720" decoding="sync" alt="精密钛金属悬臂托举光学烟熏玻璃棱镜，向刻有熔铜刻度边的黑曜石检定板投射一道翠绿校准光束，象征独立只读审查门禁">
+              </div>
+            </figure>
+            <div class="story-copy">
+              <div class="story-tag" data-i18n="architecture.band2Tag">LOCKED HARNESS · READ-ONLY VERIFIER</div>
+              <h3 data-i18n="architecture.band2Title">独立只读审查，让验收结论真正可信</h3>
+              <p data-i18n="architecture.band2Body">生成器从不自己给自己的代码盖章。工作器先跑完锁定依赖安装、仓库自有 lint 规则、类型检查、构建与真实浏览器或原生设备 E2E，再交由独立的只读 Codex 会话比对实拍截图与冻结验收用例；任何阻断项都会回到受保护的修复闭环。</p>
+              <div class="chip-row">
+                <span class="spec-chip" data-i18n="architecture.band2Chip1">npm ci --ignore-scripts</span>
+                <span class="spec-chip" data-i18n="architecture.band2Chip2">Protected tests &amp; lint rules</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-band reveal-group">
+            <figure class="story-media surface-lit">
+              <div class="story-media-crop">
+                <img class="depth-artwork" src="./assets/bilingual-craft.webp" width="1280" height="720" decoding="sync" alt="精密叠放的烟熏光学玻璃薄板、哑光黑曜石金属样板与熔铜色块，象征 41 项设计库、无上限视觉资产与双语排版工艺">
+              </div>
+            </figure>
+            <div class="story-copy">
+              <div class="story-tag" data-i18n="architecture.band3Tag">41 DESIGN STYLES · UNLIMITED VISUALS · BILINGUAL</div>
+              <h3 data-i18n="architecture.band3Title">41 项设计库、自由视觉图与默认中英双语</h3>
+              <p data-i18n="architecture.band3Body">从 26 种界面风格与 15 种动效指南按需注入完整设计基因，支持透明品牌 Logo 与不限数量的定制主视觉、场景图直出并冻结交接。所有 Web 界面默认交付简体中文与英文，自动匹配浏览器语言并校验 WCAG AA 对比度与减弱动态等价体验。</p>
+              <div class="chip-row">
+                <span class="spec-chip" data-i18n="architecture.band3Chip1">brand/logo.png + visuals/*</span>
+                <span class="spec-chip" data-i18n="architecture.band3Chip2">zh-CN / en · WCAG AA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-heading">
+      <div class="frame">
+        <div class="section-header reveal-group">
+          <div class="section-eyebrow" data-i18n="evidence.eyebrow">03 / VERIFIABLE ARTIFACTS</div>
+          <h2 id="evidence-heading" data-i18n="evidence.heading">每一步都有可核对的交付证据</h2>
+          <p data-i18n="evidence.lead">工作台与输出仓库完整保留规格、视觉原型、测试日志和 Git 检查点，可随时预览、下载或作为下一轮增量基线。</p>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="artifact-card surface-lit reveal-group">
+            <div class="artifact-top">
+              <span class="artifact-num">01</span>
+              <span class="artifact-file" data-i18n="evidence.card1File">.appfoundry/frozen-spec.json</span>
+            </div>
+            <h3 data-i18n="evidence.card1Title">冻结规格清单</h3>
+            <p data-i18n="evidence.card1Desc">用 SHA-256 锁定产品范围、设计令牌、OpenAPI、架构决策与逐项验收用例，编码与验收全程校验。</p>
+          </article>
+
+          <article class="artifact-card surface-lit reveal-group">
+            <div class="artifact-top">
+              <span class="artifact-num">02</span>
+              <span class="artifact-file" data-i18n="evidence.card2File">.appfoundry/prototype/</span>
+            </div>
+            <h3 data-i18n="evidence.card2Title">多视口原型与视觉资产</h3>
+            <p data-i18n="evidence.card2Desc">保留 1440 / 768 / 390px 中英双语原型截图、DOM 可读性审计、透明品牌 Logo 与全部生成视觉图。</p>
+          </article>
+
+          <article class="artifact-card surface-lit reveal-group">
+            <div class="artifact-top">
+              <span class="artifact-num">03</span>
+              <span class="artifact-file" data-i18n="evidence.card3File">.appfoundry/verification.json</span>
+            </div>
+            <h3 data-i18n="evidence.card3Title">命令与独立审查报告</h3>
+            <p data-i18n="evidence.card3Desc">记录锁定安装、lint、构建与端到端测试的真实退出码，以及独立只读审查员附源码行号的核查结论。</p>
+          </article>
+
+          <article class="artifact-card surface-lit reveal-group">
+            <div class="artifact-top">
+              <span class="artifact-num">04</span>
+              <span class="artifact-file" data-i18n="evidence.card4File">Git SHA · DELIVERY.md</span>
+            </div>
+            <h3 data-i18n="evidence.card4Title">可检出交付与部署指南</h3>
+            <p data-i18n="evidence.card4Desc">包含完整源码、锁文件、自动化测试，以及 Vercel、Supabase 与 Expo / EAS 的实操部署与回滚路径。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-section" id="start" aria-labelledby="start-heading">
+      <div class="frame setup-layout">
+        <div class="setup-intro reveal-group">
+          <div class="section-eyebrow" data-i18n="setup.eyebrow">04 / LOCAL QUICKSTART</div>
+          <h2 id="start-heading" data-i18n="setup.heading">在本机启动，或从 Codex 聊天发起</h2>
+          <p>
+            <span data-i18n="setup.leadBefore">克隆</span><a href="https://github.com/SymmetriadAI/appfoundry" data-i18n="setup.leadLink">源码仓库</a><span data-i18n="setup.leadAfter">后，通过本机工作台或 Codex MCP 任一入口即可发起运行，也支持 Vercel + Supabase 托管控制台。</span>
+          </p>
+          <ul class="prereq-list">
+            <li data-i18n="setup.prereq1">Node.js 22.13+、Git 与已登录的 Codex CLI（支持 GPT-6.2 Sol）</li>
+            <li data-i18n="setup.prereq2">Playwright Chromium（用于原型截图与 Web 端到端测试）</li>
+            <li data-i18n="setup.prereq3">原生移动端 E2E 需要已配置的设备或模拟器环境</li>
+          </ul>
+          <details class="disclosure">
+            <summary>
+              <span data-i18n="setup.disclosureSummary">查看 Codex 聊天交接示例与常用环境变量</span>
+              <svg class="disclosure-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="disclosure-body">
+              <blockquote data-i18n="setup.disclosurePrompt">我想做一个「班级值日表」Web 应用。先在这个聊天里问清楚并整理规格，等我说「按这版开跑」后，用 AppFoundry 开始生成。</blockquote>
+              <p>
+                <span data-i18n="setup.disclosureEnvPrefix">常用设置：</span><code>APPFOUNDRY_CODEX_NETWORK=1</code><span data-i18n="setup.disclosureEnvMiddle1">（首次建锁文件）、</span><code>APPFOUNDRY_IMPORT_ROOTS</code><span data-i18n="setup.disclosureEnvMiddle2">（允许增量导入的父目录）、</span><code>CODEX_BIN</code><span data-i18n="setup.disclosureEnvSuffix">（指定 Codex CLI 路径）。</span>
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="setup-panels reveal-group">
+          <article class="terminal-card">
+            <h3 data-i18n="setup.workbenchHeading">启动本机工作台</h3>
+            <div class="terminal surface-lit">
+              <div class="terminal-top">
+                <span class="terminal-label">SHELL · LOCAL WORKBENCH</span>
+                <button class="copy-btn" type="button" hidden data-copy="workbench-command" data-i18n="setup.copyButton" data-i18n-aria="a11y.copyWorkbench" aria-label="复制启动本机工作台命令">复制命令</button>
+              </div>
+              <pre data-i18n-aria="a11y.workbenchPre" aria-label="启动本机工作台的命令"><code id="workbench-command">npm ci --ignore-scripts
+npm run browser:install
+APPFOUNDRY_CODEX_NETWORK=1 npm start</code></pre>
+            </div>
+            <p>
+              <span data-i18n="setup.workbenchHintBefore">启动后在工作器本机打开 </span><a href="http://127.0.0.1:3847/">http://127.0.0.1:3847/</a><span data-i18n="setup.workbenchHintAfter">，新建运行或填入已有 Git 仓库路径发起增量开发，过程中可随时按阶段调整模型与推理强度。</span>
+            </p>
+          </article>
+
+          <article class="terminal-card">
+            <h3 data-i18n="setup.mcpHeading">在 Codex 桌面应用注册 MCP</h3>
+            <div class="terminal surface-lit">
+              <div class="terminal-top">
+                <span class="terminal-label">SHELL · CODEX MCP</span>
+                <button class="copy-btn" type="button" hidden data-copy="mcp-command" data-i18n="setup.copyButton" data-i18n-aria="a11y.copyMcp" aria-label="复制注册 Codex MCP 命令">复制命令</button>
+              </div>
+              <pre data-i18n-aria="a11y.mcpPre" aria-label="注册 Codex MCP 的命令"><code id="mcp-command">codex mcp add appfoundry \
+  --env APPFOUNDRY_CODEX_NETWORK=1 \
+  -- "$(command -v node)" \
+  "$PWD/bin/mcp.mjs"</code></pre>
+            </div>
+            <p>
+              <span data-i18n="setup.mcpHintPrefix">在仓库根目录执行一次注册并刷新 MCP 配置，在新聊天中确认规格后即可调用 </span><code>appfoundry_start_from_spec</code><span data-i18n="setup.mcpHintSuffix"> 启动流水线。</span>
+            </p>
+          </article>
+        </div>
+
+        <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/brand-logo.png" width="20" height="20" alt="">
+        <span>AppFoundry</span>
+      </div>
+      <div class="footer-links">
+        <a href="./LICENSE" data-i18n="footer.license">Apache-2.0 许可证</a>
+        <a href="https://github.com/SymmetriadAI/appfoundry" data-i18n="footer.repo">源码仓库</a>
+        <a href="./en/" lang="en" data-footer-lang data-locale-switch="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

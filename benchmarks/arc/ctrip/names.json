@@ -1,0 +1,45 @@
+{
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "helpersSha256": "7de1ef1e118f4f4d2246506f44ec8fae65ca51afd7541fb30ccb32d21044ff2c",
+  "history": {
+    "id": "history-with-departure",
+    "scope": "Search history",
+    "role": "button",
+    "field": "Departure date",
+    "reason": "A history action may append the exact day selected in this browser. Its visible date, machine-readable date and accessible name must agree."
+  },
+  "rules": [
+    {
+      "id": "flight-sort",
+      "scope": "Flight results",
+      "role": "combobox",
+      "name": "Sort by",
+      "alias": "Sort flights",
+      "reason": "The sort menu names the collection it orders. The options and resulting order remain independently checked."
+    },
+    {
+      "id": "capital-pek",
+      "scope": "Popular airports",
+      "role": "link",
+      "name": "Beijing Capital Airport",
+      "alias": "Beijing Capital Airport PEK",
+      "reason": "The link includes the airport's three-letter code."
+    },
+    {
+      "id": "pudong-pvg",
+      "scope": "Popular airports",
+      "role": "link",
+      "name": "Shanghai Pudong Airport",
+      "alias": "Shanghai Pudong Airport PVG",
+      "reason": "The link includes the airport's three-letter code."
+    },
+    {
+      "id": "baiyun-can",
+      "scope": "Popular airports",
+      "role": "link",
+      "name": "Guangzhou Baiyun Airport",
+      "alias": "Guangzhou Baiyun Airport CAN",
+      "reason": "The link includes the airport's three-letter code."
+    }
+  ]
+}

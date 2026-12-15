@@ -87,7 +87,8 @@
       400
     ],
     "zhName": "寒蝉全圆体",
-    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE"
+    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE",
+    "syntheticWeight": false
   },
   "ChillRoundM": {
     "fallbacks": [
@@ -102,7 +103,8 @@
       400
     ],
     "zhName": "寒蝉半圆体",
-    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE"
+    "licenseUrl": "https://github.com/Warren2060/ChillRound/blob/main/LICENSE",
+    "syntheticWeight": false
   },
   "DM Sans": {
     "fallbacks": [
@@ -157,7 +159,8 @@
     "weights": [
       400
     ],
-    "zhName": "缝合像素字体"
+    "zhName": "缝合像素字体",
+    "syntheticWeight": false
   },
   "Geist": {
     "fallbacks": [
@@ -312,7 +315,8 @@
     "weights": [
       400
     ],
-    "zhName": "霞鹜文楷"
+    "zhName": "霞鹜文楷",
+    "syntheticWeight": false
   },
   "LXGW WenKai GB": {
     "fallbacks": [
@@ -327,7 +331,8 @@
       400
     ],
     "zhName": "霞鹜文楷 GB",
-    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiGB/blob/main/OFL.txt"
+    "licenseUrl": "https://github.com/lxgw/LxgwWenKaiGB/blob/main/OFL.txt",
+    "syntheticWeight": false
   },
   "Manrope": {
     "fallbacks": [
@@ -501,7 +506,8 @@
       400
     ],
     "zhName": "等距更纱黑体 SC",
-    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/main/LICENSE"
+    "licenseUrl": "https://github.com/be5invis/Sarasa-Gothic/blob/main/LICENSE",
+    "syntheticWeight": false
   },
   "Smiley Sans": {
     "fallbacks": [
@@ -517,7 +523,8 @@
       400
     ],
     "zhName": "得意黑",
-    "licenseUrl": "https://github.com/atelier-anchor/smiley-sans/blob/main/LICENSE"
+    "licenseUrl": "https://github.com/atelier-anchor/smiley-sans/blob/main/LICENSE",
+    "syntheticWeight": false
   },
   "Source Serif 4": {
     "fallbacks": [
@@ -599,7 +606,8 @@
     "weights": [
       400
     ],
-    "zhName": "站酷快乐体"
+    "zhName": "站酷快乐体",
+    "syntheticWeight": false
   },
   "Zhuque Fangsong": {
     "fallbacks": [
@@ -614,6 +622,7 @@
       400
     ],
     "zhName": "朱雀仿宋",
-    "licenseUrl": "https://github.com/TrionesType/zhuque/blob/main/LICENSE.txt"
+    "licenseUrl": "https://github.com/TrionesType/zhuque/blob/main/LICENSE.txt",
+    "syntheticWeight": false
   }
 }

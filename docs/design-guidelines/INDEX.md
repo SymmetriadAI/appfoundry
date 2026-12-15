@@ -1,28 +1,39 @@
-# 界面与动效设计参考
+# Interface and motion references
 
-设计阶段先从目标受众、主任务、使用频率和设备约束确定方向，再选基础视觉、表达风格、表面、布局和动效。增量项目优先沿用现有令牌、组件和交互；只有当前需求出现明确缺口时才扩展设计系统。将选择依据和采用的参考条目写进生成项目的设计文档。
+Start with the audience, primary task, real content, and device constraints. Combine, adapt, or skip any reference. An original approach or a static presentation may be the best fit. For an incremental change, reuse existing tokens, components, and interactions. Extend the design system only where the requirements reveal a gap. Explain important trade-offs and record only the references used.
 
-| 资料 | 用途 |
+| Reference | When to use it |
 | --- | --- |
-| [Minimal Frontend](../../skills/minimal-frontend/SKILL.md) | 精简界面信息、文案和控件，保留完成任务需要的反馈与操作。 |
-| [Vercel Web Interface Guidelines](../../skills/web-design-guidelines/SKILL.md) | AppFoundry 的 Web 交互、表单、可访问性和性能规则，附上游参考链接。 |
-| [Motion Design](../../skills/motion-design/SKILL.md) | 动效机会、动作编排、Web 和 Expo 实现，以及故障定位与验收。 |
-| [Interface Design](../../skills/interface-design/SKILL.md) | 根据界面用途选择信息结构，并沿用户任务核对真实页面。 |
-| [Design System](../../skills/design-system/SKILL.md) | 统一语义令牌、组件状态和阶段交接。 |
-| [React Best Practices](../../skills/react-best-practices/SKILL.md) | 审查使用 React 的代码中的请求、状态、渲染与包体。 |
-| [Flow Verification](../../skills/flow-verification/SKILL.md) | 用现有浏览器或设备测试验证选定流程，并选择适合的截图、断言和事件证据。 |
-| [视觉参考图 Prompt Guide v3](visual-reference-prompts/APPFOUNDRY.md) | 按各页受众和页面类型选择 To B 或 To C 原型模块，并指导前端对照截图实现。 |
-| [AppFoundry 设计库](style-library/README.md) | 26 种界面风格和 15 种动效的可搜索目录与指南，含原创样式图、真实网页案例和参考资料。 |
-| [界面风格选型](style-selection.md) | 根据受众、任务、设备和增量范围确定视觉方向。 |
-| [Landing Page 案例检索](landing-references/README.md) | 按产品问题查找真实站点、证据范围和渲染截图。 |
-| [Landing Page Design](../../skills/landing-page-design/SKILL.md) | 按阶段提供转化策略、页面结构和 E2E 指引，使用项目主风格与令牌。 |
+| [Minimal Frontend](../../skills/minimal-frontend/SKILL.md) | Remove repeated copy, duplicate data, and unnecessary controls while preserving visual identity and interaction quality. |
+| [Web Interface Guidelines](../../skills/web-design-guidelines/SKILL.md) | Check web interactions, forms, accessibility, and performance against AppFoundry’s guidance. |
+| [Motion Design](../../skills/motion-design/SKILL.md) | Plan transitions, implement motion for web or Expo, diagnose problems, and verify the result. |
+| [Interface Design](../../skills/interface-design/SKILL.md) | Organize information around the purpose of the screen and review the rendered task flow. |
+| [Design System](../../skills/design-system/SKILL.md) | Define semantic tokens, component states, and handoffs between stages. |
+| [React Best Practices](../../skills/react-best-practices/SKILL.md) | Review data fetching, state, rendering, and bundle size in React projects. |
+| [Flow Verification](../../skills/flow-verification/SKILL.md) | Exercise selected journeys in browser or device tests and choose screenshots, assertions, and events as evidence. |
+| [Visual reference prompts](visual-reference-prompts/prompts/) | Choose business or consumer prompts for product and landing pages. Compare the implementation with the prototype screenshots. |
+| [Design library](style-library/catalog.json) | Review 50 product examples and 50 landing pages with zoomable screenshots and sources. The same curation controls cover 26 visual styles and 15 playable motion styles. |
+| [Page layouts](layout-patterns.md) | Plan information hierarchy and breakpoints by page type. |
+| [Motion selection](motion-selection.md) and [motion recipes](style-library/motion-patterns.json) | Choose where to apply motion, how to implement it, and how it behaves under reduced motion. |
+| [Style selection](style-selection.md) | Choose a visual direction for the audience, task, device, and scope of change. |
+| [Visual art direction](visual-art-direction.md) | Set the art brief, write image prompts in five layers, avoid generic imagery, and revise individual assets. |
+| [Reference catalog](reference-library.json) | Find product and landing page examples by task, domain, and audience. Check when to avoid each approach. |
+| [Landing Page Design](../../skills/landing-page-design/SKILL.md) | Plan conversion, structure the page, and verify the journey while preserving approved brand characteristics. |
 
-## 流水线中的设计技能
+## Visual references
 
-AppFoundry 从自己的 `skills/` 目录读取固定版本的 Markdown，按阶段和平台将相关规则传入 Codex。设计、页面规划和接口契约以此细化适用的界面规范，原型、实现、联调和修复沿用这些规则。Web 使用本项目的界面规则，Web 和移动端分别读取对应的动效实现章节。上游指南以链接归因。接口契约、联调、修复和独立验收按阶段使用用户流程和证据规则。独立验收中的 UI 指南限于冻结 UI 用例及其平台。生成项目通过自己的设计规范、lint 和 E2E 延续可复用的约束。
+Web studies reserve up to three images, starting with the user's references for the selected flow. Each library case identifies its image, task, layout, craft, limits and target. The judge sees the same references after the six candidates. First-impression reviews see one screenshot alone.
 
-## 第三方参考
+The gallery keeps the originals. For long `full` and `section` captures, the worker takes the top 16:10 viewport at native width. To show an interaction farther down, record its top pixel offset and the SHA-256 of the full WebP in [reference details](reference-details.json). Verify the crop after replacing a capture. A digest mismatch disables the detail. Each detail uses one image slot.
 
-- Impeccable 用于区分 Operate、Read、Persuade、Experience 等界面用途，以及构建前的视觉策略和渲染验收。 [项目与作者](https://github.com/pbakaus/impeccable) · [Apache-2.0](https://github.com/pbakaus/impeccable/blob/main/LICENSE) · [上游 NOTICE](https://github.com/pbakaus/impeccable/blob/main/NOTICE.md)
+## How the pipeline uses skills
 
-许可及资料范围见 [归因记录](../../THIRD_PARTY_NOTICES.md)。
+AppFoundry reads versioned Markdown from its own `skills/` directory. It passes selected sections to Codex according to the stage and platform. The guidance informs design, screen planning, contracts, prototyping, implementation, integration, and repairs. Web and mobile builds receive the relevant motion instructions for each platform.
+
+Contracts, integration, repairs, and independent verification use stage-specific guidance on user flows and evidence. Independent review limits UI guidance to the platforms covered by the frozen UI cases. Generated projects carry reusable constraints into their design guidelines, lint checks, and end-to-end tests.
+
+## External references
+
+[Impeccable](https://github.com/pbakaus/impeccable) distinguishes four interface purposes (Operate, Read, Persuade, and Experience) and informs visual planning and review of rendered pages. See its [Apache-2.0 license](https://github.com/pbakaus/impeccable/blob/main/LICENSE) and [upstream notice](https://github.com/pbakaus/impeccable/blob/main/NOTICE.md).
+
+See [third-party credits](../../THIRD_PARTY_NOTICES.md) for sources and license coverage.

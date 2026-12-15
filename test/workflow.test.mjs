@@ -5,15 +5,41 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
-import { DEFAULT_MODEL } from '../lib/catalog.mjs';
+import { DEFAULT_MODEL, executionGraph, STAGE_GRAPH } from '../lib/catalog.mjs';
 import { dispatchControl } from '../lib/control.mjs';
 import { createController } from '../lib/engine.mjs';
-import { createStore } from '../lib/store.mjs';
+import { createStore, MAX_ARTIFACT_BYTES } from '../lib/store.mjs';
 import { createWorker } from '../lib/worker.mjs';
+import { createStageTree, createWorkspace } from '../lib/workspace.mjs';
 
 function git(cwd, ...args) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 }
+
+test('debug receives the exact cited screenshot across worktrees even above the console limit', async task => {
+  const { controller, store, home } = await fixture(task);
+  const { id } = await controller.start({ title: '视觉交接', idea: '核对落地页局部遮挡', platforms: ['web'] });
+  const path = 'test-results/appfoundry/landing-en.png';
+  const bytes = Buffer.alloc(MAX_ARTIFACT_BYTES + 1, 42);
+  let restored = false;
+  const worker = createWorker(store, { home, async executeStage({ stage, cwd }) {
+    if (stage === 'verify') {
+      await mkdir(join(cwd, 'test-results/appfoundry'), { recursive: true });
+      await writeFile(join(cwd, path), bytes);
+      return { summary: 'CTA obscured', passed: false, result: { review: { findings: [{ kind: 'ui', screenshotPath: path }] } },
+        artifacts: [{ path, kind: 'image' }] };
+    }
+    if (stage === 'debug') {
+      assert.deepEqual(await readFile(join(cwd, path)), bytes);
+      assert.equal(git(cwd, 'ls-files', '--', path), '');
+      restored = true;
+    }
+    return { summary: stage, questions: [] };
+  } });
+  for (let turn = 0; turn < 12 && !restored; turn++) await worker.tick();
+  assert.ok(restored, (await controller.get({ runId: id })).error);
+  assert.deepEqual(Object.keys((await store.read()).uploads ?? {}), []);
+});
 
 async function fixture(task) {
   const home = await mkdtemp(join(tmpdir(), 'appfoundry-test-'));
@@ -23,6 +49,71 @@ async function fixture(task) {
   const readRun = async id => controller.get({ runId: id });
   return { home, store, controller, readRun };
 }
+
+test('parallel worktree updates survive a failed checkout and clean up only their own trees', async task => {
+  const { home } = await fixture(task);
+  const run = { id: 'parallel' };
+  Object.assign(run, await createWorkspace(home, '', run));
+  const start = stage => createStageTree(home, run, stage, run.baseCommit);
+  const [first, , second] = await Promise.all([
+    start('frontend'),
+    assert.rejects(createStageTree(home, run, 'invalid', 'no-such-base'), /Git worktree/),
+    start('backend'),
+  ]);
+  const [third] = await Promise.all([start('integration'), first.close(), second.close()]);
+  assert.equal(git(third.path, 'rev-parse', 'HEAD'), run.baseCommit);
+  await third.close();
+  assert.equal(git(run.workspace, 'worktree', 'list', '--porcelain').match(/^worktree /gm).length, 1);
+});
+
+test('every project uses one graph and rejects retired launch options', async t => {
+  const { controller, home } = await fixture(t);
+  const request = { title: '日记', idea: '记录日记', platforms: ['web'] };
+  for (const platforms of [['web'], ['mobile'], ['web', 'mobile']]) {
+    for (const mode of ['new', 'incremental']) {
+      const input = { ...request, mode, platforms,
+        ...(mode === 'incremental' && { repoPath: home }) };
+      const result = await controller.start(input);
+      const run = await controller.get({ runId: result.id });
+      assert.equal(run.workflow, 'relaxed');
+      assert.deepEqual(run.stageGraph, STAGE_GRAPH);
+      assert.equal(run.currentStage, 'discovery');
+      assert.equal(run.workflowRequest, undefined);
+    }
+  }
+  for (const option of [{ directBuild: 'all' }, ...['auto', 'legacy', 'standard', 'direct', 'relaxed'].map(workflow => ({ workflow }))]) {
+    await assert.rejects(controller.startFromSpec({ ...request, ...option }), { status: 400, message: /不支持流程选择/ });
+    await assert.rejects(controller.start({ ...request, ...option }), { status: 400, message: /不支持流程选择/ });
+  }
+});
+
+test('a Web contract without backend ownership integrates the frontend checkpoint directly', async t => {
+  const { controller, store, home, readRun } = await fixture(t);
+  const request = { title: 'Notebook', idea: 'Local journal', platforms: ['web'], mode: 'new' };
+  const { id } = await controller.start(request);
+  const web = { ...request, protocolVersion: 33 };
+  const stageGraph = executionGraph(web, { backend: [] });
+  assert.deepEqual(executionGraph({ ...web, protocolVersion: 32 }, { backend: [] }), STAGE_GRAPH);
+  assert.deepEqual(executionGraph({ ...web, mode: 'incremental' }, { backend: [] }), STAGE_GRAPH);
+  assert.deepEqual(executionGraph(web, { backend: ['service'] }), STAGE_GRAPH);
+  const seen = [];
+  const worker = createWorker(store, { home, async executeStage({ stage, cwd, run }) {
+    seen.push(stage);
+    if (stage === 'frontend') await writeFile(join(cwd, 'frontend.txt'), 'local journal');
+    if (stage === 'integration') {
+      assert.equal(run.parallelCommits, undefined);
+      assert.equal(await readFile(join(cwd, 'frontend.txt'), 'utf8'), 'local journal');
+    }
+    return { summary: stage, ...(stage === 'contracts' && { stageGraph }), passed: true };
+  } });
+  for (let tick = 0; tick < 12 && (await readRun(id)).status === 'queued'; tick++) await worker.tick();
+  const run = await readRun(id);
+  assert.equal(run.status, 'completed', run.error);
+  assert.deepEqual(seen, stageGraph.stages.map(node => node.id));
+  assert.equal(run.stages.backend.status, 'skipped');
+  assert.equal(run.stages.backend.attempt, 0);
+  assert.deepEqual(run.stageGraph, stageGraph);
+});
 
 test('a stale clarification answer cannot overwrite a newer round with the same question ID', async task => {
   const { home, store, controller, readRun } = await fixture(task);
@@ -127,7 +218,7 @@ test('question rounds, model overrides, concurrent implementation, observed fail
       if (stage === 'frontend' || stage === 'backend') {
         concurrent.push(stage);
         if (concurrent.length === 2) release();
-        await Promise.race([parallelStarted, delay(1000).then(() => { throw new Error('实现被串行执行'); })]);
+        await Promise.race([parallelStarted, delay(10_000, undefined, { ref: false }).then(() => { throw new Error('两个并行阶段未同时进入执行'); })]);
         await writeFile(join(cwd, `${stage}.txt`), stage);
       }
       if (stage === 'integration') {
@@ -194,18 +285,23 @@ test('incremental work preserves original HEAD and reuses checked-in design, and
       return { summary: stage, passed: true };
     },
   });
-  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) {}
+  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) { /* Drive the worker until the queue is idle. */ }
   const failed = await readRun(run.id);
   assert.equal(failed.status, 'failed', failed.error);
   assert.equal(failed.stages.frontend.status, 'succeeded');
   assert.equal(failed.stages.backend.status, 'failed');
+  assert.equal(failed.stages.integration.attempt, 0);
+  const { frontend: saved } = (await store.read()).runs[run.id].parallelCommits;
+  assert.match(saved, /^[a-f0-9]{40,64}$/);
   assert.equal(failed.baseCommit, base);
   await controller.retry({ runId: run.id });
-  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) {}
+  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) { /* Drive the worker until the queue is idle. */ }
   const final = await readRun(run.id);
   assert.equal(final.status, 'completed', final.error);
   assert.equal(frontend, 1);
   assert.equal(backend, 2);
+  assert.equal((await store.read()).runs[run.id].parallelCommits.frontend, saved);
+  assert.equal(final.stages.integration.attempt, 1);
   assert.equal(git(original, 'rev-parse', 'HEAD'), base);
   assert.equal(git(original, 'status', '--porcelain'), '');
   assert.equal(await readFile(join(final.workspace, 'export.txt'), 'utf8'), 'new feature');
@@ -289,6 +385,7 @@ test('confirmed chat scope is committed before design and reused after a failure
   assert.equal(failed.status, 'failed');
   assert.equal(failed.error, 'design needs retry');
   assert.equal(failed.artifacts.length, 2);
+  assert.deepEqual((await store.read()).uploads, {});
   assert.equal(failed.checkpoint, failed.specification.commit);
   assert.deepEqual(failed.events.map(event => event.type), ['spec-accepted', 'spec-saved', 'stage-start', 'stage-error']);
   assert.equal((await store.read()).runs[run.id].pendingSpec, undefined);
@@ -296,7 +393,7 @@ test('confirmed chat scope is committed before design and reused after a failure
   const product = failed.artifacts.find(({ path }) => path === '.appfoundry/PRODUCT.md');
   assert.equal((await controller.artifact({ runId: run.id, artifactId: product.id })).content, productMarkdown);
   await controller.retry({ runId: run.id });
-  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) {}
+  for (let ticks = 0; ticks < 20 && await worker.tick(); ticks++) { /* Drive the worker until the queue is idle. */ }
   const final = await readRun(run.id);
   assert.equal(final.status, 'completed', final.error);
   assert.equal(final.stages.discovery.attempt, 0);
@@ -395,7 +492,7 @@ async function queueDelivery(task) {
   } });
   for (let count = 0; count < 15 && (await readRun(id)).currentStage !== 'delivery'; count++) await worker.tick();
   const run = await readRun(id);
-  assert.equal(run.currentStage, 'delivery');
+  assert.equal(run.currentStage, 'delivery', run.error ?? run.stages[run.currentStage]?.summary);
   return { ...context, run };
 }
 
@@ -406,6 +503,32 @@ async function writeDelivery({ stage, cwd }) {
   await writeFile(join(cwd, path), '交付说明');
   return { summary: '完成交付', artifacts: [{ path, label: '说明' }] };
 }
+
+test('a stale pass forces fresh verification and a rejected review cannot release delivery', async task => {
+  const { store, home, run, readRun, controller } = await queueDelivery(task);
+  await store.transact(state => { state.runs[run.id].verification.stageAttempt--; });
+  const started = [];
+  const worker = createWorker(store, { home, async executeStage({ stage }) {
+    started.push(stage);
+    return { summary: stage, passed: true, result: { commandsPassed: true, review: { passed: false } } };
+  } });
+  await worker.tick();
+  const failed = await readRun(run.id);
+  assert.deepEqual(started, ['verify']);
+  assert.equal(failed.status, 'failed');
+  assert.match(failed.error, /验收结论/);
+  assert.equal(failed.deliveryCommit, null);
+  assert.equal(failed.stages.delivery.attempt, 0);
+  await controller.retry({ runId: run.id });
+  const retry = createWorker(store, { home, async executeStage({ stage }) {
+    started.push(stage);
+    return { summary: stage, passed: true };
+  } });
+  await retry.tick();
+  await retry.tick();
+  assert.deepEqual(started, ['verify', 'verify', 'delivery']);
+  assert.equal((await readRun(run.id)).status, 'completed');
+});
 
 test('cancelling after the delivery checkpoint but before publication keeps the original workspace', async task => {
   const { home, store, controller, run, readRun } = await queueDelivery(task);
@@ -524,7 +647,7 @@ test('incremental checkpoints retain ignored protocol artifacts and prototype so
       return { summary: stage, passed: true };
     },
   });
-  for (let ticks = 0; ticks < 15 && await worker.tick(); ticks++) {}
+  for (let ticks = 0; ticks < 15 && await worker.tick(); ticks++) { /* Drive the worker until the queue is idle. */ }
   const final = await readRun(id);
   assert.equal(final.status, 'completed', final.error);
   assert.equal(git(final.workspace, 'ls-tree', '-r', '--name-only', final.deliveryCommit, '--', '.appfoundry'), [product, html].join('\n'));
@@ -558,4 +681,169 @@ test('delivery can resume an acknowledged reservation whose response was lost be
   assert.equal(completed.status, 'completed', completed.error);
   assert.equal(completed.deliveryCommit, git(run.workspace, 'rev-parse', 'HEAD'));
   assert.equal(completed.artifacts.length, 1);
+  assert.deepEqual((await store.read()).uploads, {});
+});
+
+test('prototype review pauses after checkpoint and verifies the attempt before revision and approval', async task => {
+  const { home, store, controller, readRun } = await fixture(task);
+  const input = { title: '原型确认', idea: '检视首屏层次', platforms: ['web'], reviewGates: ['prototype'],
+    requestId: 'b592ed32-51a3-4926-b224-7c74e3997dd9' };
+  const run = await controller.start(input);
+  assert.equal((await controller.start(input)).id, run.id);
+  await assert.rejects(controller.start({ ...input, reviewGates: [] }), { status: 409 });
+  const stages = [];
+  const worker = createWorker(store, { home, async executeStage({ run: current, stage, cwd }) {
+    stages.push(stage);
+    if (stage !== 'prototype') return { summary: '完成', questions: [] };
+    const source = '.appfoundry/prototype/review.json';
+    const variant = current.prototypeReview?.feedback || '首版';
+    await mkdir(join(cwd, '.appfoundry/prototype'), { recursive: true });
+    await writeFile(join(cwd, source), JSON.stringify({ variant }));
+    const image = '.appfoundry/prototype/home-desktop.png';
+    await writeFile(join(cwd, image), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nksAAAAASUVORK5CYII=', 'base64'));
+    return { summary: variant, questions: [], artifacts: [{ path: source }, { path: image }], prototypeGate: true };
+  } });
+  for (let stage = 0; stage < 4; stage++) await worker.tick();
+  const first = await readRun(run.id);
+  assert.equal(first.status, 'waiting');
+  assert.equal(first.stages.prototype.status, 'waiting');
+  assert.equal(first.stages.contracts.status, 'pending');
+  assert.ok(first.checkpoint);
+  assert.equal((await controller.artifact({ runId: run.id, artifactId: first.artifacts[0].id })).content, '{"variant":"首版"}');
+  await worker.tick();
+  assert.equal(stages.at(-1), 'prototype');
+  const decide = (expectedAttempt, decision, feedback) => dispatchControl(controller, {
+    action: 'review_prototype', runId: run.id, expectedAttempt, decision, feedback,
+  });
+  await store.transact(state => { state.runs[run.id].artifacts = state.runs[run.id].artifacts.filter(file => file.kind !== 'image'); });
+  await assert.rejects(decide(first.prototypeReview.attempt, 'approve'), /缺少可预览/);
+  await assert.rejects(controller.answer({ runId: run.id, answers: [] }), { status: 409 });
+  const revision = await decide(first.prototypeReview.attempt, 'revise', '主操作提到首屏');
+  assert.equal(revision.currentStage, 'prototype');
+  await worker.tick();
+  const revised = await readRun(run.id);
+  assert.equal(revised.status, 'waiting');
+  assert.equal(revised.prototypeReview.revisionUsed, true);
+  assert.notEqual(revised.checkpoint, first.checkpoint);
+  await assert.rejects(decide(first.prototypeReview.attempt, 'approve'), { status: 409 });
+  await assert.rejects(decide(revised.prototypeReview.attempt, 'revise', '第二轮反馈'), { status: 409 });
+  const approvals = await Promise.allSettled([
+    decide(revised.prototypeReview.attempt, 'approve'), decide(revised.prototypeReview.attempt, 'approve'),
+  ]);
+  assert.equal(approvals.filter(outcome => outcome.status === 'fulfilled').length, 1);
+  await worker.tick();
+  assert.equal(stages.at(-1), 'contracts');
+});
+
+test('a failed progress write or queue advancement preserves finished parallel stages', async t => {
+  const { home, store, controller, readRun } = await fixture(t);
+  const { id } = await controller.start({ title: '恢复并行任务', idea: '测试两个阶段的交接', platforms: ['web'] });
+  const injected = new Set();
+  const calls = [];
+  const worker = createWorker({ ...store, transact(update) {
+    return store.transact(state => {
+      const result = update(state);
+      const run = state.runs[id];
+      const key = run.events.at(-1)?.message === '测试进度事件' ? 'progress' :
+        run.next?.[0] === 'integration' && run.status === 'queued' ? 'advance' : null;
+      if (key && !injected.has(key)) {
+        injected.add(key);
+        throw new Error('Transient write failure');
+      }
+      return result;
+    });
+  } }, { home, async executeStage({ stage, onEvent }) {
+    calls.push(stage);
+    if (stage === 'frontend') await onEvent({ message: '测试进度事件' });
+    return { summary: stage, passed: true };
+  } });
+  for (let i = 0; i < 16 && await worker.tick(); i++) { /* Process through delivery and recovery. */ }
+  assert.deepEqual([...injected].sort(), ['advance', 'progress']);
+  assert.equal((await readRun(id)).status, 'completed');
+  for (const stage of ['frontend', 'backend']) assert.equal(calls.filter(id => id === stage).length, 1);
+});
+
+test('lease expiry during upload leaves only the retried checkpoint visible and collectible bytes isolated', async t => {
+  const { home, store, controller, readRun } = await fixture(t);
+  const { id } = await controller.start({ title: '交接', idea: '恢复中断的规格上传', platforms: ['web'] });
+  const executeStage = async ({ cwd, run }) => {
+    await writeFile(join(cwd, 'scope.md'), 'revision ' + run.stages.discovery.attempt);
+    return { summary: 'scope', artifacts: [{ path: 'scope.md' }] };
+  };
+  let interrupted;
+  await createWorker({
+    ...store,
+    async putArtifact(runId, key, ...args) {
+      await store.putArtifact(runId, key, ...args);
+      interrupted = key;
+      await store.transact(state => {
+        state.runs[id].lease.expiresAt = 1;
+        state.uploads[key].at = 1;
+      });
+    },
+  }, { home, executeStage }).tick();
+  const first = await readRun(id);
+  assert.equal(first.status, 'queued');
+  assert.deepEqual(first.artifacts, []);
+  assert.ok(await store.getArtifact(id, interrupted));
+  await createWorker(store, { home, executeStage }).tick();
+  const current = await readRun(id);
+  assert.equal(current.currentStage, 'design');
+  assert.equal(current.artifacts.length, 1);
+  assert.equal(current.artifacts[0].stageAttempt, 2);
+  assert.equal((await controller.artifact({ runId: id, artifactId: current.artifacts[0].id })).content, 'revision 2');
+  assert.equal(await store.getArtifact(id, interrupted), null);
+  assert.deepEqual((await store.read()).uploads, {});
+});
+
+test('upload maintenance cleans abandoned transfers after cancellation and retains published artifacts', async t => {
+  const { home, store, controller } = await fixture(t);
+  const { id } = await controller.start({ title: '取消上传', idea: '检查产物回收', platforms: ['web'] });
+  for (const key of ['abandoned', 'published']) await store.putArtifact(id, key, Buffer.from(key), 'text/plain');
+  await store.transact(state => {
+    const run = state.runs[id];
+    run.status = 'cancelled';
+    run.lease = { token: 'old', expiresAt: 1 };
+    run.artifacts.push({ id: 'published' });
+    state.uploads = Object.fromEntries(['abandoned', 'published'].map(key => [key, { runId: id, token: 'old', at: 1 }]));
+  });
+  assert.equal(await createWorker(store, { home }).tick(), false);
+  assert.equal(await store.getArtifact(id, 'abandoned'), null);
+  assert.equal(Buffer.from((await store.getArtifact(id, 'published')).bytes).toString(), 'published');
+  assert.deepEqual((await store.read()).uploads, {});
+});
+
+test('a transient lease renewal retries before expiry while the same stage continues', async t => {
+  const { home, store, controller, readRun } = await fixture(t);
+  const { id } = await controller.start({ title: '续租重试', idea: '等待长任务完成', platforms: ['web'] });
+  const recovered = Promise.withResolvers();
+  let renewals = 0;
+  const worker = createWorker({ ...store, transact(update) {
+    return store.transact(state => {
+      const result = update(state);
+      if (typeof result === 'number' && result === state.runs[id].lease?.expiresAt) {
+        renewals++;
+        if (renewals === 1) throw new Error('Transient heartbeat failure');
+        recovered.resolve();
+      }
+      return result;
+    });
+  } }, { home, async executeStage({ signal }) {
+    const timer = new AbortController();
+    try {
+      const timeout = delay(18_000, undefined, { signal: AbortSignal.any([signal, timer.signal]) }).then(() => {
+        throw new Error('Expected the lease to renew during this stage');
+      });
+      await Promise.race([recovered.promise, timeout]);
+      signal.throwIfAborted();
+    } finally {
+      timer.abort();
+    }
+    return { summary: '已完成需求澄清' };
+  } });
+  await worker.tick();
+  assert.equal(renewals, 2);
+  const run = await readRun(id);
+  assert.equal(run.stages.discovery.status, 'succeeded');
+  assert.equal(run.stages.discovery.attempt, 1);
 });

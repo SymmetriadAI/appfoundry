@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AppFoundry 是 Symmetriad AI 的开源项目。用 Codex 在本地构建 Web 和原生移动应用，独立验收后交付 Git 提交。">
+  <title>AppFoundry · 让 AI 写的应用经得起验收 | Symmetriad AI</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="page.css">
+  <script src="page.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.4" ry="9.3"/><path d="M3 12h18"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.6"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">AppFoundry</a>
+    <nav><a href="#workflow"><span>工作流程</span><span lang="en">Workflow</span></a>
+      <a href="#case-study"><span>验收实录</span><span lang="en">Field notes</span></a>
+      <a href="#setup"><span>本地安装</span><span lang="en">Installation</span></a>
+      <a href="#faq"><span>常见问题</span><span lang="en">FAQ</span></a></nav>
+    <div class="utilities">
+      <button id="language" data-locale-switcher hidden><svg aria-hidden="true"><use href="#globe"/></svg><span>English</span><span lang="en">中文</span></button>
+      <a class="repo" href="https://github.com/SymmetriadAI/appfoundry" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.04c-3.06.67-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.67.07-.66.07-.66 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.45-.28-5.02-1.22-5.02-5.43 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.51.22 2.63.1 2.91.71.77 1.14 1.75 1.14 2.95 0 4.22-2.58 5.15-5.03 5.42.4.34.75 1 .75 2.03v3.02c0 .3.2.64.75.53A11 11 0 0 0 12 1Z"/></svg>
+        GitHub<svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </div></header>
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow"><i></i><span><a href="https://github.com/SymmetriadAI">Symmetriad AI</a> 的开源项目</span><span lang="en">Open source from <a href="https://github.com/SymmetriadAI">Symmetriad AI</a></span></div>
+        <h1><span>让 AI 写的应用<br><em>经得起</em>验收。</span><span lang="en">Define done.<br><em>Prove</em> it works.</span></h1>
+        <p class="lede"><span>你定下验收条件，Codex 在本地写代码。AppFoundry 用真实浏览器验证关键操作，独立审查通过后交付可检出的 Git 版本。</span><span lang="en">You set the criteria. Codex writes the code locally. AppFoundry tests key actions in a real browser and hands over a Git commit after independent review.</span></p>
+        <div class="actions">
+          <a class="primary" data-primary-action href="#setup"><svg aria-hidden="true"><use href="#terminal"/></svg><span>本地启动</span><span lang="en">Start locally</span></a>
+          <a class="secondary" href="#workflow"><span>查看工作流程</span><span lang="en">See how it works</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="machine">
+        <div class="drawing" aria-hidden="true">
+          <svg viewBox="0 0 700 560" fill="none">
+            <g stroke="#5284fa" stroke-width="1.4">
+              <path d="M23 176V92l50-50h108m307 5h101l55 55v132l33 33v96M8 408h95l115 115h177m117 12h67l90-90"/>
+              <path stroke-dasharray="3 5" d="M56 200h552l60-60M26 307h283l-46 46H13m103 137-19 19H34M548 22v187l137 137"/>
+            </g>
+            <g fill="white" stroke="#2462ff" stroke-width="2">
+              <circle cx="23" cy="176" r="4"/><circle cx="589" cy="47" r="4"/><circle cx="644" cy="234" r="4"/><circle cx="103" cy="408" r="4"/><circle cx="218" cy="523" r="4"/>
+            </g>
+            <path d="M59 65h14m-7-7v14m136 458h14m-7-7v14M645 175h14m-7-7v14" stroke="#91a9d3"/>
+          </svg>
+        </div>
+        <div class="editor">
+          <div class="file"><i></i><strong>JS</strong> page.js <span class="branch"><svg viewBox="0 0 20 20"><path d="M5 6v8m10-8c0 6-10 3-10 8"/><circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="4" r="2"/></svg> main</span></div>
+          <pre class="source" dir="ltr">
+            <span><b>function</b> <em>toggleLink</em>(<u>url</u>) {</span>
+            <span>  <b>const</b> saved = links.<em>has</em>(url);</span>
+            <span>  <b>if</b> (saved) links.<em>delete</em>(url);</span>
+            <span>  <b>else</b> links.<em>add</em>(url);</span>
+            <span>  <b>return</b> !saved;</span>
+            <span>}<i></i></span>
+          </pre>
+        </div>
+        <div class="cable" aria-hidden="true"><svg viewBox="0 0 100 120"><path d="M8 4v60q0 28 28 28h60"/><path pathLength="1" d="M8 4v60q0 28 28 28h60"/><circle cx="8" cy="4" r="4"/><circle cx="94" cy="92" r="4"/></svg></div>
+        <div class="shelf">
+          <div class="shelf-heading">
+            <strong><span>阅读清单</span><span lang="en">Reading list</span></strong>
+            <span class="live" hidden><i></i><span>交互演示</span><span lang="en">Live demo</span></span>
+          </div>
+          <div class="book">
+            <div class="cover git" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 24 24 7M13 29l16-16M6 12l7-7" stroke="currentColor" stroke-width="4"/></svg></div>
+            <div><strong>Pro Git</strong><small>git-scm.com</small></div>
+            <button type="button" data-book="https://git-scm.com/book" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg></button>
+          </div>
+          <div class="book">
+            <div class="cover css" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><circle cx="13" cy="17" r="9"/><circle cx="22" cy="17" r="9"/></svg></div>
+            <div><strong>Learn CSS</strong><small>web.dev</small></div>
+            <button type="button" data-book="https://web.dev/learn/css" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg></button>
+          </div>
+          <div class="shelf-footer">
+            <span id="book-status" role="status"></span>
+            <a href="#build"><span>查看清单</span><span lang="en">Open list</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap principle" id="philosophy" aria-labelledby="principle-heading">
+      <div>
+        <div class="story-label"><span>设计理念</span><span lang="en">Our philosophy</span></div>
+        <h2 id="principle-heading"><span>谁来定义「完成」？</span><span lang="en">Who decides when the work is done?</span></h2>
+      </div>
+      <div>
+        <p><span>你来定义成功，Codex 负责实现。我们把验收交给独立的只读审查员，让它对照你最初的要求，检查测试到底证明了什么。</span><span lang="en">You define success. Codex builds the feature. A separate, read-only reviewer checks what the tests actually prove against your original request.</span></p>
+        <p><span>比如在家庭冰箱应用「鲜格」里，用户想撤销一次误操作。草莓从两份扣到一份，刷新页面，再点撤销。原来那一批草莓能恢复到两份吗？</span><span lang="en">Take Xiange, a household fridge tracker built with AppFoundry. You accidentally reduce a batch of strawberries from two portions to one. Reload the page and tap Undo. Does that same batch go back to two?</span></p>
+        <div class="story-links">
+          <a href="../workbench/xiange.html"><span>试用鲜格</span><span lang="en">Try Xiange</span> ↗</a>
+          <a href="../workbench/?page=/zh-CN/runs/xiange/requirements"><span>查看只读需求记录</span><span lang="en">Inspect the read-only brief (Chinese)</span> ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow">
+      <div class="wrap">
+        <div class="heading"><h2><span>一个功能如何交付</span><span lang="en">How a feature ships</span></h2>
+          <span class="label"><span>示例 · 本地阅读清单</span><span lang="en">Example · Local reading list</span></span>
+        </div>
+        <div class="steps">
+          <a href="#scope"><b>01</b><span>确认需求</span><span lang="en">Define</span></a>
+          <a href="#build"><b>02</b><span>设计与实现</span><span lang="en">Build</span></a>
+          <a href="#verify"><b>03</b><span>独立验收</span><span lang="en">Verify</span></a>
+          <a href="#ship"><b>04</b><span>交付源码</span><span lang="en">Deliver</span></a>
+        </div>
+        <div class="panels">
+          <article id="scope"><div><h3><span>先说清楚怎样才算做好</span><span lang="en">Decide what success looks like</span></h3>
+            <p><span>从一个具体任务开始。你可以在 Codex 聊天中确认需求，也可以在工作台回答问题。动手之前，先把成功条件和例外情况写进项目。</span><span lang="en">Start with one task. Agree on requirements in Codex or answer questions in the workbench. Capture success criteria and edge cases before coding.</span></p></div>
+            <div class="sample"><small>PRODUCT.md</small>
+              <strong><span>做一个本地阅读清单</span><span lang="en">Build a local reading list</span></strong>
+              <ul><li><span>粘贴链接，按回车保存</span><span lang="en">Paste a link and press Enter to save it</span></li>
+              <li><span>刷新页面后仍能看到记录</span><span lang="en">Keep saved items after reload</span></li>
+              <li><span>重复链接只保留一条</span><span lang="en">Keep a single copy of each link</span></li></ul>
+            </div>
+          </article>
+          <article id="build"><div><h3><span>从原型到可用的阅读清单</span><span lang="en">From prototype to reading list</span></h3>
+            <p><span>原型确定保存后的反馈，契约写明重复链接只保留一条。试着保存同一条链接两次，刷新后查看本机清单。</span><span lang="en">The prototype shows the save feedback. The contract says duplicate URLs count once. Save the same link twice, then reload to see your local list.</span></p></div>
+            <div class="sample"><small><span>交互示例 · 本地阅读清单</span><span lang="en">Try it · Local reading list</span></small>
+              <noscript>启用 JavaScript 即可试用阅读清单。</noscript>
+              <form id="reading" hidden><label for="url"><span>文章链接</span><span lang="en">Article URL</span></label>
+                <div><input id="url" type="url" required maxlength="512" value="https://git-scm.com/book" autocomplete="off"><button type="submit"><span>保存</span><span lang="en">Save</span></button></div>
+              </form>
+              <div id="saved" aria-live="polite"></div>
+              <ul id="items"></ul>
+            </div>
+          </article>
+          <article id="verify"><div><h3><span>用浏览器走完关键步骤</span><span lang="en">Test the complete task</span></h3>
+            <p><span>如果测试只检查“保存成功”的提示，清单里即使有两条重复记录也可能通过。审查员会核对断言是否真的数过刷新后的记录。</span><span lang="en">A test that only looks for “Saved” could pass with two identical entries. The reviewer checks that the assertion counts the actual entries after a reload.</span></p></div>
+            <div class="sample"><small><span>验收示例 · 重复保存</span><span lang="en">Example check · Duplicate links</span></small><ol>
+              <li><span>在空清单里保存同一链接两次</span><span lang="en">Save the same link twice in an empty list</span></li>
+              <li><span>刷新页面，重新读取清单</span><span lang="en">Reload and read the list again</span></li>
+              <li><span>断言清单中只有一条记录</span><span lang="en">Assert that exactly one item remains</span></li></ol></div>
+          </article>
+          <article id="ship"><div><h3><span>拿到可以继续开发的仓库</span><span lang="en">Keep building from the commit</span></h3>
+            <p><span>验收通过后，工作台会给出工作区路径和交付提交。你可以检查变更、运行项目，或把仓库作为下一次增量开发的起点。</span><span lang="en">After verification, the workbench shows your workspace and delivery commit. Inspect the changes, run the project, or use the repository as the starting point for your next iteration.</span></p></div>
+            <div class="sample"><small><span>交付文件</span><span lang="en">Inside the repository</span></small>
+              <pre>README.md
+.appfoundry/
+├── PRODUCT.md
+├── DESIGN.md
+├── verification.json
+└── DELIVERY.md</pre></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="fieldwork" id="case-study" aria-labelledby="case-heading">
+      <div class="wrap case-columns">
+        <div>
+          <div class="story-label"><span>验收实录 · 团队图库试点</span><span lang="en">Field notes · Team gallery pilot</span></div>
+          <h2 id="case-heading"><span>检查全过了，<br>为什么还没交付？</span><span lang="en">All 14 checks passed. Why hold the release?</span></h2>
+          <p><span>最后一轮，14 条检查命令全部通过，独立审查仍有 8 项阻塞。其中一项是缺少真实 Supabase Storage 网关的验证。本地测试无法证明线上文件也受到同样的保护。</span><span lang="en">The final review still had 8 blockers. One was missing evidence from the actual Supabase Storage gateway. Local results could not establish how the hosted files would behave.</span></p>
+          <p class="case-note"><span>有些行为还缺少证据。8 项阻塞并不等于 8 个已复现的缺陷。</span><span lang="en">The pilot stopped at review. The 8 blockers include missing evidence, so the count alone tells us little about the number of confirmed bugs.</span></p>
+        </div>
+        <div>
+          <h3><span>移除成员后，旧链接还能打开原图吗？</span><span lang="en">Can a former member still open the original photo?</span></h3>
+          <ol class="trace">
+            <li><strong><span>先证明链接有效</span><span lang="en">Establish access</span></strong>
+              <p><span>管理员和成员分别登录。成员打开相册，用原图链接读到图片数据，并保持页面打开。</span><span lang="en">An admin and a member sign in separately. The member opens the album, retrieves the original image and leaves the page open.</span></p></li>
+            <li><strong><span>只改变成员权限</span><span lang="en">Change one condition</span></strong>
+              <p><span>管理员在另一个会话移除这位成员。成员继续使用原来的页面和登录状态。</span><span lang="en">The admin removes the member in the other session. The member keeps the same tab and session.</span></p></li>
+            <li><strong><span>重试原来的请求</span><span lang="en">Retry the old link</span></strong>
+              <p><span>再点一次照片，同时直接请求旧链接。验收要确认详情被拒绝，原图可读字节数为零。只隐藏相册入口还不够。</span><span lang="en">Open the photo again and request its old URL directly. The detail view must deny access and the link must return zero readable image bytes. Hiding the album alone would miss this failure.</span></p></li>
+          </ol>
+          <details>
+            <summary><span>怎么知道测试能发现错误？</span><span lang="en">Would the test catch a regression?</span></summary>
+            <p><span>配套样例还做了一次变异测试。工作器在隔离进程中临时反转成员状态判断，重跑同一个场景。如果可读取的原图数据没有变化，就要检查测试是否真的触及那条规则。磁盘上的源码保持原样。</span><span lang="en">In a separate mutation test, the worker temporarily reverses a membership check in an isolated process and repeats the scenario. If the readable image data stays the same, investigate whether the test reaches that rule. The source on disk stays intact.</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap setup" id="setup">
+      <div class="instructions"><h2><span>在本地启动</span><span lang="en">Run locally</span></h2>
+        <p><span>克隆 <a href="https://github.com/SymmetriadAI/appfoundry">AppFoundry 源码仓库</a>。准备好 Node.js 22.13+、Git 和已登录的 Codex CLI，在仓库根目录执行以下命令。</span><span lang="en">Clone the <a href="https://github.com/SymmetriadAI/appfoundry">AppFoundry repository</a>. Install Node.js 22.13+, Git and the Codex CLI, sign in to Codex, then run these commands at the repository root.</span></p>
+        <p><span>打开 <a href="http://127.0.0.1:3847/">本机工作台</a>，新建运行，选择 Web，描述读者要完成的任务。</span><span lang="en">Open the <a href="http://127.0.0.1:3847/">local workbench</a>, start a run, select Web and describe what your readers need to do.</span></p>
+      </div>
+      <div class="commands">
+        <div class="command"><div><strong><span>启动工作台</span><span lang="en">Start the workbench</span></strong><button class="copy" hidden><svg aria-hidden="true"><use href="#clip"/></svg><span>复制</span><span lang="en">Copy</span></button></div>
+          <pre tabindex="0"><code>npm ci --ignore-scripts
+npm run browser:install
+npm start</code></pre>
+        </div>
+        <div class="command"><div><strong><span>接入 Codex 聊天（可选）</span><span lang="en">Connect Codex chat (optional)</span></strong><button class="copy" hidden><svg aria-hidden="true"><use href="#clip"/></svg><span>复制</span><span lang="en">Copy</span></button></div>
+          <pre tabindex="0"><code>codex mcp add appfoundry -- "$(command -v node)" "$PWD/bin/mcp.mjs"</code></pre>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq"><h2><span>常见问题</span><span lang="en">FAQ</span></h2>
+      <div>
+        <details><summary><span>什么时候能看到页面？</span><span lang="en">When can I see the page?</span></summary>
+          <p><span>确认需求后，工作器会先渲染原型。新建 Web 项目会比较三版代表页的桌面和窄屏截图。开启原型确认后，你可以在接口契约冻结前提出修改。</span><span lang="en">After you confirm the scope, the worker renders a prototype. New Web projects compare three designs at desktop and phone widths. Enable prototype approval to request changes before the API contract is frozen.</span></p></details>
+        <details><summary><span>验收还需要准备什么？</span><span lang="en">What does verification require?</span></summary>
+          <p><span>默认 Web 验收需要本机 Docker 和匹配的 Playwright 镜像。也可在专用工作器显式配置主机验收。原生应用需要可用的设备或模拟器。</span><span lang="en">Web verification uses local Docker and a matching Playwright image by default. A dedicated worker can explicitly use host checks. Native apps need a device or emulator.</span></p></details>
+        <details><summary><span>失败后需要从头开始吗？</span><span lang="en">Do I have to start over if a run fails?</span></summary>
+          <p><span>工作器保留 Git 检查点和验收记录。修复环境问题后可重试失败阶段；如果产品仍有阻塞项，可以追加一轮修复并复验。</span><span lang="en">The worker keeps Git checkpoints and evidence. Retry a failed stage after restoring the environment, or add a repair round when product blockers remain.</span></p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" width="26" height="26" alt="">AppFoundry</a><a href="#top"><span>返回顶部</span><span lang="en">Back to top</span> ↑</a></div></footer>
+</body>
+</html>

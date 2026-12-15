@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { setTimeout as delay } from 'node:timers/promises';
 import { after, before, test } from 'node:test';
+import { auditReadability, measureReadability } from '../../lib/prototype-readability.mjs';
+import { gallery } from '../../protocol/gallery.example.mjs';
+import { photoHandoff } from '../../protocol/photo-handoff.example.mjs';
 import { dispatchControl } from '../../lib/control.mjs';
 import { createController } from '../../lib/engine.mjs';
 import { createStore } from '../../lib/store.mjs';
-import { browserPage, data, failure, fixtures, noOverflow, refocus, runHref, screenshot, serveBuild, success, workbench } from './browser-harness.mjs';
+import { savedEventsSpec } from '../../examples/industry/saved-events.mjs';
+import { recordProject } from '../../test-support/record-project.mjs';
+import { bindOptionDetails, optionProject } from '../../test-support/option-project.mjs';
+import { fixture as discoveryFixture } from '../../test-support/discovery-fixture.mjs';
+import { observeFeature } from '../../lib/feature-probe.mjs';
+import { traceRequirements } from '../../lib/requirements.mjs';
+import { validateBriefData } from '../../lib/stage-validation.mjs';
+import { browserPage, data, failure, fixtures, noOverflow, refocus, repo, runHref, screenshot, serveBuild, success, workbench } from './browser-harness.mjs';
 
 let staticServer;
 before(async () => {
@@ -147,6 +156,8 @@ test('create-new-and-incremental', async t => {
   for (const mode of ['new', 'incremental']) {
     const fixture = structuredClone(fixtures['start-' + mode]);
     if (mode === 'incremental') {
+      fixture.request.reviewGates = ['prototype'];
+      fixture.body.data.reviewGates = ['prototype'];
       fixture.request.models.frontend.model = 'gpt-6.2-sol-ci';
       fixture.body.data.models.frontend.model = fixture.request.models.frontend.model;
     }
@@ -170,7 +181,7 @@ test('create-new-and-incremental', async t => {
     saved.set(run.id, run);
     return fixture;
   });
-  const project = page.getByLabel('项目名称');
+  const project = page.getByLabel('项目名称', { exact: true });
   async function submitOnce(mode) {
     const { fixture, release } = starts.get(mode);
     const pending = page.getByRole('button', { name: '正在启动' });
@@ -225,6 +236,7 @@ test('create-new-and-incremental', async t => {
   await page.getByLabel('本次变更').fill(params.idea);
   await page.getByRole('checkbox', { name: '移动端' }).uncheck();
   await page.getByText('高级设置', { exact: true }).click();
+  await page.getByRole('checkbox', { name: '原型完成后等待确认' }).check();
   await page.getByLabel('前端实现的模型').fill(params.models.frontend.model);
   await page.getByLabel('前端实现的推理强度').selectOption('high');
   await page.getByLabel('最多自动修复轮数').fill('0');
@@ -243,7 +255,7 @@ test('create-validation-and-uncertain-response', async t => {
     }
     return response;
   });
-  const project = page.getByLabel('项目名称');
+  const project = page.getByLabel('项目名称', { exact: true });
   const repository = page.getByLabel('现有仓库路径');
   const idea = page.getByLabel('本次变更');
   const web = page.getByRole('checkbox', { name: 'Web' });
@@ -253,7 +265,7 @@ test('create-validation-and-uncertain-response', async t => {
   const buildEffort = page.getByLabel('前端实现的推理强度');
   const repairs = page.getByLabel('最多自动修复轮数');
   const draft = {
-    action: 'start', title: '表单校验', mode: 'incremental', platforms: ['web'],
+    action: 'start', title: '表单校验', mode: 'incremental', platforms: ['web'], market: 'tob',
     repoPath: '/srv/fixtures/repo', idea: '保留草稿并显示校验错误。',
     maxRepairs: 3, models: { frontend: { model: 'fixture-model', effort: 'high' } },
   };
@@ -261,6 +273,7 @@ test('create-validation-and-uncertain-response', async t => {
     assert.equal(new URL(page.url()).search, '?view=new');
     assert.equal(await project.inputValue(), draft.title);
     assert.equal(await repository.inputValue(), draft.repoPath);
+    assert.equal(await page.locator('#new-market').inputValue(), draft.market);
     assert.equal(await idea.inputValue(), draft.idea);
     assert.equal(await incremental.isChecked(), true);
     assert.equal(await web.isChecked(), true);
@@ -276,6 +289,7 @@ test('create-validation-and-uncertain-response', async t => {
   await startButton(page).click();
   assert.equal(await focused(project), true);
   await incremental.check();
+  await page.locator('#new-market').selectOption(draft.market);
   await project.fill(draft.title);
   await idea.fill(draft.idea);
   await repository.fill('relative/path');
@@ -339,17 +353,21 @@ test('create-validation-and-uncertain-response · recover the persisted run usin
   const first = '可恢复的启动请求';
   const second = '修改后的独立启动请求';
   const idea = '在实际控制器提交后断开响应，再从草稿继续。';
-  const project = page.getByLabel('项目名称');
+  const project = page.getByLabel('项目名称', { exact: true });
   const ideaInput = page.getByLabel('产品构想', { exact: true });
   const newRun = page.getByRole('link', { name: '新建运行' });
   const unknown = page.getByText('启动结果未知', { exact: false });
   await goto(page, '/?view=new');
+  const audience = page.locator('#new-market');
+  assert.deepEqual(await audience.locator('option').evaluateAll(items => items.map(item => item.value)), ['auto', 'tob', 'toc', 'mixed']);
+  await audience.selectOption('mixed');
   await project.fill(first);
   await ideaInput.fill(idea);
   await startButton(page).click();
   await unknown.waitFor();
   await page.reload();
   await page.getByRole('button', { name: '恢复上次提交' }).waitFor();
+  assert.equal(await audience.inputValue(), 'mixed');
   assert.equal(await project.inputValue(), first);
   assert.equal(await ideaInput.inputValue(), idea);
   await page.getByRole('link', { name: '返回工作台' }).click();
@@ -357,12 +375,14 @@ test('create-validation-and-uncertain-response · recover the persisted run usin
   await newRun.click();
   assert.equal(await project.inputValue(), first);
   assert.equal(await ideaInput.inputValue(), idea);
+  await audience.selectOption('toc');
   await project.fill(second);
   await startButton(page).click();
   await unknown.waitFor();
 
   await page.reload();
   await page.getByRole('button', { name: '恢复上次提交' }).waitFor();
+  assert.equal(await audience.inputValue(), 'toc');
   assert.equal(await project.inputValue(), second);
   await page.getByRole('button', { name: '恢复上次提交' }).click();
   await heading(page, second).waitFor();
@@ -374,6 +394,8 @@ test('create-validation-and-uncertain-response · recover the persisted run usin
   assert.notEqual(submissions[0].requestId, submissions[1].requestId);
   assert.notEqual(submissions[0].runId, submissions[1].runId);
   assert.deepEqual(submissions[3], submissions[0]);
+  await page.getByText('ToB + ToC', { exact: true }).waitFor();
+  assert.equal((await controller.get({ runId: submissions[1].runId })).market, 'toc');
   assert.equal(new URL(page.url()).searchParams.get('run'), submissions[0].runId);
   assert.equal((await controller.list()).runs.length, 2);
 
@@ -510,6 +532,12 @@ test('save-stage-models', async t => {
 });
 
 test('retry-and-confirm-cancel', async t => {
+  const scope = { mode: 'new', platforms: ['web'] };
+  const brief = validateBriefData(JSON.parse(await readFile(join(repo, 'protocol/brief-v2.example.json'))), scope);
+  const caseId = 'retry-and-confirm-cancel';
+  const { rows } = traceRequirements(brief, scope, { cases: [{ id: caseId, kind: 'functional',
+    featureIds: ['cancel-run'], platform: 'web', flowIds: ['start-and-unblock-run'] }] });
+  const observations = [];
   let failed = data('get-failed');
   let concurrent = data('get-reverifying');
   const checkpoint = failed.checkpoint;
@@ -550,6 +578,7 @@ test('retry-and-confirm-cancel', async t => {
   await trigger.click();
   const modal = page.getByRole('dialog');
   assert.equal(await focused(modal.getByRole('button', { name: '继续运行' })), true);
+  observations.push(await observeFeature(rows, caseId, modal));
   await page.keyboard.press('Escape');
   await modal.waitFor({ state: 'hidden' });
   assert.equal(await focused(trigger), true);
@@ -558,6 +587,7 @@ test('retry-and-confirm-cancel', async t => {
   await modal.getByRole('button', { name: '取消运行' }).click();
   await page.getByText('运行已取消', { exact: true }).waitFor();
   await page.locator('.run-heading').getByText('已取消', { exact: true }).waitFor();
+  observations.push(await observeFeature(rows, caseId, page.locator('.run-heading .title-line')));
   assert.equal(await trigger.count(), 0);
   await artifactRow.getByText(retained.label, { exact: true }).waitFor();
   await artifactRow.getByRole('button', { name: '预览' }).click();
@@ -574,6 +604,9 @@ test('retry-and-confirm-cancel', async t => {
   await modal.getByRole('button', { name: '取消运行' }).click();
   await page.getByText('请在刷新后核对最新状态。', { exact: false }).waitFor();
   await page.locator('.run-heading').getByText('已交付', { exact: true }).waitFor();
+  observations.push(await observeFeature(rows, caseId, page.locator('.run-heading .title-line')));
+  assert.deepEqual(observations.map(item => item.state), rows[0].page.states);
+  assert.equal(JSON.stringify(observations).includes(concurrent.id), false);
   assert.equal(await page.locator('.run-heading').getByText('已取消', { exact: true }).count(), 0);
   assert.equal(await page.getByText('运行已取消', { exact: true }).count(), 0);
   assert.equal(await trigger.count(), 0);
@@ -1194,6 +1227,8 @@ for (const width of [1440, 390]) {
     assert.equal(calls.some(call => call.action === 'cancel'), false);
 
     await tabTo(page, goBack, '返回工作台', 'Shift+Tab');
+    await page.locator('dialog').dispatchEvent('close');
+    await visibleKeyboardFocus(goBack);
     await enter();
     await link.waitFor();
     await visibleKeyboardFocus(link);
@@ -1393,4 +1428,812 @@ test('regression-pending-write-across-routes', async t => {
   } finally {
     releaseAnswer.resolve();
   }
+});
+
+test('languages follow browser preferences and preserve drafts, routes and saved choices', async t => {
+  const { page } = await browserPage(t, () => success(workbench()), { locale: 'en-GB', viewport: { width: 390, height: 844 } });
+  await goto(page);
+  await heading(page, 'Workbench').waitFor();
+  await page.getByRole('link', { name: 'New run' }).click();
+  await page.getByLabel('Project name', { exact: true }).fill('My 项目');
+  const before = page.url();
+  const picker = page.getByRole('group', { name: 'Language' }).getByRole('button', { name: '中文' });
+  await picker.focus();
+  await picker.press('Enter');
+  await heading(page, '新建运行').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+  assert.equal(await page.getByLabel('项目名称', { exact: true }).inputValue(), 'My 项目');
+  assert.equal(page.url(), before);
+  await page.reload();
+  await heading(page, '新建运行').waitFor();
+  await page.getByRole('group', { name: '语言' }).getByRole('button', { name: 'English' }).click();
+  await heading(page, 'New run').waitFor();
+  assert.equal(await page.title(), 'New run · AppFoundry');
+  await noOverflow(page);
+  await page.getByRole('link', { name: 'Design library' }).click();
+  await heading(page, 'Design library').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  const fallback = await browserPage(t, () => success(workbench()), { locale: 'fr-FR' });
+  await goto(fallback.page);
+  await heading(fallback.page, '运行工作台').waitFor();
+  assert.equal(await fallback.page.locator('html').getAttribute('lang'), 'zh-CN');
+});
+
+test('task-comparison-repair-and-live-replay', async t => {
+  const run = data('get-waiting');
+  run.currentStage = 'prototype';
+  run.questions = [];
+  run.stages.prototype = { status: 'waiting', attempt: 1 };
+  run.prototypeReview = { attempt: 1, revisionUsed: false };
+  const id = 'approve', pageIds = ['queue', 'photo'];
+  const sheets = ['first', 'second', 'final'].flatMap(view => [1440, 390].map((width, index) => ({
+    id, width, view, path: '.appfoundry/web-auditions/group-0-' + view + '-' + index + '.webp',
+  })));
+  run.webTasks = {
+    tasks: [{ id, actor: 'editor', roles: ['explore', 'operate'], pageIds, goal: '确认返修照片并批准交付' }],
+    groups: [{ id, taskIds: [id], pageIds }], trialIds: [id], prototypeAttempt: 1,
+    comparisons: [{ id, winner: 'second', comparison: '并排对比方便核对返修细节。', sheets }],
+  };
+  const image = { stage: 'prototype', stageAttempt: 1, kind: 'image' };
+  run.artifacts = [{ ...image, id: 'queue', path: '.appfoundry/prototype/queue-desktop.png' },
+    ...sheets.map((sheet, i) => ({ ...image, id: 'sheet-' + i, path: sheet.path }))];
+  const { page, calls } = await browserPage(t, input => {
+    if (input.action === 'list') return success(workbench());
+    if (input.action === 'get') return success(run);
+    if (input.action === 'artifact') return success(data('artifact-png'));
+  }, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await goto(page, runHref(run));
+  const panel = page.locator('.web-tasks');
+  const expand = () => panel.locator(':scope > summary').click();
+  await expand();
+  assert.equal(await page.locator('.prototype-versions .artifact').count(), 1);
+  await panel.getByText(/入选方案 B/).waitFor();
+  await panel.getByText('待正式回放').waitFor();
+  await panel.getByText('对比任务截图（6 张）').click();
+  assert.equal(calls.some(call => call.action === 'artifact'), false);
+  await panel.locator('[data-artifact="sheet-3"]').click();
+  await panel.getByRole('img', { name: '方案 B · approve · 390 px' }).waitFor();
+  assert.deepEqual(calls.filter(call => call.action === 'artifact').map(call => call.artifactId), ['sheet-3']);
+  await noOverflow(page);
+  const state = data('get-reverifying');
+  Object.assign(run, { status: state.status, currentStage: state.currentStage, stages: state.stages,
+    prototypeReview: undefined, repairCount: 1 });
+  run.webTasks.repair = { affected: { taskIds: [id], global: false, resources: ['photo'] },
+    attempts: [{ complete: true, taskIds: [id], infrastructure: false,
+      scenarios: { passed: ['handoff-wide', 'handoff-narrow'], missing: [], failed: [] } }] };
+  const passed = width => ({ id, width, passed: true, steps: 3, records: true, reordered: true });
+  const evidence = { id: 'web-task-trials', kind: 'web-task', passed: false,
+    tasks: [passed(1440), { id, width: 390, passed: false, step: 2 }] };
+  run.verification = { passed: false, stageAttempt: 1, evidence: [evidence] };
+  await page.reload();
+  await expand();
+  await panel.getByText(/局部复查通过 · 交付以完整验收为准/).waitFor();
+  await panel.getByText('浏览器场景通过 2/2 项').waitFor();
+  await panel.getByText('上次验收 · 390 px 未通过 · 第 2 步').waitFor();
+  assert.equal(await panel.locator('[data-tone=success]').count(), 0);
+  await noOverflow(page);
+  await screenshot(page, 'task-repair-390.png');
+  await page.getByRole('group', { name: '语言' }).getByRole('button', { name: 'English' }).click();
+  await panel.getByText('Previous verification · Failed at 390 px · Step 2').waitFor();
+  await panel.getByText('Browser scenarios passed · 2/2').waitFor();
+  await noOverflow(page);
+  evidence.tasks[1] = { id, width: 390, passed: false, phase: 'records', reordered: true };
+  await refocus(page, 'get');
+  await panel.getByText('Previous verification · Failed at 390 px · After reordering · Stored record check failed').waitFor();
+  await noOverflow(page);
+  run.verification = { passed: false, stageAttempt: 2, evidence: [{ ...evidence, tasks: [passed(1440)] }] };
+  await refocus(page, 'get');
+  await panel.getByText('Live replay · Incomplete evidence').waitFor();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  run.verification = { passed: true, stageAttempt: 2, evidence: [{ ...evidence, passed: true, tasks: [passed(1440), passed(390)] }],
+    webRevision: { pages: [{ owner: id, id: 'queue', file: 'src/approved/queue.jsx', changed: true }] },
+    review: { revisionReview: [{ id: 'queue', desktop: 'Rows in columns', narrow: 'Details stack',
+      behavior: 'Only the selected photo changed', blocker: false }] } };
+  await refocus(page, 'get');
+  await panel.getByText('Live replay · Both widths passed · Both record orders checked').waitFor();
+  await panel.getByText('Implementation changed · queue · No blocking issues').click();
+  await panel.getByText('Observed behavior · Only the selected photo changed').waitFor();
+  await noOverflow(page);
+  await screenshot(page, 'task-replay-1440.png');
+});
+
+test('review-prototype-and-resume', async t => {
+  const draft = data('get-waiting');
+  draft.currentStage = 'prototype';
+  draft.questions = [];
+  draft.stages.prototype = { status: 'waiting', attempt: 1 };
+  draft.prototypeReview = { attempt: 1, revisionUsed: false };
+  draft.artifacts = [{ id: 'review-desktop', stage: 'prototype', stageAttempt: 1, kind: 'image',
+    path: '.appfoundry/prototype/workbench-desktop.png', label: '工作台 · 桌面' }];
+  const image = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nksAAAAASUVORK5CYII=';
+  let latest = draft;
+  const { page, calls } = await browserPage(t, input => {
+    if (input.action === 'list') return success(workbench());
+    if (input.action === 'get') return success(latest);
+    if (input.action === 'artifact') return success({ mime: 'image/png', filename: 'workbench-desktop.png', encoding: 'base64', content: image });
+    if (input.action === 'review_prototype') {
+      latest = input.decision === 'revise' ? {
+        ...latest, prototypeReview: { attempt: 2, revisionUsed: true }, stages: { ...latest.stages, prototype: { status: 'waiting', attempt: 2 } },
+        artifacts: [...latest.artifacts, { ...latest.artifacts[0], id: 'review-revised', stageAttempt: 2, label: '工作台 · 新版' }],
+      } : { ...latest, status: 'queued', currentStage: 'contracts' };
+      return success(latest);
+    }
+  }, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await goto(page, runHref(draft));
+  const review = page.getByRole('region', { name: '确认原型' });
+  await review.getByRole('button', { name: '预览', exact: true }).click();
+  await review.getByRole('img', { name: '工作台 · 桌面' }).waitFor();
+  await review.getByRole('textbox').fill('将唯一主操作放在标题旁。');
+  await page.getByRole('link', { name: '返回工作台' }).click();
+  await review.waitFor({ state: 'hidden' });
+  await page.goBack();
+  await review.waitFor();
+  assert.equal(await review.getByRole('textbox').inputValue(), '将唯一主操作放在标题旁。');
+  await review.getByRole('button', { name: '提交反馈并精修' }).click();
+  await review.getByText('工作台 · 新版', { exact: true }).waitFor();
+  assert.equal(await review.getByRole('textbox').count(), 0);
+  assert.equal(await review.getByText('工作台 · 桌面', { exact: true }).count(), 1);
+  const groups = review.getByRole('button', { name: '展开本组图片' });
+  await groups.first().click();
+  await groups.first().click();
+  await review.getByRole('img', { name: '工作台 · 新版' }).waitFor();
+  await review.getByRole('img', { name: '工作台 · 桌面' }).waitFor();
+  await review.getByRole('button', { name: '确认并继续' }).click();
+  await review.waitFor({ state: 'hidden' });
+  assert.deepEqual(calls.filter(input => input.action === 'review_prototype'), [
+    { action: 'review_prototype', runId: draft.id, expectedAttempt: 1, decision: 'revise', feedback: '将唯一主操作放在标题旁。' },
+    { action: 'review_prototype', runId: draft.id, expectedAttempt: 2, decision: 'approve' },
+  ]);
+  await noOverflow(page);
+});
+
+test('a legacy review with only a logo and an earlier screenshot cannot confirm and can request recovery', async t => {
+  const draft = data('get-waiting');
+  draft.currentStage = 'prototype';
+  draft.questions = [];
+  draft.stages.prototype = { status: 'waiting', attempt: 2 };
+  draft.prototypeReview = { attempt: 2, revisionUsed: true };
+  draft.artifacts = [
+    { id: 'old', stage: 'prototype', stageAttempt: 1, kind: 'image', path: '.appfoundry/prototype/workbench-desktop.png' },
+    { id: 'logo', stage: 'prototype', stageAttempt: 2, kind: 'image', path: '.appfoundry/prototype/brand/logo.png' },
+  ];
+  const { page } = await browserPage(t, input => success(input.action === 'get' ? draft : workbench()));
+  await goto(page, runHref(draft));
+  const review = page.getByRole('region', { name: '确认原型' });
+  await review.getByText('当前版本缺少可预览的页面截图。').waitFor();
+  assert.ok(await review.getByRole('button', { name: '确认并继续' }).isDisabled());
+  await review.getByRole('textbox').fill('请重新生成页面预览。');
+  assert.ok(await review.getByRole('button', { name: '提交反馈并精修' }).isEnabled());
+});
+
+test('workbench-visual-evidence-and-reduced-motion', async t => {
+  const directory = join(repo, 'test-results/appfoundry');
+  await mkdir(directory, { recursive: true });
+  const snapshot = workbench();
+  for (const [viewport, width, height] of [['desktop', 1440, 900], ['narrow', 390, 844]]) {
+    for (const [locale, language, title] of [['zh', 'zh-CN', '运行工作台'], ['en', 'en-US', 'Workbench']]) {
+      const { page, context } = await browserPage(t, () => success(snapshot), {
+        locale: language, viewport: { width, height }, reducedMotion: 'reduce', deviceScaleFactor: 1,
+      });
+      try {
+        await goto(page);
+        await heading(page, title).waitFor();
+        await runLinks(page).first().waitFor();
+        await noOverflow(page);
+        const documentLanguage = await page.locator('html').getAttribute('lang');
+        assert.ok(documentLanguage.startsWith(locale));
+        const transitionName = await page.locator('.canvas').evaluate(element => getComputedStyle(element).viewTransitionName);
+        // The navigation surface uses an immediate state change under reduced motion.
+        assert.equal(transitionName, 'none');
+        await page.screenshot({ path: join(directory, `workbench-${viewport}-${locale}.png`),
+          fullPage: false, animations: 'disabled' });
+      } finally {
+        await context.close();
+      }
+    }
+  }
+});
+
+test('Chromium prototype audit measures rendered text, first-view actions and clipping', async t => {
+  const { page } = await browserPage(t, () => success(workbench()), { viewport: { width: 390, height: 844 } });
+  await page.setContent(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+      body { background:#fff; color:#18212b; font:16px/1.55 system-ui; }
+      h1 { font-size: 29px; }
+      .low-contrast { color:#b9c2cc; font-size:11px; }
+      .clipped { overflow:hidden; width:40px; white-space:nowrap; }
+      button { background:#154aa9; color:#fff; padding:8px; width:75px; }
+    </style>
+    <main><h1>Review delivery</h1><p class="low-contrast">Unreadable reference</p>
+    <p class="clipped">Status contains a very long filename</p><button data-primary-action>Approve and continue</button></main>`);
+  const options = { primaryAction: 'Approve and continue', viewport: 'narrow', locale: 'en' };
+  const first = await page.evaluate(auditReadability, options);
+  for (const code of ['small-text', 'wrapped-action']) assert.equal(first.findings.find(item => item.code === code)?.severity, 'warning', code);
+  for (const code of ['text-contrast', 'clipped-text']) assert.equal(first.findings.find(item => item.code === code)?.severity, 'error', code);
+  await page.locator('main').evaluate(main => { main.style.marginTop = '110vh'; });
+  const belowFold = await page.evaluate(auditReadability, options);
+  for (const code of ['heading-fold', 'primary-action']) assert.equal(belowFold.findings.find(item => item.code === code)?.severity, 'warning', code);
+  await page.locator('main').evaluate(main => { main.style.marginTop = ''; });
+  const unexpected = await page.evaluate(auditReadability, { ...options, primaryAction: null });
+  assert.equal(unexpected.findings.find(item => item.code === 'primary-action')?.severity, 'error');
+  await page.addStyleTag({ content: '.low-contrast { color:#18212b; font-size:14px; }.clipped { width:auto; overflow:visible; white-space:normal; } button { width:auto; }' });
+  assert.equal((await page.evaluate(auditReadability, options)).errors, 0);
+});
+
+test('a clipped skip link is absent at rest and audited again when visible', async t => {
+  const { page } = await browserPage(t, () => success(workbench()));
+  await page.setContent(`<style>
+    a,header {position:absolute;left:8px;top:8px;background:white;color:black}
+    a:not(:focus) {clip-path:inset(50%)}
+    main {padding-top:80px}
+    [data-primary-action] {background:#101010;color:white}
+  </style><a href="#main"><span>Skip to content</span></a>
+    <header>AppFoundry</header><main id="main"><h1>Start a project</h1><button data-primary-action>Start</button></main>`);
+  const audit = async () => (await page.evaluate(auditReadability, { primaryAction: 'Start', viewport: 'desktop' }))
+    .findings.map(item => item.code).filter(code => ['overlapping-text', 'competing-actions'].includes(code));
+  assert.deepEqual(await audit(), []);
+  await page.keyboard.press('Tab');
+  assert.deepEqual(await audit(), ['overlapping-text', 'competing-actions']);
+  await page.locator('a').evaluate(el => { el.style.clipPath = 'inset(20%)'; });
+  assert.ok((await audit()).includes('overlapping-text'));
+  await page.locator('a').evaluate(el => { el.style.clip = 'rect(0px,0px,0px,0px)'; });
+  assert.deepEqual(await audit(), []);
+});
+
+test('landing audit counts visible language switchers across global and section navigation', async t => {
+  const { page } = await browserPage(t, () => success(workbench()));
+  const options = { surface: 'landing', pageId: 'home', viewport: 'desktop', locale: 'zh' };
+  const english = '<a href="./home.en.html#workflow" hreflang="en">English</a>';
+  const nav = '<nav data-locale-switcher><a href="home.html">中文</a>' + english + '</nav>';
+  const codes = async (header, content, surface = 'landing') => {
+    await page.setContent('<html lang="zh"><header>' + header + '</header><main><h1>工作流</h1>' + content + '</main></html>');
+    const audit = await page.evaluate(auditReadability, { ...options, surface });
+    return audit.findings.map(entry => entry.code).filter(code => code.startsWith('locale-switcher'));
+  };
+  assert.deepEqual(await codes(nav + '<div hidden>' + nav + '</div>', '<a href="guide.pdf" hreflang="en">English</a>'), []);
+  assert.deepEqual(await codes('<nav>' + english + '</nav>', ''), []);
+  assert.deepEqual(await codes('', ''), ['locale-switcher-count']);
+  assert.deepEqual(await codes('<nav>' + english.repeat(2) + '</nav>', ''), ['locale-switcher-count']);
+  const repeated = ('<section><nav>' + english + '</nav></section>').repeat(7);
+  assert.deepEqual(await codes(nav, repeated), ['locale-switcher-placement', 'locale-switcher-count']);
+  assert.deepEqual(await codes('', repeated, 'product'), []);
+});
+
+test('devtool benchmark distinguishes visible hero evidence from setup code and hidden panels', async t => {
+  const { page } = await browserPage(t, () => success(workbench()));
+  const audit = async (hero, options = {}, href = '#start') => {
+    await page.setContent(`<html lang="en"><main><h1>Git delivery</h1><a data-primary-action href="${href}">Start</a>
+      ${hero}<section id="start"><code>npm start</code></section></main></html>`);
+    const result = await page.evaluate(auditReadability, {
+      surface: 'landing', primaryAction: 'Start', viewport: 'desktop', evalQuickstart: ['npm start'], ...options,
+    });
+    return result.findings.filter(f => ['hero-artifact', 'quickstart-destination'].includes(f.code)).map(f => [f.code, f.severity]);
+  };
+  assert.deepEqual(await audit('<code hidden>npm start</code>'), [['hero-artifact', 'warning']]);
+  assert.deepEqual(await audit('<div style="height:200vh"></div><code>npm start</code>'), [['hero-artifact', 'warning']]);
+  assert.deepEqual(await audit('<pre><code>npm start</code></pre>'), []);
+  assert.deepEqual(await audit('', { viewport: 'narrow' }), []);
+  assert.deepEqual(await audit('', { evalQuickstart: undefined }), []);
+  assert.deepEqual(await audit('<samp>npm start</samp>', {}, '/start'), [['quickstart-destination', 'error']]);
+});
+
+test('painted scrims and gradients, multi-line choices and scrollable code respect the readability contract', async t => {
+  const { page } = await browserPage(t, () => success(workbench()), { viewport: { width: 390, height: 844 } });
+  await page.setContent(`<html lang="en"><style>
+    body{font:16px/1.5 sans-serif;background:white;color:#151515}
+    header{background:white;position:relative;isolation:isolate;color:white}
+    header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#222,#303030)}
+    button{font:inherit;padding:6px;background:#161616;color:white}
+    .secondary{background:linear-gradient(#263747,#263747)}
+    article{overflow:hidden;border-radius:8px;width:120px} pre{overflow-x:auto;font:14px monospace}
+    .bad{background:linear-gradient(white,#fafafa);color:#ddd}
+    </style><header><h1>Deployment</h1></header><main><button data-primary-action>Ship</button>
+    <button class="secondary">Select a plan<br>Monthly billing</button>
+    <article><pre>git diff --stat origin/main...HEAD</pre></article>
+    <p class="bad">Low contrast note</p></main></html>`);
+  const result = await measureReadability(page, { fullPage: true }, { primaryAction: 'Ship', viewport: 'narrow' });
+  const errors = result.findings.filter(item => item.severity === 'error');
+  assert.deepEqual(errors.map(item => [item.code, item.text]), [['text-contrast', 'Low contrast note']]);
+  assert.ok(result.findings.some(item => item.code === 'competing-actions' && item.severity === 'warning'));
+});
+
+test('verification displays motion measurements, findings and their scope in both languages', async t => {
+  const run = data('get-delivered');
+  run.verification.evidence = [{ id: 'browser', kind: 'web-e2e', passed: true, motion: [
+    { reducedMotion: false, activeAnimationCount: 4, exercised: true, findings: [
+      { element: 'button', severity: 'warning', code: 'long-duration', detail: '600 ms' },
+    ] },
+    { reducedMotion: true, activeAnimationCount: 0, exercised: false, findings: [] },
+  ] }];
+  const { page } = await browserPage(t, input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run));
+  await goto(page, runHref(run));
+  await stage(page, 'verify').click();
+  const block = evidence(page).locator('.verify-block');
+  await block.getByText('浏览器动效观测').press('Enter');
+  assert.match(await block.innerText(), /正常动态 · 采样时同时运行的动画最多 4 个 · 已操作页面/);
+  assert.match(await block.innerText(), /button 600 ms/);
+  assert.match(await block.innerText(), /减弱动态 · 采样时同时运行的动画最多 0 个 · 仅页面采样/);
+  await page.getByRole('group', { name: '语言' }).getByRole('button', { name: 'English' }).click();
+  await block.getByText('Browser motion observations').waitFor();
+  assert.match(await block.innerText(), /Standard motion · Peak concurrent animations sampled: 4 · Interaction exercised/);
+  assert.match(await block.innerText(), /Reduced motion · Peak concurrent animations sampled: 0 · Page only/);
+  await noOverflow(page);
+});
+
+test('mixed audience preflight shows distinct organization and consumer cases on narrow screens', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-gallery-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const controller = createController(createStore({ home, url: '', key: '' }));
+  const { market, idea, productMarkdown, brief, platforms } = gallery();
+  const { digest } = await controller.assess_requirements({ market, idea, productMarkdown, brief, platforms });
+  const run = await controller.startFromSpec({ title: '共享相册', market, idea, platforms,
+    spec: { productMarkdown, brief, approvedDigest: digest } });
+  const { page } = await browserPage(t, async input => success(await dispatchControl(controller, input)));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await goto(page, '/?view=new');
+  await page.locator('#new-market').selectOption('mixed');
+  await noOverflow(page);
+  await screenshot(page, 'market-narrow.png');
+  await goto(page, runHref(run));
+  const panel = page.locator('.requirements');
+  await panel.getByText('功能与验收').click();
+  await panel.getByText('模块复用计划').waitFor();
+  for (const label of ['文件存储 ToB', '文件存储 ToC', '社交关系 ToC', '支付与订阅 ToB']) {
+    await panel.getByText(label, { exact: false }).waitFor();
+  }
+  await noOverflow(page);
+  assert.match(await panel.locator('[title="af-storage-toc-web"]').innerText(), /上传私密图片 · Web · 待验证/);
+  await screenshot(page, 'modules-narrow.png');
+  await panel.locator('article').first().screenshot({ path: join(repo, 'test-results/workbench/module-plan.png') });
+  await page.getByRole('button', { name: 'English' }).click();
+  await panel.getByText('Module reuse plan').waitFor();
+  await panel.getByText('Organizations and members ToB').waitFor();
+  await noOverflow(page);
+});
+
+test('a Web submission uses the full graph without asking for a workflow', async t => {
+  const home = await mkdtemp(join(tmpdir(), 'appfoundry-relaxed-form-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const controller = createController(createStore({ home, url: '', key: '' }));
+  const { page, calls } = await browserPage(t, async input => success(await dispatchControl(controller, input)));
+  await goto(page, '/?view=new');
+  await page.locator('input[value="mobile"]').uncheck();
+  await page.locator('#new-title').fill('工具落地页');
+  await page.locator('#new-idea').fill('开源工具的产品介绍页');
+  assert.equal(await page.locator('#new-workflow').count(), 0);
+  await startButton(page).click();
+  await heading(page, '工具落地页').waitFor();
+  const submitted = calls.find(input => input.action === 'start');
+  assert.deepEqual(submitted.platforms, ['web']);
+  assert.ok(!('workflow' in submitted) && !('directBuild' in submitted));
+  await page.reload();
+  await stage(page, 'prototype').waitFor();
+  await stage(page, 'contracts').waitFor();
+});
+
+test('a handoff separates another actor’s failed selection from a passing individual journey', async t => {
+  const run = data('get-reverifying');
+  run.requirements = await createController().assess_requirements(photoHandoff());
+  run.verification = { passed: false, stageAttempt: 1, coverage: [{
+    layer: 'web-e2e', expected: 5, passed: 4, complete: false, cases: [], features: [],
+    journeys: run.requirements.webCoverage.journeys.map(path => ({ id: path.id, status: 'passed' })),
+    handoffs: [{ id: 'retouch', width: 1440, status: 'passed' },
+      { id: 'retouch', width: 390, status: 'failed', leg: 2, reason: 'identity' }],
+  }] };
+  const { page } = await browserPage(t, input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run),
+    { viewport: { width: 390, height: 844 } });
+  await goto(page, runHref(run));
+  const panel = page.locator('.requirements');
+  await panel.getByText('3 项功能', { exact: true }).click();
+  await panel.getByText('浏览器实测通过 3/3 条路径').waitFor();
+  await panel.getByText('跨角色交接 · 上次验收').waitFor();
+  await panel.getByText('1440 px · 实测通过').waitFor();
+  await panel.getByText('390 px · 未通过 · editor · 记录不一致').waitFor();
+  await noOverflow(page);
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await panel.getByText('390 px · Not passed · editor · Record identity mismatch').waitFor();
+  await noOverflow(page);
+});
+
+test('record journeys explain identity, membership and a failed reload in both languages', async t => {
+  const run = data('get-waiting');
+  const { request } = recordProject();
+  run.title = '阅读活动日程';
+  run.platforms = ['web'];
+  run.status = 'running';
+  run.questions = [];
+  run.requirements = await createController().assess_requirements(request);
+  const { page } = await browserPage(t, async input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run));
+  await goto(page, runHref(run));
+  const panel = page.locator('.requirements');
+  await panel.getByText('2 项功能', { exact: true }).click();
+  await panel.getByText('计划核对 6 次列表内容、2 次记录操作和 2 次刷新结果').waitFor();
+  await panel.getByText('浏览器实测通过 0/1 条路径').waitFor();
+  await panel.getByText('尚未执行', { exact: true }).first().waitFor();
+  await refocus(page, 'get', () => {
+    run.verification = { coverage: [{ layer: 'web-e2e', expected: 1, passed: 0, complete: false,
+      cases: [], features: [], journeys: [{ id: 'saved-events', status: 'failed', step: 24, reason: 'empty-message' }] }] };
+  });
+  const failed = panel.locator('.decision-path[open]');
+  await failed.getByText(/记录已清空，缺少预期的空状态提示/).waitFor();
+  const text = await failed.innerText();
+  assert.match(text, /11\. “Saved events”应依次且仅列出 late \(Title #8 \+ Day #9\).*early \(Title #3 \+ Day #4\)/);
+  assert.match(text, /仅“Day”应不同/);
+  assert.match(text, /12\. 打开“Saved events”中的记录 early/);
+  assert.match(text, /17\. 从“Saved events”删除记录 early/);
+  assert.match(text, /20\. 刷新后复查第 18 步/);
+  assert.match(text, /21\. 点击“Clear all”/);
+  assert.match(text, /24\. 刷新后复查第 22 步.*No saved events.*prd-4/);
+  assert.doesNotMatch(text, /Letters/);
+  await screenshot(page, 'record-review-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await noOverflow(page);
+  await screenshot(page, 'record-review-mobile.png');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await panel.getByText('Planned list checks 6 · Record actions 2 · Reloads 2').waitFor();
+  assert.match(await failed.innerText(), /Only “Day” should differ/);
+  assert.match(await failed.innerText(), /Open record early in “Saved events”/);
+  assert.match(await failed.innerText(), /Repeat step 22 after reload.*The list is empty but the expected message is missing/);
+  await noOverflow(page);
+  await refocus(page, 'get', () => {
+    Object.assign(run.verification.coverage[0], { passed: 1, complete: true, journeys: [{ id: 'saved-events', status: 'passed' }] });
+  });
+  await panel.getByText('Browser checks passed for 1/1 journeys').waitFor();
+  assert.equal(await failed.count(), 0);
+});
+
+test('record journeys expose separate date descriptions before approval', async t => {
+  const run = data('get-waiting');
+  run.title = '阅读活动日程';
+  run.platforms = ['web'];
+  run.questions = [];
+  run.status = 'running';
+  run.requirements = await createController().assess_requirements(savedEventsSpec('described'));
+  assert.equal(run.requirements.readyForReview, true);
+  const { page } = await browserPage(t, async input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run));
+  await goto(page, runHref(run));
+  const panel = page.locator('.requirements');
+  await panel.getByText('2 项功能', { exact: true }).click();
+  await panel.getByText('查看 17 步核验').click();
+  const path = panel.locator('.decision-path[open]');
+  assert.match(await path.innerText(), /日期说明 Day #4/);
+  assert.match(await path.innerText(), /日期说明 Day #11.*仅“Day”应不同/);
+  await path.scrollIntoViewIfNeeded();
+  await screenshot(path, 'record-description-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await noOverflow(page);
+  await screenshot(path, 'record-description-mobile.png');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await path.getByText(/Date description Day #4/).first().waitFor();
+  await noOverflow(page);
+});
+
+test('decision tables distinguish source coverage, planned transitions and real browser evidence', async t => {
+  const run = data('get-waiting');
+  const controller = createController();
+  const { table, request } = bindOptionDetails();
+  run.title = '配送选项与费用';
+  run.platforms = ['web'];
+  const last = table.rows.pop();
+  run.requirements = await controller.assess_requirements(request);
+  run.questions = run.requirements.questions;
+  const { page } = await browserPage(t, async input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run));
+  await goto(page, runHref(run));
+  const panel = page.locator('.requirements');
+  await panel.getByText('1 项待确认').click();
+  const model = panel.locator('article').filter({ has: page.locator('.decision-table') });
+  await model.getByText('3/4 种组合有唯一且完整的结果').waitFor();
+  await model.getByText('没有适用规则').waitFor();
+  await model.getByText('补齐规则后再生成验收路径').waitFor();
+  assert.match(await model.innerText(), /“加急”已选中.*“礼品包装”已选中/);
+  assert.doesNotMatch(await panel.innerText(), /table-[a-f0-9]{16}/);
+  table.rows.push(last);
+  const ready = await controller.assess_requirements(request);
+  await refocus(page, 'get', () => {
+    run.requirements = ready;
+    run.questions = [];
+    run.status = 'running';
+  });
+  await model.getByText('4/4 种组合有唯一且完整的结果').waitFor();
+  await model.getByText(/覆盖 8 个切换方向.*另有 2 条路径核对明细.*0\/4.*4 条尚未执行/).waitFor();
+  await model.getByText('查看各组合的预期结果和依据').click();
+  await model.getByText('CNY 16.00', { exact: true }).waitFor();
+  assert.match(await model.innerText(), /不显示此行/);
+  assert.match(await model.innerText(), /prd-5/);
+  const matrix = model.getByRole('table', { name: 'Delivery options' });
+  assert.equal(await matrix.locator('tbody tr').count(), 4);
+  const combined = matrix.locator('tbody tr').last().locator('td');
+  assert.deepEqual((await combined.allTextContents()).slice(0,4), ['已选中','已选中','CNY 1.00','CNY 16.00']);
+  assert.match(await combined.last().innerText(), /^prd-5\s+按 prd-5 中金额的先后顺序核对 · 合计 → 包装费$/);
+  await screenshot(page, 'decision-table-desktop.png');
+  const [first, second] = ready.decisionTables[0].web.journeys;
+  await refocus(page, 'get', () => {
+    run.verification = { coverage: [{ layer: 'web-e2e', expected: 4, passed: 1, complete: false,
+      cases: [], features: [], journeys: [{ id: first, status: 'failed', step: 14, reason: 'mismatch' },
+        { id: second, status: 'passed' }] }] };
+  });
+  await model.getByText(/1\/4.*1 条失败.*2 条尚未执行/).waitFor();
+  const failed = panel.locator('.decision-path[open]');
+  await failed.locator('strong', { hasText: 'CNY 16.00 · prd-5 · 实际结果与预期不符' }).waitFor();
+  assert.match(await failed.innerText(), /取消选中“Rush”/);
+  assert.match(await failed.innerText(), /“Fees · Wrap”不应显示/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await noOverflow(page);
+  await screenshot(page, 'decision-table-mobile.png');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await model.getByText('Business decision tables').waitFor();
+  await model.getByText('4/4 combinations have a single complete outcome').waitFor();
+  assert.match(await model.innerText(), /Line absent/);
+  assert.match(await combined.last().innerText(), /Amounts in order of appearance in prd-5/);
+  assert.match(await model.innerText(), /Additional details panel checks \(2\)/);
+  assert.match(await failed.innerText(), /Uncheck “Rush”/);
+  assert.match(await failed.innerText(), /“Fees · Wrap” should be absent/);
+  await noOverflow(page);
+  const spec = optionProject();
+  const staticOnly = await controller.assess_requirements(spec.request);
+  await refocus(page, 'get', () => { run.requirements = staticOnly; });
+  await model.getByText('Specification only. No browser controls linked.').waitFor();
+  assert.doesNotMatch(await model.innerText(), /journeys|directed changes/);
+});
+
+test('requirement-traceability shows pending decisions and missing browser evidence without losing drafts', async t => {
+  const run = data('get-waiting');
+  const row = {
+    id: 'cancel-run', title: '取消执行中的任务', platform: 'web', flowId: 'handle', actor: 'operator',
+    expected: '确认后取消，已发布的文件仍然可用', resolved: 1, required: 2, transitions: 6,
+    page: { id: 'detail', route: '/?run=:id', states: ['confirm-cancel', 'cancelled'] },
+    decisions: { retention: { source: 'confirmed', value: '保留文件' }, conflict: { source: 'open', value: '并发时如何处理？' } },
+  };
+  run.requirements = { version: 2, pending: 1, rows: [row],
+    omissions: ['核实取消请求超时后如何恢复已保存的状态。'],
+    scope: { profile: 'store', items: [
+      { id: 'orders', label: '订单取消', status: 'included', feature: row.id },
+      { id: 'shipping', label: '物流', status: 'excluded', reason: '只交付电子文件', evidence: '不需要物流' },
+    ] },
+    entryCases: [{ id: 'entry-cancel-run', feature: row.id, route: row.page.route, state: 'confirm-cancel',
+      role: 'button', name: '确认结束', within: [{ role: 'dialog' }, { role: 'group', name: '结束任务' }],
+      destination: { pageId: 'history', route: '/history' },
+      transfer: { feature: 'history-item', state: 'cancelled', carry: [{ key: 'task-id' }] } }],
+    reviewCases: [{ id: 'review-store-orders', feature: row.id, challenge: '在另一页更改状态后重试。' }],
+  };
+  const { page } = await browserPage(t, async input => input.action === 'list' ? fixtures['list-mixed-online'] : success(run));
+  await goto(page, runHref(run));
+  const form = page.locator('#answer-0');
+  await form.fill('保留输入');
+  const panel = page.locator('.requirements');
+  await panel.getByText('1 项待确认').click();
+  await panel.getByText('已明确 1/2 项决策').waitFor();
+  await panel.getByText('核实取消请求超时后如何恢复已保存的状态。').waitFor();
+  await panel.getByText('领域范围清单').waitFor();
+  await panel.getByText(/只交付电子文件/).waitFor();
+  await panel.getByText(/dialog → group 结束任务 → button “确认结束”/).waitFor();
+  await panel.getByText('/history', { exact: true }).waitFor();
+  await panel.getByText(/cancelled · task-id/).waitFor();
+  await panel.getByText('独立复核用例').waitFor();
+  await panel.getByText('待验证', { exact: true }).waitFor();
+  await panel.getByText('尚未执行', { exact: false }).waitFor();
+  await refocus(page, 'get', () => {
+    row.caseIds = ['cancel-concurrently'];
+    row.resolved = 2;
+    row.decisions.conflict = { source: 'confirmed', value: '按服务器返回状态处理' };
+    run.requirements.ruleCoverage = { linked: 1, missing: 1, excluded: 1 };
+    run.requirements.entryCases.push({ id: 'history-result', feature: row.id, route: '/history', state: 'cancelled',
+      role: 'heading', name: 'Cancelled', names: { 'zh-CN': '已结束' } },
+    { id: 'history-filter', feature: row.id, route: '/history', state: 'cancelled', role: 'button', name: 'Filter' },
+    { id: 'show-details', feature: row.id, route: row.page.route, state: 'confirm-cancel', role: 'button', name: 'Details' },
+    { id: 'details', feature: row.id, route: row.page.route, state: 'cancelled',
+      role: 'dialog', name: '取消详情', names: { en: 'Cancellation details' } });
+    row.page.journeys = [{ id: 'review-en', steps: [
+      { action: 'observe', control: 'show-details', absent: ['details'] },
+      { action: 'click', control: 'show-details' }, { action: 'observe', control: 'details' },
+    ] }];
+    run.requirements.webCoverage = { features: 1, withControls: 1, controls: 5, inJourneys: 4, missingFeatures: [],
+      unvisited: ['history-filter'], journeys: ['cancel-cn', 'cancel-en'].map((id, i) => ({
+        id, owner: row.id, locale: i === 0 ? 'zh-CN' : 'en', controls: ['entry-cancel-run', 'history-result'],
+      })).concat({ id: 'review-en', owner: row.id, locale: 'en', controls: ['show-details', 'show-details', 'details'],
+        absences: [{ step: 1, controls: ['details'] }] }) };
+    run.requirements.industry = [{ id: 'tob-approval-version', market: 'tob', sector: '采购审批', status: 'linked',
+      challenge: '提交后变更金额或撤回，审批人从旧待办批准。核对生效版本和下游执行次数。', feature: row.id,
+      refs: ['journey:withdrawn:executions'] }];
+    row.ruleCoverage = { linked: { 'decision:retention': ['success:files-kept'] }, missing: ['decision:conflict'],
+      excluded: { 'risk-feedback': '服务端没有独立提示' } };
+    run.requirements.pending = 0;
+    run.verification = { passed: false, coverage: [
+      { layer: 'web-e2e', expected: 5, passed: 4, complete: false, cases: [], features: [{ id: row.id, expected: 3, passed: 2 }],
+        journeys: [{ id: 'cancel-cn', status: 'failed', step: 2 }, { id: 'cancel-en', status: 'passed' }],
+        rules: [{ id: row.id + '/decision:retention', expected: 2, passed: 1 }] },
+      { layer: 'backend', expected: 2, passed: 2, complete: true, cases: [], features: [],
+        rules: [{ id: row.id + '/industry:tob-approval-version', expected: 2, passed: 2 }] },
+    ], evidence: [{ id: 'application-mutation-tob', passed: false, mutation: {
+      rule: 'tob-approval-version', fact: 'executions', file: 'src/orders.mjs', status: 'survived',
+    } }, { id: 'browser', passed: false, features: [
+      { id: 'cancel-run', pageId: 'detail', state: 'confirm-cancel', caseId: 'cancel-concurrently', entryIds: ['entry-cancel-run'] },
+    ] }] };
+  });
+  await panel.getByText('已明确 2/2 项决策').waitFor();
+  await panel.getByText('cancel-concurrently').waitFor();
+  await panel.getByText('页面状态 1/2', { exact: false }).waitFor();
+  await panel.getByText('场景覆盖', { exact: true }).waitFor();
+  const paths = panel.locator('article').filter({ has: page.getByRole('heading', { name: '网页操作路径' }) });
+  await paths.getByText('已标注控件的功能 1/1 · 已纳入路径的控件 4/5').waitFor();
+  await paths.getByText('确认“Details”可见 · 确认“Cancellation details”不可见', { exact: true }).waitFor();
+  assert.match(await paths.innerText(), /点击“Details” → 确认“Cancellation details”可见/);
+  await paths.getByText('查看 1 项映射缺口').click();
+  await paths.getByText('history-filter', { exact: true }).waitFor();
+  await paths.getByText('浏览器实测通过 1/3 条路径').waitFor();
+  await paths.getByText('第 2/2 步失败').waitFor();
+  await paths.locator('strong', { hasText: '已结束' }).waitFor();
+  await paths.getByText('尚未执行', { exact: true }).waitFor();
+  await panel.getByText('已关联断言 1 项 · 缺少断言 1 项 · 排除或不适用 1 项').waitFor();
+  const industry = panel.locator('li').filter({ hasText: 'journey:withdrawn:executions' });
+  assert.match(await industry.innerText(), /服务层 通过 2\/2.*未检出缺陷/s);
+  await panel.getByText('查看规则与断言').click();
+  await panel.getByText('decision:conflict').waitFor();
+  await panel.getByText('缺少断言', { exact: true }).waitFor();
+  await panel.getByText('浏览器端到端 通过 1/2').waitFor();
+  await panel.getByText('通过 4/5 · 验证未完成', { exact: true }).waitFor();
+  await panel.getByText('浏览器端到端 · 功能场景通过 2/3', { exact: true }).waitFor();
+  assert.equal(await panel.getByText('入口已验证').count(), 0);
+  await refocus(page, 'get', () => { run.verification.evidence.find(e => e.id === 'browser').passed = true; });
+  await panel.getByText('入口已验证').waitFor();
+  await panel.getByText('cancelled', { exact: true }).waitFor();
+  assert.equal(await form.inputValue(), '保留输入');
+  await refocus(page, 'get', () => {
+    run.requirements.entryCases.push({ id: 'fees', role: 'complementary', name: 'Charges', feature: row.id,
+      state: 'confirm-cancel', route: row.page.route });
+    row.rule = { entity: 'run', exceptions: [], effects: {}, access: { operator: 'allow' },
+      webFacts: { charge: { value: 4025, currency: 'CNY', source: 'prd-2' } } };
+    row.page.journeys.push({ id: 'fees-en', steps: [{ action: 'capture' }, { action: 'click' }, { action: 'assert' }] });
+    const web = run.requirements.webCoverage;
+    web.controls++;
+    web.inJourneys++;
+    web.journeys.push({ id: 'fees-en', locale: 'en', owner: row.id, controls: ['fees', 'show-details', 'fees'],
+      observations: [
+        { step: 1, action: 'capture', read: 'amount', currency: 'CNY', label: 'Total', as: 'before' },
+        { step: 3, action: 'assert', read: 'amount', currency: 'CNY', label: 'Total', source: 'prd-2',
+          expect: { fact: 'charge', plus: 'before' } },
+      ], transitions: [{ step: 2, feature: row.id, from: 'draft', to: 'quoted', source: 'prd-1' }] },
+    { id: 'older-price', owner: row.id, inactive: true, locale: 'en', controls: ['fees'] });
+    run.requirements.webOutcomes = { features: 1, unmapped: [], unvisited: [], noComparison: [],
+      compared: [{ feature: row.id, checks: [{ journey: 'cancel-en', step: 1, kind: 'transfer' },
+        { journey: 'fees-en', step: 3, kind: 'delta' }] }] };
+    run.verification.coverage[0].journeys.push({ id: 'fees-en', status: 'failed', step: 3, reason: 'mismatch' });
+    run.verification.evidence.push({ id: 'web-mutation-1', passed: true, mutation: { journeyId: 'review-en', step: 1,
+      status: 'killed', rule: 'journey.review-en', fact: 'details', file: '/assets/orders.js' } });
+  });
+  await paths.getByText('本次计划核对 1 项有来源的结果和 1 次状态变化').waitFor();
+  await paths.getByText('浏览器实测通过 1/4 条路径').waitFor();
+  await paths.getByText('本次有操作后结果比对的功能 1/1').click();
+  await paths.getByText('相关比对路径全部通过的功能 0/1').waitFor();
+  await paths.getByText('cancel-en · 第 1 步 / fees-en · 第 3 步').waitFor();
+  await paths.getByText('不在本次变更范围').waitFor();
+  assert.match(await paths.innerText(), /draft → quoted · prd-1/);
+  assert.match(await paths.innerText(), /第 1 步故障注入 · 已检出缺陷 · details/);
+  await paths.locator('strong', { hasText: '比第 1 步增加 CNY 40.25 · prd-2 · 实际结果与预期不符' }).waitFor();
+  await screenshot(page, 'requirements-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await noOverflow(page);
+  await screenshot(page, 'requirements-mobile.png');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await panel.getByText('Features and acceptance').waitFor();
+  await panel.getByText('Domain checklist').waitFor();
+  await panel.getByText('Entry verified').waitFor();
+  await panel.getByText('Browser checks passed for 1/4 journeys').waitFor();
+  await panel.getByText('Planned checks · Source-linked outcomes 1 · State changes 1').waitFor();
+  await panel.getByText('Features with planned outcome comparisons in this change 1/1').waitFor();
+  await panel.getByText('Features with all comparison journeys passing 0/1').waitFor();
+  assert.match(await panel.innerText(), /Fault injection at step 1 · Regression detected/);
+  assert.match(await panel.innerText(), /increases by CNY 40.25 from step 1 · prd-2 · The observed result differs/);
+  await panel.getByText('Check that “Details” is visible · Check that “Cancellation details” is hidden', { exact: true }).waitFor();
+  assert.match(await panel.innerText(), /Click “Details” → Check that “Cancellation details” is visible/);
+  await panel.getByText('Failed at step 2/2').waitFor();
+  await panel.getByText('4/5 passed · Verification incomplete', { exact: true }).waitFor();
+  await panel.getByText('Business rule coverage').waitFor();
+  assert.match(await industry.innerText(), /Purchase approval.*Regression missed/s);
+  await panel.getByText('Missing assertion', { exact: true }).waitFor();
+  await panel.getByText('Retention · User confirmed').waitFor();
+  assert.equal(await form.inputValue(), '保留输入');
+  await noOverflow(page);
+});
+
+test('scope revision preserves the chosen topic, links the new answer and invalidates the earlier digest', async t => {
+  const { controller, worker } = await discoveryFixture(t);
+  const run = await controller.start({ title: '启动指南', idea: '介绍页提供本地启动和可复制命令',
+    scopeTopics: [{ id: 'install', label: '本地启动', challenge: '剪贴板不可用时仍能完整复制' }],
+    platforms: ['web'] });
+  const runId = run.id;
+  await worker.tick();
+  const { page } = await browserPage(t, async input => success(await dispatchControl(controller, input)));
+  await goto(page, runHref(run));
+  for (const answer of ['纳入本地启动与复制命令', '选中文本以便手动复制']) {
+    await page.locator('#answer-0').fill(answer);
+    await page.getByRole('button', { name: '提交回答并继续' }).click();
+    await page.locator('#answer-0').waitFor({ state: 'hidden' });
+    await worker.tick();
+    await refocus(page, 'get');
+  }
+  const review = page.locator('.spec-review');
+  const previous = (await controller.get({ runId })).requirementsReview.digest;
+  const request = { runId, decision: 'revise', expectedDigest: previous, scopeItem: 'install' };
+  await assert.rejects(controller.review_requirements({ ...request, feedback: '有变化' }), { status: 400 });
+  await assert.rejects(controller.review_requirements({ ...request, scopeItem: 'missing', feedback: '排除这项' }), { status: 400 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await review.locator('#spec-topic').selectOption('install');
+  assert.ok(await review.getByRole('button', { name: '确认规格并继续' }).isDisabled());
+  const feedback = '纳入重复复制后显示已复制的提示。';
+  await review.locator('#spec-notes').fill(feedback);
+  await refocus(page, 'get');
+  assert.equal(await review.locator('#spec-topic').inputValue(), 'install');
+  assert.equal(await review.locator('#spec-notes').inputValue(), feedback);
+  await noOverflow(page);
+  await review.getByRole('button', { name: '退回修改' }).click();
+  await review.waitFor({ state: 'hidden' });
+  await worker.tick();
+  await refocus(page, 'get');
+  await review.getByText('确认第 2 版需求规格').waitFor();
+  assert.equal(await review.locator('#spec-topic').inputValue(), '');
+  const next = (await controller.get({ runId })).requirementsReview;
+  assert.notEqual(previous, next.digest);
+  assert.equal(next.ledger.filter(s => s.questionId === 'scope-custom-install').length, 2);
+  await assert.rejects(controller.review_requirements({ runId, decision: 'approve', expectedDigest: previous }), { status: 409 });
+  await review.getByRole('button', { name: '确认规格并继续' }).click();
+  await review.waitFor({ state: 'hidden' });
+  await worker.tick();
+  assert.equal((await controller.get({ runId })).specification.digest, next.digest);
+});
+
+test('review-requirements-revision from clarification to a reviewed Git checkpoint', async t => {
+  const { controller, worker } = await discoveryFixture(t);
+  const run = await controller.start({ title: '本地启动指南', idea: '介绍页提供本地启动和可复制命令', platforms: ['web'] });
+  await worker.tick();
+  const { page, calls } = await browserPage(t, async input => success(await dispatchControl(controller, input)));
+  await goto(page, runHref(run));
+  await page.locator('#answer-0').fill('选中文本以便手动复制');
+  await page.getByRole('button', { name: '提交回答并继续' }).click();
+  await page.getByText('回答已提交', { exact: true }).waitFor();
+  await worker.tick();
+  await refocus(page, 'get');
+  const review = page.locator('.spec-review');
+  await review.getByText('确认第 1 版需求规格').waitFor();
+  await page.locator('.evidence-heading').getByText('待确认规格', { exact: true }).waitFor();
+  await review.getByText('已核对 5 条来源，推导 3 个场景', { exact: false }).waitFor();
+  await review.getByText('功能与验收').click();
+  await review.getByText('已关联断言 5 项 · 缺少断言 0 项 · 排除或不适用 0 项').waitFor();
+  await review.getByText('失败处理 · 来自用户输入').waitFor();
+  await review.getByText('写入 clipboard').waitFor();
+  await review.getByText('逐条核对来源').click();
+  await review.getByText('r1-a1-1', { exact: true }).waitFor();
+  await screenshot(page, 'spec-review-desktop.png');
+  const notes = review.locator('#spec-notes');
+  await notes.fill('重复复制后显示已复制。');
+  await refocus(page, 'get');
+  assert.equal(await notes.inputValue(), '重复复制后显示已复制。');
+  assert.ok(await review.getByRole('button', { name: '确认规格并继续' }).isDisabled());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await review.getByText('完整结构化规格').click();
+  await noOverflow(page);
+  await review.getByText('完整结构化规格').click();
+  await review.getByRole('button', { name: '退回修改' }).click();
+  await review.waitFor({ state: 'hidden' });
+  await worker.tick();
+  await refocus(page, 'get');
+  await review.getByText('确认第 2 版需求规格').waitFor();
+  await review.locator('.scope-exceptions').getByText('copy-setup.duplicates', { exact: true }).waitFor();
+  await review.getByText('功能与验收').click();
+  await review.getByText('重复复制后显示已复制。', { exact: true }).waitFor();
+  assert.equal(await notes.inputValue(), '');
+  await screenshot(page, 'spec-review-mobile.png');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await noOverflow(page);
+  await review.getByRole('button', { name: 'Approve requirements and continue' }).click();
+  await review.waitFor({ state: 'hidden' });
+  await worker.tick();
+  const saved = await controller.get({ runId: run.id });
+  const submissions = calls.filter(c => c.action === 'review_requirements');
+  assert.deepEqual(submissions.map(c => c.decision), ['revise', 'approve']);
+  assert.notEqual(submissions[0].expectedDigest, submissions[1].expectedDigest);
+  assert.equal(submissions[1].expectedDigest, saved.specification.digest);
+  assert.equal(saved.currentStage, 'design');
+  assert.equal(saved.specification.commit, saved.checkpoint);
+  assert.equal(saved.artifacts.length, 2);
 });

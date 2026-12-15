@@ -8,6 +8,9 @@ import { launchChromium } from '../../../lib/browser-host.mjs';
 const directory = fileURLToPath(new URL('.', import.meta.url));
 const catalog = JSON.parse(await readFile(join(directory, 'catalog.json'), 'utf8'));
 const output = resolve(process.argv[2] ?? join(directory, 'images'));
+const ids = process.argv.slice(3);
+const selected = ids.length ? catalog.filter(style => ids.includes(style.id)) : catalog;
+if (new Set(ids).size !== selected.length && ids.length) throw new Error('Unknown style sample ID.');
 const scratch = await mkdtemp(join(tmpdir(), 'appfoundry-style-images-'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -29,10 +32,18 @@ const compositions = {
   minimalism: `<section class="folio">${top('STILL.', 'Index　Info')}<div class="minimal-copy"><small>OBJECTS FOR DAILY USE</small><h1>Keep only<br>what matters.</h1>${button('View collection →')}</div><div class="minimal-form"></div></section>`,
   swiss: `<section class="folio swiss-sheet">${top('FORM / 07', 'Zürich　 /　 1958–Now')}<div class="swiss-grid"><small>01 / EXHIBITION<br>Type, order &amp; clarity</small><h1>Grid<br>in use.</h1><div class="swiss-block">07</div></div><div class="swiss-footer">FORM AND FUNCTION <span>EXHIBITION / 03–17 JUNE</span></div></section>`,
   'flat-design': `<section class="folio flat-sheet">${top('PATH', 'Routes　　Saved　　Profile')}<h1>Find your route.</h1>${tiles(['<b>↗</b>City walk', '<b>◒</b>Lakeside', '<b>◆</b>Summit'])}</section>`,
-  'modern-saas': `<section class="folio product-sheet"><div class="product-rail"><b>Relay</b><p class="chosen">▦ Overview</p><p>◫ Projects</p><p>⌁ Activity</p><p>⚙ Settings</p></div><div class="product-main">${top('Overview', '+ New project')}${stats(['Active projects','Completed','On track'], ['24','18','92%'])}<div class="product-chart"><b>Delivery activity</b>${bars()}</div></div></section>`,
+  'modern-saas': `<section class="folio product-sheet">
+    <div class="product-head"><div><small>接力 / 设计团队</small><h1>交付项目</h1></div>${button('+ 新建项目')}</div>
+    <div class="product-split">
+      <div class="product-list">
+        <div class="product-filter"><label>搜索项目<input value="按名称查找" readonly></label><span>全部状态 ▾</span></div>
+        ${table([['门店手册','<b class="sample-status attention">待审核</b>','12 月 11 日'],['入驻指引','<b class="sample-status">制作中</b>','12 月 10 日'],['展台物料','<b class="sample-status complete">已交付</b>','12 月 8 日'],['冬季画册','<b class="sample-status complete">已交付</b>','12 月 4 日']], ['项目', '状态', '更新'])}
+      </div>
+      <div class="product-record"><small>项目详情</small><h2>门店手册</h2><p>审核第 3 版导视与门店陈列规范。</p><dl><dt>负责人</dt><dd>张婉</dd><dt>截止日期</dt><dd>12 月 14 日</dd></dl><span class="product-doc">查看设计稿 →</span></div>
+    </div></section>`,
   'bento-grid': `<section class="folio bento-sheet">${top('FIELDKIT', 'Collection　/　01')}<div class="bento-tiles"><div><small>01 / PLAN</small><h1>Make<br>space.</h1></div><div><strong>12h</strong><small>Battery life</small></div><div><div class="bento-ring"></div></div><div><b>Designed for the field</b></div><div>↗</div></div></section>`,
   editorial: `<section class="folio editorial-sheet">${top('THE OBSERVER', 'Folio 04　　Essay &amp; Places')}<div class="editorial-body"><div><small>THE LONG READ</small><h1>Where the<br>river bends</h1><p>A quiet study of edges, seasons, and the lines we build around them.</p></div><div class="landscape"></div></div><div class="folio-foot">PLACES / DISPATCHES <span>FIELD NOTES　№ 04</span></div></section>`,
-  'data-dense': `<section class="folio dense-sheet">${top('NORTH / OPERATIONS', 'Live　 ●　17:43 UTC')}${stats(['Throughput','Queue','Error rate','Latency'], ['1,248','036','0.08%','142ms'])}${table([['West / A1','234.02','● Normal'],['Central / B2','096.13','▲ Review'],['East / A2','315.42','● Normal'],['South / D4','160.00','● Normal'],['North / C2','275.65','● Normal']])}</section>`,
+  'data-dense': `<section class="folio dense-sheet">${top('北区 · 配送运行', '● 实时　17:43 CST')}${stats(['已处理','排队中','错误率','延迟'], ['1,248','036','0.08%','142ms'])}${table([['浦东 / A1','234.02','● 正常'],['虹桥 / B2','096.13','▲ 需检查'],['闵行 / A2','315.42','● 正常'],['嘉定 / D4','160.00','● 正常'],['青浦 / C2','275.65','● 正常']], ['配送站', '平均出库 / 小时', '状态'])}</section>`,
   'warm-minimalism': `<section class="folio warm-sheet">${top('daylight', 'Journal　 Archive')}<div class="warm-body"><div><small>THURSDAY</small><h1>A little<br>time for you.</h1>${button('Open journal')}</div><div class="warm-scene"><i></i><i></i><i></i></div></div></section>`,
   glassmorphism: `<div class="glass-orb one"></div><div class="glass-orb two"></div><section class="folio glass-sheet">${top('HORIZON', 'May 10　　◌')}<div class="glass-data"><small>NORTH COAST</small><h1>18°</h1><p>Partly cloudy</p></div>${tiles(['Morning<br><b>16°</b>', 'Noon<br><b>20°</b>', 'Evening<br><b>17°</b>'])}</section>`,
   'liquid-glass': `<section class="liquid-scene"><div class="liquid-orbit"></div><div class="liquid-toolbar top"><b>Current</b><span>◈　　◎</span></div><div class="liquid-title"><small>AMONG THE ISLANDS</small><h1>Blue<br>passage</h1></div><div class="liquid-toolbar bottom"><span>◉ Explore</span><span>◒</span><span>✧</span></div></section>`,
@@ -83,7 +94,9 @@ function sample(style, css) {
   if (colors.length !== 6 || colors.some(([, value]) => !/^#[0-9a-f]{6}$/i.test(value))) {
     throw new Error(`Invalid sample palette for ${style.id}`);
   }
-  const vars = colors.map(([key, value]) => `--${key}:${value}`).join(';');
+  const { onBg = style.visual.ink, onSurface = style.visual.ink, onAccent = '#FFFFFF' } = style.visual;
+  const vars = [...colors, ['on-bg', onBg], ['on-surface', onSurface], ['on-accent', onAccent]]
+    .map(([key, value]) => `--${key}:${value}`).join(';');
   const art = style.kind === 'ui' ? compositions[style.id] : storyboard(style);
   if (!art) throw new Error(`No sample for ${style.id}`);
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>${css}</style><body class="${style.id}" style="${vars}">${art}</body></html>`;
@@ -95,7 +108,7 @@ try {
   browser = await launchChromium();
   const page = await browser.newPage({ viewport: { width: 960, height: 480 }, deviceScaleFactor: 1 });
   const css = await readFile(join(directory, 'samples.css'), 'utf8');
-  for (const style of catalog) {
+  for (const style of selected) {
     if (!/^[a-z][a-z0-9-]*$/.test(style.id)) throw new Error(`Invalid sample ID: ${style.id}`);
     await page.setContent(sample(style, css));
     await page.evaluate(() => document.fonts.ready);
@@ -103,7 +116,7 @@ try {
     await page.screenshot({ path: png });
     execFileSync('cwebp', ['-quiet', '-q', '88', png, '-o', join(output, `${style.id}.webp`)]);
   }
-  process.stdout.write(`Rendered ${catalog.length} original style samples.\n`);
+  process.stdout.write(`Rendered ${selected.length} original style samples.\n`);
 } finally {
   await browser?.close();
   await rm(scratch, { recursive: true, force: true });

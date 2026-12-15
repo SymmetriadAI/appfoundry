@@ -1,12 +1,24 @@
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
+import { browserHostUnavailable } from '../test-support/browser.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { loadChecks, protectedChecks, runChecks, validateProtectedChecks } from '../lib/stage-checks.mjs';
+import { checkDiagnostic, isNewCheckMappingError, loadChecks, protectedChecks, runChecks, validateDraftNpmLocks, validateProtectedChecks } from '../lib/stage-checks.mjs';
 import { prototypeTargets } from '../lib/stage-prototype.mjs';
 import { validateInterfaces, validateScreens } from '../lib/stage-validation.mjs';
+
+test('a large set of missing screenshots cannot hide browser failures or diagnostics from stderr', () => {
+  const missing = Array.from({ length: 150 }, (_, i) => 'Missing required browser evidence for flow ' + i);
+  const output = checkDiagnostic({ stdout: 'Upload failed\n' + 'x'.repeat(8500) + '\nNetwork.getResponseBody',
+    stderr: 'Unexpected navigation\n' + 'y'.repeat(7600) + '\nExit 1' }, missing);
+  assert.ok(output.length <= 6000);
+  for (const text of ['Upload failed', 'Network.getResponseBody', 'Unexpected navigation', 'Exit 1', missing[0], missing.at(-1)]) {
+    assert.ok(output.includes(text));
+  }
+  assert.equal(checkDiagnostic({ stdout: 'ok\n', stderr: '' }, ['Missing screenshot']), 'ok\nMissing screenshot');
+});
 
 async function project(t) {
   const cwd = await mkdtemp(join(tmpdir(), 'appfoundry-stage-test-'));
@@ -18,6 +30,19 @@ async function project(t) {
   }
   return { cwd, put };
 }
+
+test('npm draft lock preflight catches missing SHA-512 padding before the network install', async t => {
+  const { cwd, put } = await project(t);
+  const spec = { install: [{ cwd: 'api', manager: 'npm' }, { cwd: 'web', manager: 'pnpm' }] };
+  const digest = 'sha512-' + Buffer.alloc(64, 42).toString('base64');
+  const lock = integrity => put('api/package-lock.json', {
+    packages: { '': { name: 'pilot' }, 'node_modules/pg': { integrity }, 'node_modules/workspace': { link: true } },
+  });
+  await lock(digest.slice(0, -2));
+  await assert.rejects(validateDraftNpmLocks(cwd, spec), /malformed SHA-512.*node_modules\/pg/);
+  await lock(digest);
+  await validateDraftNpmLocks(cwd, spec);
+});
 
 const dualBrief = {
   version: 1,
@@ -126,7 +151,10 @@ test('the first incremental catalog covers all selected pages when the imported 
   assert.equal(prototypeTargets(await validateScreens(cwd, run), run.mode)[0].id, 'library');
 });
 
-test('verification records real exit codes and preserves an out-of-scope native regression check', async (t) => {
+test('verification records real exit codes and preserves an out-of-scope native regression check', { skip: browserHostUnavailable }, async (t) => {
+  const previous = process.env.APPFOUNDRY_CHECK_RUNNER;
+  process.env.APPFOUNDRY_CHECK_RUNNER = 'host';
+  t.after(() => { if (previous === undefined) delete process.env.APPFOUNDRY_CHECK_RUNNER; else process.env.APPFOUNDRY_CHECK_RUNNER = previous; });
   const { cwd, put } = await project(t);
   const pkg = {
     name: 'verification-test',
@@ -201,6 +229,11 @@ test('v2 repair may append regression checks while preserving prior evidence', a
   await put('package.json', { ...pkg, scripts: { ...pkg.scripts, regression: 'node new.test.mjs' } });
   await put('new.test.mjs', 'import "node:test";');
   const added = { ...baselineChecks[2], id: 'regression', script: 'regression', testFiles: ['new.test.mjs'] };
+  await put('.appfoundry/checks.json', { version: 1, install, checks: [...baselineChecks, { ...added, flowIds: [] }] });
+  await assert.rejects(validateProtectedChecks(cwd, scoped, baseline), error =>
+    error.message.includes('needs flowIds') && isNewCheckMappingError(error, baseline));
+  assert.equal(isNewCheckMappingError(new Error('Check browser needs flowIds.'), baseline), false);
+  assert.equal(isNewCheckMappingError(new Error('Debug changed protected acceptance input: old.test.mjs.'), baseline), false);
   await put('.appfoundry/checks.json', { version: 1, install, checks: [...baselineChecks, added] });
   await validateProtectedChecks(cwd, scoped, baseline);
   await put('.appfoundry/checks.json', { version: 1, install, checks: [baselineChecks[0], baselineChecks[1], added] });

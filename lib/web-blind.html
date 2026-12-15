@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,3vw,42px);background:#f6f6f4;color:#192322;font:16px/1.55 system-ui}
+h1{font-size:26px;margin:0}p{color:#505a58}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+select,textarea,button,input{padding:9px;border:1px solid #cbd0cc;border-radius:6px;font:inherit;background:white;color:inherit;max-width:100%}
+button{background:#18574c;color:white;border:none;cursor:pointer;padding-inline:18px}
+main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+article{padding:16px;border-radius:10px;background:white}h2{font-size:17px;margin:0 0 16px}
+img{width:100%;height:clamp(220px,34vw,60vh);object-fit:contain;object-position:top;background:#f0f1f0}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px}textarea{width:100%;margin-top:14px}
+</style>
+<h1>页面盲评</h1>
+<p>切换视口、语言和操作状态。点击图片查看原尺寸。按 1 到 5 分评价每项，5 分最佳，允许同分。每个方案请写明理由。</p>
+<nav><select aria-label="案例" id="cases"></select><select aria-label="画面" id="frames"></select><button id="save">导出评分</button></nav>
+<p id="task"></p><main></main><p id="message" role="status"></p>
+<script>
+const data = /* DATA */;
+const scores = {};
+const cases = document.querySelector('#cases'), frames = document.querySelector('#frames');
+const message = document.querySelector('#message');
+data.cases.forEach(({ title }, i) => cases.add(new Option((i+1) + '  ' + title, i)));
+function render() {
+  const item = data.cases[cases.selectedIndex];
+  document.querySelector('#task').textContent = item.task;
+  const main = document.querySelector('main');
+  main.replaceChildren();
+  item.options.forEach((code, i) => {
+    const entry = scores[code] ??= {ratings:data.axes.map(() => 0), reason:''};
+    const article = document.createElement('article');
+    const title = document.createElement('h2');
+    title.textContent = '方案 ' + (i+1);
+    const link = document.createElement('a');
+    link.href = code + '/' + frames.value;
+    link.target = '_blank'; link.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = link.href; img.alt = title.textContent;
+    link.append(img); article.append(title,link);
+    data.axes.forEach((axis,j) => {
+      const label = document.createElement('label');
+      label.textContent = axis;
+      const rating = document.createElement('select');
+      rating.add(new Option('请选择',0));
+      for(let n=1;n<=5;n++) rating.add(new Option(n+' 分', n));
+      rating.value = entry.ratings[j];
+      rating.onchange = () => entry.ratings[j] = Number(rating.value);
+      label.append(rating); article.append(label);
+    });
+    const note = document.createElement('textarea');
+    note.placeholder = '评分理由'; note.setAttribute('aria-label', '评分理由'); note.value = entry.reason;
+    note.oninput = () => entry.reason = note.value;
+    article.append(note); main.append(article);
+  });
+}
+cases.onchange = () => {
+  frames.replaceChildren();
+  const labels = {desktop:'桌面',tablet:'平板',narrow:'窄屏',zh:'中文',en:'英文',start:'初始',action:'操作中',finish:'完成'};
+  data.cases[cases.selectedIndex].captures.forEach(name => frames.add(new Option(name.slice(0,-4).split('-').map(key => labels[key]).join(' · '),name)));
+  render();
+};
+frames.onchange = render;
+cases.onchange();
+document.querySelector('#save').onclick = () => {
+  const missing = data.cases.findIndex(item => item.options.some(code => !scores[code]?.reason.trim() || scores[code].ratings.includes(0)));
+  if(missing !== -1) {
+    message.textContent = '请完成第 ' + (missing+1) + ' 组评分并填写理由。';
+    return;
+  }
+  const link = document.createElement('a');
+  link.download = 'scores.json';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify({id:data.id,scores},null,2)],{type:'application/json'}));
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href),1000);
+  message.textContent = '已生成评分文件。';
+};
+</script>
+</html>

@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="xiange-dev" content="standalone">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5ec">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y0hiHYBj8jtwcXlN4COBVrlAHd0vNZ49qdTRaPuah/4='; style-src 'sha256-6A9FVDb08ZEoxezpVqMAW2vCbNlYya1hE6NVQQw2NJs='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>鲜格 · 家庭冰箱</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTUiIGZpbGw9IiMyNDQ5MzgiLz4KICA8cGF0aCBkPSJNMTUgMTBoMThjMiAwIDMgMSAzIDN2MjRIMTJWMTNjMC0yIDEtMyAzLTNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmOGYzZGMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMiAyMWgyNE0xNyAxNXYybTAgOXY1IiBzdHJva2U9IiNmOGYzZGMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTI1IDMxYy0xLTcgNS04IDctNy0xIDUtMyA3LTcgN1ptMCAwLTIgMiIgZmlsbD0iI2Y2YTc2YiIgc3Ryb2tlPSIjZjZhNzZiIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+    <style>:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: #233d31;
+  background: #f8f5ec;
+  font-synthesis: none;
+  --pine: #214536;
+  --ink: #223b30;
+  --muted: #495e51;
+  --line: #e4dfd0;
+  --paper: #fffdf7;
+  --orange: #f5a26c;
+  --error: #8f382e;
+  --ease: cubic-bezier(.2, .72, .28, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .68; }
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #a84927; outline-offset: 4px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shell { width: min(100% - 32px, 1160px); margin-inline: auto; }
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand img { width: 36px; height: 36px; }
+.brand strong { font-size: 20px; font-weight: 800; letter-spacing: .09em; }
+.today { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 215px;
+  display: flex;
+  align-items: center;
+  border-radius: 23px;
+  padding: 22px 21px 25px;
+  background: radial-gradient(ellipse at 88% 75%, #365842 0%, transparent 62%), #234435;
+  color: #fff7df;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background-image: radial-gradient(#edd8ac 0.65px, transparent 0.85px);
+  background-size: 6px 6px;
+  mask-image: linear-gradient(110deg, transparent 12%, black);
+}
+.hero-copy { position: relative; z-index: 1; }
+.hero h1 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(27px, 7.7vw, 45px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.23;
+}
+.hero-description {
+  margin-top: 10px;
+  max-width: 28em;
+  color: #e7e3cf;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.harvest {
+  position: absolute;
+  z-index: -1;
+  width: min(46%, 205px);
+  height: auto;
+  bottom: 2px;
+  right: 3px;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.primary { color: #38271b; background: var(--orange); border-color: #e68956; }
+.primary:hover:enabled { background: #ffb27e; }
+.primary:active:enabled { background: #f0925c; }
+.hero .primary { margin-top: 20px; box-shadow: 0 3px 0 #172f25; }
+.hero .primary:focus-visible { outline-color: #ffe2ad; }
+.hero .primary > span { font-size: 20px; line-height: 1; }
+.secondary { color: var(--pine); border-color: #cbcdbd; background: #fffdf7; }
+.secondary:hover:enabled, .sample:hover:enabled { background: #eeefe3; }
+.secondary:active:enabled, .sample:active:enabled { background: #e3e8d9; }
+
+.workspace { display: grid; gap: 16px; margin-block: 20px 28px; align-items: start; }
+.stock, .guide {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--paper);
+}
+.stock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 18px;
+  border-bottom: 1px solid #efeade;
+}
+.stock h2 { width: fit-content; font-size: 22px; line-height: 1.35; letter-spacing: .025em; }
+.count {
+  flex: none;
+  color: #3b5543;
+  background: #e9ede0;
+  border-radius: 100px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.empty { display: grid; justify-items: center; text-align: center; padding: 19px 12px 24px; }
+.empty-art { width: 180px; height: auto; }
+.empty h3 { font-size: 18px; font-weight: 750; margin-top: 5px; }
+.empty p { color: var(--muted); font-size: 14px; margin-top: 7px; line-height: 1.6; }
+.sample {
+  margin-top: 15px;
+  background: #f4f3e8;
+  border-color: #e0e1d3;
+  color: var(--pine);
+}
+.sample > span { font-size: 17px; line-height: .8; }
+
+.guide { padding: 19px 18px 0; background: #f3f3e7; border-color: #e5e5d7; }
+.guide h2 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.guide h2 span { font-size: 22px; color: #57755d; line-height: 1; }
+.guide ul { display: grid; gap: 13px; margin: 17px 0 19px; }
+.guide li { display: grid; grid-template-columns: 8px 2.4em minmax(0, 1fr); gap: 9px; align-items: center; font-size: 14px; }
+.guide li > span:last-child { color: var(--muted); text-align: right; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--group-dot); flex: none; }
+.expired { --group-dot: #b95743; --group-bg: #f7e9e1; --group-ink: #84392c; }
+.soon { --group-dot: #a66c24; --group-bg: #fbefd8; --group-ink: #785019; }
+.later { --group-dot: #4f7656; --group-bg: #e8efe0; --group-ink: #36563c; }
+.unknown { --group-dot: #777769; --group-bg: #eeede6; --group-ink: #505146; }
+.storage-note {
+  border-top: 1px solid #e2e1d3;
+  padding: 12px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.groups { display: grid; gap: 14px; padding: 16px 13px 22px; }
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--group-bg);
+  color: var(--group-ink);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.group h3 small { margin-left: auto; font-size: 12px; font-weight: 600; }
+.batch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 1px 10px 7px;
+}
+.batch + .batch { border-top: 1px solid #efeade; }
+.batch-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.batch-copy strong { font-size: 15px; }
+.batch-copy span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.batch-actions { display: flex; flex: none; align-items: center; gap: 9px; }
+.portions { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.portions small { font-size: 12px; font-weight: 550; }
+.small { padding-inline: 10px; font-size: 13px; }
+.notice, .undo-bar {
+  margin: 12px 13px 0;
+  padding: 9px 11px;
+  background: #e9efe2;
+  color: #31553d;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.notice-error { color: var(--error); background: #faeee6; }
+.undo-bar { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.undo-bar button { flex: none; }
+.loading { padding: 26px 18px; color: var(--muted); }
+.error-panel { min-height: 225px; align-content: center; }
+.error-panel h3 { color: var(--error); }
+.error-panel .paused { margin-top: 4px; }
+.error-panel button { margin-top: 15px; }
+
+dialog {
+  width: min(100% - 28px, 465px);
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid #e2d9c9;
+  border-radius: 21px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #152b2540;
+}
+dialog::backdrop { background: #142c24a8; }
+dialog form { padding: 22px; }
+.editor-head { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.editor-head h2 { font-size: 24px; line-height: 1.4; }
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #e9e4d6;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #f5f2e9;
+  font-size: 24px;
+  line-height: 1;
+}
+#editor-context { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.field { display: grid; gap: 5px; margin-top: 13px; }
+.field label { font-size: 14px; font-weight: 700; }
+.field label span { color: var(--muted); font-size: 12px; font-weight: 500; margin-left: 3px; }
+.field input {
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 11px;
+  border: 1px solid #c8c8b7;
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 16px;
+}
+.field input::placeholder { color: #667468; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.field-error { color: var(--error); font-size: 13px; line-height: 1.5; }
+#editor-feedback { margin-top: 13px; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: transform 125ms var(--ease), background-color 125ms ease; }
+  .button:active:enabled { transform: scale(.985); }
+  .harvest { animation: settle-art 320ms var(--ease) both; }
+  dialog[open] { animation: open-editor 185ms var(--ease) both; }
+  .notice { animation: settle-notice 160ms var(--ease) both; }
+  @keyframes settle-art { from { transform: translateY(7px) rotate(-5deg); } }
+  @keyframes open-editor { from { transform: translateY(7px) scale(.99); } }
+  @keyframes settle-notice { from { transform: translateY(-3px); } }
+}
+
+@media (min-width: 620px) {
+  .shell { width: min(100% - 64px, 1160px); }
+  .top { min-height: 86px; }
+  .brand { gap: 10px; }
+  .brand img { width: 43px; height: 43px; }
+  .brand strong { font-size: 24px; }
+  .today { font-size: 13px; }
+  .hero { min-height: 244px; padding: 28px 31px; }
+  .hero h1 { font-size: clamp(34px, 5.2vw, 61px); }
+  .hero-description { font-size: 15px; }
+  .harvest { width: 39%; right: 0; bottom: 4px; }
+  .stock-head { padding: 20px 22px; }
+  .groups { padding: 19px 20px 23px; }
+  .empty { padding-block: 24px 35px; }
+  .empty-art { width: 221px; }
+}
+@media (min-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(218px, .38fr); margin-top: 24px; gap: 17px; }
+}
+@media (min-width: 980px) {
+  .hero { min-height: 310px; padding: 40px 52px; border-radius: 26px; }
+  .hero .primary { margin-top: 27px; min-height: 49px; padding-inline: 19px; }
+  .harvest { width: min(48%, 540px); right: 22px; bottom: 7px; }
+  .workspace { gap: 22px; margin-top: 24px; grid-template-columns: minmax(0, 1fr) 294px; }
+  .stock-head { padding: 21px 25px; }
+  .stock h2 { font-size: 24px; }
+  .guide { padding: 22px 21px 0; }
+  .guide ul { margin: 21px 0; gap: 14px; }
+  .empty { padding-block: 24px 34px; }
+  .empty-art { width: 235px; }
+  .empty h3 { font-size: 20px; }
+  .notice, .undo-bar { margin-inline: 20px; }
+}
+
+.undo-idle {
+  margin: 10px 14px 0;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (min-width: 620px) { .undo-idle { margin-inline: 20px; } }
+
+.dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 3px; }
+.dates button {
+  background: #f1f2e9; color: var(--pine); font-size: 14px; font-weight: 600;
+  border: 1px solid var(--line); border-radius: 10px; min-height: 44px;
+}
+.dates button:last-child { background: transparent; }
+.dates button:hover, .dates button:active { background: #dce8d8; }
+</style>
+    <script type="module">(() => {
+  // examples/xiange/dist/assets/inventory.js
+  var groups = [
+    { id: "expired", label: "过期", detail: "早于今天" },
+    { id: "soon", label: "临期", detail: "今天至后天" },
+    { id: "later", label: "以后", detail: "大后天起" },
+    { id: "unknown", label: "未知", detail: "未填写到期日" }
+  ];
+  function localDate(now = /* @__PURE__ */ new Date(), offset = 0) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+    return [String(day.getFullYear()).padStart(4, "0"), day.getMonth() + 1, day.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+  }
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000"))
+      return false;
+    const day = /* @__PURE__ */ new Date(value + "T00:00:00Z");
+    return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
+  }
+  function quantity(value, max) {
+    const portions = Number(value);
+    return /^\d+$/.test(value) && Number.isInteger(portions) && portions >= 1 && portions <= max ? portions : null;
+  }
+  function currentBatches(inventory2) {
+    return inventory2.batches.filter((batch) => batch.portions > 0);
+  }
+  function groupBatches(batches, now) {
+    const today = localDate(now);
+    const soon = localDate(now, 2);
+    const ordered = [...batches].sort((a, b) => a.date.localeCompare(b.date));
+    return groups.map((group, index) => ({
+      ...group,
+      batches: ordered.filter(({ date }) => {
+        const category = !date ? 3 : date < today ? 0 : date <= soon ? 1 : 2;
+        return category === index;
+      })
+    })).filter((group) => group.batches.length > 0);
+  }
+  function apply(inventory2, operation) {
+    const empty = currentBatches(inventory2).length === 0;
+    switch (operation.kind) {
+      case "add":
+        inventory2.batches.push({
+          id: operation.id,
+          name: operation.name,
+          portions: operation.portions,
+          date: operation.date,
+          version: 0
+        });
+        break;
+      case "deduct": {
+        const batch = inventory2.batches.find((item) => item.id === operation.batchId);
+        if (!batch?.portions)
+          return "missing";
+        if (batch.version !== operation.version || !quantity(String(operation.portions), batch.portions))
+          return "reselect";
+        batch.portions -= operation.portions;
+        batch.version += 1;
+        inventory2.undo = { id: operation.id, batchId: batch.id, portions: operation.portions };
+        inventory2.batches = inventory2.batches.filter((item) => item.portions > 0 || item.id === batch.id);
+        break;
+      }
+      case "undo": {
+        if (!inventory2.undo)
+          return "missing";
+        if (inventory2.undo.id !== operation.deductionId)
+          return "replaced";
+        const batch = inventory2.batches.find((item) => item.id === inventory2.undo?.batchId);
+        if (!batch)
+          throw new Error("Missing deduction batch");
+        batch.portions += inventory2.undo.portions;
+        batch.version += 1;
+        inventory2.undo = null;
+        break;
+      }
+      case "samples": {
+        if (!empty || inventory2.emptyWindow !== operation.emptyWindow)
+          return "invalidated";
+        const today = /* @__PURE__ */ new Date();
+        const samples = [
+          { name: "草莓", portions: 2, date: localDate(today, -1) },
+          { name: "小番茄", portions: 3, date: localDate(today, 1) },
+          { name: "西兰花", portions: 4, date: localDate(today, 5) },
+          { name: "胡萝卜", portions: 2, date: "" }
+        ];
+        inventory2.batches.push(...samples.map((sample, index) => ({
+          ...sample,
+          id: operation.id + "-" + index,
+          version: 0
+        })));
+        break;
+      }
+    }
+    if (empty && currentBatches(inventory2).length > 0)
+      inventory2.emptyWindow += 1;
+    return "committed";
+  }
+
+  // examples/xiange/dist/assets/storage.js
+  var databaseName = "xiange-fridge";
+  var inventoryStore = "inventory";
+  var operationsStore = "operations";
+  var inventoryKey = "fridge";
+  var ReadError = class extends Error {
+    constructor(cause) {
+      super("Inventory could not be read", { cause });
+    }
+  };
+  function open() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(databaseName, 1);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore(inventoryStore);
+        request.result.createObjectStore(operationsStore);
+      };
+      request.onsuccess = () => {
+        const database = request.result;
+        database.onversionchange = () => database.close();
+        resolve(database);
+      };
+      request.onerror = () => reject(request.error);
+    });
+  }
+  async function openForRead() {
+    try {
+      return await open();
+    } catch (error) {
+      throw new ReadError(error);
+    }
+  }
+  function decode(value) {
+    if (value === void 0)
+      return { batches: [], undo: null, emptyWindow: 0 };
+    const inventory2 = value;
+    const undo = inventory2?.undo;
+    if (!inventory2 || !Array.isArray(inventory2.batches) || !Number.isSafeInteger(inventory2.emptyWindow) || inventory2.emptyWindow < 0 || inventory2.batches.some((batch) => !batch || typeof batch.id !== "string" || typeof batch.name !== "string" || !Number.isInteger(batch.portions) || batch.portions < 0 || batch.portions > 99 || !Number.isSafeInteger(batch.version) || batch.version < 0 || batch.date !== "" && (typeof batch.date !== "string" || !validDate(batch.date))) || undo !== null && (!undo || typeof undo.id !== "string" || !Number.isInteger(undo.portions) || undo.portions < 1 || !inventory2.batches.some((batch) => batch.id === undo.batchId && batch.portions + undo.portions <= 99))) {
+      throw new Error("Invalid inventory record");
+    }
+    return inventory2;
+  }
+  async function readInventory(ids) {
+    const database = await openForRead();
+    try {
+      return await new Promise((resolve, reject) => {
+        const transaction = database.transaction(ids.length ? [inventoryStore, operationsStore] : inventoryStore);
+        const known = ids.map((id) => transaction.objectStore(operationsStore).getKey(id));
+        const request = transaction.objectStore(inventoryStore).get(inventoryKey);
+        transaction.onabort = () => reject(transaction.error);
+        transaction.oncomplete = () => {
+          try {
+            const recorded = new Set(ids.filter((_, i) => known[i].result !== void 0));
+            resolve({ inventory: decode(request.result), recorded });
+          } catch (error) {
+            reject(error);
+          }
+        };
+      });
+    } catch (error) {
+      throw new ReadError(error);
+    } finally {
+      database.close();
+    }
+  }
+  async function commit(operation, otherIds = []) {
+    const database = await openForRead();
+    let writeStarted = false;
+    try {
+      return await new Promise((resolve, reject) => {
+        const transaction = database.transaction([inventoryStore, operationsStore], "readwrite");
+        const store = transaction.objectStore(inventoryStore);
+        const operations = transaction.objectStore(operationsStore);
+        let result;
+        let failure;
+        transaction.onabort = () => {
+          const cause = failure ?? transaction.error ?? new Error("Transaction aborted");
+          reject(cause);
+        };
+        transaction.oncomplete = () => {
+          if (result)
+            resolve(result);
+          else
+            reject(new ReadError(new Error("Transaction returned no inventory")));
+        };
+        const prior = otherIds.map((id) => operations.getKey(id));
+        const recorded = operations.getKey(operation.id);
+        recorded.onsuccess = () => {
+          const request = store.get(inventoryKey);
+          request.onsuccess = () => {
+            try {
+              const inventory2 = decode(request.result);
+              const outcome = recorded.result === void 0 ? apply(inventory2, operation) : "duplicate";
+              result = { inventory: inventory2, outcome, recorded: new Set(otherIds.filter((_, i) => prior[i].result !== void 0)) };
+              if (outcome === "committed") {
+                writeStarted = true;
+                store.put(inventory2, inventoryKey);
+                operations.add(true, operation.id);
+              }
+            } catch (error) {
+              failure = error;
+              try {
+                transaction.abort();
+              } catch (abortError) {
+                if (!(abortError instanceof DOMException && abortError.name === "InvalidStateError"))
+                  throw abortError;
+              }
+            }
+          };
+        };
+      });
+    } catch (error) {
+      if (writeStarted || error instanceof ReadError)
+        throw error;
+      throw new ReadError(error);
+    } finally {
+      database.close();
+    }
+  }
+
+  // examples/xiange/dist/assets/main.js
+  function byId(id) {
+    const element = document.getElementById(id);
+    if (!element)
+      throw new Error("Missing element: " + id);
+    return element;
+  }
+  var add = byId("add");
+  var stock = byId("stock-content");
+  var stockTitle = byId("stock-title");
+  var count = byId("count");
+  var undoRegion = byId("undo");
+  var feedbackRegion = byId("feedback");
+  var announcement = byId("announcement");
+  var dialog = byId("editor");
+  var form = byId("editor-form");
+  var nameInput = byId("food-name");
+  var portionsInput = byId("portions");
+  var dateInput = byId("expiry");
+  var dateStatus = byId("date-status");
+  var save = byId("save");
+  var cancel = byId("cancel");
+  var close = byId("close");
+  var channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("xiange-inventory");
+  var expiredSampleMessage = "空库存已变化，本次未载入示例。";
+  var inventory = null;
+  var editor = null;
+  var feedback = null;
+  var pendingReceipts = [];
+  var earlierNotices = [];
+  var issued = /* @__PURE__ */ new Map();
+  var phase = "loading";
+  var writing = false;
+  var reading = false;
+  var readFailureVersion = 0;
+  var activeRead = null;
+  var refreshPending = false;
+  var midnightTimer;
+  var markup = /* @__PURE__ */ new WeakMap();
+  var sampleOperation = null;
+  var marker = (feature, state) => `data-af-feature="${feature}" data-af-state="${state}"`;
+  var dateFormatter = new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric", weekday: "long" });
+  var escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  function replaceMarkup(element, html) {
+    if (markup.get(element) === html)
+      return;
+    const active = document.activeElement;
+    const selector = active instanceof HTMLElement && element.contains(active) && active.id ? "#" + CSS.escape(active.id) : "";
+    element.innerHTML = html;
+    markup.set(element, html);
+    if (selector)
+      element.querySelector(selector)?.focus({ preventScroll: true });
+  }
+  function render() {
+    const now = /* @__PURE__ */ new Date();
+    byId("today").textContent = dateFormatter.format(now);
+    const locked = phase !== "ready" || writing;
+    add.hidden = phase === "error";
+    add.disabled = writing;
+    save.disabled = locked;
+    add.removeAttribute("data-af-feature");
+    add.removeAttribute("data-af-state");
+    count.hidden = phase !== "ready";
+    stock.removeAttribute("data-af-feature");
+    stock.removeAttribute("data-af-state");
+    const disabled = locked ? "disabled" : "";
+    if (phase === "error") {
+      replaceMarkup(undoRegion, "");
+      replaceMarkup(feedbackRegion, "");
+      replaceMarkup(stock, `
+      <section class="empty error-panel" role="alert">
+        <h3 ${marker("view-inventory", "inventory-error")}>${reading ? "正在重新读取库存…" : "无法读取本机库存"}</h3>
+        <p ${marker("prioritize-batches", "inventory-error")}>读取成功后将按最新到期日显示食材。</p>
+        <p class="paused"><span ${marker("add-batch", "inventory-error")}>添加</span>、<span ${marker("deduct-portions", "inventory-error")}>扣减</span>、<span ${marker("undo-last-deduction", "inventory-error")}>撤销</span>和<span ${marker("load-sample-batches", "inventory-error")}>载入示例</span>已暂停。</p>
+        <button id="retry" type="button" class="button secondary" ${reading ? "disabled" : ""}>${reading ? "正在读取…" : "重试读取"}</button>
+      </section>`);
+      return;
+    }
+    if (!inventory)
+      return;
+    const batches = currentBatches(inventory);
+    add.dataset.afFeature = "add-batch";
+    add.dataset.afState = batches.length ? "default" : "inventory-empty";
+    count.textContent = `${batches.length} 批食材`;
+    count.setAttribute("data-af-feature", "view-inventory");
+    count.setAttribute("data-af-state", "default");
+    count.hidden = !batches.length;
+    if (pendingReceipts.length && !editor && !dialog.open && !reading && !writing && !refreshPending) {
+      const notices = pendingReceipts.splice(0);
+      if (feedback)
+        notices.push(feedback);
+      feedback = notices.pop();
+      earlierNotices = notices;
+      announcement.textContent = [...notices, feedback].map(noticeText).join(" ");
+    }
+    replaceMarkup(feedbackRegion, feedback ? [...earlierNotices, feedback].map((item) => `<p class="notice ${item.error ? "notice-error" : ""}" ${marker(item.feature, item.state)}>${escape(item.message)}${item.sampleExpired ? `<span ${marker("load-sample-batches", "samples-invalidated")}>${expiredSampleMessage}</span>` : ""}</p>`).join("") : "");
+    const record = inventory.undo;
+    const undoBatch = record && inventory.batches.find((batch) => batch.id === record.batchId);
+    replaceMarkup(undoRegion, record && undoBatch ? `<div class="undo-bar" ${marker("deduct-portions", "undo-available")}>
+        <p>可撤销 · ${escape(undoBatch.name)} ${record.portions} 份</p>
+        <button class="button secondary small" id="undo-action" type="button" data-undo="${escape(record.id)}" ${marker("undo-last-deduction", "undo-available")} ${disabled}>撤销扣减</button>
+      </div>` : batches.length && !feedback?.state.startsWith("undo-") ? `<p class="undo-idle" ${marker("undo-last-deduction", "default")}>无可撤销的扣减</p>` : "");
+    if (!batches.length) {
+      replaceMarkup(stock, `
+      <section class="empty" ${marker("view-inventory", "inventory-empty")}>
+        <img class="empty-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMTMyIiBmaWxsPSJub25lIj4KICA8cGF0aCBkPSJNNTggNzZjMC0zNiAzMC02NiA3MC02NiAzMyAwIDY1IDI0IDY1IDU4IDAgMzEtMjcgNDktNjkgNDktMzUgMC02Ni0xNS02Ni00MVoiIGZpbGw9IiNlZWVlZGUiLz4KICA8cGF0aCBkPSJNNjMgMTE0YzI0LTggMTAyLTEwIDEyMS0xIDEzIDYtMyAxMS01MyAxMi00MyAxLTg1LTQtNjgtMTFaIiBmaWxsPSIjZTdlNmQ1Ii8+CiAgPGcgc3Ryb2tlPSIjNDI2MzRkIiBzdHJva2Utd2lkdGg9IjEuNjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNOTkgMTAzdjEyaDlsMS0xMG0zNyAwIDEgMTBoOHYtMTIiIGZpbGw9IiM3NzkxNzQiLz4KICAgIDxwYXRoIGQ9Ik05MCAzOWMwLTEyIDctMTggMTctMTlsNDMgMWMxMCAwIDE1IDUgMTYgMTRsMSA2MWMwIDgtNiAxMi0xNCAxMmwtNDktMWMtMTAgMC0xNC03LTE0LTE1WiIgZmlsbD0iI2FkYzFhMSIvPgogICAgPHBhdGggZD0iTTg3IDM5YzAtMTIgNi0xNyAxNy0xOGwzOSAxYzkgMCAxNSA2IDE1IDEzbDEgNjBjMCA4LTQgMTItMTIgMTJsLTQ2LTFjLTEwIDAtMTQtNS0xNC0xNFoiIGZpbGw9IiNkOGUwY2EiLz4KICAgIDxwYXRoIGQ9Ik04NyA0OWMxOCAxIDUxIDEgNzEgMG0tNjMgOHYxOW0wLTQ1djExbTU4IDE1IDEgMzVjMCA1LTIgOC01IDkiIC8+CiAgICA8cGF0aCBkPSJNMTM5IDY3Yy04LTEtMTAgMi0xMCA3IDEgNSA1IDYgOCA1IDUtMSA3LTcgMi0xMloiIGZpbGw9IiNmMGFhNzkiLz4KICAgIDxwYXRoIGQ9Ik0xMzUgNjdjMS00IDQtNiA3LTYiIC8+CiAgICA8cGF0aCBkPSJNNjAgMTA4Yy02IDYtMTYgNC0xOC00LTMtNyAyLTEzIDktMTMgNS02IDE1LTQgMTcgNCAzIDUtMSAxMS04IDEzWiIgZmlsbD0iI2U3OTQ3MSIvPgogICAgPHBhdGggZD0ibTUyIDkyLTQtNG00IDQgMy02bS0xIDcgNy0zIi8+CiAgICA8cGF0aCBkPSJNMTc5IDExMGM3LTExIDEyLTE4IDE5LTE4IDUtMSA4IDUgNSA4LTYgNi0xMyA4LTI0IDEyWiIgZmlsbD0iI2VlYjQ3OSIvPgogICAgPHBhdGggZD0iTTE5OCA5M2MyLTYgNS04IDktOW0tNiAxMCA5LTNtLTIyIDEyIDMgMiIvPgogIDwvZz4KICA8cGF0aCBkPSJNNjkgNTBjMSA1IDIgNyA3IDgtNSAxLTYgMi03IDctMS01LTItNi03LTcgNS0xIDYtMyA3LThabTExMS0xOGMxIDYgMyA4IDkgOS02IDEtOCAzLTkgOS0xLTYtMy04LTktOSA2LTEgOC0zIDktOVoiIGZpbGw9IiNjNzk2NTEiLz4KICA8cGF0aCBkPSJNNTYgNzVoNG0xMjgtMTRoNW0tMi0ydjVNNzEgMTEzaDgiIHN0cm9rZT0iI2EyYWE4NiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" width="240" height="132" alt="">
+        <h3>冰箱里还没有食材</h3>
+        <p ${marker("prioritize-batches", "inventory-empty")}>添加第一批食材，就能按到期日查看。</p>
+        <button id="samples" type="button" class="button sample" ${marker("load-sample-batches", "inventory-empty")}><span aria-hidden="true">✧</span> 载入示例</button>
+      </section>`);
+      byId("samples").disabled = locked;
+      return;
+    }
+    stock.dataset.afFeature = "load-sample-batches";
+    stock.dataset.afState = "default";
+    replaceMarkup(stock, `
+    <div class="groups" ${marker("prioritize-batches", "default")}>
+      ${groupBatches(batches, now).map((group) => `
+        <section class="group ${group.id}" aria-labelledby="group-${group.id}">
+          <h3><span class="dot"></span><span id="group-${group.id}">${group.label}</span><small>${group.batches.length} 批</small></h3>
+          <ul>${group.batches.map((batch) => `
+            <li class="batch">
+              <div class="batch-copy"><strong>${escape(batch.name)}</strong><span>${batch.date ? escape(batch.date) + " 到期" : "未填写到期日"}</span></div>
+              <div class="batch-actions"><span class="portions">${batch.portions} <small>份</small></span>
+                <button id="deduct-${escape(batch.id)}" class="button secondary small" type="button" data-deduct="${escape(batch.id)}" aria-label="扣减 ${escape(batch.name)}" ${marker("deduct-portions", "default")} ${disabled}>扣减</button>
+              </div>
+            </li>`).join("")}</ul>
+        </section>`).join("")}
+    </div>`);
+  }
+  function noticeText(value) {
+    return value.message + (value.sampleExpired ? expiredSampleMessage : "");
+  }
+  function report(value) {
+    earlierNotices = [];
+    feedback = value;
+    announcement.textContent = value ? noticeText(value) : "";
+  }
+  function fieldError(input, target, message = "") {
+    const element = byId(target);
+    element.textContent = message;
+    element.hidden = !message;
+    if (message) {
+      input.setAttribute("aria-invalid", "true");
+      element.setAttribute("role", "alert");
+    } else {
+      input.removeAttribute("aria-invalid");
+      element.removeAttribute("role");
+    }
+  }
+  function resetErrors() {
+    fieldError(nameInput, "name-error");
+    fieldError(portionsInput, "portion-error");
+    fieldError(dateInput, "date-error");
+    editorNotice("");
+  }
+  function editorNotice(message) {
+    const element = byId("editor-feedback");
+    element.textContent = message;
+    element.hidden = !message;
+  }
+  function editorState(state) {
+    if (!editor)
+      return;
+    form.dataset.afFeature = editor.kind === "add" ? "add-batch" : "deduct-portions";
+    form.dataset.afState = state;
+  }
+  function startEditor(next) {
+    if (phase === "error" || writing || editor)
+      return;
+    editor = next;
+    form.reset();
+    dateStatus.textContent = "";
+    resetErrors();
+    const adding = next.kind === "add";
+    byId("name-field").hidden = !adding;
+    byId("date-field").hidden = !adding;
+    byId("editor-title").textContent = adding ? "添加食材" : "记录用量";
+    byId("portion-label").textContent = adding ? "份数" : "扣减份数";
+    byId("editor-context").hidden = adding;
+    if (adding)
+      dialog.removeAttribute("aria-describedby");
+    else {
+      dialog.setAttribute("aria-describedby", "editor-context");
+      updateDeductContext(next.batch);
+    }
+    portionsInput.placeholder = adding ? "1 至 99" : "1 至 " + next.batch.portions;
+    save.textContent = adding ? "保存食材" : "确认扣减";
+    editorState(adding ? "add-form" : "deduct-form");
+    dialog.showModal();
+    (adding ? nameInput : portionsInput).focus();
+  }
+  function updateDeductContext(batch) {
+    byId("editor-context").textContent = `${batch.name} · 剩余 ${batch.portions} 份`;
+    portionsInput.placeholder = "1 至 " + batch.portions;
+  }
+  function stopEditor(focus = true) {
+    const current = editor;
+    if (current)
+      issued.delete(current.kind);
+    editor = null;
+    if (dialog.open)
+      dialog.close();
+    if (!focus || !current)
+      return;
+    render();
+    focusAfterEditor(current);
+  }
+  function focusAfterEditor(current) {
+    if (current.kind === "add")
+      add.focus();
+    else
+      (document.getElementById("deduct-" + current.batch.id) ?? document.getElementById("undo-action") ?? stockTitle).focus();
+  }
+  function reconcileEditor() {
+    if (editor?.kind !== "deduct" || !inventory)
+      return;
+    const id = editor.batch.id;
+    const latest = inventory.batches.find((batch) => batch.id === id);
+    if (!latest?.portions) {
+      stopEditor(false);
+      report({ feature: "deduct-portions", state: "default", message: "这批食材已无可扣减份数。" });
+    } else if (latest.version !== editor.batch.version) {
+      issued.delete("deduct");
+      editor = { id: crypto.randomUUID(), kind: "deduct", batch: latest };
+      updateDeductContext(latest);
+      portionsInput.value = "";
+      resetErrors();
+      editorState("deduct-reselect");
+      editorNotice("余量已变化，请按当前余量重新选择份数。");
+      if (dialog.open)
+        portionsInput.focus();
+    }
+  }
+  function blockReading() {
+    readFailureVersion += 1;
+    phase = "error";
+    report(null);
+    if (dialog.open)
+      dialog.close();
+    render();
+    document.getElementById("retry")?.focus();
+  }
+  function refresh() {
+    if (writing || reading) {
+      refreshPending = true;
+      return;
+    }
+    activeRead = Object.assign(refreshInventory(), { failureVersion: readFailureVersion });
+  }
+  function retireRecorded(recorded) {
+    for (const [kind, id] of issued) {
+      if (!recorded.has(id))
+        continue;
+      if (editor?.id === id)
+        stopEditor(false);
+      if (sampleOperation?.id === id)
+        sampleOperation = null;
+      issued.delete(kind);
+    }
+  }
+  async function refreshInventory() {
+    reading = true;
+    const retrying = phase === "error";
+    let lostEditor = false;
+    if (retrying)
+      render();
+    try {
+      const { inventory: result, recorded } = await readInventory([...issued.values()]);
+      if (writing) {
+        refreshPending = true;
+        return;
+      }
+      const hadEditor = !!editor;
+      retireRecorded(recorded);
+      const previousUndo = inventory?.undo;
+      if (previousUndo?.id !== result.undo?.id)
+        issued.delete("undo");
+      const sampleExpired = sampleOperation && sampleOperation.emptyWindow !== result.emptyWindow;
+      if (sampleExpired) {
+        sampleOperation = null;
+        issued.delete("samples");
+      }
+      inventory = result;
+      phase = "ready";
+      if (retrying && editor && form.dataset.afState !== "deduct-reselect") {
+        resetErrors();
+        editorState(editor.kind + "-form");
+      }
+      reconcileEditor();
+      lostEditor = hadEditor && !editor;
+      if (sampleExpired) {
+        report({ feature: features.samples, state: "samples-invalidated", message: expiredSampleMessage });
+      } else if (recorded.size) {
+        report(null);
+      } else if (previousUndo && !result.undo) {
+        report({ feature: "undo-last-deduction", state: "undo-unavailable", message: "上次扣减已无可用撤销记录。" });
+      } else if (feedback?.state.startsWith("undo-") && previousUndo?.id !== result.undo?.id) {
+        report(null);
+      }
+    } catch {
+      blockReading();
+    } finally {
+      reading = false;
+      activeRead = null;
+      const active = document.activeElement;
+      const hadInventoryFocus = active && (stock.contains(active) || undoRegion.contains(active));
+      render();
+      if (phase === "ready" && !editor && (lostEditor || hadInventoryFocus && !active.isConnected && document.activeElement === document.body)) {
+        (document.querySelector("#undo-action:enabled") ?? stockTitle).focus();
+      } else if (retrying && phase === "ready") {
+        if (editor && !dialog.open) {
+          dialog.showModal();
+          (editor.kind === "add" ? nameInput : portionsInput).focus();
+        } else if (!editor)
+          stockTitle.focus();
+      } else if (phase === "error")
+        document.getElementById("retry")?.focus();
+      flushRefresh();
+    }
+  }
+  function flushRefresh() {
+    if (!refreshPending)
+      return;
+    refreshPending = false;
+    if (phase !== "error")
+      void refresh();
+  }
+  function syncDate() {
+    window.clearTimeout(midnightTimer);
+    const now = /* @__PURE__ */ new Date();
+    const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    midnightTimer = window.setTimeout(syncDate, Math.max(1, nextDay.getTime() - now.getTime()));
+    render();
+  }
+  function setWriting(value) {
+    writing = value;
+    cancel.disabled = value;
+    close.disabled = value;
+    nameInput.readOnly = value;
+    portionsInput.readOnly = value;
+    dateInput.readOnly = value;
+    byId("quick-dates").querySelectorAll("button").forEach((button) => {
+      button.disabled = value;
+    });
+    form.setAttribute("aria-busy", String(value));
+    render();
+  }
+  var features = {
+    add: "add-batch",
+    deduct: "deduct-portions",
+    undo: "undo-last-deduction",
+    samples: "load-sample-batches"
+  };
+  async function run(operation) {
+    if (writing || phase !== "ready")
+      return;
+    const snapshotRead = activeRead;
+    const previousEditor = editor;
+    const priorUndo = inventory?.undo;
+    issued.set(operation.kind, operation.id);
+    report(null);
+    setWriting(true);
+    let afterRender;
+    try {
+      if (snapshotRead) {
+        await snapshotRead;
+        if (readFailureVersion !== snapshotRead.failureVersion || phase !== "ready") {
+          return;
+        }
+      }
+      const outstanding = [...issued.values()].filter((id) => id !== operation.id);
+      const result = await commit(operation, outstanding);
+      issued.delete(operation.kind);
+      retireRecorded(result.recorded);
+      if (priorUndo?.id !== result.inventory.undo?.id)
+        issued.delete("undo");
+      inventory = result.inventory;
+      const sampleExpired = sampleOperation !== null && sampleOperation.emptyWindow !== inventory.emptyWindow && operation.kind !== "samples";
+      if (sampleExpired) {
+        sampleOperation = null;
+        issued.delete("samples");
+      }
+      if (result.outcome === "committed") {
+        stopEditor(false);
+        const batch = operation.kind === "deduct" ? inventory.batches.find((item) => item.id === operation.batchId) : null;
+        const restored = inventory.batches.find((item) => item.id === priorUndo?.batchId);
+        const values = {
+          add: ["add-saved", "已添加食材。"],
+          deduct: ["deduct-saved", `已扣减 ${operation.kind === "deduct" ? operation.portions : 0} 份，提交时剩余 ${batch?.portions ?? 0} 份。`],
+          undo: ["undo-restored", `已恢复 ${restored?.name ?? "原批次"} ${priorUndo?.portions ?? 0} 份。`],
+          samples: ["samples-loaded", "已载入 4 批示例食材。"]
+        };
+        const [state, message] = values[operation.kind];
+        const receipt = { feature: features[operation.kind], state, message, sampleExpired };
+        pendingReceipts.push(receipt);
+        channel?.postMessage("inventory-changed");
+        afterRender = () => previousEditor ? focusAfterEditor(previousEditor) : stockTitle.focus();
+      } else if (result.outcome === "reselect") {
+        reconcileEditor();
+      } else {
+        stopEditor(false);
+        if (result.outcome === "invalidated") {
+          report({ feature: features.samples, state: "samples-invalidated", message: expiredSampleMessage });
+        } else if (result.outcome === "missing" && operation.kind === "undo") {
+          report({ feature: features.undo, state: "undo-unavailable", message: "本次扣减已无可用撤销记录。", sampleExpired });
+        } else if (result.outcome === "missing") {
+          report({ feature: features.deduct, state: "default", message: "这批食材已无可扣减份数。" });
+        } else if (sampleExpired) {
+          report({ feature: features.samples, state: "samples-invalidated", message: expiredSampleMessage });
+        } else
+          report(null);
+        afterRender = () => previousEditor ? focusAfterEditor(previousEditor) : (document.getElementById("undo-action") ?? document.getElementById("samples") ?? stockTitle).focus();
+      }
+      if (operation.kind === "samples")
+        sampleOperation = null;
+    } catch (error) {
+      if (error instanceof ReadError) {
+        blockReading();
+      } else if ((operation.kind === "add" || operation.kind === "deduct") && editor) {
+        editorState(operation.kind + "-error");
+        editorNotice("未能保存，填写内容已保留。请重试。");
+        afterRender = () => save.focus();
+      } else {
+        const state = operation.kind === "undo" ? "undo-error" : "samples-error";
+        const message = operation.kind === "undo" ? "撤销未保存，请重试。" : "示例未保存，请重试载入。";
+        report({ feature: features[operation.kind], state, message, error: true });
+        afterRender = () => document.getElementById(operation.kind === "undo" ? "undo-action" : "samples")?.focus();
+      }
+    } finally {
+      setWriting(false);
+      afterRender?.();
+      flushRefresh();
+    }
+  }
+  dateInput.addEventListener("input", () => {
+    dateStatus.textContent = "";
+  });
+  byId("quick-dates").addEventListener("click", (event) => {
+    const button = event.target;
+    if (!(button instanceof HTMLButtonElement) || writing || editor?.kind !== "add")
+      return;
+    const offset = button.dataset.days;
+    dateInput.value = offset ? localDate(/* @__PURE__ */ new Date(), Number(offset)) : "";
+    dateInput.dispatchEvent(new Event("input", { bubbles: true }));
+    fieldError(dateInput, "date-error");
+    dateStatus.textContent = offset ? "已选择 " + dateInput.value : "已清空日期";
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.repeat && !event.isComposing)
+      event.preventDefault();
+  });
+  add.addEventListener("click", () => startEditor({ id: crypto.randomUUID(), kind: "add" }));
+  cancel.addEventListener("click", () => stopEditor());
+  close.addEventListener("click", () => stopEditor());
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    if (!writing)
+      stopEditor();
+  });
+  form.addEventListener("input", () => {
+    if (!editor || writing || !dialog.open)
+      return;
+    if (issued.delete(editor.kind))
+      editor = { ...editor, id: crypto.randomUUID() };
+    const state = form.dataset.afState;
+    const reselected = editor.kind === "deduct" && state === "deduct-reselect" && quantity(portionsInput.value, editor.batch.portions) !== null;
+    if (!reselected && state !== editor.kind + "-invalid" && state !== editor.kind + "-error")
+      return;
+    resetErrors();
+    editorState(editor.kind + "-form");
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!editor || writing || phase !== "ready")
+      return;
+    const max = editor.kind === "add" ? 99 : editor.batch.portions;
+    const portions = quantity(portionsInput.value, max);
+    if (editor.kind === "deduct" && form.dataset.afState === "deduct-reselect" && portions === null) {
+      fieldError(portionsInput, "portion-error", `请输入 1 至 ${max} 的整数份数。`);
+      portionsInput.focus();
+      return;
+    }
+    resetErrors();
+    const name = nameInput.value.trim();
+    const date = dateInput.value;
+    const missingName = editor.kind === "add" && !name;
+    const invalidDate = editor.kind === "add" && !!date && !validDate(date);
+    if (missingName)
+      fieldError(nameInput, "name-error", "请输入食材名称。");
+    if (portions === null)
+      fieldError(portionsInput, "portion-error", `请输入 1 至 ${max} 的整数份数。`);
+    if (invalidDate)
+      fieldError(dateInput, "date-error", "请输入有效日期，格式为 YYYY-MM-DD。");
+    if (missingName || portions === null || invalidDate) {
+      editorState(editor.kind + "-invalid");
+      (missingName ? nameInput : portions === null ? portionsInput : dateInput).focus();
+      return;
+    }
+    if (editor.kind === "add")
+      void run({ id: editor.id, kind: "add", name, portions, date });
+    else
+      void run({ id: editor.id, kind: "deduct", batchId: editor.batch.id, version: editor.batch.version, portions });
+  });
+  stock.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element))
+      return;
+    const target = event.target.closest("button");
+    if (target?.id === "retry") {
+      void refresh();
+      return;
+    }
+    if (!target || !inventory || writing || phase !== "ready")
+      return;
+    if (target.id === "samples") {
+      sampleOperation ??= { id: crypto.randomUUID(), kind: "samples", emptyWindow: inventory.emptyWindow };
+      void run(sampleOperation);
+    } else if (target.dataset.deduct) {
+      const batch = inventory.batches.find((item) => item.id === target.dataset.deduct);
+      if (batch?.portions)
+        startEditor({ id: crypto.randomUUID(), kind: "deduct", batch });
+    }
+  });
+  undoRegion.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element))
+      return;
+    const deductionId = event.target.closest("button")?.dataset.undo;
+    if (!deductionId || inventory?.undo?.id !== deductionId || writing || phase !== "ready")
+      return;
+    void run({ id: issued.get("undo") ?? crypto.randomUUID(), kind: "undo", deductionId });
+  });
+  function onForeground() {
+    syncDate();
+    if (phase !== "error")
+      void refresh();
+  }
+  window.addEventListener("focus", onForeground);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted)
+      onForeground();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden)
+      onForeground();
+  });
+  channel?.addEventListener("message", () => {
+    if (phase !== "error")
+      void refresh();
+  });
+  syncDate();
+  void refresh();
+  if (location.protocol !== "file:" && "serviceWorker" in navigator && !document.querySelector('meta[name="xiange-dev"]')) {
+    void navigator.serviceWorker.register("/sw.js").catch(() => {
+    });
+  }
+})();
+</script>
+  </head>
+  <body>
+    <main class="shell" data-af-page="fridge-inventory">
+      <header class="top">
+        <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTUiIGZpbGw9IiMyNDQ5MzgiLz4KICA8cGF0aCBkPSJNMTUgMTBoMThjMiAwIDMgMSAzIDN2MjRIMTJWMTNjMC0yIDEtMyAzLTNaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmOGYzZGMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMiAyMWgyNE0xNyAxNXYybTAgOXY1IiBzdHJva2U9IiNmOGYzZGMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTI1IDMxYy0xLTcgNS04IDctNy0xIDUtMyA3LTcgN1ptMCAwLTIgMiIgZmlsbD0iI2Y2YTc2YiIgc3Ryb2tlPSIjZjZhNzZiIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt=""><strong>鲜格</strong></div>
+        <div class="today" id="today"></div>
+      </header>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">鲜格 · 家庭冰箱</h1>
+          <p class="hero-description">按到期日安排先吃哪一批。</p>
+          <button class="button primary" id="add" type="button" data-primary-action><span aria-hidden="true">＋</span> 添加食材</button>
+        </div>
+        <img class="harvest" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMzAwIiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJjbG90aCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoMzApIj4KICAgICAgPHBhdGggZD0iTTAgMHYxNG03LTE0djE0TTAgMGgxNE0wIDdoMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZjZjFiZSIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8L3BhdHRlcm4+CiAgICA8cGF0dGVybiBpZD0iZ3JhaW4iIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxwYXRoIGQ9Ik0yIDRoMW04IDFoMW0zIDdoMU00IDEzaDJtNSAzaDEiIHN0cm9rZT0iI2Y5ZGZhMCIgc3Ryb2tlLW9wYWNpdHk9Ii4yNyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHBhdGggZD0iTTExMCAyNTdjNDItMjIgMTE2LTM3IDIxMC0zNyAxMDQgMCAxNzYgNiAxOTAgMjMgMTMgMTctNzAgMzItMTg2IDM0LTkwIDItMTg4LTQtMjE0LTIwWiIgZmlsbD0iIzE3MmYyNyIgb3BhY2l0eT0iLjQ4Ii8+CiAgPHBhdGggZD0iTTE4MCAyMTdjNzktMTcgMjMxLTIxIDMxMiA0bC01MiA0N2MtODggMTYtMjM0IDQtMjk4LTE1WiIgZmlsbD0iI2Q3YmU4NCIgc3Ryb2tlPSIjMWIzOTJkIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTgwIDIxN2M3OS0xNyAyMzEtMjEgMzEyIDRsLTUyIDQ3Yy04OCAxNi0yMzQgNC0yOTgtMTVaIiBmaWxsPSJ1cmwoI2Nsb3RoKSIvPgogIDxwYXRoIGQ9Ik0xNDcgMjU0YzQ1IDE4IDE5NCAyOSAyODUgMTVtLTI3NC0xMi04IDZtMjItMi03IDZtMjUtMy03IDdtMjQtNC02IDdtMjUtNS02IDhtMjMtNS01IDdtMjUtNS00IDZtMjQtNC00IDZtMjMtNS0zIDZtMjMtNC0yIDVtMjQtNS0yIDZtMjMtNS0yIDVtMjEtNi0xIDZtMjAtNnY0IiBzdHJva2U9IiNlNGNkOTUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIEJyb2Njb2xpIC0tPgogIDxwYXRoIGQ9Ik0yNDQgMjI5YzExLTI5IDExLTUyLTktODFsLTY2LTI1IDExLTIzIDUwIDE0LTQtNTUgMTktMiAxNyA1OCAzNC0yNiAxMSAxNi0zNSA0NWMtMSAzOCA4IDU1IDE1IDc1LTExIDctMzAgOC00MyA0WiIgZmlsbD0iIzkxYWI2NSIgc3Ryb2tlPSIjMTkzODJiIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik0yNTcgMjI2YzctMjggNy00MyAxLTcybS0zLTEzYy0xNy0yLTM3LTEzLTU1LTIzbTYzIDI2IDIyLTI1bS0zMCAxMy05LTQ1bTI3IDEzNCA0IDgiIHN0cm9rZT0iIzRjNzE0YSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTkyIDEzNWMtMTggMTEtMzIgMi0zOC05LTEyIDQtMjUtNC0yOC0xNi00LTEzIDUtMjMgMTQtMjctMy0xNSA3LTI2IDIyLTI2IDMtMTYgMjMtMjcgMzktMjIgNy0xMyAyNS0xOSAzOS0xMiAxNC05IDM1LTIgNDAgMTEgMTUtNiAzNiAzIDQwIDE4IDE4LTEgMzEgMTMgMzAgMjUgMTkgNSAyNCAxOSAyMSAyOS0zIDE1LTIwIDIyLTMzIDIwLTggMTAtMjcgMTAtMzYgMi05IDktMjkgOS0zOCAwLTEwIDEzLTMxIDE3LTQ2IDYtNyA4LTE3IDktMjYgMVoiIGZpbGw9IiM2ODkwNTEiIHN0cm9rZT0iIzE5MzgyYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTQ5IDgwYzE0LTEwIDMwLTQgMzQgOG0tMjQgMjhjMTItMTYgMjctMTUgMzgtN20xMS02MmMtNiA5LTIgMjAgNSAyNW00LTMzYzE2LTEwIDM0LTMgMzkgOW0tMjQgNDNjMTEtMTUgMjUtMTUgMzctOW0tNjkgNDJjMTAtMTYgMjYtMjAgMzktMTJtMzgtNTljMTEtMTIgMjYtOSAzMyAxbS0xMiAxN2MxMi0zIDIxIDMgMjYgMTFtLTQ5IDE5YzEzLTUgMjYgMSAyOSAxMW0xNCAyYzEwLTE4IDI0LTIwIDM4LTE1IiBzdHJva2U9IiM0MDZjNDUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0NiA5OWMtNC01IDItMTAgOC0xMG0xNC0yMWM0LTUgMTAtOCAxNi04bS0zIDMzIDQgMm0yOC00M2M1LTYgMTItOCAxOS03bS0xMiAzNiA1LTNtMjUtMTdjMTAtNSAxOC0zIDI0IDFtLTI0IDM1YzUtNCAxMi00IDE2LTNtMzYtMjYgNSAybTE4IDI0YzctNSAxMi01IDE2LTRtLTk2IDI5IDctMm0tNDItMTMgNC0ybTEwOSAxNSA2LTIiIHN0cm9rZT0iI2IzYmY3NSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQ2Fycm90IGxlYXZlcyAtLT4KICA8cGF0aCBkPSJNMzgyIDE2MWM4LTM2IDI1LTYwIDUzLTcwLTIgOS03IDIwLTE0IDI4IDEzLTExIDMxLTE0IDQ4LTEwLTcgMTUtMjkgMjUtNDcgMjYgMTQgMiAyOSA5IDMyIDE5LTIwIDYtNDQgMS01OS0zLTMgNS02IDExLTggMTdaIiBmaWxsPSIjOGZhYTY1IiBzdHJva2U9IiMyMTNjMzAiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTM5MCAxNTRjMTUtMTggMzAtMjYgNTUtMzJtLTQ1IDE3YzgtMTQgMTctMjQgMjUtMzFtLTIwIDMzYzEzIDMgMjUgNCAzNCA5IiBzdHJva2U9IiM0NzZjNDciIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzk1IDE1M2MxMiA3IDEyIDIwIDQgMjktMjMgMjUtNzcgNDgtMTEzIDYyLTkgMy0xMiAwLTctNiAzMC0zMyA2NC03MSA5My04NCAxMC01IDE2LTQgMjMtMVoiIGZpbGw9IiNlZmE0NjciIHN0cm9rZT0iIzI2M2IyYiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8cGF0aCBkPSJNMzk1IDE1M2MxMiA3IDEyIDIwIDQgMjktMjMgMjUtNzcgNDgtMTEzIDYyLTkgMy0xMiAwLTctNiAzMC0zMyA2NC03MSA5My04NCAxMC01IDE2LTQgMjMtMVoiIGZpbGw9InVybCgjZ3JhaW4pIi8+CiAgPHBhdGggZD0iTTI4OSAyMzVjNDctMjEgNzktNDMgMTAyLTY2bS00MSAwIDEwIDZtLTI0IDQgNSA1bTI4IDIwLTYtN20tNTAgNCA4IDRtMjQgMTItNC01bTM2LTU4IDggNSIgc3Ryb2tlPSIjYjY1ZjQzIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9tYXRvZXMgLS0+CiAgPHBhdGggZD0iTTIxMCAxNzZjOCAyNC0xMyA1Ni00MyA1OC0yNyAyLTQ5LTEyLTUxLTM2LTItMjEgMTYtMzYgMzQtMzcgMTEtOCAyMi01IDMxLTMgMTUgMCAyMyA1IDI5IDE4WiIgZmlsbD0iI2RlNzg1OSIgc3Ryb2tlPSIjMjYzYjJiIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogIDxwYXRoIGQ9Ik0xMjAgMTkwYzQtMTIgMTQtMjAgMjktMjNtMjEgNjFjMTQtNiAyMi0xNSAyNS0yNG0tNjktMTRjMi01IDctOSAxMy0xMSIgc3Ryb2tlPSIjZjRhZDgxIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MCAxNjNjLTctOC0xNS0xMi0yMy04bDEzIDEwLTEzIDYgMTktMSAxMCAxMyAyLTE0IDE2LTItMTUtNiA0LTE0LTkgM1oiIGZpbGw9IiM0OTZkNDUiIHN0cm9rZT0iIzI0NDUzNyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjM4IDIyMGMwIDE4LTE1IDMzLTM1IDMyLTIwIDAtMzQtMTEtMzUtMjctMS0xOCAxMi0zMSAzMC0zMCAyMS02IDM5IDUgNDAgMjVaIiBmaWxsPSIjZWE4YjY2IiBzdHJva2U9IiMyNjNiMmIiIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgPHBhdGggZD0iTTE3NiAyMTljMi04IDgtMTQgMTctMTZtMTkgNDJjNy0zIDEzLTcgMTctMTQiIHN0cm9rZT0iI2Y4YjU4YSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJtMjAxIDE5OS0xMy01IDggMTAtNyA1IDE0LTMgMTIgNS01LTkgOS01LTEzIDEtMS05LTQgMVoiIGZpbGw9IiM1NDc5NGIiIHN0cm9rZT0iIzI4NGQzYiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIFNoYWxsb3QgYW5kIGZpbmlzaGluZyBtYXJrcyAtLT4KICA8cGF0aCBkPSJNNDMxIDE5OWM5LTkgMjItMTAgMzctNGwxNiAzLTEzIDljLTMgMTktMTUgMzQtMzMgMzAtMTYtNC0yMi0yMy03LTM4WiIgZmlsbD0iI2VhYzU5MCIgc3Ryb2tlPSIjMjYzYjJiIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNNDcwIDE5N2MtMjEgMy0zNyAxOC0zMyAzNW0zNS0yNmMtMTIgNi0xOSAxNC0yMiAyNW0tMjEgMS05IDNtMTEtMS03IDZtMTEtNS0zIDciIHN0cm9rZT0iI2IyN2E2MCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMDggMTMyYy0zLTgtNy0xMi0xMy0xNG0xMCAyMi0xMi0zbTI5OS04MCA1LTltMiAxNiAxMi00bTU5IDk5IDgtM20tMSAxMSAxMCAxTTgwIDIxN2wtOSAxIiBzdHJva2U9IiNlNWM4OGUiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTEwIDY3YzIgOSA0IDExIDEyIDEyLTggMi0xMCA1LTEyIDEzLTEtOC0zLTExLTExLTEzIDgtMSAxMC0zIDExLTEyWm0zNTcgNWMxIDcgNCAxMCAxMCAxMS02IDEtOSAzLTEwIDEwLTEtNy0zLTktMTAtMTAgNy0xIDktNCAxMC0xMVoiIGZpbGw9IiNlZGNmOTAiIG9wYWNpdHk9Ii44MyIvPgo8L3N2Zz4K" width="540" height="300" alt="">
+      </section>
+
+      <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+      <div class="workspace">
+        <section class="stock" aria-labelledby="stock-title">
+          <header class="stock-head">
+            <h2 id="stock-title" tabindex="-1">在库食材</h2>
+            <span id="count" class="count" hidden></span>
+          </header>
+          <div id="feedback"></div>
+          <div id="undo"></div>
+          <div id="stock-content"><p class="loading" role="status">正在读取本机库存…</p></div>
+        </section>
+
+        <aside class="guide" aria-labelledby="guide-title">
+          <h2 id="guide-title"><span aria-hidden="true">◷</span> 日期分组</h2>
+          <ul>
+            <li class="expired"><span class="dot"></span><strong>过期</strong><span>早于今天</span></li>
+            <li class="soon"><span class="dot"></span><strong>临期</strong><span>今天至后天</span></li>
+            <li class="later"><span class="dot"></span><strong>以后</strong><span>大后天起</span></li>
+            <li class="unknown"><span class="dot"></span><strong>未知</strong><span>未填写到期日</span></li>
+          </ul>
+          <p class="storage-note">库存仅保存在当前浏览器，支持离线使用。</p>
+        </aside>
+      </div>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="editor-form" novalidate>
+        <header class="editor-head">
+          <h2 id="editor-title"></h2>
+          <button class="close" id="close" type="button" aria-label="关闭">×</button>
+        </header>
+        <p id="editor-context" hidden></p>
+        <div class="field" id="name-field">
+          <label for="food-name">食材名称</label>
+          <input id="food-name" name="food-name" type="text" placeholder="例如：小番茄" autocomplete="off" aria-describedby="name-error" required>
+          <p id="name-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="portions" id="portion-label">份数</label>
+          <input id="portions" name="portions" type="text" inputmode="numeric" autocomplete="off" aria-describedby="portion-error" required>
+          <p id="portion-error" class="field-error" hidden></p>
+        </div>
+        <div class="field" id="date-field">
+          <label for="expiry">到期日 <span>选填</span></label>
+          <input id="expiry" name="expiry" type="text" placeholder="YYYY-MM-DD" autocomplete="off" aria-describedby="date-error">
+          <div class="dates" id="quick-dates" role="group" aria-label="快捷选日期">
+            <button type="button" data-days="0">今天</button>
+            <button type="button" data-days="1">明天</button>
+            <button type="button" data-days="2">后天</button>
+            <button type="button" data-days="">清空</button>
+          </div>
+          <p id="date-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="date-error" class="field-error" hidden></p>
+        </div>
+        <p id="editor-feedback" class="field-error" role="alert" hidden></p>
+        <footer class="editor-actions">
+          <button class="button secondary" id="cancel" type="button">取消</button>
+          <button class="button primary" id="save" type="submit" disabled>保存食材</button>
+        </footer>
+      </form>
+    </dialog>
+    </main>
+  </body>
+</html>

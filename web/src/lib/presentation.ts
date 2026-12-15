@@ -1,28 +1,49 @@
-import type { Mode, Platform, Run, Stage, StageGraph } from './control';
+import { t, currentLocale } from './locale';
+import type { Market, Mode, Platform, Run, Stage, StageGraph } from './control';
+
+export function verificationState(run: Run, verifyId: string, repairId: string) {
+  const record = run.verification;
+  const verify = run.stages?.[verifyId];
+  const active = run.status === 'queued' || run.status === 'running';
+  const repairing = run.currentStage === repairId && active;
+  const activeVerification = run.currentStage === verifyId && active;
+  const oldRecord = Boolean(record && (repairing || (activeVerification &&
+    (run.status === 'queued' || (record.stageAttempt !== undefined && (verify?.attempt ?? 0) > record.stageAttempt) ||
+      Date.parse(verify?.startedAt ?? '') > Date.parse(record.at ?? record.recordedAt ?? '')))));
+  return { repairing, activeVerification, oldRecord };
+}
+
+export function marketLabel(market?: Market) {
+  return market === 'tob' ? 'ToB' : market === 'toc' ? 'ToC' : market === 'mixed' ? 'ToB + ToC' : '';
+}
 
 export function modeLabel(mode: Mode) {
-  return mode === 'incremental' ? '增量迭代' : '新建项目';
+  return mode === 'incremental' ? t('增量迭代') : t('新建项目');
 }
 
 export function platformLabel(platforms: Platform[] = []) {
-  return platforms.map(platform => platform === 'mobile' ? '移动端' : 'Web').join('、');
+  return platforms.map(platform => platform === 'mobile' ? t('移动端') : 'Web').join(t('、'));
 }
 
-const dayFormat = new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit' });
-const clockFormat = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-const fullFormat = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'medium' });
+const formats = Object.fromEntries(['zh-CN', 'en'].map(locale => [locale, {
+  day: new Intl.DateTimeFormat(locale, { month: '2-digit', day: '2-digit' }),
+  clock: new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+  full: new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'medium' }),
+}]));
 const dateParts = new Map<string, { day: string; clock: string; full: string }>();
 
 export function timestamp(value?: string | null) {
   const blank = { day: '—', clock: '', full: '' };
   if (!value) return blank;
-  const cached = dateParts.get(value);
+  const locale = currentLocale();
+  const key = locale + value;
+  const cached = dateParts.get(key);
   if (cached) return cached;
   const date = new Date(value);
   if (Number.isNaN(+date)) return blank;
-  const parts = { day: dayFormat.format(date), clock: clockFormat.format(date), full: fullFormat.format(date) };
+  const parts = { day: formats[locale].day.format(date), clock: formats[locale].clock.format(date), full: formats[locale].full.format(date) };
   if (dateParts.size >= 2048) dateParts.clear();
-  dateParts.set(value, parts);
+  dateParts.set(key, parts);
   return parts;
 }
 
@@ -62,7 +83,7 @@ export function stageGroups(run: Run, stages: Stage[], graph?: StageGraph): Stag
     }
   }
   for (const [id, stage] of stagesById) {
-    if (!seen.has(id)) ordered.push([stage]);
+    if (!seen.has(id) && !(graph && run.stages?.[id]?.status === 'skipped')) ordered.push([stage]);
   }
   return ordered;
 }

@@ -1,29 +1,36 @@
-# 来源、署名与许可
+# Sources, credits, and licenses
 
-AppFoundry 原创代码、说明和 Skill 使用 [Apache License 2.0](LICENSE)。[Minimal Frontend](skills/minimal-frontend/SKILL.md) 由用户原创，已获准随 AppFoundry 公开发布。风格选型、公开介绍页、Web 交互和动效 Skill 使用 AppFoundry 自有规则。
+The [Apache License 2.0](LICENSE) covers AppFoundry’s original code, documentation, and skills. The author of [Minimal Frontend](skills/minimal-frontend/SKILL.md) contributed the skill and authorized its public distribution with AppFoundry. The skills for style selection, landing pages, web interactions, and motion use AppFoundry’s own guidelines.
 
-## 外部参考
+## External references
 
-外部设计指南和 Skill 通过来源链接提供。文件及其许可由各上游项目维护。
+The links below lead to design guidelines and skills maintained by their respective projects. Each project maintains its own source files and license terms.
 
-| 参考 | 来源与许可 |
+| Reference | Source and license |
 | --- | --- |
-| Vercel Web Interface Guidelines | Vercel Labs。 [固定版本](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) · [MIT 许可](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE) |
-| Emil Kowalski Skills | Emil Kowalski。 [固定版本](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) · [MIT 许可](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE) |
-| Impeccable | Paul Bakaus。 [项目](https://github.com/pbakaus/impeccable) · [Apache-2.0 许可](https://github.com/pbakaus/impeccable/blob/main/LICENSE) |
-| ClaudeKit Design System | [公开参考](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/design-system/SKILL.md) |
-| Vercel React Best Practices | [插件指南](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/react-best-practices/SKILL.md) |
-| Vercel Verification | [插件指南](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/verification/SKILL.md) |
-| OpenAI Visualize | [可视化说明](https://learn.chatgpt.com/docs/visualizations) |
+| Vercel Web Interface Guidelines | Vercel Labs · [Pinned version](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) · [MIT license](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE) |
+| Emil Kowalski Skills | Emil Kowalski · [Pinned version](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) · [MIT license](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE) |
+| Impeccable | Paul Bakaus · [Project](https://github.com/pbakaus/impeccable) · [Apache-2.0 license](https://github.com/pbakaus/impeccable/blob/main/LICENSE) |
+| ClaudeKit Design System | [Public reference](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/design-system/SKILL.md) |
+| Vercel React Best Practices | [Plugin guide](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/react-best-practices/SKILL.md) |
+| Vercel Verification | [Plugin guide](https://github.com/openai/plugins/blob/main/plugins/vercel/skills/verification/SKILL.md) |
+| OpenAI Visualize | [Visualization guide](https://learn.chatgpt.com/docs/visualizations) |
 
-## 视觉参考材料
+## Design library screenshots
 
-[视觉参考图指南](docs/design-guidelines/visual-reference-prompts/APPFOUNDRY.md)中的 00 至 04 模块来自 GPT-Image 视觉参考图 Prompt 套件 v3，原材料未附单独的许可说明。
+AppFoundry uses [screenshots](docs/design-guidelines/case-images/) to compare design observations and help reviewers curate examples. In the [reference catalog](docs/design-guidelines/reference-library.json), each brand’s `cases[].capture` entry records the source page, capture or archive date, video frame position where applicable, and credits.
 
-## 运行依赖
+- The first viewport of Zocdoc’s landing page comes from the [Worth a Frame archive](https://worthaframe.com/framed/zocdoc).
+- The Salesforce landing page comes from its [partnership page on Alibaba Cloud](https://www.aliyun.com/product/salesforce).
+- The Gumroad example comes from [Rames Quinerie’s product page](https://ramesquinerie.gumroad.com/l/Solopreneur-Starter-OS).
 
-npm 锁文件记录实际版本及包的许可证。安装工具从上游获取依赖，仓库不含 `node_modules`。
+The interfaces, trademarks, fonts, images, and creative works shown in the screenshots belong to their respective rights holders. AppFoundry’s code license does not cover this third-party material. Check the applicable permissions before publishing or reusing it.
 
-- MCP TypeScript SDK · MIT。 [许可证](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE)
-- Zod · MIT。 [许可证](https://github.com/colinhacks/zod/blob/main/LICENSE)
-- Playwright · Apache-2.0。 [许可证](https://github.com/microsoft/playwright/blob/main/LICENSE)
+## Runtime dependencies
+
+The npm lockfile records the installed package versions and their licenses. npm fetches dependencies from upstream sources during installation. The repository excludes `node_modules`.
+
+- MCP TypeScript SDK · [MIT license](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE)
+- Zod · [MIT license](https://github.com/colinhacks/zod/blob/main/LICENSE)
+- Playwright · [Apache-2.0 license](https://github.com/microsoft/playwright/blob/main/LICENSE)
+- sharp · [Apache-2.0 license](https://github.com/lovell/sharp/blob/main/LICENSE)

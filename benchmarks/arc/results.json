@@ -1,0 +1,419 @@
+{
+  "revision": "09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "node": "v24.21.0",
+  "playwright": "1.57.0",
+  "date": "2026-12-13",
+  "source": "https://github.com/code-philia/arc-bench/tree/09d8bda5687f08afb349664c13133814a6b2e6ae",
+  "scope": "12306 / REQ-3 + REQ-4",
+  "generation": "interrupted",
+  "candidate": "assisted reference",
+  "catalog": [
+    {
+      "app": "12306",
+      "nodes": 129,
+      "leaves": 93,
+      "referencePaths": 26,
+      "fullSuite": 142,
+      "mapped": 142
+    },
+    {
+      "app": "ctrip",
+      "nodes": 107,
+      "leaves": 97,
+      "referencePaths": 46,
+      "fullSuite": 152,
+      "mapped": 152
+    },
+    {
+      "app": "prestashop",
+      "nodes": 63,
+      "leaves": 55,
+      "referencePaths": 22,
+      "fullSuite": 86,
+      "mapped": 86
+    },
+    {
+      "app": "stackoverflow",
+      "nodes": 60,
+      "leaves": 52,
+      "referencePaths": 14,
+      "fullSuite": 66,
+      "mapped": 66
+    },
+    {
+      "app": "bookstack",
+      "nodes": 34,
+      "leaves": 24,
+      "referencePaths": 19,
+      "fullSuite": 35,
+      "mapped": 35
+    },
+    {
+      "app": "keep",
+      "nodes": 22,
+      "leaves": 16,
+      "referencePaths": 20,
+      "fullSuite": 33,
+      "mapped": 33
+    }
+  ],
+  "projection": {
+    "digest": "bf1b1bbbf9c7d21ceabec8fe051c7031930e115b07b3ef5eba7a84355c01253f",
+    "intact": {
+      "total": 27,
+      "retained": 27,
+      "problems": []
+    },
+    "negative": {
+      "total": 27,
+      "retained": 26,
+      "problems": [
+        {
+          "id": "SCN-REQ-3.1.3-03",
+          "reason": "missing"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "variant": "rowheader",
+      "total": 27,
+      "passed": 15,
+      "failed": 12,
+      "timedOut": 0,
+      "unrun": 0,
+      "requirements": 20,
+      "completeRequirements": 10
+    },
+    {
+      "variant": "reference",
+      "build": "d1f750d1c60174eaf5625476f2a3d6248e6bfe887761be2551dbcf4f0e3a905a",
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "timedOut": 0,
+      "unrun": 0,
+      "requirements": 20,
+      "completeRequirements": 20,
+      "threshold": [
+        {
+          "minutes": 29,
+          "visible": false,
+          "expected": false
+        },
+        {
+          "minutes": 30,
+          "visible": true,
+          "expected": true
+        },
+        {
+          "minutes": 31,
+          "visible": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "variant": "negative",
+      "build": "603e13233b0fcc83f3c9a538a66aa6eda332d28b0687abe1d15ceb3625b88c9c",
+      "total": 27,
+      "passed": 23,
+      "failed": 4,
+      "timedOut": 0,
+      "unrun": 0,
+      "requirements": 20,
+      "completeRequirements": 16,
+      "threshold": [
+        {
+          "minutes": 29,
+          "visible": true,
+          "expected": false
+        },
+        {
+          "minutes": 30,
+          "visible": true,
+          "expected": true
+        },
+        {
+          "minutes": 31,
+          "visible": true,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "variant": "boundary",
+      "build": "7b8343e7b1bbc933e7ffb3356306fc179239954d7853430be295356a0ebd1e7b",
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "timedOut": 0,
+      "unrun": 0,
+      "requirements": 20,
+      "completeRequirements": 20,
+      "threshold": [
+        {
+          "minutes": 29,
+          "visible": false,
+          "expected": false
+        },
+        {
+          "minutes": 30,
+          "visible": false,
+          "expected": true
+        },
+        {
+          "minutes": 31,
+          "visible": true,
+          "expected": true
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "SCN-REQ-3.1.1-01",
+      "file": "REQ-3.1.1.spec.ts",
+      "line": 6,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.1.2-01",
+      "file": "REQ-3.1.2.spec.ts",
+      "line": 5,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.1.2-02",
+      "file": "REQ-3.1.2.spec.ts",
+      "line": 15,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.1.3-01",
+      "file": "REQ-3.1.3.spec.ts",
+      "line": 5,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.1.3-02",
+      "file": "REQ-3.1.3.spec.ts",
+      "line": 10,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.1.3-03",
+      "file": "REQ-3.1.3.spec.ts",
+      "line": 17,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.2-01",
+      "file": "REQ-3.2.spec.ts",
+      "line": 14,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.2-02",
+      "file": "REQ-3.2.spec.ts",
+      "line": 27,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.2-03",
+      "file": "REQ-3.2.spec.ts",
+      "line": 33,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.3.1-01",
+      "file": "REQ-3.3.1.spec.ts",
+      "line": 6,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.3.2-01",
+      "file": "REQ-3.3.2.spec.ts",
+      "line": 5,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.4.1-01",
+      "file": "REQ-3.4.1.spec.ts",
+      "line": 6,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.4.2-01",
+      "file": "REQ-3.4.2.spec.ts",
+      "line": 6,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.5.1-01",
+      "file": "REQ-3.5.1.spec.ts",
+      "line": 4,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.5.2-01",
+      "file": "REQ-3.5.2.spec.ts",
+      "line": 4,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.5.3-01",
+      "file": "REQ-3.5.3.spec.ts",
+      "line": 4,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.1-01",
+      "file": "REQ-3.6.1.spec.ts",
+      "line": 9,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.1-02",
+      "file": "REQ-3.6.1.spec.ts",
+      "line": 15,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.1-03",
+      "file": "REQ-3.6.1.spec.ts",
+      "line": 21,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.2-01",
+      "file": "REQ-3.6.2.spec.ts",
+      "line": 5,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.3-01",
+      "file": "REQ-3.6.3.spec.ts",
+      "line": 5,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.6.4-01",
+      "file": "REQ-3.6.4.spec.ts",
+      "line": 5,
+      "rowheader": "failed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-3.7-01",
+      "file": "REQ-3.7.spec.ts",
+      "line": 4,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "passed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-4.1-01",
+      "file": "REQ-4.1.spec.ts",
+      "line": 5,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "failed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-4.2.1-01",
+      "file": "REQ-4.2.1.spec.ts",
+      "line": 4,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "failed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-4.2.2-01",
+      "file": "REQ-4.2.2.spec.ts",
+      "line": 4,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "failed",
+      "boundary": "passed"
+    },
+    {
+      "id": "SCN-REQ-4.2.3-01",
+      "file": "REQ-4.2.3.spec.ts",
+      "line": 4,
+      "rowheader": "passed",
+      "reference": "passed",
+      "negative": "failed",
+      "boundary": "passed"
+    }
+  ]
+}

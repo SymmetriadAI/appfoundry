@@ -1,3 +1,4 @@
+import englishSummaries from './summaries.en.json';
 import catalog from '../../../docs/design-guidelines/style-library/catalog.json';
 import typefaceCatalog from '../../../docs/design-guidelines/style-library/typefaces.json';
 
@@ -14,6 +15,20 @@ export const groups = [
 type GroupId = (typeof groups)[number]['id'];
 export type Category = GroupId | 'all';
 
+const dimensionNames: Record<string, string> = {
+  typography: '排版', composition: '构图', surface: '材质', color: '色彩',
+  hierarchy: '信息层级', density: '信息密度', imagery: '图像', mood: '情绪',
+  feedback: '交互反馈', timing: '时间编排', physics: '运动物理', trigger: '触发方式',
+};
+
+export function dimensionName(id: string, locale: 'zh-CN' | 'en') {
+  return locale === 'zh-CN' && dimensionNames[id] ? dimensionNames[id] : id[0].toUpperCase() + id.slice(1);
+}
+
+export function dimensionText(style: Style) {
+  return style.dimensions.flatMap(id => [id, dimensionNames[id]]).join(' ');
+}
+
 type Guideline = { title: string; text: string };
 type Example = { title: string; url: string; observe: string; scope: string };
 type Source = { title: string; url: string; note: string };
@@ -25,6 +40,8 @@ type Visual = {
 type Typeface = {
   url: string;
   fallbacks: string[];
+  weights: number[];
+  syntheticWeight?: boolean;
   zhName?: string;
   licenseUrl?: string;
   licenseNote?: string;
@@ -78,7 +95,10 @@ export type Style = {
   name: string;
   zh: string;
   summary: string;
+  reviewCheck: { zh: string; en: string };
   aliases: string[];
+  dimensions: string[];
+  signals: string[];
   intent: string;
   fit: string[];
   avoid: string[];
@@ -87,6 +107,9 @@ export type Style = {
   examples: Example[];
   sources: Source[];
   visual: Visual;
+  role?: 'primary-style' | 'layout-pattern' | 'surface-modifier';
+  recommendedMotion?: { product: string[]; landing: string[] };
+  grammar?: { radiusScale: number[]; borderTreatment: string; shadowStrategy: string; typeScaleRatio: number; density: string };
 };
 
 export const styles = catalog as Style[];
@@ -99,6 +122,11 @@ export function preview(id: string) {
   return previews[`../../../docs/design-guidelines/style-library/images/${id}.webp`];
 }
 
+const summaries: Record<string, string> = englishSummaries;
+export function englishSummary(style: Style) {
+  return summaries[style.id] ?? style.summary;
+}
+
 function normalizeSearch(value: string) {
   return value.normalize('NFKC').toLowerCase().replace(/[-_–—/]+/g, ' ').trim();
 }
@@ -109,7 +137,8 @@ export function matches(query: string, content: string) {
 }
 
 const searchable = new Map(styles.map(style => [style.id, [
-  style.name, style.zh, style.summary, ...style.aliases, style.intent, ...style.fit, ...style.avoid,
+  style.name, style.zh, style.summary, englishSummary(style), ...style.aliases, style.intent, ...style.fit, ...style.avoid,
+  dimensionText(style), ...style.signals, ...Object.values(style.reviewCheck),
   groups.find(group => group.id === style.category)?.title,
   ...style.guidelines.flatMap(item => [item.title, item.text]),
   typographyText(style.typography),
@@ -127,8 +156,8 @@ export function searchStyles(query: string) {
     : styles.filter(style => matches(query, searchable.get(style.id) ?? ''));
 }
 
-export function catalogHref(query = '', category: Category = 'all', style?: string) {
-  const params = new URLSearchParams();
+export function catalogHref(query = '', category: Category = 'all', style?: string, view: 'styles' | Style['kind'] = 'styles') {
+  const params = new URLSearchParams({ view });
   if (style) params.set('style', style);
   if (query.trim()) params.set('q', query);
   if (category !== 'all') params.set('category', category);

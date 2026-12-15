@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "tokens": {
+    "duration": {
+      "fast": 100,
+      "normal": 160,
+      "panel": 240
+    },
+    "easing": {
+      "standard": "cubic-bezier(.2,.8,.2,1)",
+      "enter": "cubic-bezier(0,.4,0,1)",
+      "exit": "cubic-bezier(.4,0,1,1)"
+    },
+    "reducedMotion": "static"
+  },
+  "patterns": [
+    {
+      "id": "route-transition",
+      "keywords": ["路由", "跨页", "页面切换", "切换至", "返回列表", "导航到", "route", "navigation", "back to list"],
+      "surfaces": [
+        "product",
+        "landing"
+      ],
+      "trigger": "Explicit same-app navigation",
+      "timing": {
+        "enterMs": 200,
+        "exitMs": 120,
+        "offsetPx": 8
+      },
+      "implementation": "Wrap the committed route update in document.startViewTransition when supported. Name the stable navigation separately. Animate opacity and a small directional translate on the incoming view. Restore back-navigation scroll and focus.",
+      "static": "Commit the same route synchronously and preserve focus and scroll behavior.",
+      "category": "route",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Rapid filtering or local selection within the same route.",
+      "example": "const update = () => renderRoute(next);\nif (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {\n  document.startViewTransition(update);\n} else update();"
+    },
+    {
+      "id": "cross-document",
+      "keywords": ["跨文档", "多页跳转", "cross document", "multi page"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Same-origin navigation between standalone pages",
+      "timing": {
+        "enterMs": 240,
+        "exitMs": 140
+      },
+      "implementation": "Use @view-transition { navigation: auto; } on both documents within prefers-reduced-motion: no-preference. Name one matching brand mark or shared card uniquely per page.",
+      "static": "Use normal links and native document navigation.",
+      "category": "route",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Cross-origin navigation and pages that lack a stable matching element.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  @view-transition { navigation: auto; }\n  .brand { view-transition-name: site-brand; }\n}"
+    },
+    {
+      "id": "disclosure-expand",
+      "keywords": ["展开", "折叠", "收起", "展开详情", "accordion", "disclosure", "expand", "collapse"],
+      "surfaces": [
+        "product",
+        "landing"
+      ],
+      "trigger": "A named group opens or closes",
+      "timing": {
+        "enterMs": 160,
+        "exitMs": 120
+      },
+      "implementation": "Rotate the chevron and reveal the content using opacity and a 4px translate. Use interpolate-size: allow-keywords and ::details-content transition-behavior: allow-discrete for smooth open and close height when supported, while keeping keyboard focus and expanded state synchronized.",
+      "static": "Show or hide the content immediately, retaining the expanded-state icon.",
+      "category": "component",
+      "properties": [
+        "opacity",
+        "transform",
+        "rotate"
+      ],
+      "avoidWhen": "A large pane whose resizing would displace the task focus.",
+      "example": "summary .chevron { transition: rotate 160ms var(--ease-standard, ease); }\ndetails[open] > summary .chevron { rotate: 180deg; }\n@media (prefers-reduced-motion: no-preference) {\n  @supports (interpolate-size: allow-keywords) {\n    details { interpolate-size: allow-keywords; }\n    details::details-content { opacity: 0; block-size: 0; overflow: clip; transition: block-size 180ms ease, opacity 160ms ease, content-visibility 180ms allow-discrete; }\n    details[open]::details-content { opacity: 1; block-size: auto; }\n  }\n}"
+    },
+    {
+      "id": "tab-indicator",
+      "keywords": ["选项卡", "标签页", "标签切换", "tab", "tabs"],
+      "surfaces": [
+        "product"
+      ],
+      "trigger": "The selected tab changes",
+      "timing": {
+        "enterMs": 140
+      },
+      "implementation": "Move an indicator with transform or briefly fade the active panel in. Keep the selected label, ARIA state and keyboard navigation immediate.",
+      "static": "Update the indicator and panel in the same frame.",
+      "category": "component",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Tabs with changing data that would repeatedly remount and replay.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  [role=\"tabpanel\"]:not([hidden]) { animation: tab-in 140ms ease-out; }\n}\n@keyframes tab-in { from { opacity: .75; translate: 0 3px; } }"
+    },
+    {
+      "id": "overlay-enter-exit",
+      "keywords": ["弹窗", "弹层", "对话框", "抽屉", "浮层", "预览面板", "dialog", "dialogs", "modal", "drawer", "popover"],
+      "surfaces": [
+        "product"
+      ],
+      "trigger": "A dialog, drawer or preview opens",
+      "timing": {
+        "enterMs": 160,
+        "exitMs": 120,
+        "offsetPx": 6,
+        "startScale": 0.98
+      },
+      "implementation": "Animate both enter and exit with opacity and translate/scale using @starting-style and transition-behavior: allow-discrete on native dialog (with keyframe fallback). Focus immediately on open, return focus on close, and keep Escape usable throughout.",
+      "static": "Show or dismiss the dialog immediately, with identical focus handling.",
+      "category": "component",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "A confirmation required on a high-frequency action that can safely occur inline.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  dialog { opacity: 0; transform: translateY(6px) scale(.985); transition: opacity 140ms ease, transform 160ms ease, display 160ms allow-discrete, overlay 160ms allow-discrete; }\n  dialog[open] { opacity: 1; transform: none; }\n  @starting-style { dialog[open] { opacity: 0; transform: translateY(6px) scale(.985); } }\n}"
+    },
+    {
+      "id": "tactile-press",
+      "keywords": ["按钮", "点击", "轻点", "按压", "打卡", "审批", "button", "press", "tap", "click", "check in"],
+      "surfaces": [
+        "product",
+        "landing"
+      ],
+      "trigger": "Pointer or key presses a button",
+      "timing": {
+        "enterMs": 100,
+        "startScale": 0.985
+      },
+      "implementation": "On :active apply scale(.985) with a short transform and background-color transition. Preserve focus and native activation.",
+      "static": "Use the same active colors and focus treatment with zero duration.",
+      "category": "feedback",
+      "properties": [
+        "background-color",
+        "border-color",
+        "transform"
+      ],
+      "avoidWhen": "Disabled actions and touch movement within drag or scroll targets.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  button { transition: transform 100ms ease, background-color 100ms ease; }\n  button:enabled:active { transform: scale(.985); }\n}"
+    },
+    {
+      "id": "live-status",
+      "keywords": ["实时", "队列", "状态更新", "状态反馈", "进度", "进展", "运行中", "实时图表", "live", "status", "progress", "real time"],
+      "surfaces": [
+        "product"
+      ],
+      "trigger": "An active job or live connection",
+      "timing": {
+        "periodMs": 2600
+      },
+      "implementation": "Pulse one small active status dot continuously at low amplitude while a job is running (stop immediately on terminal states). Keep static connection indicators calm or one-shot so idle chrome never distracts.",
+      "static": "Show a solid dot and the same text.",
+      "category": "feedback",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Terminal states, idle header badges, or other parts of the UI that do not represent ongoing execution.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  [data-running] .dot { animation: breathe 2600ms ease-in-out infinite; }\n}\n@keyframes breathe { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .55; scale: .92; } }"
+    },
+    {
+      "id": "hero-choreography",
+      "keywords": ["首屏", "开场", "主视觉", "标题入场", "hero"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Initial hero display",
+      "timing": {
+        "enterMs": 240,
+        "staggerMs": 60,
+        "offsetPx": 8,
+        "totalMs": 420
+      },
+      "implementation": "Stagger heading, copy, CTA and decorative image by 60ms. Keep the copy and CTA visible and interactive from frame one. Reserve the visual's size before loading it.",
+      "static": "Render the complete hero at its final position.",
+      "category": "section",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Repeated route visits where immediate task execution matters more than an entrance.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  .hero > * { animation: hero-in 240ms var(--ease-enter, ease-out) both; }\n  .hero > :nth-child(2) { animation-delay: 60ms; }\n  .hero > :nth-child(3) { animation-delay: 120ms; }\n  .hero > :nth-child(4) { animation-delay: 180ms; }\n}\n@keyframes hero-in { from { opacity: .35; translate: 0 12px; } }"
+    },
+    {
+      "id": "scroll-reveal",
+      "keywords": ["滚动", "逐段", "滑动出现", "scroll", "reveal"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "A narrative group enters the viewport",
+      "timing": {
+        "enterMs": 240,
+        "offsetPx": 16
+      },
+      "implementation": "Enhance a visible baseline with animation-timeline: view() and entry range, paired with a one-shot IntersectionObserver fallback for browsers without view() support. Only arm initial opacity dimming when animation is guaranteed to run; keep native scrolling and verify no section remains stuck below full opacity after scrolling.",
+      "static": "Render all groups in reading order at rest.",
+      "category": "section",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "avoidWhen": "Crucial controls, text behind a moving mask, or sections taller than the viewport.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  @supports (animation-timeline: view()) {\n    .story-group { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }\n  }\n  .js-reveal .story-group { opacity: .25; translate: 0 18px; transition: opacity 280ms ease-out, translate 280ms ease-out; }\n  .js-reveal .story-group.is-visible { opacity: 1; translate: none; }\n}\n@keyframes reveal { from { opacity: .25; translate: 0 18px; } }\n/* Fallback: if (!CSS.supports('animation-timeline: view()')) add .js-reveal & observe each .story-group once. */"
+    },
+    {
+      "id": "chapter-handoff",
+      "keywords": ["章节", "滚动叙事", "分镜", "chapter", "storytelling", "scrollytelling"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Scrolling reaches a new step in a sequence",
+      "timing": {
+        "enterMs": 220
+      },
+      "implementation": "Pair sticky artwork with ordinary document sections and synchronize an active step with IntersectionObserver. CSS opacity may crossfade decorative states. Stack the steps on narrow screens.",
+      "static": "Show all steps and captions in document order.",
+      "category": "section",
+      "properties": [
+        "opacity"
+      ],
+      "avoidWhen": "Reading-heavy pages where pinned media would crowd the flow on small screens.",
+      "example": "@media (min-width: 64rem) { .chapter-visual { position: sticky; top: 5rem; } }\n/* Use IntersectionObserver to set aria-current on the matching section link. */"
+    },
+    {
+      "id": "anchor-navigation",
+      "keywords": ["锚点", "页内", "跳转", "转到", "目录导航", "anchor", "jump to", "table of contents"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Selection of an in-page anchor",
+      "timing": {},
+      "implementation": "Use href fragments and scroll-margin at section headings. Enable scroll-behavior:smooth only for no-preference and reflect the active section with aria-current where applicable.",
+      "static": "Jump directly to the anchor using the same links.",
+      "category": "section",
+      "properties": [
+        "scroll-behavior"
+      ],
+      "avoidWhen": "Long programmatic jumps when the user asks to reduce motion.",
+      "example": "section[id] { scroll-margin-block-start: 5rem; }\n@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }"
+    },
+    {
+      "id": "interactive-showcase",
+      "keywords": ["演示", "交互展示", "体验沙箱", "试用", "交互式", "切换方案", "demo", "showcase", "sandbox", "interactive"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Visitor switches stages, modes, or scenarios inside a live product demonstration",
+      "timing": {
+        "enterMs": 220,
+        "offsetPx": 10
+      },
+      "implementation": "Animate state transitions across synchronized demo panels, active indicators, or composited SVG signal paths using opacity and transform. Keep buttons and default demo content immediately usable before JS loads.",
+      "static": "Switch the active demonstration state synchronously with identical controls and complete default output.",
+      "category": "section",
+      "properties": [
+        "opacity",
+        "transform",
+        "stroke-dashoffset"
+      ],
+      "avoidWhen": "Static copy blocks that have no genuine multi-step workflow or product behavior to demonstrate.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  .demo-panel[data-active=\"true\"] { animation: showcase-in 220ms cubic-bezier(0,.4,0,1) both; }\n}\n@keyframes showcase-in { from { opacity: .6; transform: translateY(10px); } }"
+    },
+    {
+      "id": "scroll-depth",
+      "keywords": ["视差", "景深", "parallax"],
+      "surfaces": [
+        "landing"
+      ],
+      "trigger": "Bespoke artwork or atmospheric visual layers travel through the viewport on scroll",
+      "timing": {
+        "offsetPx": 32
+      },
+      "implementation": "Bind a subtle GPU-composited transform (translateY or gentle scale) on non-text artwork layers using animation-timeline: view() inside prefers-reduced-motion: no-preference. Keep text on the normal scroll flow and never hijack native scrolling.",
+      "static": "Render artwork at rest inside its reserved frame without scroll-linked displacement.",
+      "category": "section",
+      "properties": [
+        "transform"
+      ],
+      "avoidWhen": "Text columns, dense product tables, or narrow screens where overlapping motion would crowd copy.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  @supports (animation-timeline: view()) {\n    .hero-artwork { animation: depth linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }\n  }\n}\n@keyframes depth { from { transform: translateY(-16px) scale(1.02); } to { transform: translateY(16px) scale(1); } }"
+    },
+    {
+      "id": "surface-highlight",
+      "keywords": ["悬停", "指针跟随", "hover", "pointer highlight"],
+      "surfaces": [
+        "landing",
+        "product"
+      ],
+      "trigger": "Pointer hovers or moves across a featured card, showcase frame, or interactive panel",
+      "timing": {
+        "enterMs": 160
+      },
+      "implementation": "Reveal a crisp border sheen or subtle radial spotlight via CSS custom properties (--pointer-x, --pointer-y) and opacity transition. Keep contrast intact and never trigger layout recalculation.",
+      "static": "Show steady resting and hover borders with clear focus rings and zero sheen animation.",
+      "category": "feedback",
+      "properties": [
+        "opacity",
+        "border-color"
+      ],
+      "avoidWhen": "High-density data rows where constant sheen movement distracts from scanning values.",
+      "example": "@media (prefers-reduced-motion: no-preference) {\n  .showcase-frame::after { opacity: 0; transition: opacity 160ms ease; background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(255,255,255,.12), transparent 70%); }\n  .showcase-frame:hover::after { opacity: 1; }\n}"
+    }
+  ]
+}

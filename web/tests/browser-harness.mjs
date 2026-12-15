@@ -8,9 +8,10 @@ import { ControlError, dispatchControl, presentControlError } from '../../lib/co
 
 export const repo = fileURLToPath(new URL('../../', import.meta.url));
 export const build = resolve(process.env.APPFOUNDRY_WEB_BUILD || join(repo, 'dist/web'));
-export const fixtures = JSON.parse(await readFile(new URL('./fixtures.json', import.meta.url), 'utf8'));
+const { operations } = JSON.parse(await readFile(new URL('./fixtures.json', import.meta.url), 'utf8'));
 const vercel = JSON.parse(await readFile(join(repo, 'vercel.json'), 'utf8'));
 const csp = vercel.headers.flatMap(item => item.headers).find(header => header.key === 'Content-Security-Policy').value;
+export const fixtures = { ...operations.control.success, ...operations.control.errors };
 export const data = id => structuredClone(fixtures[id].body.data);
 export const workbench = () => data('list-mixed-online');
 export const runHref = run => `/?run=${run.id}`;
@@ -61,7 +62,7 @@ export function launch() {
 export async function browserPage(test, resolveRequest, options = {}) {
   const browser = await launch();
   test.after(() => browser.close());
-  const context = await browser.newContext({ timezoneId: 'Asia/Shanghai', ...options });
+  const context = await browser.newContext({ locale: 'zh-CN', timezoneId: 'Asia/Shanghai', ...options });
   const page = await context.newPage();
   const calls = [];
   const failures = [];

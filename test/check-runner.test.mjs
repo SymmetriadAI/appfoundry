@@ -27,7 +27,7 @@ async function temp(t) {
 }
 
 test('host verifier executes real commands in the supplied working directory', async (t) => {
-  runnerSettings(t, { APPFOUNDRY_CHECK_RUNNER: undefined });
+  runnerSettings(t, { APPFOUNDRY_CHECK_RUNNER: 'host' });
   const cwd = await temp(t);
   const abort = new AbortController();
   const runner = await createCheckRunner({ cwd, run: web, env: { CI: '1' }, signal: abort.signal });
@@ -43,6 +43,61 @@ test('host verifier executes real commands in the supplied working directory', a
   } finally {
     await runner.close();
   }
+});
+
+test('disposable host services are per test command and keep credentials out of command output', async t => {
+  runnerSettings(t, { APPFOUNDRY_CHECK_RUNNER: 'host' });
+  const cwd = await temp(t);
+  const seen = [];
+  const openHostServices = async context => {
+    assert.equal(context.cwd, cwd);
+    seen.push(context.id);
+    return {
+      env: { CI: '0', SHOP_DATABASE_URL: 'postgres://shop:isolated-password@localhost/db', SHOP_KEY: 'temporary-secret' },
+      close() { seen.push('closed'); },
+    };
+  };
+  const runner = await createCheckRunner({ cwd, run: web, env: { CI: '1' }, openHostServices });
+  const execute = (kind, script) => runner.execute(process.execPath, ['-e', script], { cwd, kind, id: kind, timeout: 5000 });
+  for (const kind of ['install', 'lint', 'build', 'typecheck']) {
+    const check = await execute(kind, 'console.log(typeof process.env.SHOP_KEY)');
+    assert.equal(check.stdout.trim(), 'undefined');
+  }
+  const check = await execute('scenario', `
+    console.log(process.env.CI, process.env.SHOP_DATABASE_URL);
+    console.error(new URL(process.env.SHOP_DATABASE_URL).password, process.env.SHOP_KEY);
+    process.exitCode = 2;
+  `);
+  assert.equal(check.code, 2);
+  assert.equal(check.stdout.trim(), '1 [redacted]');
+  assert.equal(check.stderr.trim(), '[redacted] [redacted]');
+  await assert.rejects(runner.execute(join(cwd, 'missing'), [], {
+    cwd, kind: 'backend', id: 'backend', timeout: 5000,
+  }), /ENOENT/);
+  const performance = await execute('performance', 'console.log(typeof process.env.SHOP_DATABASE_URL)');
+  assert.equal(performance.stdout.trim(), 'string');
+  const task = await execute('web-task', 'console.log(typeof process.env.SHOP_DATABASE_URL)');
+  assert.equal(task.stdout.trim(), 'string');
+  assert.deepEqual(seen, ['scenario', 'closed', 'backend', 'closed', 'performance', 'closed', 'web-task', 'closed']);
+  await runner.close();
+});
+
+test('service provisioning errors are infrastructure failures and Docker rejects host service configuration', async t => {
+  runnerSettings(t, { APPFOUNDRY_CHECK_RUNNER: 'host' });
+  const cwd = await temp(t);
+  const run = async openHostServices => {
+    const runner = await createCheckRunner({ cwd, run: web, env: {}, openHostServices });
+    return runner.execute(process.execPath, ['--version'], { kind: 'web-e2e', cwd, timeout: 5000 });
+  };
+  const infrastructure = error => error instanceof CheckInfrastructureError && !error.message.includes('private');
+  const fail = () => { throw Error('private'); };
+  await assert.rejects(run(fail), infrastructure);
+  await assert.rejects(run(() => ({ env: {}, close: fail })), infrastructure);
+  let closed = false;
+  await assert.rejects(run(() => ({ env: { PORT: 123 }, close() { closed = true; } })), infrastructure);
+  assert(closed);
+  process.env.APPFOUNDRY_CHECK_RUNNER = 'docker';
+  await assert.rejects(run(fail), /APPFOUNDRY_CHECK_RUNNER=host/);
 });
 
 test('Docker verifier pins a local image, keeps worktree isolation, and cleans a timed-out command', {
@@ -94,10 +149,11 @@ if (args[0] === 'context') {
   let mountedHome;
   try {
     assert.deepEqual(runner.details, {
-      image: 'appfoundry-playwright:configured', imageId, network: 'bridge',
+      image: 'appfoundry-playwright:configured', imageId, network: 'none', installNetwork: 'bridge',
     });
     const built = await runner.execute('npm', ['run', 'build'], { cwd: nested, timeout: 5000 });
     assert.equal(built.code, 3);
+    await runner.execute('npm', ['ci', '--ignore-scripts'], { cwd, install: true, timeout: 5000 });
     await assert.rejects(runner.execute('npm', ['run', 'build'], {
       cwd: join(cwd, 'outside'), timeout: 5000,
     }), CheckInfrastructureError);
@@ -117,22 +173,29 @@ if (args[0] === 'context') {
     }
     const { args } = calls.find(({ args }) => args[4] === 'run');
     const optionValue = (flag) => args[args.indexOf(flag) + 1];
-    assert.equal(args.filter(arg => arg === '--mount').length, 1);
+    assert.equal(args.filter(arg => arg === '--mount').length, 2);
     assert.equal(optionValue('--mount'), `type=bind,"source=${cwd}",target=/appfoundry/worktree`);
     assert.equal(optionValue('--workdir'), '/appfoundry/worktree/packages/web');
     assert.equal(optionValue('--pull'), 'never');
-    assert.equal(optionValue('--network'), 'bridge');
+    assert.equal(optionValue('--network'), 'none');
     assert.equal(optionValue('--entrypoint'), '/bin/sh');
     assert.equal(optionValue('--user'), `${process.getuid()}:${process.getgid()}`);
     const homeVars = calls.filter(({ args }) => args[4] === 'run')
       .map(({ args }) => args.find(arg => arg.startsWith('HOME=')));
     assert.ok(homeVars.every(home => home === homeVars[0]));
-    assert.match(homeVars[0], /^HOME=\/appfoundry\/worktree\/\.appfoundry-verifier-home-/);
-    mountedHome = join(cwd, homeVars[0].split('/').at(-1));
+    assert.equal(homeVars[0], 'HOME=/appfoundry/home');
+    const homeMount = args.find(arg => arg.endsWith(',target=/appfoundry/home'));
+    mountedHome = homeMount.split('source=')[1].split(',target=')[0];
+    for (const flag of ['--pids-limit', '--memory', '--cpus', '--memory-swap']) assert.ok(args.includes(flag));
     await access(mountedHome);
     assert.ok(args.includes('--read-only'));
     assert.ok(!args.includes('--privileged'));
     assert.deepEqual(args.slice(-3), ['npm', 'run', 'build']);
+    assert.ok(!args.some(arg => arg.startsWith('npm_config_fetch_')));
+    const install = calls.find(c => c.args[4] === 'run' && c.args.at(-1) === '--ignore-scripts').args;
+    assert.ok(install.includes('npm_config_fetch_timeout=30000'));
+    assert.ok(install.includes('npm_config_maxsockets=6'));
+    assert.deepEqual(install.slice(-3), ['npm', 'ci', '--ignore-scripts']);
     assert.ok(args.includes(imageId));
     const timeout = calls.find(({ args }) => args.at(-1) === 'slow').args;
     const cleanup = calls.find(({ args }) => args[4] === 'container').args;

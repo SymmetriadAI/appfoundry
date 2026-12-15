@@ -1,10 +1,13 @@
+import { browserHostUnavailable } from '../test-support/browser.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { loadChecks, protectedChecks, runChecks, validateProtectedChecks } from '../lib/stage-checks.mjs';
+import { assertBrowserHost, BrowserHostError } from '../lib/browser-host.mjs';
+import { preflightPath, wireBrowserPreflight, writeBrowserPreflight } from '../lib/project-browser-preflight.mjs';
+import { loadChecks, protectedCheckGuidance, protectedChecks, runChecks, validateProtectedChecks } from '../lib/stage-checks.mjs';
 
 const run = { mode: 'new', platforms: ['web'], protocolVersion: 3 };
 const source = 'src/article.mjs';
@@ -113,9 +116,12 @@ test('lint rejects empty checks and scripts that mask a failed result', async (t
   assert.equal((await loadChecks(cwd, run)).checks.at(-1).script, 'lint');
 });
 
-test('the worker executes lint and a byte budget check and records failing and passing evidence', async (t) => {
+test('the worker executes lint and a byte budget check and records failing and passing evidence', { skip: browserHostUnavailable }, async (t) => {
+  const previous = process.env.APPFOUNDRY_CHECK_RUNNER;
+  process.env.APPFOUNDRY_CHECK_RUNNER = 'host';
+  t.after(() => { if (previous === undefined) delete process.env.APPFOUNDRY_CHECK_RUNNER; else process.env.APPFOUNDRY_CHECK_RUNNER = previous; });
   const { cwd, put, setChecks } = await project(t);
-  await setChecks([...checks, lint, { id: 'payload', kind: 'performance', cwd: '.', script: 'check:payload' }]);
+  await setChecks([...checks, lint, { id: 'payload', kind: 'performance', requiresBrowser: false, cwd: '.', script: 'check:payload' }]);
   await put('checks/payload-budget.mjs', `import { statSync } from 'node:fs';
 const bytes = statSync('${source}').size;
 console.log('Payload ' + bytes + ' B / 96 B');
@@ -137,11 +143,33 @@ if (bytes > 96) process.exitCode = 1;
 
   await put(source, 'export const title = "Article";\n');
   const passed = await runChecks({ cwd, run: { ...run, repairCount: 1 } });
-  assert.equal(passed.passed, true);
+  const hostReady = await assertBrowserHost().then(() => true, error => {
+    if (error instanceof BrowserHostError) return false;
+    throw error;
+  });
+  assert.equal(passed.passed, hostReady);
   assert.equal(passed.attempt, 2);
   for (const kind of ['lint', 'performance']) {
     assert.equal(passed.evidence.find((check) => check.kind === kind).exitCode, 0);
   }
+});
+
+test('debug sees protected helpers outside testFiles without exposing scripts or hashes', async (t) => {
+  const { cwd, put } = await project(t);
+  const helper = 'tests/support/web-helpers.mjs';
+  await put(helper, 'export const retries = 0;');
+  execFileSync('git', ['add', '--', helper], { cwd });
+  const baseline = await protectedChecks(cwd, run);
+  const guidance = protectedCheckGuidance(baseline);
+  assert.deepEqual(guidance.files, [...baseline.files.keys()].sort());
+  assert(guidance.files.includes(helper));
+  assert(!guidance.files.includes(source));
+  assert(guidance.scripts.includes('.: test:e2e'));
+  assert(guidance.scripts.includes('.: pretest:e2e'));
+  assert(!JSON.stringify(guidance).includes(baseline.files.get(helper)));
+  assert(!JSON.stringify(guidance).includes(baseline.scripts.get('.: test:e2e')));
+  await put(helper, 'export const retries = 3;');
+  await assert.rejects(validateProtectedChecks(cwd, run, baseline), /protected acceptance input: tests\/support\/web-helpers/);
 });
 
 test('a repair can add lint rules and regressions while preserving existing executable checks', async (t) => {
@@ -191,10 +219,12 @@ test('open-article keyboard alternative', () => assert.equal('Enter'.toLowerCase
   await assert.rejects(validateProtectedChecks(cwd, run, baseline), /preserve existing check entries/i);
 });
 
-test('a restricted macOS Web verifier reports an infrastructure failure before invoking project commands', {
+test('a restricted macOS verifier runs static checks and records each blocked browser check', {
   skip: process.platform !== 'darwin',
 }, async t => {
-  const { cwd } = await project(t);
+  const { cwd, put, setChecks } = await project(t);
+  await setChecks([...checks, lint, { id: 'legacy-budget', kind: 'performance', cwd: '.', script: 'check:payload' }]);
+  await put(browserTest, "throw Error('browser script should never execute');");
   const oldSandbox = process.env.CODEX_SANDBOX;
   const oldRunner = process.env.APPFOUNDRY_CHECK_RUNNER;
   t.after(() => {
@@ -208,6 +238,39 @@ test('a restricted macOS Web verifier reports an infrastructure failure before i
   const report = await runChecks({ cwd, run });
   assert.equal(report.passed, false);
   assert.equal(report.infrastructure, true);
-  assert.deepEqual(report.evidence.map(entry => entry.id), ['execution-environment']);
-  assert.match(report.evidence[0].output, /macOS.*Linux/);
+  assert.deepEqual(report.evidence.filter(entry => entry.passed).map(entry => entry.id), ['install-1', 'types', 'build', 'lint']);
+  const blocked = report.evidence.filter(entry => !entry.passed);
+  assert.deepEqual(blocked.map(entry => entry.id), ['browser', 'legacy-budget']);
+  for (const entry of blocked) {
+    assert.equal(entry.exitCode, null);
+    assert.equal(entry.infrastructure, true);
+    assert.match(entry.output, /macOS.*Linux/);
+  }
+});
+
+test('integration wires package scripts and Playwright configs idempotently, including workspaces', async t => {
+  const { cwd, put } = await project(t);
+  await put('apps/web/package.json', { type: 'module', scripts: {
+    'test:browser': 'node bootstrap.mjs || node repair.mjs', 'pretest:browser': 'node prepare.mjs',
+    'appfoundry:test:browser': 'node existing.mjs',
+  } });
+  await put('apps/web/playwright.config.js', 'export default {};\n');
+  await put('playwright.config.cjs', "'use strict';\nmodule.exports = {};\n");
+  const manifest = { checks: [...(await loadChecks(cwd, run)).checks,
+    { kind: 'web-e2e', script: 'test:browser', manager: 'npm', cwd: 'apps/web' }] };
+  await writeBrowserPreflight(cwd);
+  await wireBrowserPreflight(cwd, manifest);
+  const read = path => readFile(join(cwd, path), 'utf8');
+  const files = ['package.json', 'apps/web/package.json', 'playwright.config.cjs', 'apps/web/playwright.config.js'];
+  const before = await Promise.all(files.map(read));
+  await wireBrowserPreflight(cwd, manifest);
+  assert.deepEqual(await Promise.all(files.map(read)), before);
+  assert.equal(JSON.parse(before[0]).scripts['test:e2e'], 'node ./' + preflightPath + ' && node --test ' + browserTest);
+  const scripts = JSON.parse(before[1]).scripts;
+  assert.equal(scripts['pretest:browser'], 'node ../../' + preflightPath + ' && node prepare.mjs');
+  assert.equal(scripts['test:browser'], 'node ../../' + preflightPath + ' && npm run appfoundry:test:browser:run --');
+  assert.equal(scripts['appfoundry:test:browser:run'], 'node bootstrap.mjs || node repair.mjs');
+  assert.match(before[2], /require\('\.\/\.appfoundry\/browser-preflight.cjs'\)/);
+  assert.match(before[3], /import '\.\.\/\.\.\/\.appfoundry\/browser-preflight.cjs'/);
+  assert.match(await read(preflightPath), /lsappinfo/);
 });
