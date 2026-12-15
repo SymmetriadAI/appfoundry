@@ -49,12 +49,16 @@ export type RunSummary = {
 export type TaskReplay = { id: string; width: number; passed: boolean; step?: number; steps?: number; records?: boolean;
   reordered?: boolean; phase?: 'session' | 'initial' | 'operation' | 'records' | 'cleanup' };
 type WebTaskPlan = {
-  tasks: { id: string; actor: string; roles: ('narrative' | 'explore' | 'operate')[]; pageIds: string[]; goal: string }[];
+  tasks: { id: string; actor: string; roles: ('narrative' | 'explore' | 'operate')[]; pageIds: string[]; goal: string;
+    market?: 'toc' | 'tob' | 'auto'; exploration?: 'visual' | 'interaction' | 'preserve' }[];
   groups: { id: string; taskIds: string[]; pageIds: string[] }[];
   trialIds?: string[];
   prototypeAttempt?: number;
-  comparisons?: { id: string; winner: 'first' | 'second'; comparison: string;
-    sheets: { id: string; width: number; view: 'first' | 'second' | 'final'; path: string }[] }[];
+  comparisons?: ({ id: string;
+    sheets: { id: string; width: number; view: 'first' | 'second' | 'final'; path: string }[] } & (
+      { mode: 'replay' } | { mode?: undefined; winner: 'first' | 'second'; comparison: string; signature?: string;
+        totals?: Record<'first' | 'second', { score: number; eligible: boolean }> }
+    ))[];
   repair?: { affected: { taskIds: string[]; global: boolean; resources: string[] };
     attempts: { complete: boolean; infrastructure: boolean; taskIds: string[];
       scenarios?: { passed: string[]; failed: string[]; missing: string[] } }[] };

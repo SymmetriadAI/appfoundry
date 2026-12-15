@@ -6,6 +6,8 @@ import { Artifacts } from './Evidence';
 
 const roleNames = { narrative: '叙事与转化', explore: '浏览与探索', operate: '操作与决策' };
 const views = { first: '方案 A', second: '方案 B', final: '入选复验' };
+const audiences = { toc: '个人用户', tob: '企业用户', auto: '受众待定' };
+const strategies = { visual: '视觉选型', interaction: '交互选型', preserve: '沿用已有设计' };
 const phases = { session: '独立会话未就绪', initial: '初始状态核对失败', records: '存储记录核对失败', cleanup: '会话清理失败' };
 
 function taskResult(results: TaskReplay[], complete: boolean) {
@@ -51,6 +53,7 @@ export function WebTasks({ run, client, verifyId, repairId }: {
     </section>}
     {plan.groups.map(group => {
       const comparison = plan.comparisons?.find(entry => entry.id === group.id);
+      const totals = comparison?.mode === 'replay' ? undefined : comparison?.totals;
       const sheets = comparison?.sheets.flatMap((sheet): Artifact[] => {
         const image = images.get(sheet.path);
         return image ? [{ ...image, label: t(views[sheet.view]) + ' · ' + sheet.id + ' · ' + sheet.width + ' px' }] : [];
@@ -69,14 +72,21 @@ export function WebTasks({ run, client, verifyId, repairId }: {
                   run.verification ? '暂无正式回放结果' : '待正式回放')}</span>}
             </div>
             <p className="meta"><code>{task.id}</code> · {task.actor} · {task.roles.map(role => t(roleNames[role])).join(' / ')}</p>
+            {task.market && task.exploration && <p className="meta">{t(audiences[task.market])} · {t(strategies[task.exploration])}</p>}
             {!!task.pageIds.length && <p className="meta">{t('关联页面')} · {task.pageIds.join(t('、'))}</p>}
           </section>;
         })}
         {comparison && <section className="task-decision">
-          <h4>{t('第 {0} 次尝试', plan.prototypeAttempt ?? 1)} · {t('入选{0}', t(views[comparison.winner]))}</h4>
-          <p>{comparison.comparison}</p>
+          <h4>{t('第 {0} 次尝试', plan.prototypeAttempt ?? 1)} · {comparison.mode === 'replay' ?
+            t('视觉方案任务复验') : t('入选{0}', t(views[comparison.winner]))}</h4>
+          {comparison.mode !== 'replay' && <>
+            {totals && <p className="meta">{(['first', 'second'] as const).map(key =>
+              t(views[key]) + ' ' + (totals[key].eligible ? totals[key].score + '/5' : t('未达标'))).join(' · ')}</p>}
+            <p>{comparison.comparison}</p>
+            {comparison.signature && <p>{t('保留的设计特征')} · {comparison.signature}</p>}
+          </>}
           {!!sheets.length && <details>
-            <summary>{t('对比任务截图（{0} 张）', sheets.length)}</summary>
+            <summary>{t(comparison.mode === 'replay' ? '查看复验截图（{0} 张）' : '对比任务截图（{0} 张）', sheets.length)}</summary>
             <p className="meta">{t('每张图从上到下依次为开始、操作中和结果。')}</p>
             <Artifacts files={sheets} client={client} runId={run.id} />
           </details>}

@@ -12,6 +12,7 @@ import { paths, readJSON } from '../lib/stage-files.mjs';
 import { MAX_ARTIFACT_BYTES } from '../lib/store.mjs';
 import { auditionTasks, replayAssembly } from '../lib/web-auditions.mjs';
 import { approvalTrial } from '../test-support/approval-trial.mjs';
+import { ballot } from '../test-support/audience-ballot.mjs';
 import { chromiumUnavailable } from '../test-support/browser.mjs';
 
 test('high-detail desktop evidence fits the console without cropping a task state', async () => {
@@ -170,3 +171,62 @@ test('a superseded generation cannot publish a late winning candidate', { skip: 
   await assert.rejects(auditionTasks(input, { callModel }), /inputs changed/);
   assert.match(await readFile(join(input.cwd, reactPage('queue')), 'utf8'), /function Newer/);
 });
+
+test('consumer design skips a second competition and still proves every live step and reordered record',
+  { skip: chromiumUnavailable }, async t => {
+    const { input, put } = await workspace(t);
+    const { cwd, run, webTasks, webTrials } = input;
+    run.protocolVersion = 34;
+    Object.assign(webTasks.tasks[0], { market: 'toc', exploration: 'visual' });
+    await put(paths.webCompositions, webTasks);
+    const result = await auditionTasks(input, { callModel: () => assert.fail('No second contest') });
+    assert.equal(result.changed, false);
+    assert.deepEqual(result.report.groups[0], { id: 'approve', mode: 'replay', candidates: [] });
+    await replayAssembly(input, result);
+    const capture = { artifacts: [], checkpointPaths: [] };
+    run.webTasks = await publishAuditions(input, result.report, result.files, capture);
+    const display = run.webTasks.comparisons[0];
+    assert.equal(display.mode, 'replay');
+    assert.ok(!display.winner);
+    assert.deepEqual(display.sheets.map(s => [s.view, s.width]), [['final', 1440], ['final', 390]]);
+    const { report, files } = await verifyAuditions(cwd, run, webTasks, webTrials);
+    assert.equal(files.length, 3);
+    assert.ok(report.groups[0].final.observations.every(row => row.records && row.reordered));
+    const repeat = await auditionTasks(input, { feedback: 'Keep gestures' });
+    await put(reactPage('queue'), view({ wrong: true }));
+    await assert.rejects(replayAssembly(input, repeat), /failed at records/);
+    await assert.rejects(verifyAuditions(cwd, run, webTasks, webTrials), /Stale task proof/);
+    await put(display.sheets[1].path, 'unrelated');
+    await assert.rejects(verifyAuditions(cwd, run, webTasks, webTrials), /Stale task proof/);
+  });
+
+test('interactive ranking binds professional priorities to replayed candidates and rejects a changed winner',
+  { skip: chromiumUnavailable }, async t => {
+    const { input, put } = await workspace(t);
+    const { cwd, run, webTasks, webTrials } = input;
+    run.protocolVersion = 34;
+    Object.assign(webTasks.tasks[0], { market: 'tob', exploration: 'interaction' });
+    await put(paths.webCompositions, webTasks);
+    const callModel = async (pass, { prompt, parseResponse }) => {
+      assert.match(prompt, /"modernity":20/);
+      if (pass === 'web-task-alternative') return parseResponse(alternative(false));
+      assert.equal(pass, 'web-task-judge');
+      assert.doesNotMatch(prompt, /function Queue|ContactSheet|clarity and continuity >=4/);
+      return parseResponse(ballot(['first', 'second'], ['tob'],
+        (label, key) => label === 'second' && key === 'innovation' ? 5 : 4));
+    };
+    const comparison = await auditionTasks(input, { callModel });
+    assert.equal(comparison.report.groups[0].winner, 'second');
+    await compileStyles(cwd, ['queue']);
+    await replayAssembly(input, comparison);
+    const capture = { artifacts: [], checkpointPaths: [] };
+    run.webTasks = await publishAuditions(input, comparison.report, comparison.files, capture);
+    const display = run.webTasks.comparisons[0];
+    assert.equal(display.signature, 'second crop marks');
+    assert.equal(display.totals.second.score, 4.2);
+    const { report } = await verifyAuditions(cwd, run, webTasks, webTrials);
+    report.groups[0].decision.winner = report.groups[0].winner = 'first';
+    await put(paths.webAuditions, report);
+    run.webTasks.auditionDigest = contentDigest(report);
+    await assert.rejects(verifyAuditions(cwd, run, webTasks, webTrials), /inconsistent audience ranking/);
+  });

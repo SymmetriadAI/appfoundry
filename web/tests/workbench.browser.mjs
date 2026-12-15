@@ -1470,9 +1470,11 @@ test('task-comparison-repair-and-live-replay', async t => {
     id, width, view, path: '.appfoundry/web-auditions/group-0-' + view + '-' + index + '.webp',
   })));
   run.webTasks = {
-    tasks: [{ id, actor: 'editor', roles: ['explore', 'operate'], pageIds, goal: '确认返修照片并批准交付' }],
+    tasks: [{ id, actor: 'editor', roles: ['explore', 'operate'], pageIds, goal: '确认返修照片并批准交付',
+      market: 'tob', exploration: 'interaction' }],
     groups: [{ id, taskIds: [id], pageIds }], trialIds: [id], prototypeAttempt: 1,
-    comparisons: [{ id, winner: 'second', comparison: '并排对比方便核对返修细节。', sheets }],
+    comparisons: [{ id, winner: 'second', comparison: '并排对比方便核对返修细节。', sheets,
+      totals: { first: { score: 4, eligible: true }, second: { score: 4.2, eligible: true } }, signature: '并排校样' }],
   };
   const image = { stage: 'prototype', stageAttempt: 1, kind: 'image' };
   run.artifacts = [{ ...image, id: 'queue', path: '.appfoundry/prototype/queue-desktop.png' },
@@ -1488,6 +1490,9 @@ test('task-comparison-repair-and-live-replay', async t => {
   await expand();
   assert.equal(await page.locator('.prototype-versions .artifact').count(), 1);
   await panel.getByText(/入选方案 B/).waitFor();
+  await panel.getByText('企业用户 · 交互选型').waitFor();
+  await panel.getByText('方案 A 4/5 · 方案 B 4.2/5').waitFor();
+  await panel.getByText('保留的设计特征 · 并排校样').waitFor();
   await panel.getByText('待正式回放').waitFor();
   await panel.getByText('对比任务截图（6 张）').click();
   assert.equal(calls.some(call => call.action === 'artifact'), false);
@@ -1535,6 +1540,14 @@ test('task-comparison-repair-and-live-replay', async t => {
   await panel.getByText('Observed behavior · Only the selected photo changed').waitFor();
   await noOverflow(page);
   await screenshot(page, 'task-replay-1440.png');
+  Object.assign(run.webTasks.tasks[0], { market: 'toc', exploration: 'visual' });
+  run.webTasks.comparisons = [{ id, mode: 'replay', sheets: sheets.filter(sheet => sheet.view === 'final') }];
+  await refocus(page, 'get');
+  await panel.getByText('Consumer · Visual comparison').waitFor();
+  await panel.getByText(/Replay of the selected visual design/).waitFor();
+  await panel.getByText('View replay screenshots (2)').waitFor();
+  assert.equal(await panel.getByText(/Selected Option B/).count(), 0);
+  await noOverflow(page);
 });
 
 test('review-prototype-and-resume', async t => {
