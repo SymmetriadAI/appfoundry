@@ -361,7 +361,7 @@ test('consumer first views must show the signature before interaction in each la
   const report = await assess('distinctive');
   const replay = async () => {
     await writeFile(join(ctx.cwd, paths.visualReview), JSON.stringify(report));
-    await verifyVisualEvidence(ctx.cwd, { ...run, webTasks }, captures, pages);
+    await verifyVisualEvidence(ctx.cwd, { ...run, webTasks: { inputs: 'digest' } }, captures, pages, webTasks);
   };
   await replay();
   report.comparisons[0].identity = 'generic';

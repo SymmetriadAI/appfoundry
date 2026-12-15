@@ -109,6 +109,15 @@ export async function preparePlan(cwd, run, { page, landing = false, motionPlan,
   if (usesWebTasks(run)) {
     await webTaskPlan(cwd, run, { write: true });
     const tasks = await webTaskPlan(cwd, run, { write: true, catalog: { pages } });
+    const consumer = new Set(tasks.tasks.filter(t => t.market === 'toc').flatMap(t => t.pageIds));
+    if (consumer.size && usesVisualSelection(run)) {
+      const review = await readJSON(cwd, paths.visualReview);
+      for (const item of review.comparisons) {
+        const image = images.find(shot => shot.path === item.path);
+        item.identity = consumer.has(image.pageId) ? 'distinctive' : 'other-audience';
+      }
+      await put(paths.visualReview, review);
+    }
     const proposals = trialTargets(tasks, { pages }).map(task => {
       const features = tasks.contracts.filter(c => task.featureIds.includes(c.id));
       const challenge = recordChallenges(features, task.actor)[0];
