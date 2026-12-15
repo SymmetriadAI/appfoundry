@@ -160,6 +160,9 @@ test('create-new-and-incremental', async t => {
       fixture.body.data.reviewGates = ['prototype'];
       fixture.request.models.frontend.model = 'gpt-6.2-sol-ci';
       fixture.body.data.models.frontend.model = fixture.request.models.frontend.model;
+    } else {
+      fixture.request.reviewGates = ['direction', 'prototype'];
+      fixture.body.data.reviewGates = ['direction', 'prototype'];
     }
     starts.set(mode, { fixture, release: Promise.withResolvers() });
   }
@@ -226,6 +229,15 @@ test('create-new-and-incremental', async t => {
   await page.reload();
   await project.fill(fixtures['start-new'].request.title);
   await page.getByLabel('产品构想', { exact: true }).fill(fixtures['start-new'].request.idea);
+  await page.getByText('高级设置', { exact: true }).click();
+  const direction = page.getByRole('checkbox', { name: '有静态候选图时，等我选择视觉方向' });
+  assert.equal(await direction.isChecked(), false);
+  await direction.check();
+  await page.getByRole('checkbox', { name: '原型完成后等待确认' }).check();
+  await page.getByRole('checkbox', { name: 'Web', exact: true }).uncheck();
+  assert.equal(await direction.count(), 0);
+  await page.getByRole('checkbox', { name: 'Web', exact: true }).check();
+  assert.ok(await direction.isChecked());
   await submitOnce('new');
 
   await goto(page, '/?view=new');
@@ -236,6 +248,7 @@ test('create-new-and-incremental', async t => {
   await page.getByLabel('本次变更').fill(params.idea);
   await page.getByRole('checkbox', { name: '移动端' }).uncheck();
   await page.getByText('高级设置', { exact: true }).click();
+  assert.equal(await direction.count(), 0);
   await page.getByRole('checkbox', { name: '原型完成后等待确认' }).check();
   await page.getByLabel('前端实现的模型').fill(params.models.frontend.model);
   await page.getByLabel('前端实现的推理强度').selectOption('high');
@@ -1548,6 +1561,68 @@ test('task-comparison-repair-and-live-replay', async t => {
   await panel.getByText('View replay screenshots (2)').waitFor();
   assert.equal(await panel.getByText(/Selected Option B/).count(), 0);
   await noOverflow(page);
+});
+
+test('direction review compares current scenes, handles unreadable images and submits the explicit choice', async t => {
+  const draft = data('get-waiting');
+  draft.currentStage = 'design';
+  draft.questions = [];
+  draft.stages.design = { status: 'waiting', attempt: 2 };
+  draft.directionReview = { attempt: 2, recommended: 'B', comparison: 'A keeps the evidence in view.',
+    candidates: ['A', 'B', 'C'].map((id, index) => ({
+      id, signature: id + ' proof sheet', eligible: id !== 'C', blocker: id === 'C' ? 'Wrong object' : '',
+      nextSteps: 'Keep the date legible.', score: [4, 5, 3][index],
+      images: [0, 1, 2, 3].map(position => id + '-' + position + '.png'),
+    })) };
+  draft.artifacts = draft.directionReview.candidates.flatMap(candidate => candidate.images.map(path =>
+    ({ id: path, path, kind: 'image', stage: 'design', stageAttempt: 2 })));
+  draft.artifacts.push({ ...draft.artifacts[0], id: 'earlier-image', stageAttempt: 1 });
+  let latest = draft, deny = true;
+  const { page, calls } = await browserPage(t, input => {
+    if (input.action === 'list') return success(workbench());
+    if (input.action === 'get') return success(latest);
+    if (input.action === 'artifact') {
+      assert.notEqual(input.artifactId, 'earlier-image');
+      if (deny && input.artifactId === 'A-0.png') return failure(403, '没有访问权限。');
+      return success({ mime: 'image/png', filename: input.artifactId, encoding: 'base64',
+        content: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nksAAAAASUVORK5CYII=' });
+    }
+    if (input.action === 'review_direction') {
+      latest = { ...draft, status: 'queued', directionReview: { ...draft.directionReview, choice: input.choice } };
+      return success(latest);
+    }
+  }, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await goto(page, runHref(draft));
+  const review = page.getByRole('region', { name: '选择视觉方向' });
+  await review.getByText('没有访问权限。').waitFor();
+  const choose = review.getByRole('radio', { name: /方向 A/ });
+  assert.ok(await choose.isDisabled());
+  assert.ok(await review.getByRole('button', { name: '确认方向并继续' }).isDisabled());
+  assert.ok(await review.getByRole('radio', { name: /方向 C/ }).isDisabled());
+  deny = false;
+  await review.getByRole('button', { name: '重新读取产物' }).click();
+  await choose.check();
+  const enlarge = review.getByRole('button', { name: /放大查看 方向 A/ });
+  await enlarge.press('Enter');
+  await page.getByRole('dialog', { name: /方向 A/ }).waitFor();
+  await page.keyboard.press('Escape');
+  assert.ok(await focused(enlarge));
+  await review.getByRole('button', { name: '窄屏布局' }).click();
+  await review.getByRole('combobox').selectOption('1');
+  await review.getByRole('img', { name: '方向 A · 窄屏布局 · 场景 2' }).waitFor();
+  assert.ok(calls.some(input => input.artifactId === 'A-3.png'));
+  assert.ok(await choose.isChecked());
+  await noOverflow(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  const english = page.getByRole('region', { name: 'Choose a visual direction' });
+  await english.getByText('Compare reviews').click();
+  await noOverflow(page);
+  await english.getByRole('button', { name: 'Use direction A and continue' }).click();
+  await english.waitFor({ state: 'hidden' });
+  assert.deepEqual(calls.filter(input => input.action === 'review_direction'), [
+    { action: 'review_direction', runId: draft.id, expectedAttempt: 2, choice: 'A' },
+  ]);
 });
 
 test('review-prototype-and-resume', async t => {

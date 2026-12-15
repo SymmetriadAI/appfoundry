@@ -136,6 +136,10 @@ export type Run = RunSummary & {
   checkpoint?: string | null; deliveryCommit?: string | null; finalizingDelivery?: boolean; models?: Models;
   stages?: Record<string, StageState>; questions?: Question[]; answers?: Answer[];
   conversation?: { questions: Question[]; answers: Answer[] }[]; events?: RunEvent[]; artifacts?: Artifact[];
+  directionReview?: {
+    attempt: number; recommended: Direction; choice?: Direction; comparison: string;
+    candidates: { id: Direction; eligible: boolean; score: number; signature: string; blocker: string; nextSteps: string; images: string[] }[];
+  };
   prototypeReview?: { attempt: number; revisionUsed: boolean; revisionCount?: number; revisionLimit?: number; approved?: boolean };
   error?: string | null; repairCount?: number; maxRepairs?: number;
   verification?: {
@@ -166,14 +170,16 @@ export type Snapshot = {
   worker?: WorkerHeartbeat; nextCursor?: string;
 };
 
+export type Direction = 'A' | 'B' | 'C';
 export type Start = {
   market?: Market;
   action: 'start'; title: string; idea: string; mode: Mode; platforms: Platform[];
-  models: Models; repoPath?: string; maxRepairs?: number; requestId?: string; reviewGates?: ['prototype'];
+  models: Models; repoPath?: string; maxRepairs?: number; requestId?: string; reviewGates?: ('direction' | 'prototype')[];
 };
 export type Mutation = Start | { action: 'answer'; runId: string; expectedRound: number; answers: Answer[] } |
   { action: 'review_requirements'; runId: string; expectedDigest: string } &
     ({ decision: 'approve'; feedback?: never } | { decision: 'revise'; feedback: string; scopeItem?: string }) |
+  { action: 'review_direction'; runId: string; expectedAttempt: number; choice: Direction } |
   { action: 'review_prototype'; runId: string; expectedAttempt: number } &
     ({ decision: 'approve'; feedback?: never } | { decision: 'revise'; feedback: string }) |
   { action: 'models'; runId: string; changes: Models; expectedModels: Models } | { action: 'cancel'; runId: string; expectedStatus?: 'failed' } |

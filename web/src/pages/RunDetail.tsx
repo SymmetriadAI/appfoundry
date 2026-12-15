@@ -4,6 +4,7 @@ import { BackLink, Badge, Copy, Disclosure, Loading, Notice, Time, statusLabels 
 import { Artifacts, Evidence, latestVerificationReport, type EvidenceRequest, type EvidenceTab } from '../components/Evidence';
 import { Icon } from '../components/Icon';
 import { Requirements } from '../components/Requirements';
+import { DirectionReview } from '../components/DirectionReview';
 import { WebTasks } from '../components/WebTasks';
 import { invalidModel, ModelFields, modelOverrides } from '../components/ModelFields';
 import { Button } from '../components/ui/button';
@@ -206,6 +207,7 @@ function StageRail({ groups, run, current, selected, stageListOpen, select, togg
           {viewing && <small>{t("正在查看")}</small>}
         </span>
         <span className="stage-status">{t(status === 'waiting' && run.requirementsReview ? '待确认规格' :
+          stage.id === 'design' && status === 'waiting' ? '待选方向' :
           stage.id === 'prototype' && status === 'waiting' ? '待确认原型' : label)}</span>
       </button>
     </li>;
@@ -215,7 +217,7 @@ function StageRail({ groups, run, current, selected, stageListOpen, select, togg
     <div className="rail-heading"><h2>{t("阶段轨迹")}</h2>{progress}</div>
     <div className="compact-progress">
       <div><span className="progress-label meta">{t("当前阶段")}</span>
-        <div className="progress-stage"><strong>{t(current.label)}</strong><Badge prototypeReview={current.id === 'prototype'}
+        <div className="progress-stage"><strong>{t(current.label)}</strong><Badge directionReview={current.id === 'design'} prototypeReview={current.id === 'prototype'}
           requirementsReview={!!run.requirementsReview} status={run.stages?.[current.id]?.status ?? 'pending'} /></div>
       </div>
       <Button variant="ghost" type="button" id="stage-toggle" aria-expanded={stageListOpen} aria-controls="stage-list" onClick={toggle}>
@@ -399,6 +401,7 @@ export function RunDetail({ run, snapshot, hasError, feedback, client, draft, re
   const editableModels = run && !['completed', 'cancelled'].includes(run.status);
   const waiting = run?.status === 'waiting';
   const progressText = run?.requirementsReview ? '待确认规格' :
+    waiting && run?.currentStage === 'design' ? '待选方向' :
     run?.status === 'waiting' && run.currentStage === 'prototype' ? '待确认原型' : run && statusLabels[run.status]?.[0];
 
   useLayoutEffect(() => {
@@ -425,8 +428,10 @@ export function RunDetail({ run, snapshot, hasError, feedback, client, draft, re
   }, [focusTarget, stageListOpen]);
 
   const reviewingPrototype = waiting && run?.currentStage === 'prototype' && run.prototypeReview;
+  const reviewingDirection = waiting && run?.currentStage === 'design' && run.directionReview;
   const reviewingSpec = waiting && run?.requirementsReview;
-  const currentRound = reviewingSpec ? reviewingSpec.digest : waiting && !reviewingPrototype ? JSON.stringify([run?.conversation?.length ?? 0, run?.questions ?? []]) : '';
+  const currentRound = reviewingSpec ? reviewingSpec.digest : waiting && !reviewingPrototype && !reviewingDirection
+    ? JSON.stringify([run?.conversation?.length ?? 0, run?.questions ?? []]) : '';
   const lastRound = useRef('');
   // The region changes only when a previously visible round is replaced or closed.
   useLayoutEffect(() => {
@@ -467,7 +472,8 @@ export function RunDetail({ run, snapshot, hasError, feedback, client, draft, re
     <div className="run-heading">
       <div className="run-heading-main">
         <div className="title-line" data-af-feature={cancelResult && 'cancel-run'} data-af-state={cancelResult}>
-          <h1 tabIndex={-1}>{run?.title ?? t('运行详情')}</h1>{run && <Badge status={run.status} prototypeReview={run.currentStage === 'prototype'} requirementsReview={!!reviewingSpec} />}
+          <h1 tabIndex={-1}>{run?.title ?? t('运行详情')}</h1>{run && <Badge status={run.status} directionReview={!!reviewingDirection}
+            prototypeReview={run.currentStage === 'prototype'} requirementsReview={!!reviewingSpec} />}
         </div>
         {run && <p className="run-meta meta"><span>{modeLabel(run.mode)}</span><span>{platformLabel(run.platforms)}</span>
           {marketLabel(run.modulePlan?.market ?? run.market) && <span>{marketLabel(run.modulePlan?.market ?? run.market)}</span>}
@@ -483,7 +489,8 @@ export function RunDetail({ run, snapshot, hasError, feedback, client, draft, re
     {!run && !hasError && <Loading>{t("正在读取运行")}</Loading>}
     {run && <>
       <div role="status" className="sr-only">{progressText && t(progressText)} {t(roundNotice)}</div>
-      {reviewingPrototype
+      {reviewingDirection ? <DirectionReview key={run.id + '/' + reviewingDirection.attempt} run={run} client={client} busy={busy} mutate={mutate} />
+        : reviewingPrototype
         ? <PrototypeReview feedback={prototypeDrafts.get(run.id + '/' + reviewingPrototype.attempt) ?? ''} setFeedback={value => rememberPrototype(run.id + '/' + reviewingPrototype.attempt, value)} key={reviewingPrototype.attempt} run={run} client={client} busy={busy} mutate={mutate}>{tasks}</PrototypeReview>
         : reviewingSpec ? <SpecificationReview key={currentRound} run={run} mutate={mutate} busy={busy}
           feedback={draft?.round === currentRound ? draft.answers.feedback ?? '' : ''}

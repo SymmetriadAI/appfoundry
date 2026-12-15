@@ -30,7 +30,8 @@ function RunCells({ run, phase, compact }: { run: RunSummary; phase: string; com
       </RouteLink>
       <small className="meta">{modeLabel(run.mode)} · {platformLabel(run.platforms)}{audience && ' · ' + audience}</small>
     </Cell>
-    <Cell><Badge status={run.status} prototypeReview={run.currentStage === 'prototype'} requirementsReview={run.pendingRequirements} /></Cell>
+    <Cell><Badge status={run.status} directionReview={run.currentStage === 'design'}
+      prototypeReview={run.currentStage === 'prototype'} requirementsReview={run.pendingRequirements} /></Cell>
     <Cell>{t(phase)}{run.assignedWorker?.online === false && ['queued', 'running'].includes(run.status) &&
       <small className="meta">{t("等待原执行器恢复")}</small>}</Cell>
     <Cell><Time value={run.updatedAt} split /></Cell>

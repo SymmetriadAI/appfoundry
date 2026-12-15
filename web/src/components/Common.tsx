@@ -22,9 +22,11 @@ export const statusLabels: Record<Status, [string, Tone, IconName]> = {
   rejected: ['未通过', 'danger', 'alert'],
 };
 
-export function Badge({ status, prototypeReview, requirementsReview }: { status: Status; prototypeReview?: boolean; requirementsReview?: boolean }) {
+export function Badge({ status, prototypeReview, directionReview, requirementsReview }: {
+  status: Status; prototypeReview?: boolean; directionReview?: boolean; requirementsReview?: boolean;
+}) {
   const [label, tone, icon] = statusLabels[status] ?? statusLabels.pending;
-  const waiting = requirementsReview ? '待确认规格' : prototypeReview ? '待确认原型' : label;
+  const waiting = requirementsReview ? '待确认规格' : directionReview ? '待选方向' : prototypeReview ? '待确认原型' : label;
   return <span className="badge" data-tone={tone}><Icon name={icon} />{t(status === 'waiting' ? waiting : label)}</span>;
 }
 

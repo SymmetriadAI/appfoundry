@@ -20,6 +20,7 @@ const mutationFeedback = {
   start: '运行已创建',
   answer: '回答已提交',
   review_requirements: '规格确认结果已提交',
+  review_direction: '已确认视觉方向',
   review_prototype: '原型确认结果已提交',
   models: '模型配置已保存',
   retry: '运行已重新排队',
@@ -315,7 +316,7 @@ export default function App() {
       const message = input.action === 'retry' && input.continueRepair
         ? '已追加 1 轮修复，修复后会重新验收。' : mutationFeedback[input.action];
       setNotice({ href: destination, message });
-      if (['answer', 'review_requirements', 'review_prototype', 'retry', 'cancel'].includes(input.action)) {
+      if (['answer', 'review_requirements', 'review_direction', 'review_prototype', 'retry', 'cancel'].includes(input.action)) {
         requestAnimationFrame(() => {
           if (current.current === destination) main.current?.querySelector('h1')?.focus({ preventScroll: true });
         });

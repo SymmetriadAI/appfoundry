@@ -59,22 +59,39 @@ function matchesRaster(bytes: Uint8Array, mime: string) {
   }
 }
 
-function RasterPreview({ blob, label, onFailure }: { blob: Blob; label: string; onFailure: () => void }) {
+function RasterPreview({ blob, label, onFailure, onReady }: {
+  blob: Blob; label: string; onFailure: () => void; onReady?: () => void;
+}) {
   const image = useRef<HTMLImageElement>(null);
+  const zoom = useRef<HTMLDialogElement>(null);
+  const enlarged = useRef<HTMLImageElement>(null);
   useLayoutEffect(() => {
     const url = URL.createObjectURL(blob);
     if (image.current) image.current.src = url;
     return () => URL.revokeObjectURL(url);
   }, [blob]);
+  if (onReady) return <>
+    <button className="study-preview" type="button" aria-label={t('放大查看 {0}', label)} aria-haspopup="dialog"
+      onClick={() => {
+        if (enlarged.current && image.current) enlarged.current.src = image.current.src;
+        zoom.current?.showModal();
+      }}>
+      <img ref={image} alt={label} onError={onFailure} onLoad={onReady} />
+    </button>
+    <dialog ref={zoom} className="study-zoom" aria-label={label}>
+      <div><strong>{label}</strong><Button type="button" variant="outline" onClick={() => zoom.current?.close()}>{t('关闭预览')}</Button></div>
+      <img ref={enlarged} alt={label} />
+    </dialog>
+  </>;
   return <img ref={image} alt={label} onError={onFailure} />;
 }
 
 type Preview = { kind: 'text'; text: string } | { kind: 'image'; blob: Blob } |
   { kind: 'unsupported' } | { kind: 'error'; message: string };
 
-function ArtifactPreview({ client, runId, artifactId, label, access, deny, retry }: {
+function ArtifactPreview({ client, runId, artifactId, label, access, deny, retry, onReady }: {
   client: ControlClient; runId: string; artifactId: string; label: string;
-  access: AbortController; deny: (access: AbortController) => void; retry: () => void;
+  access: AbortController; deny: (access: AbortController) => void; retry: () => void; onReady?: () => void;
 }) {
   const [preview, setPreview] = useState<Preview>();
 
@@ -113,13 +130,28 @@ function ArtifactPreview({ client, runId, artifactId, label, access, deny, retry
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The overflow region needs keyboard scrolling.
     return <pre tabIndex={0} aria-label={t("{0}的原文", label)}>{preview.text}</pre>;
   }
-  if (preview.kind === 'image') return <RasterPreview blob={preview.blob} label={label}
+  if (preview.kind === 'image') return <RasterPreview blob={preview.blob} label={label} onReady={onReady}
     onFailure={() => setPreview({ kind: 'error', message: '图片无法显示。' })} />;
   if (preview.kind === 'unsupported') return <p>{t("请下载此文件以查看。")}</p>;
   return <div className="actions">
     <p role="status">{t(preview.message)}</p>
     <Button variant="outline" type="button" onClick={retry}>{t("重新读取产物")}</Button>
   </div>;
+}
+
+export function StudyPreview({ client, runId, artifactId, label, onReady }: {
+  client: ControlClient; runId: string; artifactId: string; label: string; onReady: () => void;
+}) {
+  const [access, setAccess] = useState<AbortController | null>(() => new AbortController());
+  const [attempt, setAttempt] = useState(0);
+  const deny = useCallback((rejected: AbortController) => {
+    rejected.abort();
+    setAccess(null);
+  }, []);
+  if (!access) return <div className="actions"><p role="status">{t('没有访问权限。')}</p>
+    <Button type="button" variant="outline" onClick={() => setAccess(new AbortController())}>{t('重新读取产物')}</Button></div>;
+  return <ArtifactPreview key={attempt} client={client} runId={runId} artifactId={artifactId} label={label}
+    access={access} deny={deny} retry={() => setAttempt(n => n + 1)} onReady={onReady} />;
 }
 
 function ArtifactRow({ file, client, runId, open, onToggle, latest }: {
@@ -348,7 +380,7 @@ export function Evidence({ run, stage, labels, defaults, client, tab, changeTab,
   return <section ref={section} id="stage-evidence" className="panel evidence" aria-labelledby="evidence-title">
     <div className="evidence-header">
       <Button variant="ghost" className="return-stages" type="button" onClick={showStages}><Icon name="back" />{t("返回阶段列表")}</Button>
-      <div className="evidence-heading"><h2 id="evidence-title" tabIndex={-1}>{t(stage.label)}</h2><Badge prototypeReview={stage.id === 'prototype'}
+      <div className="evidence-heading"><h2 id="evidence-title" tabIndex={-1}>{t(stage.label)}</h2><Badge directionReview={stage.id === 'design'} prototypeReview={stage.id === 'prototype'}
         requirementsReview={!!run.requirementsReview} status={entry?.status ?? 'pending'} /></div>
       {stageSummary && <p className="evidence-summary evidence-prose">{stageSummary === stage.description ? t(stageSummary) : stageSummary}</p>}
       <div className="stage-meta meta">

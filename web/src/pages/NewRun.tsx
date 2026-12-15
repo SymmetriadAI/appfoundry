@@ -9,13 +9,13 @@ import type { Market, Mode, Platform, Snapshot, Start } from '../lib/control';
 export type NewDraft = {
   market: Market;
   mode: Mode; title: string; idea: string; repoPath: string; platforms: Platform[];
-  maxRepairs: string; models: ModelDraft; advanced: boolean; reviewPrototype: boolean;
+  maxRepairs: string; models: ModelDraft; advanced: boolean; reviewDirection: boolean; reviewPrototype: boolean;
 };
 
 export const initialDraft: NewDraft = {
   market: 'auto',
   mode: 'new', title: '', idea: '', repoPath: '', platforms: ['web', 'mobile'],
-  maxRepairs: '', models: {}, advanced: false, reviewPrototype: false,
+  maxRepairs: '', models: {}, advanced: false, reviewDirection: false, reviewPrototype: false,
 };
 
 export function restoreDraft(request?: Start): NewDraft {
@@ -26,6 +26,7 @@ export function restoreDraft(request?: Start): NewDraft {
     platforms: request.platforms, maxRepairs: request.maxRepairs?.toString() ?? '', models: request.models,
     advanced: request.maxRepairs !== undefined || Object.keys(request.models).length > 0 || Boolean(request.reviewGates),
     reviewPrototype: Boolean(request.reviewGates?.includes('prototype')),
+    reviewDirection: Boolean(request.reviewGates?.includes('direction')),
   };
 }
 
@@ -52,6 +53,7 @@ export function NewRun({ snapshot, feedback, hasError, draft, setDraft, onStart,
   const [focusRequest, requestFocus] = useState(0);
   const form = useRef<HTMLFormElement>(null);
   const incremental = draft.mode === 'incremental';
+  const canCompare = !incremental && draft.platforms.includes('web');
   const ideaLabel = incremental ? '本次变更' : '产品构想';
 
   useLayoutEffect(() => {
@@ -91,10 +93,13 @@ export function NewRun({ snapshot, feedback, hasError, draft, setDraft, onStart,
       requestFocus(count => count + 1);
       return;
     }
+    const reviewGates: Start['reviewGates'] = [];
+    if (canCompare && draft.reviewDirection) reviewGates.push('direction');
+    if (draft.reviewPrototype) reviewGates.push('prototype');
     const request: Start = { action: 'start', title, idea, mode: draft.mode, platforms: draft.platforms, models,
       ...(draft.market !== 'auto' && { market: draft.market }),
       ...(incremental && { repoPath }), ...(maxRepairs !== undefined && { maxRepairs }),
-      ...(draft.reviewPrototype && { reviewGates: ['prototype'] }) };
+      ...(reviewGates.length && { reviewGates }) };
     onStart(request);
   }
 
@@ -177,6 +182,10 @@ export function NewRun({ snapshot, feedback, hasError, draft, setDraft, onStart,
           {snapshot && <ModelFields stages={snapshot.stages} defaults={snapshot.defaultModel} values={draft.models}
             onChange={(stage, value) => edit('models', { ...draft.models, [stage]: value })} invalid={modelError} />}
           {!snapshot && !hasError && <Loading>{t("正在读取阶段模型")}</Loading>}
+          {canCompare && <label className="review-gate-option">
+            <input type="checkbox" checked={draft.reviewDirection} onChange={event => edit('reviewDirection', event.target.checked)} />
+            {t('有静态候选图时，等我选择视觉方向')}
+          </label>}
           <label className="review-gate-option">
             <input type="checkbox" checked={draft.reviewPrototype} onChange={event => edit('reviewPrototype', event.target.checked)} />
             {t("原型完成后等待确认")}
