@@ -7,6 +7,7 @@ import test from 'node:test';
 import sharp from 'sharp';
 import { libraryAccess, prepareLibrarySkill } from '../lib/design-library-skill.mjs';
 import { queryDesignLibrary } from '../lib/design-references.mjs';
+import designReviewContent from '../lib/design-review-content.cjs';
 
 const run = { protocolVersion: 19 };
 const terms = ['product', '销售线索 跟进'];
@@ -20,6 +21,34 @@ test('library query is optional, respects exclusions, and has no hidden fallback
   await assert.rejects(queryDesignLibrary(['../product', 'a']), /Expected product/);
   const cases = await queryDesignLibrary(terms, { selection: { mode: 'prefer', approved: {}, excluded: ['salesforce-sales-triage'] } });
   assert.ok(!cases.cases.some(item => item.caseId === 'salesforce-sales-triage'));
+});
+
+test('guide queries are opt-in, scoped to one topic or approved method and never accept paths', async () => {
+  const guide = (topic, policy) => queryDesignLibrary(['guide', topic], policy);
+  assert.deepEqual((await guide('overview')).guides.map(item => item.source), ['style-selection.md', 'INDEX.md']);
+  assert.equal((await guide('motion')).guides[0].source, 'motion-selection.md');
+  assert.match((await guide('tocProduct')).guides[0].excerpt, /first invitation/);
+  assert.match((await guide('tobProduct')).guides[0].excerpt, /selected record/);
+  const swiss = await guide('swiss');
+  assert.equal(swiss.method.id, 'swiss');
+  assert.ok(Object.keys(swiss.typefaces).length);
+  assert.doesNotMatch(swiss.guides[0].excerpt, /- minimalism /);
+  assert.equal((await guide('functional-motion')).method.id, 'functional-motion');
+  for (const topic of ['motion', 'overview', 'tocProduct', 'functional-motion']) {
+    assert.deepEqual(await guide(topic, { staticOnly: true }), { guides: [] });
+  }
+  const only = { selection: { mode: 'only', approved: { swiss: designReviewContent().hashes.get('swiss') }, excluded: [] } };
+  assert.deepEqual(await guide('swiss', only), swiss);
+  for (const topic of ['foundation', 'overview', 'motion', 'minimalism', 'unknown-style']) {
+    assert.deepEqual(await guide(topic, only), { guides: [] });
+  }
+  only.selection.excluded.push('swiss');
+  assert.deepEqual(await guide('swiss', only), { guides: [] });
+  only.selection.mode = 'prefer';
+  assert.deepEqual(await guide('overview', only), { guides: [] });
+  for (const input of ['__proto__', '../INDEX.md', 'a/b', ' ', 'a'.repeat(81)]) {
+    await assert.rejects(guide(input), /guide topic/);
+  }
 });
 
 async function checkViewport({ preview, view, surface, caseId, detail }, top = 0) {
@@ -59,6 +88,8 @@ test('the issued offline skill works from a different checkout and returns real 
   assert.ok((await stat(cases[0].preview)).size > 0);
   assert.ok((await stat(methods[0].preview)).size > 0);
   assert.equal(call(['any', methods[0].id]).methods[0].id, methods[0].id);
+  assert.equal(call(['guide', methods[0].id]).method.id, methods[0].id);
+  assert.deepEqual(call(['guide', 'motion']), { guides: [] });
   const [landing] = call(['landing', 'Codex']).cases;
   assert.ok(landing.preview.startsWith(join(await realpath(scratch), 'viewport-')));
   await checkViewport(landing);
