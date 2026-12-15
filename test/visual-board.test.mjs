@@ -171,6 +171,7 @@ test('new interaction comparisons retain a signed plan without creating static s
   assert.deepEqual(selectionArtifacts(webTasks, panels).map(([path]) => path), [paths.visualSelection]);
   const direction = await visualHandoff(cwd, scope);
   assert.deepEqual(direction.images, []);
+  assert.doesNotMatch(direction.guidance.instructions, /DESIGN\.md/);
   assert.equal(direction.guidance.audiences.tob.weights.modernity, 20);
   await assert.rejects(visualHandoff(cwd, run), /Stale/);
   webTasks.tasks[0].exploration = 'visual';

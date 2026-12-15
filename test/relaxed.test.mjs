@@ -186,6 +186,7 @@ assert.equal(data.availableMotionPatterns, undefined);
 assert.equal(data.visualReferencePrompts, undefined);
 if (prompt.includes('AppFoundry design stage')) {
   assert.ok(data.optionalReferences);
+  assert.match(data.visualSelection.instructions, /DESIGN[.]md/);
   assert.equal(data.visualSelection.winner, ${split} ? 'B' : 'A');
   assert.equal(data.visualSelection.signature, (${split} ? 'B' : 'A') + ' crop marks');
   write('DESIGN.md', 'Local commands with a compact heading.');
@@ -193,6 +194,8 @@ if (prompt.includes('AppFoundry design stage')) {
   write('design-tokens.json', { version:1, color:{background:'#ffffff',text:'#101010',accent:'#153060'},
     typography:{family:'system-ui',sizes:{heading:18}},spacing:{gap:12} });
 } else if (prompt.includes('AppFoundry screens stage')) {
+  assert.doesNotMatch(data.visualSelection.instructions, /DESIGN[.]md/);
+  assert.match(data.visualSelection.instructions, /read-only/);
   assert.equal(data.visualSelection.winner, ${split} ? 'B' : 'A');
   assert.match(data.webDesignContract, /primaryAction/);
   write('SCREENS.md', 'Copy the command on this page.');
@@ -254,6 +257,7 @@ if (prompt.includes('AppFoundry design stage')) {
     result.jsx0 = 'export default function Page({locale,...props}){const en=locale==="en";const {command}=useProduct(locale,props);return <main data-af-region="command"><h1>{en?"Start locally":"本地启动"}</h1><p>{command}</p><button data-primary-action>{en?"Copy":"复制"}</button></main>}';
   }
 } else if (!data.visualSelfReview) {
+  assert.match(data.visualSelection.instructions, /read-only/);
   assert.deepEqual(data.bilingualPrototypePageIds, ['local']);
   fs.mkdirSync('.appfoundry/prototype', {recursive:true});
   assert.match(data.reactPrototype, /React component/);
