@@ -133,6 +133,10 @@ test('eval flags validate stage settings and show the effective dry-run plan', (
   assert.match(plan.stdout, /"design":"low","screens":"medium","prototype":"xhigh"/);
   assert.match(plan.stdout, /self-review: false/);
   assert.match(plan.stdout, /Workflow: relaxed /);
+  assert.match(plan.stdout, /Protocol: 34/);
+  assert.match(dryRun('--protocol', '33').stdout, /Protocol: 33/);
+  assert.equal(dryRun('--protocol', '32').status, 1);
+  assert.equal(dryRun('--protocol', '34', '--from', 'prototype').status, 1);
   assert.match(dryRun('--to', 'design').stdout, /Optional landing study before A\/B\/C HTML rendering/);
   assert.equal(dryRun('--workflow', 'legacy').status, 1);
   assert.equal(dryRun('--workflow', 'unknown').status, 1);
@@ -345,6 +349,7 @@ fs.writeFileSync(outPath, JSON.stringify({ summary: 'Authored screens catalog.',
   // Run A: full fast path design -> screens -> prototype
   await writeFile(variantFile, JSON.stringify({ threadId: threadA, variant: 'baseline' }));
   const runA = await runLandingEvalCase({
+    protocolVersion: 33,
     caseId: 'appfoundry-devtool',
     label: 'baseline',
     fromStage: 'design',
@@ -455,6 +460,7 @@ fs.writeFileSync(outPath, JSON.stringify({ summary: 'Authored screens catalog.',
 
   await writeFile(variantFile, JSON.stringify({ threadId: threadB, variant: 'single-study' }));
   const single = await runLandingEvalCase({
+    protocolVersion: 33,
     caseId: 'appfoundry-devtool', label: 'single-study', fromStage: 'design', toStage: 'prototype',
     effort: 'medium', stageEfforts: { design: 'high' }, selfReview: true, outputRoot, repoRoot, cli: cliPath,
   });
@@ -489,7 +495,7 @@ fs.writeFileSync(outPath, JSON.stringify({ summary: 'Authored screens catalog.',
   await assert.rejects(runLandingEvalCase({ caseId: 'solstice-roasters', seedDir: baselineRepo, outputRoot, repoRoot }),
     /differs from requested case/);
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-01-01T00:00:00Z') });
-  const same = { caseId: 'appfoundry-devtool', label: 'collision', toStage: 'design', effort: 'high', cli: cliPath, outputRoot, repoRoot };
+  const same = { caseId: 'appfoundry-devtool', protocolVersion: 33, label: 'collision', toStage: 'design', effort: 'high', cli: cliPath, outputRoot, repoRoot };
   const twins = await Promise.all([runLandingEvalCase(same), runLandingEvalCase(same)]);
   assert.equal(twins[0].createdAt, twins[1].createdAt);
   assert.notEqual(twins[0].repoDir, twins[1].repoDir);

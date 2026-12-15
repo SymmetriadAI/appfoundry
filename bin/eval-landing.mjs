@@ -5,7 +5,7 @@ import { DEFAULT_MODEL } from '../lib/catalog.mjs';
 import { conceptMode } from '../lib/landing-concepts.mjs';
 import { loadProjectEnvironment } from '../lib/runtime.mjs';
 import {
-  BENCHMARK_CASES, buildComparisonGallery, evalStageEfforts, inspectPromptBudget, runLandingEvalCase, stageSlice,
+  BENCHMARK_CASES, buildComparisonGallery, evalProtocol, evalStageEfforts, inspectPromptBudget, runLandingEvalCase, stageSlice,
 } from '../lib/landing-eval.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -44,6 +44,7 @@ function parseArgs(argv) {
     else if (arg === '--from') opts.from = next();
     else if (arg === '--to') opts.to = next();
     else if (arg === '--seed') opts.seed = next();
+    else if (arg === '--protocol') opts.protocolVersion = Number(next());
     else if (arg === '--model') opts.model = next();
     else if (arg === '--effort') opts.effort = next();
     else if (arg === '--no-self-review') opts.selfReview = false;
@@ -86,6 +87,7 @@ Options:
   --from <stage>      Start stage: design | screens | prototype (default: design)
   --to <stage>        End stage: design | screens | prototype (default: prototype)
   --seed <repoDir>    Reuse an earlier eval repo (auto-checks out tag before --from)
+  --protocol <33|34>  Compare design pipelines. Replays keep their seed protocol.
   --model <id>        Codex model ID (default: ${DEFAULT_MODEL.model})
   --effort <level>    Reasoning effort: low | medium | high | xhigh (default: ${DEFAULT_MODEL.effort})
   --stage-effort <s=e,...>  Override stages, e.g. design=high,screens=medium,prototype=xhigh
@@ -132,14 +134,17 @@ async function main() {
   }
 
   const stages = stageSlice(opts.from, opts.to);
+  const protocol = evalProtocol(opts.protocolVersion, opts.from);
   const efforts = evalStageEfforts(stages, opts.effort, opts.stageEfforts);
   const cases = opts.cases ?? [opts.seed ? undefined : 'appfoundry-devtool'];
   if (!cases.length || (opts.seed && cases.length > 1)) throw new Error('Select one case per seed checkpoint.');
   const budget = await inspectPromptBudget();
   if (opts.dryRun) {
-    const mode = stages.includes('prototype') ? conceptMode() : 'off';
+    const mode = !protocol ? 'from seed' : stages.includes('prototype') && protocol < 34 ? conceptMode() : 'off';
+    console.log('Protocol: ' + (protocol ?? 'from seed'));
     console.log('Workflow: relaxed | landing references before prototype: ' + mode);
     if (stages.includes('design')) console.log('Optional landing study before A/B/C HTML rendering: ' + conceptMode());
+    if (protocol >= 34) console.log('Review: audience-specific selection and targeted repairs. Effort caps: focus medium, first impression low.');
     console.log('Design references come from local examples and approved sources.');
     if (budget.contentBytes && stages.includes('design')) console.log('content-plan: read-only before design, editorial guide ' + budget.contentBytes + 'B');
     console.log('Web landing skills (7 stages, excluding optional lookup): ' + budget.webLandingSkillBytes + 'B');
@@ -169,6 +174,7 @@ async function main() {
   const manifests = await runPool(cases, opts.parallel, (caseId) => runLandingEvalCase({
     caseId,
     label: opts.label,
+    protocolVersion: opts.protocolVersion,
     fromStage: opts.from,
     toStage: opts.to,
     seedDir: opts.seed,

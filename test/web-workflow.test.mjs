@@ -17,7 +17,7 @@ import { chromiumUnavailable } from '../test-support/browser.mjs';
 const idea = 'Approve a photo once on this device and allow retry if local storage fails.';
 const productMarkdown = 'Editors approve a single pending photo at a time, keeping the rest unchanged.';
 const request = { idea, productMarkdown, platforms: ['web'], mode: 'new',
-  brief: { version: 2, audiences: [{ id: 'editor', name: 'Editor', needs: ['Approve a photo'] }],
+  brief: { version: 2, audiences: [{ id: 'editor', name: 'Editor', market: 'tob', needs: ['Approve a photo'] }],
     flows: [{ id: 'approve', platform: 'web', audienceId: 'editor', trigger: 'Open the queue',
       steps: ['Approve a pending photo'], success: 'Only the selected photo is approved',
       edgeCases: ['Local storage unavailable'], features: [{ id: 'approve-photo', title: 'Approve a photo',
@@ -91,6 +91,12 @@ test('a real browser rejects a positional approval through the complete worker a
         assert.equal(run.currentStage, 'prototype');
         assert.equal(run.webTasks.prototypeAttempt, 1);
         const [decision] = run.webTasks.comparisons;
+        assert.equal(run.protocolVersion, 34);
+        assert.equal(run.webTasks.tasks[0].market, 'tob');
+        assert.equal(run.webTasks.tasks[0].exploration, 'interaction');
+        assert.equal(decision.signature, 'first crop marks');
+        assert.equal(decision.totals.first.score, 4);
+        assert.ok(!run.artifacts.some(item => /visual-[abc]-(desktop|narrow)/.test(item.path)));
         assert.equal(decision.sheets.length, 6);
         assert.ok(decision.sheets.every(s => run.artifacts.some(file => file.path === s.path && !file.draft)));
         await controller.review_prototype({ runId, expectedAttempt: 1, decision: 'approve' });

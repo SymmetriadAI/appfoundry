@@ -6,6 +6,7 @@ const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { focus, studies, reading, comparisons, decision } = require('../visual-studies.mjs');
 const { approvalTrial, op } = require('../approval-trial.mjs');
+const { ballot } = require('../audience-ballot.mjs');
 
 const base = join(__dirname, '../..');
 const flag = key => process.argv[process.argv.indexOf(key) + 1];
@@ -70,6 +71,13 @@ function respond() {
       '<details key={row.key} open={row.state === "pending"}><summary>{row.label}</summary>').replace('</article>', '</details>');
     return { pages: [{ pageId: 'queue', jsx }], css: 'details{padding:16px;border:1px solid #789}summary{padding:10px}' };
   }
+  if (fields.reviews && fields.tieBreak) {
+    assert.equal(flag('--sandbox'), 'read-only');
+    const labels = Object.keys(fields.reviews.properties);
+    assert.deepEqual(labels, ['first', 'second']);
+    assert.equal(process.argv.filter(arg => arg === '--image').length, 4);
+    return ballot(labels, Object.keys(fields.reviews.properties.first.properties.ratings.properties));
+  }
   if (fields.first && fields.second) {
     assert.equal(process.argv.filter(arg => arg === '--image').length, 4);
     const grade = { desktop: 'Selected label stays with action', narrow: 'Action remains visible',
@@ -81,9 +89,15 @@ function respond() {
     task: 'Review pending photos', copy: { title: 'Photo approvals', action: 'Approve', fact: 'Only the selected photo is approved' } };
   if (fields.A) return studies;
   if (fields.winner) return { ...decision, signature: 'Visible photo queue', nextSteps: 'Keep each decision with its photo' };
-  if (fields.observations) return { observations: [{ pageId: 'queue', desktop: 'Queue rows', narrow: 'Visible actions' }],
-    consistency: 'The count stays above the queue.', issues: [],
-    comparisons: comparisons(JSON.parse(prompt.trim().split('\n\n').at(-1)).readings) };
+  if (fields.observations) {
+    const context = JSON.parse(prompt.trim().split('\n\n').at(-1));
+    if (context.audiences) {
+      assert.match(prompt, /No static studies/);
+      assert.equal(context.interactionChoices[0].signature, 'first crop marks');
+    }
+    return { observations: [{ pageId: 'queue', desktop: 'Queue rows', narrow: 'Visible actions' }],
+      consistency: 'The count stays above the queue.', issues: [], comparisons: comparisons(context.readings) };
+  }
   if (fields.reviewedCaseIds) {
     assert.ok(fields.revisionReview);
     assert.match(read(page), /approve\(row\)/);
@@ -108,7 +122,10 @@ function respond() {
           interrupt: 'One write per photo', reduced: 'Show new count', pattern: 'none', reason: 'Immediate update' }] },
     ] });
   } else if (prompt.includes('AppFoundry prototype stage')) {
-    if (data().visualSelfReview) return { ...answer, regeneratedVisuals: [] };
+    if (data().visualSelfReview) {
+      if (data().mode === 'new' && data().webTasks?.tasks[0].market) assert.fail('Unnecessary draft revision');
+      return { ...answer, regeneratedVisuals: [] };
+    }
     if (data().mode === 'incremental') {
       save('prototype/queue.jsx', addInstructions(read('.appfoundry/prototype/queue.jsx')));
       return { ...answer, logoRequested: false, visualAssets: [] };
