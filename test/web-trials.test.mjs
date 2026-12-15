@@ -79,6 +79,30 @@ test('a trial author gets one targeted correction and the worker binds the plan 
   assert.equal(await trialCheck(cwd, ['other']), undefined);
 });
 
+test('planning rejects non-executable setup and retries with actions available on both widths', async t => {
+  const cwd = await setup(t);
+  const { proposal, plan, catalog } = approvalTrial();
+  for (const setup of [
+    '仅读写环境中的 12 月 16 日首次复盘保存注入一次写入失败。',
+    '将本地日期固定为 2026-12-16。',
+    '视口设为 360 × 800 CSS 像素并启用减少动态效果。',
+    'Force the first save to fail, then allow retry.',
+    'Freeze the clock at midnight.',
+  ]) {
+    let calls = 0;
+    const callModel = async (pass, { prompt }) => {
+      if (++calls === 2) assert.match(prompt, /needs portable initial data/);
+      return { trials: [{ ...proposal, setup: calls === 1 ? setup : 'Two batches with a fixed expiry date.' }] };
+    };
+    const planned = await planTrials({ cwd, plan, catalog, callModel });
+    assert.equal(calls, 2);
+    assert.equal(planned.trials[0].setup, 'Two batches with a fixed expiry date.');
+    assert.equal(bindTrial({ ...proposal, setup }, plan, catalog).setup, setup);
+  }
+  await assert.rejects(planTrials({ cwd, plan, catalog, callModel: async () =>
+    ({ trials: [{ ...proposal, setup: 'Inject a network timeout.' }] }) }), /portable initial data/);
+});
+
 test('schema errors can be corrected without inventing a signed entity for an unsigned task', async t => {
   const cwd = await setup(t);
   const { proposal, plan, catalog } = approvalTrial();
