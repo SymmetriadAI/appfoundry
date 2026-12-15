@@ -70,6 +70,9 @@ test('parallel authors keep a complete approval together and receive only the as
       pagesToPrototype: catalog.pages, webTrials: { instructions: previewGuide, trials: [trial, browse] } };
     const named = [];
     async function call(pass, { prompt, parseResponse }, details) {
+      assert.match(prompt, /does not parse setup/);
+      assert.match(prompt, /exact item labels, counts and states/);
+      assert.match(prompt, /every exact accessible role, name and named ancestor/);
       if (pass === 'generation') {
         const connect = view => view.replace('({runtime}) {', '(props) { const runtime = useProduct(props.locale,props);');
         return parseResponse({ jsx0: connect(queue), jsx1: connect(review),

@@ -84,6 +84,8 @@ test('planning rejects non-executable setup and retries with actions available o
   const { proposal, plan, catalog } = approvalTrial();
   for (const setup of [
     '仅读写环境中的 12 月 16 日首次复盘保存注入一次写入失败。',
+    '「舒展片刻」的首次打卡写入返回一次临时错误，其余请求正常处理。',
+    'REL-4102 的首次退回请求在抵达服务端前因网络中断而失败。',
     '将本地日期固定为 2026-12-16。',
     '视口设为 360 × 800 CSS 像素并启用减少动态效果。',
     'Force the first save to fail, then allow retry.',
@@ -91,6 +93,8 @@ test('planning rejects non-executable setup and retries with actions available o
   ]) {
     let calls = 0;
     const callModel = async (pass, { prompt }) => {
+      assert.match(prompt, /consistent initial dataset/);
+      assert.match(prompt, /only the product defaults/);
       if (++calls === 2) assert.match(prompt, /needs portable initial data/);
       return { trials: [{ ...proposal, setup: calls === 1 ? setup : 'Two batches with a fixed expiry date.' }] };
     };
