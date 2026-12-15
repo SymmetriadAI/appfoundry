@@ -71,7 +71,7 @@ npm run eval:arc -- generate ctrip
 
 To continue an interrupted run, use the directory name printed under `test-results/arc-runs/`, for example `npm run eval:arc -- resume ctrip-123abc`. Use `retry` in place of `resume` after diagnosing a failed stage. The CLI checks the exported request against the stored approval and resumes from the worker's latest checkpoint. It refuses a live lease, a different specification or a shared store. Both commands retain the original run ID, repair budget and measurements.
 
-After a failed readability check or visual review, a new Web project can retain its editable React prototype in `prototype-draft.json`. The next attempt checks the run, approval, checkpoint and expected source paths before restoring JSX and shared CSS. The worker regenerates screenshots, checks readability and requires a fresh review. Report all retries alongside the score.
+After a failed readability check, task replay or visual review, the worker can retain editable React sources for a new Web project in a private `prototype-draft-<digest>.json` under the worker home. The worker removes it after a successful checkpoint. Older ARC runs use `prototype-draft.json`. The next attempt checks the run, approval, checkpoint and expected source paths before restoring JSX and shared CSS. The worker regenerates screenshots, checks readability and requires a fresh review. Report all retries alongside the score.
 
 Omitting the task on `generate` preserves the historical `rail` default. To measure an application, start a clean local instance from the delivered workspace and pass its loopback URL to the external runner. Substitute the actual port.
 

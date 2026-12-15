@@ -11,7 +11,7 @@ import { traceRequirements } from '../lib/requirements.mjs';
 import { createStore } from '../lib/store.mjs';
 import { createWorker } from '../lib/worker.mjs';
 import { resumeGeneration, startGeneration } from '../lib/arc-benchmark/generate.mjs';
-import { withPrototypeDraft } from '../lib/arc-benchmark/prototype-draft.mjs';
+import { withPrototypeDraft } from '../lib/prototype-draft.mjs';
 import { ctripChecks } from '../benchmarks/arc/ctrip/page-checks.mjs';
 import { entryCases, entrySchema } from '../lib/domain-scope.mjs';
 import { compileJourneys, journeysSchema } from '../lib/web-journeys.mjs';

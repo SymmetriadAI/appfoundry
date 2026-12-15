@@ -42,6 +42,7 @@ test('parallel React requires a complete new product plan and falls back on old 
   for (const change of [{ surface: 'landing' }, { prototypeModel: {} }, { prototypeModel: 'a'.repeat(1801) },
     { id: '../unsafe' }]) assert.ok(!split({}, { pagesToPrototype: [{ ...draftPage, ...change }] }));
   assert.ok(!split({}, { localInputs: undefined }));
+  assert.ok(!split({}, { prototypeDraft: { feedback: 'Repair the existing view' } }));
   assert.ok(!split({}, { parallelArtwork: [] }));
   const empty = { prototypeArt: { logo: null, visuals: [] } };
   assert.ok(split({}, { parallelArtwork: [] }, empty));

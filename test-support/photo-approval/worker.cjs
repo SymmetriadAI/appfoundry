@@ -130,6 +130,13 @@ function respond() {
       save('prototype/queue.jsx', addInstructions(read('.appfoundry/prototype/queue.jsx')));
       return { ...answer, logoRequested: false, visualAssets: [] };
     }
+    if (data().prototypeDraft) {
+      assert.equal(data().prototypeDraft.feedback, 'approve failed at operation step 2');
+      assert.equal(read('.appfoundry/prototype/queue.jsx'), source('queue.jsx'));
+      assert.equal(read('.appfoundry/prototype/_styles.css'), 'main{display:none}');
+      assert.ok(!fs.existsSync('.appfoundry/prototype/images.json'));
+      assert.ok(!fs.existsSync('.appfoundry/visual-review.json'));
+    }
     fs.mkdirSync('.appfoundry/prototype', { recursive: true });
     save('prototype/_styles.css', 'body{margin:0;padding:24px;font:18px system-ui;background:white;color:#182130}main{max-width:720px;margin:auto}nav,article,details{display:flex;align-items:center;gap:1rem}article{justify-content:space-between;border-top:1px solid #738394;padding:20px 0}button{padding:14px 20px;color:#fff;background:#164DB0;border:0}h1{font-size:26px}');
     save('prototype/queue.jsx', source('queue.jsx'));

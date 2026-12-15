@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -54,6 +54,54 @@ test('a retained keyed task keeps its original trial and historical permissions 
   assert.throws(() => compileWebTasks({ ...run, mode: 'incremental' }, delta, 'Other work', catalog,
     { plan, trials: [{ ...trials[0], actor: 'viewer' }] }), /switch actors/);
 });
+
+test('worker retry restores only approved-scope source and produces fresh browser evidence before approval',
+  { skip: chromiumUnavailable || process.platform === 'win32', timeout: 60000 }, async t => {
+    const home = await mkdtemp(join(tmpdir(), 'af-draft-retry-'));
+    t.after(() => rm(home, { recursive: true, force: true }));
+    const cli = join(home, 'photo-cli');
+    const support = fileURLToPath(new URL('../test-support/photo-approval/', import.meta.url));
+    await writeFile(cli, '#!/usr/bin/env node\nrequire(' + JSON.stringify(join(support, 'worker.cjs')) + ');', { mode: 0o700 });
+    const store = createStore({ home, url: '', key: '' });
+    const controller = createController(store);
+    const assessment = await controller.assess_requirements(request);
+    const { id: runId } = await controller.startFromSpec({
+      title: 'Recover photo approval', mode: 'new', platforms: request.platforms, idea, reviewGates: ['prototype'],
+      spec: { productMarkdown, brief: request.brief, approvedDigest: assessment.digest },
+    });
+    const worker = createWorker(store, { home, executeStage: async ctx => {
+      if (ctx.stage === 'prototype') {
+        const dir = join(ctx.cwd, '.appfoundry/prototype');
+        await mkdir(dir);
+        await writeFile(join(dir, '_styles.css'), 'main{display:none}');
+        await writeFile(join(dir, 'queue.jsx'), await readFile(join(support, 'queue.jsx')));
+        await writeFile(join(dir, 'images.json'), 'invalid');
+        await writeFile(join(ctx.cwd, '.appfoundry/visual-review.json'), 'invalid');
+        throw Error('approve failed at operation step 2');
+      }
+      return executeStage({ ...ctx, cli });
+    } });
+    for (let i = 0; i < 3; i++) assert.ok(await worker.tick());
+    const failed = await controller.get({ runId });
+    assert.equal(failed.status, 'failed');
+    assert.equal(failed.error, 'approve failed at operation step 2');
+    const drafts = async () => (await readdir(home)).filter(name => name.startsWith('prototype-draft-'));
+    const files = await drafts();
+    assert.equal(files.length, 1);
+    assert.equal((await stat(join(home, files[0]))).mode & 0o777, 0o600);
+    await controller.retry({ runId });
+    const resumed = createWorker(store, { home, executeStage: ctx => {
+      assert.equal(ctx.prototypeDraft, failed.error);
+      return executeStage({ ...ctx, cli });
+    } });
+    assert.ok(await resumed.tick());
+    const ready = await controller.get({ runId });
+    assert.equal(ready.status, 'waiting', ready.error);
+    assert.equal(ready.prototypeReview.attempt, 2);
+    assert.equal(ready.webTasks.comparisons[0].sheets.length, 6);
+    assert.ok(ready.artifacts.some(item => item.path.endsWith('visual-review.json')));
+    assert.deepEqual(await drafts(), []);
+  });
 
 test('a real browser rejects a positional approval through the complete worker and verifies the repaired shipment',
   { skip: chromiumUnavailable || process.platform === 'win32', timeout: 150000 }, async t => {
