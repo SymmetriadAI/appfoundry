@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
+import { prototypeBudget } from '../lib/acceptance-policy.mjs';
 import { DEFAULT_MODEL, executionGraph, STAGE_GRAPH } from '../lib/catalog.mjs';
 import { dispatchControl } from '../lib/control.mjs';
 import { createController } from '../lib/engine.mjs';
@@ -684,6 +685,11 @@ test('delivery can resume an acknowledged reservation whose response was lost be
   assert.deepEqual((await store.read()).uploads, {});
 });
 
+test('legacy projects retain the single revision and ignore an inflated budget', () => {
+  assert.deepEqual(prototypeBudget({ protocolVersion: 33, prototypeReview: { revisionUsed: true, revisionLimit: 8 } }),
+    { revisionCount: 1, revisionLimit: 1 });
+});
+
 test('prototype review pauses after checkpoint and verifies the attempt before revision and approval', async task => {
   const { home, store, controller, readRun } = await fixture(task);
   const input = { title: '原型确认', idea: '检视首屏层次', platforms: ['web'], reviewGates: ['prototype'],
@@ -726,13 +732,29 @@ test('prototype review pauses after checkpoint and verifies the attempt before r
   assert.equal(revised.prototypeReview.revisionUsed, true);
   assert.notEqual(revised.checkpoint, first.checkpoint);
   await assert.rejects(decide(first.prototypeReview.attempt, 'approve'), { status: 409 });
-  await assert.rejects(decide(revised.prototypeReview.attempt, 'revise', '第二轮反馈'), { status: 409 });
+  assert.equal(revised.prototypeReview.revisionLimit, 3);
+  assert.equal(revised.prototypeReview.revisionCount, 1);
+  let latest = revised;
+  for (const count of [2, 3]) {
+    const feedback = '保留笔触，优化手机端第' + count + '处遮挡';
+    const submitted = await decide(latest.prototypeReview.attempt, 'revise', feedback);
+    assert.equal(submitted.prototypeReview.feedback, feedback);
+    await assert.rejects(decide(latest.prototypeReview.attempt, 'revise', feedback), { status: 409 });
+    await worker.tick();
+    latest = await readRun(run.id);
+    assert.equal(latest.prototypeReview.feedback, undefined);
+    assert.equal(latest.prototypeReview.revisionCount, count);
+    assert.equal(latest.stages.prototype.summary, feedback);
+    assert.equal(latest.status, 'waiting');
+  }
+  await assert.rejects(decide(latest.prototypeReview.attempt, 'revise', '第四轮反馈'), { status: 409 });
   const approvals = await Promise.allSettled([
-    decide(revised.prototypeReview.attempt, 'approve'), decide(revised.prototypeReview.attempt, 'approve'),
+    decide(latest.prototypeReview.attempt, 'approve'), decide(latest.prototypeReview.attempt, 'approve'),
   ]);
   assert.equal(approvals.filter(outcome => outcome.status === 'fulfilled').length, 1);
   await worker.tick();
   assert.equal(stages.at(-1), 'contracts');
+  assert.equal((await readRun(run.id)).prototypeReview.revisionCount, 3);
 });
 
 test('a failed progress write or queue advancement preserves finished parallel stages', async t => {

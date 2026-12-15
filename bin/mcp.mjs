@@ -117,7 +117,7 @@ tool('review_requirements', '仅在 requirementsReview 存在时使用。展示�
   scopeItem: z.string().min(1).max(48).optional().describe('仅在 revise 时指定要改判的领域项 id。反馈以纳入或排除开头，写明新的范围和理由。'),
   decision: z.enum(['approve', 'revise']), feedback: z.string().min(1).max(6000).optional(),
 }, controller.review_requirements);
-tool('review_prototype', '处理等待确认的原型。先查看 prototypeReview.attempt 和最新原型截图，再按用户明确决定提交确认或一轮定向反馈。', {
+tool('review_prototype', '处理等待确认的原型。先查看 prototypeReview.attempt、revisionCount、revisionLimit 和最新截图，再按用户明确决定确认或提交本轮反馈。', {
   runId,
   expectedAttempt: z.number().int().positive(),
   decision: z.enum(['approve', 'revise']),

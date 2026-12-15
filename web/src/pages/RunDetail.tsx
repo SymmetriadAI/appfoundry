@@ -121,7 +121,8 @@ function PrototypeReview({ run, client, busy, mutate, feedback, setFeedback, chi
     .map(file => [file.path, file]));
   const hasScreens = [...versions.keys()].some(path =>
     /^\.appfoundry\/prototype\/[a-z0-9-]+-(desktop|tablet|narrow|native)(-en)?\.(png|preview\.jpg)$/.test(path));
-  const canRevise = !review.revisionUsed || !hasScreens;
+  const remaining = (review.revisionLimit ?? 1) - (review.revisionCount ?? Number(review.revisionUsed));
+  const canRevise = remaining > 0 || !hasScreens;
   const submit = (decision: 'approve' | 'revise') => {
     const request = { action: 'review_prototype', runId: run.id, expectedAttempt: review.attempt } as const;
     void mutate(decision === 'approve' ? { ...request, decision } : { ...request, decision, feedback: feedback.trim() });
@@ -147,7 +148,7 @@ function PrototypeReview({ run, client, busy, mutate, feedback, setFeedback, chi
       event.preventDefault();
       if (!busy && feedback.trim() && !feedback.includes('\0')) submit('revise');
     }}>
-      <label htmlFor="prototype-feedback">{t("视觉反馈（可提交一轮）")}</label>
+      <label htmlFor="prototype-feedback">{remaining > 0 ? t('视觉反馈（剩余 {0} 轮）', remaining) : t('补充截图所需的反馈')}</label>
       <textarea id="prototype-feedback" value={feedback} maxLength={6000} readOnly={!!busy}
         onChange={event => setFeedback(event.target.value)} />
     </form>}

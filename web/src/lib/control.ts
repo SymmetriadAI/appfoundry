@@ -136,7 +136,7 @@ export type Run = RunSummary & {
   checkpoint?: string | null; deliveryCommit?: string | null; finalizingDelivery?: boolean; models?: Models;
   stages?: Record<string, StageState>; questions?: Question[]; answers?: Answer[];
   conversation?: { questions: Question[]; answers: Answer[] }[]; events?: RunEvent[]; artifacts?: Artifact[];
-  prototypeReview?: { attempt: number; revisionUsed: boolean; approved?: boolean };
+  prototypeReview?: { attempt: number; revisionUsed: boolean; revisionCount?: number; revisionLimit?: number; approved?: boolean };
   error?: string | null; repairCount?: number; maxRepairs?: number;
   verification?: {
     coverage?: { layer: 'web-e2e' | 'native-e2e' | 'backend'; expected: number; passed: number; complete: boolean;

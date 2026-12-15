@@ -1555,7 +1555,7 @@ test('review-prototype-and-resume', async t => {
   draft.currentStage = 'prototype';
   draft.questions = [];
   draft.stages.prototype = { status: 'waiting', attempt: 1 };
-  draft.prototypeReview = { attempt: 1, revisionUsed: false };
+  draft.prototypeReview = { attempt: 1, revisionUsed: false, revisionCount: 0, revisionLimit: 3 };
   draft.artifacts = [{ id: 'review-desktop', stage: 'prototype', stageAttempt: 1, kind: 'image',
     path: '.appfoundry/prototype/workbench-desktop.png', label: '工作台 · 桌面' }];
   const image = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nksAAAAASUVORK5CYII=';
@@ -1566,7 +1566,8 @@ test('review-prototype-and-resume', async t => {
     if (input.action === 'artifact') return success({ mime: 'image/png', filename: 'workbench-desktop.png', encoding: 'base64', content: image });
     if (input.action === 'review_prototype') {
       latest = input.decision === 'revise' ? {
-        ...latest, prototypeReview: { attempt: 2, revisionUsed: true }, stages: { ...latest.stages, prototype: { status: 'waiting', attempt: 2 } },
+        ...latest, prototypeReview: { attempt: 2, revisionUsed: true, revisionCount: 1, revisionLimit: 3 },
+        stages: { ...latest.stages, prototype: { status: 'waiting', attempt: 2 } },
         artifacts: [...latest.artifacts, { ...latest.artifacts[0], id: 'review-revised', stageAttempt: 2, label: '工作台 · 新版' }],
       } : { ...latest, status: 'queued', currentStage: 'contracts' };
       return success(latest);
@@ -1574,6 +1575,7 @@ test('review-prototype-and-resume', async t => {
   }, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await goto(page, runHref(draft));
   const review = page.getByRole('region', { name: '确认原型' });
+  await review.getByRole('textbox', { name: '视觉反馈（剩余 3 轮）' }).waitFor();
   await review.getByRole('button', { name: '预览', exact: true }).click();
   await review.getByRole('img', { name: '工作台 · 桌面' }).waitFor();
   await review.getByRole('textbox').fill('将唯一主操作放在标题旁。');
@@ -1584,7 +1586,7 @@ test('review-prototype-and-resume', async t => {
   assert.equal(await review.getByRole('textbox').inputValue(), '将唯一主操作放在标题旁。');
   await review.getByRole('button', { name: '提交反馈并精修' }).click();
   await review.getByText('工作台 · 新版', { exact: true }).waitFor();
-  assert.equal(await review.getByRole('textbox').count(), 0);
+  assert.equal(await review.getByRole('textbox', { name: '视觉反馈（剩余 2 轮）' }).inputValue(), '');
   assert.equal(await review.getByText('工作台 · 桌面', { exact: true }).count(), 1);
   const groups = review.getByRole('button', { name: '展开本组图片' });
   await groups.first().click();
