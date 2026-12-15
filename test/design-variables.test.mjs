@@ -33,7 +33,7 @@ test('approved role maps preserve units, fonts, locale and easing without accept
     '--ease-settle:cubic-bezier(.2,0,.3,1);', '--breakpoint-wide:1040px;', '--density-row:48px;',
   ]) assert.ok(vars.includes(item), item);
   assert.deepEqual(designVariables({
-    typography: { family: 'Arial;src:url(test)', sizes: { a: 'calc(12px', b: '2px/*', c: 1e400 } },
+    typography: { family: 'Arial;src:url(test)', sizes: { a: 'calc(12px', b: '2px/*', c: Number.POSITIVE_INFINITY } },
     spacing: { bad: 'url(private)', 'oops}': 2, nested: [3], escaped: 'u\\72l(test)', other: {} },
     color: { text: '</style>', logo: 'image-set("bad")', bg: 'var(--panel))' },
   }), []);
