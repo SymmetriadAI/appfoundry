@@ -6,7 +6,9 @@ import test from 'node:test';
 import { BENCHMARK_CASES } from '../lib/landing-eval.mjs';
 import { fingerprint, paths, readJSON } from '../lib/stage-files.mjs';
 import { representativeScenes } from '../lib/visual-board.mjs';
-import { selectVisuals, visualHandoff } from '../lib/visual-selection.mjs';
+import { selectVisuals, selectionArtifacts, visualHandoff } from '../lib/visual-selection.mjs';
+import { renderStudies } from '../lib/visual-render.mjs';
+import { ballot } from '../test-support/audience-ballot.mjs';
 import { compileWebTasks, taskRubrics, webTaskPlan } from '../lib/web-task-plan.mjs';
 import { chromiumUnavailable } from '../test-support/browser.mjs';
 import { decision, focus, studies } from '../test-support/visual-studies.mjs';
@@ -150,3 +152,88 @@ test('repeated signatures stop before rendering and never publish a partial choi
   } }), /distinct signatures/);
   await assert.rejects(readJSON(ctx.cwd, paths.visualSelection), /missing/);
 });
+
+const responsive = {
+  A: studies.A,
+  B: studies.B + '<style>@media(max-width:600px){header{display:flex;flex-direction:column-reverse}}</style>',
+  C: studies.C + '<style>@media(max-width:600px){body{display:flex;flex-direction:column-reverse}}</style>',
+};
+
+test('new interaction comparisons retain a signed plan without creating static studies', async t => {
+  const { cwd } = await setup(t);
+  const scope = { ...run, protocolVersion: 34, market: 'tob' };
+  const item = BENCHMARK_CASES['ops-approval-workbench'];
+  await writeFile(join(cwd, paths.brief), JSON.stringify(item.brief));
+  await writeFile(join(cwd, paths.product), item.productMarkdown);
+  const webTasks = await webTaskPlan(cwd, scope, { write: true });
+  const panels = await selectVisuals({ cwd, run: scope, webTasks, callModel: () => assert.fail('Duplicate exploration') });
+  assert.deepEqual(selectionArtifacts(webTasks, panels).map(([path]) => path), [paths.visualSelection]);
+  const direction = await visualHandoff(cwd, scope);
+  assert.deepEqual(direction.images, []);
+  assert.equal(direction.guidance.audiences.tob.weights.modernity, 20);
+  await assert.rejects(visualHandoff(cwd, run), /Stale/);
+  webTasks.tasks[0].exploration = 'visual';
+  await writeFile(join(cwd, paths.webBehavior), JSON.stringify(webTasks));
+  await assert.rejects(visualHandoff(cwd, scope), /Stale/);
+});
+
+test('new static studies detect narrow duplicates even when desktop layouts differ',
+  { skip: chromiumUnavailable }, async () => {
+    await assert.rejects(renderStudies(studies, focus.copy, undefined, undefined, []), /identical on narrow/);
+    const similar = [];
+    const rendered = await renderStudies({ ...responsive,
+      B: studies.A + '<style>h1{font-family:serif}main{border-radius:5vw}</style>' }, focus.copy, undefined, undefined, similar);
+    assert.equal(rendered.size, 6);
+    assert.ok(similar.some(item => item.width === 'desktop' && item.pair.join('') === 'AB'));
+  });
+
+test('static comparison excludes interactive actors and verifies the chosen scene and ratings on replay',
+  { skip: chromiumUnavailable }, async t => {
+    const { cwd } = await setup(t);
+    const scope = { ...run, protocolVersion: 34, market: 'mixed' };
+    const source = structuredClone(brief);
+    source.audiences.forEach(a => { a.market = a.id === 'staff' ? 'tob' : 'toc'; });
+    await writeFile(join(cwd, paths.brief), JSON.stringify(source));
+    const confirmations = [];
+    const callModel = async (pass, { prompt, parseResponse, images }) => {
+      if (pass === 'visual-brand') return parseResponse(themes);
+      const scores = ballot(['A', 'B', 'C'], ['toc'], (label, key) => label === 'B' && key === 'beauty' ? 5 : 4);
+      if (pass === 'visual-board') {
+        assert.equal(images.length, 12);
+        assert.doesNotMatch(prompt, /"flowId":"approve"/);
+        return parseResponse(scores);
+      }
+      const { scene } = JSON.parse(prompt.split('\n\n').find(item => item.startsWith('{') && item.includes('"scene"')));
+      assert.equal(scene.market, 'toc');
+      if (pass === 'visual-focus') {
+        const flow = flows.find(f => f.id === scene.flowId);
+        return parseResponse({ ...focus, flowId: flow.id, surface: scene.role === 'narrative' ? 'landing' : 'product',
+          task: flow.trigger, copy: { title: flow.id, action: flow.success, fact: flow.steps[0] } });
+      }
+      if (pass === 'visual-studies') return parseResponse(responsive);
+      assert.equal(pass, 'visual-judge');
+      confirmations.push(scene.flowId);
+      if (scene.flowId === 'pick') scores.reviews.B.blocker = 'The thumbnail obscures the handoff.';
+      return parseResponse(scores);
+    };
+    const select = async () => {
+      const webTasks = await webTaskPlan(cwd, scope, { write: true });
+      const panels = await selectVisuals({ cwd, run: scope, product, webTasks, callModel });
+      return selectionArtifacts(webTasks, panels);
+    };
+    assert.equal((await select()).length, 13);
+    assert.deepEqual(confirmations.sort(), ['learn', 'pick']);
+    const selected = await visualHandoff(cwd, scope);
+    assert.equal(selected.guidance.winner, 'A');
+    assert.equal(selected.images.length, 4);
+    source.flows = source.flows.slice(1);
+    await writeFile(join(cwd, paths.brief), JSON.stringify(source));
+    assert.equal((await select()).length, 7);
+    const single = await visualHandoff(cwd, scope);
+    assert.equal(single.guidance.task.flowId, 'pick');
+    assert.equal(single.guidance.signature, 'A crop marks');
+    const record = await readJSON(cwd, paths.visualSelection);
+    record.decision.totals.A.score = 5;
+    await writeFile(join(cwd, paths.visualSelection), JSON.stringify(record));
+    await assert.rejects(visualHandoff(cwd, scope), /inconsistent audience ranking/);
+  });
