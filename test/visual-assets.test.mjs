@@ -538,6 +538,21 @@ test('readGeneratedVisuals supports unlimited visual assets via generation order
   assert.deepEqual(result.visuals.map(({ id }) => id), ['hero-stage', 'workflow-scene', 'evidence-detail', 'mobile-preview']);
   assert.ok(result.visuals.every(({ bytes }) => bytes.equals(opaquePng)));
 
+  // The image tool can report its canonical output path instead of a basename.
+  const sourceFile = await realpath(join(dir, names[0]));
+  const fromTool = { id: 'scene', label: 'Scene', sourceFile };
+  const absolute = await readGeneratedVisuals(threadId, { visualAssets: [fromTool] });
+  assert.deepEqual(absolute.visuals[0].bytes, transparentPng);
+  await assert.rejects(readGeneratedVisuals(threadId, {
+    visualAssets: [fromTool, { id: 'second', label: 'Second', sourceFile: names[0] }],
+  }), /duplicate generated visual PNG/);
+  for (const other of [sourceFile.replace(threadId, '00000000-0000-4000-8000-000000000000'),
+    sourceFile.replace(names[0], `../${threadId}/${names[0]}`), join(home, names[0])]) {
+    await assert.rejects(readGeneratedVisuals(threadId, {
+      visualAssets: [{ ...fromTool, sourceFile: other }],
+    }), /Invalid generated visual sourceFile/);
+  }
+
   // Reject path traversal IDs and invalid sourceFile
   await assert.rejects(readGeneratedVisuals(threadId, {
     logoRequested: false,
