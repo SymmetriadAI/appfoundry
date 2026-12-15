@@ -10,6 +10,7 @@ import {
 } from '../lib/design-references.mjs';
 import { designQuery, designSurfaces, termMatcher } from '../lib/design-intent.mjs';
 import { BENCHMARK_CASES } from '../lib/landing-eval.mjs';
+import { modelForPass } from '../lib/catalog.mjs';
 import { benchmarkRequest } from '../lib/web-benchmark.mjs';
 import stylesCatalog from '../docs/design-guidelines/style-library/catalog.json' with { type: 'json' };
 import referenceLibrary from '../docs/design-guidelines/reference-library.json' with { type: 'json' };
@@ -180,6 +181,22 @@ test('landing font tokens are optional and accept a separate non-empty font stac
   }
 });
 
+test('only narrow visual passes cap effort, preserving cheaper settings and model identity', () => {
+  const run = { protocolVersion: 34, platforms: ['web'] };
+  const model = { model: 'selected', effort: 'xhigh' };
+  assert.deepEqual(modelForPass(run, 'visual-focus', model), { ...model, effort: 'medium' });
+  assert.deepEqual(modelForPass(run, 'visual-glance', model), { ...model, effort: 'low' });
+  for (const pass of ['visual-consistency', 'generation', 'web-task-judge', 'interaction']) {
+    assert.equal(modelForPass(run, pass, model), model);
+  }
+  for (const effort of ['none', 'minimal', 'low', 'invalid']) {
+    const setting = { ...model, effort };
+    assert.equal(modelForPass(run, 'visual-glance', setting), setting);
+  }
+  assert.equal(modelForPass({ ...run, protocolVersion: 33 }, 'visual-glance', model), model);
+  assert.equal(modelForPass({ ...run, platforms: ['mobile'] }, 'visual-glance', model), model);
+});
+
 test('bundled skills select offline rule material by platform and stage', async () => {
   const [web, native, review, nativeReview, backend] = await Promise.all([
     loadUiSkillReferences('frontend', ['web']),
@@ -222,6 +239,11 @@ test('Web skills include only relevant sections for each stage and preserve nati
   for (const step of steps) {
     const web = await loadUiSkillReferences(step, ['web']);
     const mobile = await loadUiSkillReferences(step, ['mobile']);
+    if (['prototype', 'frontend', 'verify'].includes(step)) {
+      assert.match(find(web, 'react-best-practices'), /independent data requests together/);
+      assert.match(find(web, guidelines), /Keep focus visible/);
+      assert.equal(find(mobile, 'react-best-practices'), undefined);
+    }
     assert.match(find(mobile, minimal), /Identify the task/);
     if (['frontend', 'verify'].includes(step)) assert.equal(find(web, minimal), checklist);
     else if (['design', 'prototype', 'debug'].includes(step)) assert.match(find(web, minimal), /Identify the task/);

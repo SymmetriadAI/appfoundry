@@ -55,7 +55,9 @@ test('view and state run concurrently with isolated inputs and assemble approved
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, '.appfoundry'));
   const started = [];
-  const inputs = { ...draftInputs, pagesToPrototype: [draftPage, { ...draftPage, id: 'clock' }] };
+  const inputs = { ...draftInputs, pagesToPrototype: [draftPage, { ...draftPage, id: 'clock' }],
+    prototypeImageOrder: ['Tea study'], webJourneys: 'Keep timer after navigation',
+    uiSkillReferences: [{ skill: 'web-design-guidelines' }], optionalReferences: { methods: ['Bleed the illustration'] } };
   const result = await authorReactSources(cwd, inputs, ['study.webp'], async (pass, opts) => {
     started.push(pass);
     await Promise.resolve();
@@ -64,16 +66,21 @@ test('view and state run concurrently with isolated inputs and assemble approved
     assert.match(opts.prompt, /Brew timer/);
     assert.match(opts.prompt, /seconds: number/);
     assert.match(opts.prompt, /hook receives empty props/);
+    assert.match(opts.prompt, /Keep timer after navigation/);
     assert.match(opts.prompt, /must never fall back to preview data/);
     assert.ok(opts.signal instanceof AbortSignal);
     if (pass === 'interaction') {
       assert.deepEqual(opts.images, []);
-      assert.doesNotMatch(opts.prompt, /Paper texture/);
+      assert.doesNotMatch(opts.prompt, /Paper texture|Tea study|Bleed the illustration|web-design-guidelines/);
       return opts.parseResponse({ body0: 'return {seconds: 30}', body1: 'return {seconds: 60}' });
     }
     assert.equal(pass, 'generation');
     assert.deepEqual(opts.images, ['study.webp']);
     assert.match(opts.prompt, /Paper texture/);
+    assert.match(opts.prompt, /"attachmentOrder":\["Tea study"\]/);
+    assert.match(opts.prompt, /Bleed the illustration/);
+    assert.match(opts.prompt, /web-design-guidelines/);
+    assert.match(opts.prompt, /@tailwind utilities;/);
     assert.throws(() => opts.parseResponse({ jsx0: 'a', jsx1: 'b', css: ' ', summary: 'test' }));
     const jsx = 'export default function Page({locale, ...props}) {return <p>{useProduct(locale, props).seconds}</p>}';
     return opts.parseResponse({ jsx0: jsx, jsx1: jsx, css: 'p{color:navy}', summary: 'timer' });
