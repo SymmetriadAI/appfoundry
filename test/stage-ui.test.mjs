@@ -9,7 +9,7 @@ import { chromiumUnavailable } from '../test-support/browser.mjs';
 import { capturePrototypes } from '../lib/stage-prototype.mjs';
 import { launchChromium } from '../lib/browser-host.mjs';
 import { checkSlice, checkSliceScope, productSlices } from '../lib/product-slices.mjs';
-import { bundlePage, openPreview, reactPage, reactStyles, usesReactPrototype, withReactBaseline } from '../lib/react-prototype.mjs';
+import { bundlePage, openPreview, reactComponents, reactPage, reactStyles, usesReactPrototype, withReactBaseline } from '../lib/react-prototype.mjs';
 import {
   validateReactReuse,
   validateSurfaceImplementation,
@@ -435,6 +435,42 @@ test('incremental slice moves include both importers and leave unrelated edits l
   assert.throws(() => check(landing, 'home'), /app in changedPageIds/);
   check(landing, 'home', 'app');
 });
+
+test('shared components contribute Tailwind styles, render in both languages and ship unchanged',
+  { skip: chromiumUnavailable }, async t => {
+    const { cwd, put } = await fixture(t);
+    const run = { ...webRun, id: 'journal', protocolVersion: 34 };
+    const today = { ...productPage, regions: [{ id: 'journal', shows: ['day'] }] };
+    const pages = catalog(today, { ...today, id: 'history', route: '/history' });
+    const components = `export function Heading({title}) {return <h1 className="tracking-wide">{title}</h1>}`;
+    await put(reactComponents, components);
+    await put('.appfoundry/design-tokens.json', { color: {}, typography: { sizes: {} } });
+    await put(reactStyles, '@tailwind utilities; main{color:#123}');
+    for (const page of pages.pages) await put(reactPage(page.id), `
+      import { Heading } from './_components.jsx';
+      export default function Page({locale,setLocale}) {
+        return <main><nav data-locale-switcher=""><button onClick={()=>setLocale('zh-CN')}>中文</button>
+          <button onClick={()=>setLocale('en')}>English</button></nav>
+          <section data-af-region="journal"><Heading title={locale==='en'?'Today':'今天'}/></section></main>
+      }`);
+    const capture = await capturePrototypes({ cwd, run, catalog: pages });
+    assert.ok(capture.checkpointPaths.includes(reactComponents));
+    assert.equal(capture.newImages.length, 8);
+    assert.ok(capture.diagnostics.every(record => !record.findings.some(f => f.code === 'heading-count')));
+    const entry = { platform: 'web', surface: 'product', entryFile: 'src/main.jsx', tokenSource: 'src/approved/theme.css' };
+    const plan = { ...architecture(entry), targets: [{ platform: 'web', workspace: '.' }] };
+    const ownership = { frontend: ['src/**'] };
+    const handoff = await planReactHandoff(cwd, plan, pages, ownership);
+    await seedReactFrontend(cwd, handoff);
+    await put(entry.entryFile, 'import "./approved/theme.css";import Root from "./approved/LocaleRoot";' +
+      'import App from "./approved/app";import History from "./approved/history";export default () => <Root page={location.pathname==="/" ? App : History}/>;');
+    await validateReactReuse(cwd, plan, pages, ownership, run);
+    assert.match(await readFile(join(cwd, handoff.theme), 'utf8'), /[.]tracking-wide/);
+    const file = 'src/approved/_components.jsx';
+    assert.equal(await readFile(join(cwd, file), 'utf8'), components);
+    await put(file, components + '\n// edited');
+    await assert.rejects(validateReactReuse(cwd, plan, pages, ownership, run), /differs from approved/);
+  });
 
 test('a shared product view renders on both surfaces and ships unchanged without importing the private app',
   { skip: chromiumUnavailable }, async t => {

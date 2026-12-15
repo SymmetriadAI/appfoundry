@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { launchChromium } from '../lib/browser-host.mjs';
 import { authorReactSources } from '../lib/parallel-react.mjs';
-import { openPreview, reactPage, reactStyles } from '../lib/react-prototype.mjs';
+import { openPreview, reactPage, reactStyles, readComponents } from '../lib/react-prototype.mjs';
 import { paths } from '../lib/stage-files.mjs';
 import { capturePrototypes } from '../lib/stage-prototype.mjs';
 import { pageTrial, prepareJourneyPreview, preparePagePreview, preparePreview, previewGuide, readViews } from '../lib/task-preview.mjs';
@@ -66,7 +66,7 @@ test('parallel authors keep a complete approval together and receive only the as
     const steps = [op('fill', 'textbox', 'Filter', 'tulip', 'feed'), op('visible', 'heading', 'Tulip', '', 'feed')];
     const browse = bindTrial({ taskId: 'feed', setup: 'Public flower gallery', route: '/feed', record: null,
       locale: 'en', steps }, plan, catalog);
-    const metadata = { localInputs: { sources: { [paths.product]: 'Two separate tasks' } },
+    const metadata = { sharedComponents: true, localInputs: { sources: { [paths.product]: 'Two separate tasks' } },
       pagesToPrototype: catalog.pages, webTrials: { instructions: previewGuide, trials: [trial, browse] } };
     const named = [];
     async function call(pass, { prompt, parseResponse }, details) {
@@ -74,8 +74,12 @@ test('parallel authors keep a complete approval together and receive only the as
       assert.match(prompt, /exact item labels, counts and states/);
       assert.match(prompt, /every exact accessible role, name and named ancestor/);
       if (pass === 'generation') {
-        const connect = view => view.replace('({runtime}) {', '(props) { const runtime = useProduct(props.locale,props);');
+        assert.match(prompt, /_components[.]jsx/);
+        const connect = view => 'import {Action} from "./_components.jsx";' +
+          view.replace('({runtime}) {', '(props) { const runtime = useProduct(props.locale,props);')
+            .replaceAll('<button', '<Action').replaceAll('</button>', '</Action>');
         return parseResponse({ jsx0: connect(queue), jsx1: connect(review),
+          components: 'export function Action(props) {return <button {...props} />}',
           jsx2: 'export default function Feed(props) {const {filter,search}=useProduct(props.locale,props);return <main data-af-page="feed"><input aria-label="Filter" onChange={e=>search(e.target.value)}/>{filter==="tulip" && <h1>Tulip</h1>}</main>}',
           css: 'main{margin:12px}', summary: 'One visual system' });
       }
@@ -93,10 +97,12 @@ test('parallel authors keep a complete approval together and receive only the as
     await authorReactSources(cwd, metadata, [], call, undefined, plan);
     assert.deepEqual(named.sort(), ['approve', 'feed']);
     const views = await readViews(cwd, catalog.pages);
+    const components = await readComponents(cwd);
+    assert.match(components, /function Action/);
     const browser = await launchChromium();
     t.after(() => browser.close());
     for (const task of [trial, browse]) {
-      const session = await openPreview(browser, { ...await preparePreview({ plan, catalog, views, trial: task }),
+      const session = await openPreview(browser, { ...await preparePreview({ plan, catalog, views, trial: task, components }),
         viewport: { width: 390, height: 844 }, locale: 'en', css: '', assets: new Map() });
       try {
         await session.load();
@@ -116,6 +122,12 @@ test('a preview scopes record access and virtual imports to the actor and owning
   for (const specifier of [slice.specifier, 'approved:page1', 'node:fs', 'react-dom/client']) {
     data.views.set('queue', 'import Other from "' + specifier + '"; export default Other;');
     await assert.rejects(preparePreview({ ...data, slices: [slice] }), /unsupported preview import/);
+  }
+  data.views.set('queue', 'import {Action} from "./_components.jsx"; export default Action;');
+  await assert.rejects(preparePreview(data), /unsupported preview import/);
+  for (const path of ['../secret.jsx', './review.jsx', './_components.jsx', slice.specifier, 'node:fs']) {
+    const components = 'import "' + path + '";export function Action() {return <button/>}';
+    await assert.rejects(preparePreview({ ...data, components, slices: [slice] }), /unsupported preview import/);
   }
 });
 

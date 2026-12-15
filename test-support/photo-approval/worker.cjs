@@ -139,7 +139,9 @@ function respond() {
     }
     fs.mkdirSync('.appfoundry/prototype', { recursive: true });
     save('prototype/_styles.css', 'body{margin:0;padding:24px;font:18px system-ui;background:white;color:#182130}main{max-width:720px;margin:auto}nav,article,details{display:flex;align-items:center;gap:1rem}article{justify-content:space-between;border-top:1px solid #738394;padding:20px 0}button{padding:14px 20px;color:#fff;background:#164DB0;border:0}h1{font-size:26px}');
-    save('prototype/queue.jsx', source('queue.jsx'));
+    save('prototype/queue.jsx', data().prototypeDraft
+      ? 'import { Name } from "./_components.jsx";\n' + source('queue.jsx').replaceAll('strong>', 'Name>')
+      : source('queue.jsx'));
     return { ...answer, logoRequested: false, visualAssets: [] };
   } else if (prompt.includes('AppFoundry contracts stage')) {
     save('INTERFACES.md', 'Save only the selected photo to browser storage.');

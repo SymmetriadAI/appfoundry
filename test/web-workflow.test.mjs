@@ -74,6 +74,7 @@ test('worker retry restores only approved-scope source and produces fresh browse
         const dir = join(ctx.cwd, '.appfoundry/prototype');
         await mkdir(dir);
         await writeFile(join(dir, '_styles.css'), 'main{display:none}');
+        await writeFile(join(dir, '_components.jsx'), 'export const Name = ({children}) => <strong>{children}</strong>');
         await writeFile(join(dir, 'queue.jsx'), await readFile(join(support, 'queue.jsx')));
         await writeFile(join(dir, 'images.json'), 'invalid');
         await writeFile(join(ctx.cwd, '.appfoundry/visual-review.json'), 'invalid');
@@ -90,8 +91,9 @@ test('worker retry restores only approved-scope source and produces fresh browse
     assert.equal(files.length, 1);
     assert.equal((await stat(join(home, files[0]))).mode & 0o777, 0o600);
     await controller.retry({ runId });
-    const resumed = createWorker(store, { home, executeStage: ctx => {
+    const resumed = createWorker(store, { home, executeStage: async ctx => {
       assert.equal(ctx.prototypeDraft, failed.error);
+      assert.match(await readFile(join(ctx.cwd, '.appfoundry/prototype/_components.jsx'), 'utf8'), /export const Name/);
       return executeStage({ ...ctx, cli });
     } });
     assert.ok(await resumed.tick());
