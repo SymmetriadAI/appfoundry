@@ -67,13 +67,16 @@ test('parallel authors keep a complete approval together and receive only the as
     const browse = bindTrial({ taskId: 'feed', setup: 'Public flower gallery', route: '/feed', record: null,
       locale: 'en', steps }, plan, catalog);
     const metadata = { sharedComponents: true, localInputs: { sources: { [paths.product]: 'Two separate tasks' } },
+      pageReferences: { entries: [{ name: 'photo-list.png', attachment: 1 }] },
       pagesToPrototype: catalog.pages, webTrials: { instructions: previewGuide, trials: [trial, browse] } };
     const named = [];
-    async function call(pass, { prompt, parseResponse }, details) {
+    async function call(pass, { prompt, parseResponse, images }, details) {
       assert.match(prompt, /does not parse setup/);
       assert.match(prompt, /exact item labels, counts and states/);
       assert.match(prompt, /every exact accessible role, name and named ancestor/);
       if (pass === 'generation') {
+        assert.match(prompt, /photo-list\.png/);
+        assert.deepEqual(images, ['photo-list.png']);
         assert.match(prompt, /_components[.]jsx/);
         const connect = view => 'import {Action} from "./_components.jsx";' +
           view.replace('({runtime}) {', '(props) { const runtime = useProduct(props.locale,props);')
@@ -84,6 +87,8 @@ test('parallel authors keep a complete approval together and receive only the as
           css: 'main{margin:12px}', summary: 'One visual system' });
       }
       named.push(details.owner);
+      assert.doesNotMatch(prompt, /photo-list\.png/);
+      assert.deepEqual(images, []);
       if (details.owner === 'approve') {
         assert.match(prompt, /Two pending revisions/);
         assert.match(prompt, /\/review\/b/);
@@ -94,7 +99,7 @@ test('parallel authors keep a complete approval together and receive only the as
       assert.doesNotMatch(prompt, /Two pending revisions|approve-photo|Inspect B/);
       return parseResponse({ body2: 'const [filter,search] = React.useState("");return {filter,search}' });
     }
-    await authorReactSources(cwd, metadata, [], call, undefined, plan);
+    await authorReactSources(cwd, metadata, ['photo-list.png'], call, undefined, plan);
     assert.deepEqual(named.sort(), ['approve', 'feed']);
     const views = await readViews(cwd, catalog.pages);
     const components = await readComponents(cwd);

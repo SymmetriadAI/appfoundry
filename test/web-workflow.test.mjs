@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -64,12 +65,16 @@ test('worker retry restores only approved-scope source and produces fresh browse
     await writeFile(cli, '#!/usr/bin/env node\nrequire(' + JSON.stringify(join(support, 'worker.cjs')) + ');', { mode: 0o700 });
     const store = createStore({ home, url: '', key: '' });
     const controller = createController(store);
-    const assessment = await controller.assess_requirements(request);
+    const reference = await readFile(new URL('../site/workbench/logo.png', import.meta.url));
+    await writeFile(join(home, 'pending.png'), reference);
+    const referenceImages = [{ name: 'pending.png', features: ['approve-photo'],
+      sha256: createHash('sha256').update(reference).digest('hex') }];
+    const assessment = await controller.assess_requirements({ ...request, referenceImages });
     const { id: runId } = await controller.startFromSpec({
       title: 'Recover photo approval', mode: 'new', platforms: request.platforms, idea, reviewGates: ['prototype'],
-      spec: { productMarkdown, brief: request.brief, approvedDigest: assessment.digest },
+      spec: { productMarkdown, brief: request.brief, referenceImages, approvedDigest: assessment.digest },
     });
-    const worker = createWorker(store, { home, executeStage: async ctx => {
+    const worker = createWorker(store, { home, referenceRoot: home, executeStage: async ctx => {
       if (ctx.stage === 'prototype') {
         const dir = join(ctx.cwd, '.appfoundry/prototype');
         await mkdir(dir);
@@ -91,7 +96,7 @@ test('worker retry restores only approved-scope source and produces fresh browse
     assert.equal(files.length, 1);
     assert.equal((await stat(join(home, files[0]))).mode & 0o777, 0o600);
     await controller.retry({ runId });
-    const resumed = createWorker(store, { home, executeStage: async ctx => {
+    const resumed = createWorker(store, { home, referenceRoot: home, executeStage: async ctx => {
       assert.equal(ctx.prototypeDraft, failed.error);
       assert.match(await readFile(join(ctx.cwd, '.appfoundry/prototype/_components.jsx'), 'utf8'), /export const Name/);
       return executeStage({ ...ctx, cli });

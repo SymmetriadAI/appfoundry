@@ -58,6 +58,19 @@ function integration() {
 }
 
 function respond() {
+  if (fs.existsSync('.appfoundry/reference/pending.png')) {
+    const images = process.argv.flatMap((arg, i) => arg === '--image' ? [process.argv[i + 1]] : []);
+    const isAuthor = prompt.includes('AppFoundry prototype stage');
+    if (isAuthor || (fields.pages && fields.css) || fields.observations) {
+      const context = isAuthor ? data() : JSON.parse(prompt.trim().split('\n\n').at(-1));
+      const [ref] = context.pageReferences.entries;
+      assert.deepEqual(ref.targets, [{ pageId: 'queue', features: ['approve-photo'] }]);
+      assert.ok(images[ref.attachment - 1].endsWith('/reference/pending.png'));
+      assert.equal(ref.attachment, fields.observations ? context.captures.length + 1 : 1);
+    } else if (fields.firstSeen || fields.reviews) {
+      assert.ok(images.every(path => !path.endsWith('/pending.png')));
+    }
+  }
   if (fields.trials) {
     assert.equal(flag('--sandbox'), 'read-only');
     const { proposal } = approvalTrial();
