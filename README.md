@@ -174,12 +174,20 @@ See [recipient links](lib/modules/share-link.mjs) for a complete definition and 
 
 ## From design to delivery
 
-Protocol 33 plans [Web generation around user tasks](protocol/web-task-generation.md). A single product can combine a public introduction, a browsing experience and an approval queue. The worker compares brand directions across representative tasks, plays interactive alternatives in Chromium and verifies the shipping application against the selected behavior. The [photo handoff example](protocol/photo-handoff.example.mjs) follows the same record across three browser sessions.
+Protocol 34 chooses [how to compare designs](protocol/web-task-generation.md#choose-what-to-explore) for each Web task. A photo app can give clients a memorable way to choose a photograph and give editors a precise way to compare revisions. The [photo handoff example](protocol/photo-handoff.example.mjs) follows the same record across three browser sessions.
+
+| Audience | What the worker looks for | What it compares |
+| --- | --- | --- |
+| Consumer (`toc`) | Originality and beauty first. The design should feel specific to the product even on the first visit with no saved items. | Three visual directions at desktop and phone widths. |
+| Professional (`tob`) | A precise view of the selected object, evidence and consequences. Modern typography and a useful new way to inspect or act. | Two working designs for interactive tasks. Public introductions and passive views use visual studies. |
+| Mixed (`mixed`) | Each actor's priorities on their own screens. A shared design must work for every audience involved. | The relevant comparison for each task, with one owner for shared pages. |
+
+Every interactive task still has to work in the browser. A strong visual score cannot excuse a wrong record, an inaccessible action or unreadable essential content.
 
 The [worker](lib/worker.mjs) claims jobs and commits state changes. The [scheduler](lib/scheduler.mjs) advances dependency waves and retries failed branches. The [executor](lib/stage-executor.mjs) runs each stage in its workspace. [Artifact publication](lib/worker-artifacts.mjs) reserves uploads and publishes them with the stage checkpoint under the current lease. The [acceptance policy](lib/acceptance-policy.mjs) decides whether to request review, repair, stop or permit delivery.
 
 1. **Design and screens.** The worker uses the approved scope to plan pages, states, and reusable components. Explore [product examples](http://127.0.0.1:3847/design-library.html?view=cases&surface=product), [landing pages](http://127.0.0.1:3847/design-library.html?view=cases&surface=landing), [styles](http://127.0.0.1:3847/design-library.html?view=ui), and [motion](http://127.0.0.1:3847/design-library.html?view=motion). The [reference index](docs/design-guidelines/INDEX.md) describes optional guidance. For public pages the [editorial guide](skills/landing-page-design/references/content.md) covers the audience, supporting evidence, and next action.
-2. **Prototype.** New Web projects use React. Product and landing pages support English and Simplified Chinese. The worker captures multiple viewports, checks readability and motion, and reviews the rendered result. Request `reviewGates: ["prototype"]` to approve or provide feedback before the contract freezes. The frontend reuses the approved views, theme, locale controls, and artwork.
+2. **Prototype.** New Web projects use React. Product and landing pages support English and Simplified Chinese. The worker captures multiple viewports, checks readability and motion, and reviews the rendered result. The frontend reuses the approved views, theme, locale controls, and artwork.
 3. **Contracts and implementation.** The [stage plan](lib/stage-plan.mjs) freezes architecture, interfaces, acceptance cases, and relevant evidence requirements. Frontend and backend work can proceed in parallel. Integration joins the changes and validates the handoff.
 4. **Verification.** The worker installs locked dependencies and runs the declared checks, including lint, build, type checks, E2E tests, and applicable performance budgets. An [independent reviewer](lib/stage-verifier.mjs) checks evidence against the approved scope. Failed verification goes through repair and another verification pass. The [handoff validator](lib/stage-handoff.mjs) limits draft corrections before those checks.
 5. **Delivery.** Inspect the branch and commit, test results, prototype, and deployment instructions in the run. A failed run retains checkpoints for diagnosis and retry.
@@ -188,11 +196,13 @@ If a scenario runner exits early, inspect the check's `scenarios` in `.appfoundr
 
 ### Web design review
 
-For new Web projects on protocol 33, inspect **Web tasks and designs** in the workbench. Each interactive comparison shows two working options and a replay of the selected design. For record challenges the worker repeats the task with a different input order at both widths. Revised shipping pages require an independent comparison against the approved bilingual screenshots. See [live adapter setup and evidence](protocol/web-task-generation.md#connect-the-live-application).
+Use the workbench's advanced settings or pass `reviewGates: ["direction", "prototype"]` at launch. Both choices are optional. On a new Web project, the first pause lets you switch between scenes, compare phone and desktop views, zoom in and choose an eligible direction. Projects with only interactive alternatives skip that pause. The second pause lets you approve the prototype or request up to three rounds of revisions before the contract freezes. [Review requests](protocol/web-task-generation.md#review-a-direction-or-prototype) carry an attempt number so an old tab cannot approve a newer version.
+
+Inspect **Web tasks and designs** in the workbench. Interactive comparisons show two working options and a replay of the selected design. Tasks already compared visually show the final replay. For record challenges the worker repeats the task with a different input order at both widths. Revised shipping pages require an independent comparison against the approved bilingual screenshots. See [live adapter setup and evidence](protocol/web-task-generation.md#connect-the-live-application).
 
 For new Web projects starting with protocol 29, the [visual selection](lib/visual-selection.mjs) records one recognizable detail from the chosen design. An example might be a distinctive way of pairing a transaction amount with its status. The landing page can feature that pairing at large scale while a transaction list uses a compact version.
 
-* **First impressions.** Each review adds one isolated model call per desktop and narrow viewport in each rendered language, with up to two calls at once. Each call sees a single screen without the brief or other pages. The reviewer compares what caught the eye, the perceived purpose, the next action and the recognizable detail with the actual task. A correction needs visible evidence on a specific page. The worker repeats the review after a correction and binds the readings in `.appfoundry/visual-review.json` to the corresponding full-page screenshots.
+* **First impressions.** Each isolated call sees one initial viewport without the brief or other pages. The worker checks desktop and narrow screens in both languages, up to two at a time. The reviewer compares what caught the eye, the perceived purpose, the next action and the recognizable detail with the actual task. A correction needs visible evidence on a specific page. On supported Web drafts, a recheck reuses a reading only when the full page and the first viewport have identical hashes. The reviewer still checks the complete set and records the findings in `.appfoundry/visual-review.json`.
 * **Shared product views.** When the project includes both surfaces, each landing page names a product page, region and result to demonstrate in `productSlice`, or gives a reason to omit the view. The [shared React component](lib/product-slices.mjs) mounts in both prototypes. The public example uses local state and public data. The worker copies the approved `ProductSlice-<landing-id>.jsx` unchanged into `src/approved/`.
 * **Motion evidence.** Chromium samples visible landing page entrances during prototype review. The [interaction checks](lib/interaction-evidence.mjs) report frame intervals, long tasks and layout shifts during each measured product transition. They also measure rapid changes of selection where applicable. Up to three animated transitions include a live intermediate frame when available. Timing data is diagnostic. The checks separately verify progress, retained context, focus and reduced motion.
 
@@ -250,6 +260,8 @@ Inspect a plan and check the execution environment before spending model calls.
 npm run eval:web -- --case pilot --dry-run
 npm run eval:web -- --case pilot --preflight
 npm run eval:landing -- --dry-run
+npm run eval:landing -- --cases habit-journal-app --protocol 33 --dry-run
+npm run eval:landing -- --cases habit-journal-app --protocol 34 --dry-run
 ```
 
 The following commands run real generation. The Web pilot includes a developer landing page and an approval workbench. The landing evaluation can stop at a reusable screen checkpoint.
@@ -259,7 +271,7 @@ npm run eval:web -- --case pilot
 npm run eval:landing -- --cases appfoundry-devtool --to screens --stage-effort design=high,screens=medium
 ```
 
-Set `seed_repo` to the printed checkpoint repository. Compare a first draft with a reviewed prototype from the same input tree.
+Set `seed_repo` to the printed checkpoint repository. Compare a first draft with a reviewed prototype from the same input tree. A replay uses the seed's protocol. For cross-protocol comparisons, start each from design with the same case, model and effort. Count retries, failed stages and generation calls separately from blind preferences.
 
 ```sh
 npm run eval:landing -- --seed "$seed_repo" --from prototype --stage-effort prototype=xhigh --no-self-review --label first-draft
