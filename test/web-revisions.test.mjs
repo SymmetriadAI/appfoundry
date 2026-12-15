@@ -151,3 +151,43 @@ test('every changed page requires paired bilingual captures and an explicit evid
   assert.throws(() => checked([{ evidencePath: 'queue.jsx' }]), /page evidence/);
   assert.equal(checked([{ screenshotPath: 'review.png' }])[1].blocker, true);
 });
+
+test('only a cited UI blocker permits a scoped stylesheet and the reviewed bytes stay bound', async t => {
+  const { cwd, put, current, validate, file, theme } = await setup(t);
+  const version = { ...current, protocolVersion: 34 };
+  const revision = await webRevision(cwd, version, await validate(version));
+  const finding = { kind: 'ui', criterionId: 'row-contrast', evidencePath: file, screenshotPath: 'queue.png' };
+  const evidence = [{ kind: 'web-e2e', passed: true, snapshots: [{ path: 'queue.png', pageId: 'queue' }] }];
+  const report = { webRevision: revision, commandsPassed: true, passed: false, evidence,
+    review: { passed: false, findings: [finding] } };
+  const retry = verification => validate({ ...version, verification });
+  const style = file.replace('.jsx', '.repair.css');
+  const css = '@scope ([data-af-page="queue"]) { @media(max-width:500px) { strong { color: navy } } }';
+  await put(style, css);
+  for (const attempt of [
+    undefined, { ...report, commandsPassed: false }, { ...report, webRevision: { ...revision, planDigest: 'another' } },
+    { ...report, review: { passed: false, suggestions: [finding], findings: [] } },
+    { ...report, review: { passed: false, findings: [{ ...finding, kind: 'functional' }] } },
+    { ...report, review: { passed: false, findings: [{ ...finding, screenshotPath: 'other.png' }] } },
+  ]) await assert.rejects(retry(attempt), /No blocking UI finding/);
+  await assert.rejects(retry(report), /Import the scoped repair/);
+  await put(file, 'import "./queue.repair.css";\n' + await readFile(join(cwd, file), 'utf8'));
+  for (const invalid of [css + ' body{}', css.replace('"queue"', '"other"'), css.replace('@media(max-width:500px)', '@font-face')]) {
+    await put(style, invalid);
+    await assert.rejects(retry(report), /scope|Unsupported repair rule/);
+  }
+  await put(style, css);
+  const [repaired] = await retry(report);
+  assert.equal(repaired.visualRepair.previous, revision.pages[0].shipping);
+  assert.deepEqual(repaired.visualRepair.criteria, ['row-contrast']);
+  assert.equal(repaired.visualRepair.style.digest, (await fingerprint(cwd, [style])).get(style));
+  const accepted = { ...report, passed: true, review: { passed: true }, webRevision: { ...revision, pages: [repaired] } };
+  assert.deepEqual(await retry(accepted), [repaired]);
+  await put(theme, 'main { color: green }');
+  await assert.rejects(retry(report), /differs from approved/);
+  await put(theme, 'main { color: black }');
+  await put(style, css.replace('navy', 'blue'));
+  await assert.rejects(retry(accepted), /Unreviewed visual repair/);
+  const failed = { ...accepted, passed: false, commandsPassed: false, evidence: [{ kind: 'visual-repair', passed: false }] };
+  assert.notEqual((await retry(failed))[0].visualRepair.style.digest, repaired.visualRepair.style.digest);
+});

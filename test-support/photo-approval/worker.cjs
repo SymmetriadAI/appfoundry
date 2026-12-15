@@ -101,6 +101,16 @@ function respond() {
   if (fields.reviewedCaseIds) {
     assert.ok(fields.revisionReview);
     assert.match(read(page), /approve\(row\)/);
+    if (read(page).includes('#fefefe')) {
+      return { summary: 'Count is nearly invisible on white.', reviewedCaseIds: cases, suggestions: [],
+        findings: [{ kind: 'ui', criterionId: 'photo-ui', message: 'Restore contrast for the pending count.', previousId: null,
+          evidencePath: page, line: read(page).split('\n').findIndex(line => line.includes('#fefefe')) + 1,
+          screenshotPath: 'test-results/appfoundry/en-narrow.png' }],
+        revisionReview: [{ id: 'queue', desktop: 'Unreadable count.', narrow: 'Unreadable count.',
+          behavior: 'Only the selected photo changes.', blocker: true }] };
+    }
+    assert.match(prompt, /visual consistency decision/);
+    assert.ok(read('.appfoundry/verification.json').includes('"visual-repair"'));
     return { summary: 'The repaired queue keeps the correct photo selected.', reviewedCaseIds: cases, findings: [], suggestions: [],
       revisionReview: [{ id: 'queue', desktop: 'The approved actions remain with each photo in both languages.',
         narrow: 'Both language versions keep the count and buttons visible.',
@@ -171,11 +181,23 @@ function respond() {
     for (const file of ['main.jsx', 'photos.js']) write('src/' + file, source(file));
     write('src/index.html', '<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script src="/app.js"></script></body></html>');
     // Regress the binding, while keeping the count, feedback and first render identical.
-    write(page, read(page).replace('() => approve(row)', '() => approve(runtime.records[slot])'));
+    write(page, read(page).replace('() => approve(row)', '() => approve(runtime.records[slot])')
+      .replace('<output ', '<output style={{color:"#fefefe"}} '));
   } else if (prompt.includes('AppFoundry integration stage')) {
     integration();
   } else if (prompt.includes('AppFoundry debug stage')) {
     assert.deepEqual(data().webRepair.trialIds, ['approve']);
+    if (data().visualRepair) {
+      const [permit] = data().visualRepair.pages;
+      assert.equal(permit.file, page);
+      assert.deepEqual(permit.criteria, ['photo-ui']);
+      write(page, 'import "./queue.repair.css";\n' + read(page).replace(' style={{color:"#fefefe"}}', ''));
+      write(permit.stylesheet, permit.scope + ' { output { color: #182130; font-weight: 700 } }');
+      write('tests/appfoundry/visual-repair.mjs', `import { start } from './web-e2e.mjs';
+        export { shutdown } from './web-e2e.mjs';
+        export function openVisual({locale,viewport,reducedMotion}) {return start(locale,viewport,reducedMotion);}`);
+      return answer;
+    }
     assert.match(read(page), /approve\(runtime.records\[slot\]\)/);
     write(page, read(page).replace('() => approve(runtime.records[slot])', '() => approve(row)')
       .replace('data-af-page="queue"', 'data-af-page="queue" aria-labelledby="photo-title"')

@@ -22,9 +22,9 @@ export async function shutdown() {
   finally { server.close(); server.closeAllConnections(); }
 }
 
-export async function openTrial({ locale, route, viewport, records }) {
+export async function openTrial({ locale, route, viewport, records, reducedMotion }) {
   const photos = records.map(record => ({ ...record, version: 1 }));
-  const context = await browser.newContext({ locale, viewport, storageState: {
+  const context = await browser.newContext({ locale, viewport, reducedMotion, storageState: {
     cookies: [], origins: [{ origin, localStorage: [{ name: 'photos', value: JSON.stringify(photos) }] }],
   } });
   const page = await context.newPage();
@@ -40,8 +40,8 @@ export async function openTrial({ locale, route, viewport, records }) {
   return { page, readRecords, close: () => context.close(), external };
 }
 
-export function start(locale = 'en', viewport = { width: 1440, height: 900 }) {
-  return openTrial({ locale, route: '/', viewport, records: ['A', 'B'].map(label =>
+export function start(locale = 'en', viewport = { width: 1440, height: 900 }, reducedMotion) {
+  return openTrial({ locale, route: '/', viewport, reducedMotion, records: ['A', 'B'].map(label =>
     ({ label, key: label.toLowerCase(), state: 'pending' })) });
 }
 

@@ -130,7 +130,7 @@ test('a real browser rejects a positional approval through the complete worker a
     const stages = [];
     const results = [];
     let run;
-    for (let count = 0; count < 14; count++) {
+    for (let count = 0; count < 16; count++) {
       assert.ok(await worker.tick());
       run = await controller.get({ runId });
       stages.push(run.currentStage);
@@ -152,6 +152,13 @@ test('a real browser rejects a positional approval through the complete worker a
         await controller.review_prototype({ runId, expectedAttempt: 1, decision: 'approve' });
       }
       if (run.currentStage === 'debug') {
+        if (run.verification.review) {
+          assert.equal(failures.length, 0);
+          assert.equal(run.verification.review.findings[0].kind, 'ui');
+          assert.equal(run.verification.review.findings[0].criterionId, 'photo-ui');
+          results.push(run.verification.webRevision.product);
+          continue;
+        }
         assert.equal(failures.length, 1, JSON.stringify(failures));
         assert.equal(failures[0].kind, 'web-task');
         assert.deepEqual(failures[0].tasks, [1440, 390].map(width =>
@@ -160,7 +167,7 @@ test('a real browser rejects a positional approval through the complete worker a
       }
     }
     assert.equal(run.status, 'completed', stages.join(' / '));
-    assert.equal(run.repairCount, 1);
+    assert.equal(run.repairCount, 2);
     assert.equal(run.stages.backend.status, 'skipped');
     assert.deepEqual(run.webTasks.trialIds, ['approve']);
     assert.deepEqual(run.webTasks.repair.affected.taskIds, ['approve']);
@@ -168,10 +175,20 @@ test('a real browser rejects a positional approval through the complete worker a
     assert.equal(run.webTasks.repair.attempts[0].complete, true);
     assert.equal(run.webTasks.repair.affected.scenarioIds.length, 2);
     assert.deepEqual(run.webTasks.repair.attempts[0].scenarios.passed, run.webTasks.repair.affected.scenarioIds);
-    assert.equal(results.length, 1);
+    assert.equal(results.length, 2);
     const { verification } = run;
     assert.equal(verification.passed, true);
     assert.notEqual(verification.webRevision.product, results[0]);
+    assert.notEqual(verification.webRevision.product, results[1]);
+    const repair = verification.webRevision.pages[0].visualRepair;
+    assert.deepEqual(repair.criteria, ['photo-ui']);
+    assert.equal(repair.style.file, 'src/approved/queue.repair.css');
+    assert.match(repair.style.digest, /^[0-9a-f]{64}$/);
+    const probes = verification.evidence.find(e => e.kind === 'visual-repair');
+    assert.ok(probes.passed);
+    assert.deepEqual(probes.repairs.map(r => r.locale + '/' + r.viewport), ['zh/desktop', 'zh/narrow', 'en/desktop', 'en/narrow']);
+    assert.ok(probes.repairs.every(r => r.samples > 0));
+    assert.equal(run.webTasks.repair.attempts[0].repairs.length, 4);
     assert.deepEqual(verification.review.revisionReview.map(entry => entry.id), ['queue']);
     assert.deepEqual(verification.evidence.find(e => e.kind === 'web-task').tasks, [1440, 390].map(width =>
       ({ id: 'approve', width, passed: true, steps: 4, records: true, reordered: true })));
@@ -209,6 +226,8 @@ test('a real browser rejects a positional approval through the complete worker a
       assert.deepEqual(updated.verification.webRevision.trials, ['approve']);
       assert.notEqual(updated.verification.webRevision.product, verification.webRevision.product);
       assert.equal(updated.verification.review.revisionReview[0].id, 'queue');
+      assert.equal(updated.verification.webRevision.pages[0].visualRepair.style.digest, repair.style.digest);
+      assert.equal(updated.verification.evidence.find(e => e.kind === 'visual-repair').repairs.length, 4);
       await verifyFreeze(updated.workspace, updated, { checks: true });
       const read = root => readFile(join(root, 'src/approved/queue.jsx'), 'utf8');
       assert.equal(await read(run.workspace), source);
