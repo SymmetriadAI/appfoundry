@@ -322,6 +322,55 @@ test('only an editorial capture elevates a dominant example, including on frozen
   await assert.rejects(replay(), /Unresolved visual hierarchy/);
 });
 
+test('consumer first views must show the signature before interaction in each language and width', async t => {
+  const ctx = await fixture(t);
+  const pages = [{ id: 'home', surface: 'product' }, { id: 'desk', surface: 'product' }];
+  const webTasks = { tasks: [
+    { id: 'add', actor: 'reader', market: 'toc', pageIds: ['home'] },
+    { id: 'classify', actor: 'staff', market: 'tob', pageIds: ['home', 'desk'] },
+  ] };
+  const captures = pages.flatMap(({ id: pageId }) => ['desktop', 'narrow'].flatMap(viewport => ['zh', 'en'].map(locale =>
+    ({ pageId, path: [pageId, viewport, locale].join('-') + '.png', platform: 'web', viewport, locale }))));
+  const firstViews = new Map(captures.map(c => [c.path, Buffer.from(c.path)]));
+  for (const shot of captures) await writeFile(join(ctx.cwd, shot.path), shot.path);
+  await writeFile(join(ctx.cwd, paths.visualSelection), JSON.stringify({ version: 1, runId: run.id, focus, decision }));
+  for (const size of ['desktop', 'narrow']) await writeFile(join(ctx.cwd, '.appfoundry/visual-b-' + size + '.png'), size);
+  const handoff = await visualHandoff(ctx.cwd, run);
+  // A prototype replay receives the bound plan directly, even without a prior run summary.
+  const assess = identity => reviewPrototypes({ ...ctx, webTasks, pages, captures, firstViews, handoff,
+    callModel(pass, { prompt, parseResponse }) {
+      if (pass === 'visual-glance') {
+        assert.doesNotMatch(prompt, /consumerFirstViews|paper tag/);
+        return parseResponse(reading);
+      }
+      const { consumerFirstViews, readings } = JSON.parse(prompt.split('\n\n').at(-1));
+      assert.deepEqual(consumerFirstViews, captures.slice(0, 4).map(c => c.path));
+      return parseResponse({ observations: pages.map(({ id: pageId }) => ({ pageId, desktop: 'Wide', narrow: 'Compact' })),
+        consistency: 'Shared typography', issues: [], comparisons: comparisons(readings).map(item => ({
+          ...item, identity: item.path === 'home-narrow-en.png' ? identity :
+            consumerFirstViews.includes(item.path) ? 'distinctive' : 'other-audience',
+          signatureEvidence: item.path === 'home-narrow-en.png' && identity === 'generic'
+            ? 'The paper tag appears only inside the closed form.' : 'The invitation is a folded paper tag.',
+        })) });
+    } });
+  const rejected = await assess('generic');
+  assert.deepEqual(rejected.issues.map(item => item.path), ['home-narrow-en.png']);
+  assert.match(rejected.issues[0].defect, /paper tag/);
+  assert.match(rejected.issues[0].correction, /zero records/);
+  await assert.rejects(assess('other-audience'), /Wrong audience/);
+  const report = await assess('distinctive');
+  const replay = async () => {
+    await writeFile(join(ctx.cwd, paths.visualReview), JSON.stringify(report));
+    await verifyVisualEvidence(ctx.cwd, { ...run, webTasks }, captures, pages);
+  };
+  await replay();
+  report.comparisons[0].identity = 'generic';
+  await assert.rejects(replay(), /Unresolved first-view identity/);
+  report.comparisons[0].identity = 'distinctive';
+  report.comparisons.at(-1).identity = 'distinctive';
+  await assert.rejects(replay(), /Wrong audience/);
+});
+
 test('blind readings precede the brief, bind to each render and require corroborated corrections', async t => {
   const ctx = await fixture(t);
   const captures = ['desktop', 'narrow', 'tablet'].map(viewport =>
