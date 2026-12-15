@@ -4,8 +4,9 @@ import { preparePlan } from '../test-support/plan-fixture.mjs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { focus, studies, decision, reading, comparisons } from '../test-support/visual-studies.mjs';
+import { focus, responsiveStudies as studies, decision, reading, comparisons } from '../test-support/visual-studies.mjs';
 import { STAGE_GRAPH } from '../lib/catalog.mjs';
 import { createController, hasReviewScreens } from '../lib/engine.mjs';
 import { validateSurfacePlan } from '../lib/stage-ui.mjs';
@@ -144,6 +145,12 @@ if (fields.firstSeen) {
   fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1], JSON.stringify(${JSON.stringify(reading)}));
   process.exit(0);
 }
+if (fields.reviews && fields.tieBreak) {
+  assert.ok(process.argv.includes('read-only'));
+  const { studyBallot } = require(${JSON.stringify(fileURLToPath(new URL('../test-support/audience-ballot.mjs', import.meta.url)))});
+  fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1], JSON.stringify(studyBallot(fields)));
+  process.exit(0);
+}
 if (fields.flowId || fields.A || fields.winner || fields.observations) {
   assert.ok(process.argv.includes('read-only'));
   const response = fields.flowId ? ${JSON.stringify({ ...focus, flowId: 'local-start', surface: 'product',
@@ -280,7 +287,9 @@ fs.writeFileSync(process.argv[process.argv.indexOf('--output-last-message')+1],J
   assert.equal(ready.artifacts.filter(file => file.kind === 'image' && file.stage === 'design').length, 6);
   assert.ok(ready.artifacts.some(file => file.path === '.appfoundry/visual-review.json'));
   assert.equal(ready.artifacts.filter(file => file.draft).length, split ? 4 : 0);
-  assert.deepEqual(usage.map(item => item.input_tokens), Array(5).fill(820));
+  // One less author call. The complete split draft proceeds directly to
+  // review and the single author corrects a specific independent finding.
+  assert.deepEqual(usage.map(item => item.input_tokens), Array(4).fill(820));
   const approved = await controller.review_prototype({ runId, decision: 'approve', expectedAttempt: ready.prototypeReview.attempt });
   assert.equal(approved.currentStage, 'contracts');
   await worker.tick();

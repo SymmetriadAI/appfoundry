@@ -24,7 +24,7 @@ const json = (file, value) => fs.writeFileSync(file, JSON.stringify(value));
 const result = { summary: 'Landing page fixture', questions: [] };
 const schema = JSON.parse(fs.readFileSync(flag('--output-schema')));
 const fields = schema.properties;
-const { focus, studies, decision, reading, comparisons } = require('./visual-studies.mjs');
+const { focus, responsiveStudies: studies, decision, reading, comparisons } = require('./visual-studies.mjs');
 const write = (name, data) => fs.writeFileSync('.appfoundry/' + name, typeof data === 'string' ? data : JSON.stringify(data));
 const cases = fs.existsSync('.appfoundry/acceptance.json')
   ? JSON.parse(fs.readFileSync('.appfoundry/acceptance.json')).cases.map(entry => entry.id) : [];
@@ -33,6 +33,15 @@ const data = () => JSON.parse(prompt.split('Request data:\n').at(-1));
 const script = file => JSON.stringify(join(root, 'node_modules/.bin', file));
 if (fields.firstSeen) {
   json(flag('--output-last-message'), reading);
+  process.exit(0);
+}
+if (fields.reviews && fields.tieBreak) {
+  assert.equal(flag('--sandbox'), 'read-only');
+  const { references } = JSON.parse(prompt.trim().split('\n\n').at(-1));
+  const calibration = references.flatMap(ref => [ref.image, ref.detailImage].filter(Boolean));
+  assert.deepEqual(calibration, Array.from({ length: images - 6 }, (_, i) => i + 7));
+  assert.equal(images, 6 + calibration.length);
+  json(flag('--output-last-message'), require('./audience-ballot.mjs').studyBallot(fields));
   process.exit(0);
 }
 if (fields.flowId || fields.A || fields.winner || fields.observations) {

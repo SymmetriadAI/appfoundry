@@ -13,7 +13,7 @@ const report = {
 const caseIds = ['find-items', 'item-access', 'search-keyboard'];
 const passingResponse = { summary: '验收条件都有执行证据。', reviewedCaseIds: caseIds, findings: [] };
 
-async function setup(t, response, { ui = true, screenshots = [], priority, fullGuidance = false } = {}) {
+async function setup(t, response, { ui = true, screenshots = [], priority, fullGuidance = false, react = false } = {}) {
   const cwd = await realpath(await mkdtemp(join(tmpdir(), 'appfoundry-independent-review-')));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, '.appfoundry'));
@@ -56,7 +56,8 @@ if (${ui}) {
   assert.match(prompt, /search-keyboard/);
   const skills = JSON.parse(prompt.split('UI skill references: ')[1]);
   assert.deepEqual(skills.map(({ skill }) => skill).sort(), [
-    'design-system', 'interface-design', 'minimal-frontend', 'motion-design', 'web-design-guidelines',
+    'design-system', 'interface-design', 'minimal-frontend', 'motion-design',
+    ...(${react} ? ['react-best-practices'] : []), 'web-design-guidelines',
   ]);
   const minimal = skills.find(({ skill }) => skill === 'minimal-frontend').excerpt;
   assert.match(minimal, /Pre-delivery checklist/);
@@ -74,9 +75,9 @@ fs.writeFileSync(get('--output-last-message'), ${JSON.stringify(JSON.stringify(r
 const cliTest = { skip: process.platform === 'win32' && 'Subprocess fixture requires a POSIX executable script.' };
 
 test('independent review uses the run’s original Web skill profile', cliTest, async t => {
-  {
-    const context = await setup(t, passingResponse, { fullGuidance: false });
-    context.run = { ...context.run, protocolVersion: 18 };
+  for (const protocolVersion of [18, 33, 34]) {
+    const context = await setup(t, passingResponse, { fullGuidance: false, react: protocolVersion >= 34 });
+    context.run = { ...context.run, protocolVersion };
     assert.equal((await runIndependentReview(context)).passed, true);
   }
 });

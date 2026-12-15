@@ -18,6 +18,14 @@ export const studies = {
   C: layout('header{text-align:center;padding:70px 0}main{min-height:320px}'),
 };
 
+// Keep the original same-narrow variants for regression tests. New worker
+// runs also exercise genuinely different small-screen compositions.
+export const responsiveStudies = {
+  A: studies.A,
+  B: studies.B.replace('</style>', '@media(max-width:699px){body{display:flex;flex-direction:column-reverse;gap:1rem}}</style>'),
+  C: studies.C.replace('</style>', '@media(max-width:699px){header{text-align:center;padding:32px 0}main{min-height:300px}}</style>'),
+};
+
 export const decision = {
   signature: '命令行和醒目的操作入口', winner: 'B', distinct: true, comparison: 'B 的终端与启动入口并列，任务关系更清楚。', nextSteps: '保留大块终端和紧凑的操作区。',
   reviews: Object.fromEntries(['A', 'B', 'C'].map((key, i) => [key, {
